@@ -1,0 +1,55 @@
+{
+  "mode": "rules_demo",
+  "model": {
+    "project_name": "Hotel Booking System",
+    "description": "A hotel booking system allows customers to reserve rooms. The application has a React frontend communicating with a Spring Boot REST API. The backend stores reservations in PostgreSQL and communicates with Stripe to process payments.",
+    "elements": [
+      { "id": "system", "name": "Hotel Booking System", "type": "software_system", "description": "Software system explicitly named in the description", "technology": null, "parent_id": null },
+      { "id": "customer", "name": "Customer", "type": "person", "description": "Person mentioned in the architecture description", "technology": null, "parent_id": null },
+      { "id": "frontend", "name": "React Frontend", "type": "container", "description": "Web frontend", "technology": "React", "parent_id": "system" },
+      { "id": "backend", "name": "Spring Boot Backend", "type": "container", "description": "Backend application", "technology": "Spring Boot", "parent_id": "system" },
+      { "id": "database", "name": "PostgreSQL Database", "type": "container", "description": "Persistent data storage", "technology": "PostgreSQL", "parent_id": "system" },
+      { "id": "stripe", "name": "Stripe", "type": "external_system", "description": "External payments provider", "technology": "Stripe", "parent_id": null }
+    ],
+    "relationships": [
+      { "source_id": "customer", "destination_id": "frontend", "description": "Uses", "technology": null },
+      { "source_id": "frontend", "destination_id": "backend", "description": "Calls API", "technology": "HTTP/REST" },
+      { "source_id": "backend", "destination_id": "database", "description": "Stores or retrieves data", "technology": null },
+      { "source_id": "backend", "destination_id": "stripe", "description": "Processes payments", "technology": null }
+    ]
+  },
+  "warnings": [
+    "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+  ],
+  "views": {
+    "context": {
+      "view_type": "context",
+      "nodes": [
+        { "id": "system", "name": "Hotel Booking System", "type": "software_system", "description": "Software system explicitly named in the description", "technology": null },
+        { "id": "customer", "name": "Customer", "type": "person", "description": "Person mentioned in the architecture description", "technology": null },
+        { "id": "stripe", "name": "Stripe", "type": "external_system", "description": "External payments provider", "technology": "Stripe" }
+      ],
+      "edges": [
+        { "source_id": "customer", "destination_id": "system", "description": "Uses", "technology": null },
+        { "source_id": "system", "destination_id": "stripe", "description": "Processes payments", "technology": null }
+      ]
+    },
+    "container": {
+      "view_type": "container",
+      "nodes": [
+        { "id": "customer", "name": "Customer", "type": "person", "description": "Person mentioned in the architecture description", "technology": null },
+        { "id": "frontend", "name": "React Frontend", "type": "container", "description": "Web frontend", "technology": "React" },
+        { "id": "backend", "name": "Spring Boot Backend", "type": "container", "description": "Backend application", "technology": "Spring Boot" },
+        { "id": "database", "name": "PostgreSQL Database", "type": "container", "description": "Persistent data storage", "technology": "PostgreSQL" },
+        { "id": "stripe", "name": "Stripe", "type": "external_system", "description": "External payments provider", "technology": "Stripe" }
+      ],
+      "edges": [
+        { "source_id": "customer", "destination_id": "frontend", "description": "Uses", "technology": null },
+        { "source_id": "frontend", "destination_id": "backend", "description": "Calls API", "technology": "HTTP/REST" },
+        { "source_id": "backend", "destination_id": "database", "description": "Stores or retrieves data", "technology": null },
+        { "source_id": "backend", "destination_id": "stripe", "description": "Processes payments", "technology": null }
+      ]
+    }
+  },
+  "dsl": "workspace \"Hotel Booking System\" \"A hotel booking system allows customers to reserve rooms. The application has a React frontend communicating with a Spring Boot REST API. The backend stores reservations in PostgreSQL and communicates with Stripe to process payments.\" {\n    model {\n        e_system = softwareSystem \"Hotel Booking System\" \"Software system explicitly named in the description\" {\n            e_frontend = container \"React Frontend\" \"Web frontend\" \"React\"\n            e_backend = container \"Spring Boot Backend\" \"Backend application\" \"Spring Boot\"\n            e_database = container \"PostgreSQL Database\" \"Persistent data storage\" \"PostgreSQL\"\n        }\n        e_customer = person \"Customer\" \"Person mentioned in the architecture description\"\n        e_stripe = softwareSystem \"Stripe\" \"External payments provider\" {\n            tags \"External\"\n        }\n        e_customer -> e_frontend \"Uses\"\n        e_frontend -> e_backend \"Calls API\" \"HTTP/REST\"\n        e_backend -> e_database \"Stores or retrieves data\"\n        e_backend -> e_stripe \"Processes payments\"\n    }\n    views {\n        systemContext e_system \"SystemContext\" {\n            include *\n            autolayout lr\n        }\n        container e_system \"Containers\" {\n            include *\n            autolayout lr\n        }\n    }\n}\n"
+}
