@@ -1,7 +1,15 @@
-from fastapi import APIRouter, HTTPException
+from typing import Literal
+
+from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import Response
 
-from app.models.api import GenerateResponse, ParseRequest, ParseResponse
+from app.models.api import (
+    GenerateResponse,
+    ParseRequest,
+    ParseResponse,
+    ParserMetadata,
+)
+from app.services.llm_parser import LLMArchitectureParser, OllamaParserError
 from app.services.parser import RuleBasedArchitectureParser
 from app.services.structurizr import StructurizrDSLGenerator
 from app.services.validation import ArchitectureValidationError
@@ -9,6 +17,7 @@ from app.services.views import C4ViewExtractor
 
 router = APIRouter(prefix="/api")
 parser = RuleBasedArchitectureParser()
+llm_parser = LLMArchitectureParser()
 view_extractor = C4ViewExtractor()
 dsl_generator = StructurizrDSLGenerator()
 
@@ -24,8 +33,34 @@ def parse_architecture(payload: ParseRequest) -> ParseResponse:
     return ParseResponse(model=result.model, warnings=result.warnings)
 
 
-def _generate_architecture(payload: ParseRequest) -> GenerateResponse:
-    result = parser.parse(payload.description)
+def _rules_metadata() -> dict[str, object]:
+    return {
+        "parser": "rules",
+        "provider": "rules",
+    }
+
+
+def _generate_architecture(
+    payload: ParseRequest, parser_choice: Literal["rules", "llm"]
+) -> GenerateResponse:
+    if parser_choice == "llm":
+        try:
+            result = llm_parser.parse(payload.description)
+        except OllamaParserError as exc:
+            raise HTTPException(
+                status_code=exc.http_status,
+                detail={
+                    "code": exc.code,
+                    "message": str(exc),
+                    "attempts": exc.attempts,
+                },
+            ) from exc
+        metadata = result.metadata or llm_parser.metadata()
+        mode = "llm"
+    else:
+        result = parser.parse(payload.description)
+        metadata = _rules_metadata()
+        mode = "rules_demo"
     try:
         views = view_extractor.extract(result.model)
         dsl = dsl_generator.generate(result.model)
@@ -35,23 +70,37 @@ def _generate_architecture(payload: ParseRequest) -> GenerateResponse:
     if not any(element.type.value == "software_system" for element in result.model.elements):
         warnings.append("No main software system was recognized; C4 views are empty.")
     return GenerateResponse(
+        mode=mode,
         model=result.model,
         views=views,
         dsl=dsl,
-        warnings=warnings,
+        warnings=list(dict.fromkeys(warnings)),
+        metadata=ParserMetadata.model_validate(metadata),
     )
 
 
 @router.post("/architecture/generate", response_model=GenerateResponse)
-def generate_architecture(payload: ParseRequest) -> GenerateResponse:
-    return _generate_architecture(payload)
+def generate_architecture(
+    payload: ParseRequest,
+    parser_choice: Literal["rules", "llm"] = Query("rules", alias="parser"),
+) -> GenerateResponse:
+    return _generate_architecture(payload, parser_choice)
 
 
 @router.post("/architecture/generate/download")
-def download_architecture_dsl(payload: ParseRequest) -> Response:
-    result = _generate_architecture(payload)
+def download_architecture_dsl(
+    payload: ParseRequest,
+    parser_choice: Literal["rules", "llm"] = Query("rules", alias="parser"),
+) -> Response:
+    result = _generate_architecture(payload, parser_choice)
+    headers = {
+        "Content-Disposition": 'attachment; filename="architecture.dsl"',
+        "X-Architecture-Parser": result.metadata.parser,
+    }
+    if result.metadata.model:
+        headers["X-Architecture-Model"] = result.metadata.model
     return Response(
         content=result.dsl,
         media_type="text/plain; charset=utf-8",
-        headers={"Content-Disposition": 'attachment; filename="architecture.dsl"'},
+        headers=headers,
     )

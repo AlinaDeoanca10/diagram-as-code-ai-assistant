@@ -79,8 +79,8 @@ The dataset version and hash must be recorded before final evaluation.
 
 - Implement the LLM-based extraction algorithm.
 - Document the model and configuration.
-- Implement the evaluation procedure.
-- Collect actual predictions and inference latencies.
+- Provide an actual development-split inference smoke test.
+- Keep held-out evaluation and prompt configuration separated.
 
 ### Member 3 — Integration and Experimental Results
 
@@ -105,7 +105,7 @@ Dataset validation: PASSED
 
 Internal annotation review: COMPLETED
 
-LLM implementation: TODO
+LLM implementation: COMPLETED; local Ollama inference smoke-tested on a development example.
 
 Experimental measurements: TODO
 
