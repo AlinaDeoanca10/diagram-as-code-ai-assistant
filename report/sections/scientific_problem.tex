@@ -1,0 +1,24 @@
+\section{Problema științifică abordată}
+\subsection{Descriere informală}
+Intrarea este un text care descrie un sistem software, actorii săi, servicii, stocări și interacțiuni. Ieșirea dorită este un model care distinge sistemele externe de cele interne, aplicațiile executabile de componentele lor și relațiile direcționate. Nu completăm prin presupunere ceea ce textul nu specifică. Exemplu: un magazin cu interfață web, API și bază de date generează aceste elemente numai dacă sunt exprimate în intrare.
+
+\subsection{Descriere formală}
+Fie $T$ o descriere în limbaj natural și $f_{\theta}$ un extractor. Predicția $\hat{M}=f_{\theta}(T)$ are forma
+\begin{equation}
+ M=(E,R,H),\qquad R\subseteq E\times E,\qquad H\subseteq E\times E,
+\end{equation}
+unde $E$ este mulțimea elementelor tipizate, $R$ mulțimea relațiilor orientate, iar $H$ mulțimea legăturilor copil--părinte. Schema Pydantic \texttt{ArchitectureModel} asociază câmpuri \texttt{elements}, \texttt{relationships}, \texttt{project\_name} și \texttt{description} cu aceste concepte. $H$ este derivată din \texttt{parent\_id}, nu din egalitatea identificatorilor locali ai predicției și adnotării.
+
+Pentru o pereche $(\hat{M},M^{*})$ comparăm elementele, relațiile și părinții printr-o potrivire deterministă definită înainte de testare. Metricile de bază sunt precizia, acoperirea și $F_1$:
+\begin{equation}
+ P=\frac{TP}{TP+FP},\qquad R_c=\frac{TP}{TP+FN},\qquad F_1=\frac{2PR_c}{P+R_c}.
+\end{equation}
+Regulile pentru mulțimi goale, ID-uri diferite și predicții invalide sunt stabilite în protocolul experimental (directorul \texttt{docs}).
+
+\subsection{Abstract grafic}
+\begin{figure}[htbp]
+\centering
+\input{figures/graphical_abstract}
+\caption{Fluxul propus: extragere arhitecturală, validare, generare C4 și evaluare față de adnotări revizuite manual.}
+\label{fig:graphical-abstract}
+\end{figure}

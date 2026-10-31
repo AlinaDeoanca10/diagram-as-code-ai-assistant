@@ -1,0 +1,39 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[romanian]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{margin=2.4cm}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{listings}
+\usepackage{url,hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!55!black}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,showstringspaces=false}
+\newcommand{\TODO}[1]{\textbf{\textcolor{red!65!black}{[TODO: #1]}}}
+\title{Diagram-as-Code AI Assistant\\\large Fundamentarea experimentului de extragere inteligentă a arhitecturii C4}
+\author{Echipă MIRPR -- trei membri\\\small Laboratorul 3: protocol și date preliminare}
+\date{Octombrie 2026\\\small Document de lucru; fără rezultate experimentale validate}
+\begin{document}
+\maketitle
+\begin{abstract}
+Această lucrare prezintă problema extragerii structurilor de arhitectură software din descrieri în limbaj natural și un protocol reproductibil pentru compararea unui parser bazat pe reguli cu un viitor model lingvistic preantrenat. Propunem o reprezentare comună pentru elemente, relații și ierarhii, în vederea generării diagramelor C4 prin Structurizr DSL. Setul de date curent conține 24 descrieri sintetice cu adnotări \emph{provizorii}; rezultatele experimentale vor fi completate numai după revizuirea umană a adnotărilor și evaluarea metodelor.
+\end{abstract}
+\tableofcontents
+\clearpage
+\input{sections/introduction}
+\input{sections/scientific_problem}
+\input{sections/related_work}
+\input{sections/methods}
+\input{sections/experiments}
+\input{sections/conclusions}
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

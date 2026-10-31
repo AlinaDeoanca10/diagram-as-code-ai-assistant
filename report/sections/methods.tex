@@ -1,0 +1,17 @@
+\section{Metode efectiv folosite pentru rezolvarea problemei}
+\subsection{Baseline: parser determinist}
+Baseline-ul este \texttt{RuleBasedArchitectureParser} existent în Lab 2. Primește o descriere și recunoaște un vocabular limitat de actori, tehnologii și interacțiuni. Nu reprezintă un model antrenat; ieșirea sa este un \texttt{ArchitectureModel} care trece prin aceeași validare ca ieșirea metodei LLM.
+
+\subsection{Extractor inteligent preantrenat -- responsabilitatea Membrului 2}
+\TODO{Membrul 2: numele/versiunea modelului LLM, interfața de inferență, promptul, temperatura, max tokens, retry-uri, costul și commit-ul implementării.}
+
+Metoda propusă folosește un LLM preantrenat, condiționat printr-un prompt care descrie cele cinci tipuri permise de elemente și impune răspuns JSON conform schemei Pydantic. Se vor păstra doar informațiile susținute în descriere, iar cazurile incomplete se vor semnala. Modelul brut trebuie păstrat pentru audit și validat ulterior. Un răspuns parsabil ca JSON nu este neapărat corect semantic, de aceea se aplică \texttt{ArchitectureModelValidator} și un protocol independent de matching. Alegerea între \emph{zero-shot} și \emph{few-shot} se va face doar pe split-ul de dezvoltare.
+
+\subsection{Proces de învățare și optimizare}
+În această etapă \textbf{nu} se antrenează și nu se face \emph{fine-tuning}. Optimizarea admisă este modificarea controlată a promptului pe șase exemple \emph{dev}; toate deciziile trebuie înghețate înainte de evaluarea celor 18 teste. \TODO{Membrul 2: jurnal de optimizare pe dev, fără acces la test.}
+
+\subsection{Proiecția arhitecturală și validarea}
+Ieșirea validă este procesată prin \texttt{C4ViewExtractor} existent, care proiectează \texttt{ArchitectureModel} în vederi Context și Container. \texttt{StructurizrDSLGenerator} produce formatul textual necesar. Aceste etape sunt deterministe și separate de inferența LLM.
+
+\subsection{Metrici de evaluare}
+Se raportează precizie, recall și $F_1$ pentru elemente și relații orientate, acuratețea părinților ierarhici, rata modelelor valide, potrivirea exactă a modelului și latența per exemplu. Evaluarea elementelor este prin matching unu-la-unu cu nume normalizate și tip identic, \emph{nu} prin ID-urile generate. Detaliile normative privind alias-uri, predicții invalide și agregare sunt în protocolul din \texttt{docs/lab3-evaluation-protocol.md}.
