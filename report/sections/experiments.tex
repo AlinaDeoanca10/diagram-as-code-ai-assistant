@@ -1,0 +1,46 @@
+\section{Rezultate experimentale obținute}
+\subsection{Setul de date}
+Am pregătit 24 descrieri sintetice în engleză, reprezentând domenii și complexități diferite. Șase exemple sunt atribuite dezvoltării, iar 18 sunt rezervate testării finale. Pentru fiecare exemplu există un model de referință \emph{provizoriu}; \textbf{aceste adnotări sunt DRAFT și nu constituie încă gold verificat uman}. \TODO{Membrul 1/evaluator: checklist completat și hash-ul setului de date înghețat.}
+
+\subsection{Metodologie experimentală}
+Ambele metode vor primi aceleași descrieri de test. Se va folosi matching determinist, cu verificare de tip, nume normalizat, relații direcționate și ierarhii. Predicțiile invalide rămân în evaluare și nu sunt eliminate. Se vor înregistra versiuni software și timpi de inferență cu \texttt{perf\_counter}. Rulările vor folosi configurațiile preînregistrate în protocol.
+
+\subsection{Configurații ale algoritmilor}
+\begin{table}[htbp]
+\centering
+\begin{tabular}{p{4.1cm}p{8cm}}
+\toprule
+Metodă & Configurație \\
+\midrule
+Rule-based baseline & \texttt{RuleBasedArchitectureParser} din Lab 2, versiune fixată la evaluare. \\
+LLM propus & \TODO{Membrul 2: model, provider, versiune, prompt, sampling, retries.} \\
+\bottomrule
+\end{tabular}
+\caption{Configurațiile experimentului; variabilele viitoare nu au fost măsurate.}
+\end{table}
+
+\subsection{Rezultate măsurate}
+\TODO{Membrul 2: implementarea evaluării și exportul măsurătorilor brute. Membrul 3: tabelul cu valorile reale ale metricilor pentru fiecare metodă.}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Metrică & Parser pe reguli & LLM \\
+\midrule
+Element $F_1$ & \textbf{TODO} & \textbf{TODO} \\
+Relation $F_1$ & \textbf{TODO} & \textbf{TODO} \\
+Parent accuracy & \textbf{TODO} & \textbf{TODO} \\
+Validation success & \textbf{TODO} & \textbf{TODO} \\
+Exact-model match & \textbf{TODO} & \textbf{TODO} \\
+Latency median (ms) & \textbf{TODO} & \textbf{TODO} \\
+\bottomrule
+\end{tabular}
+\caption{Structura rezultatelor viitoare; niciuna dintre valorile TODO nu este un rezultat experimental.}
+\end{table}
+
+\subsection{Analiză statistică și ablații}
+Vor fi raportate TP, FP și FN brute, agregare micro și distribuții per exemplu. Dacă există suficiente date, intervalele bootstrap pereche și medianele latenței pot cuantifica incertitudinea. \TODO{Membrul 3: analiza statistică calculată din datele efective.} Ablațiile pot compara zero-shot cu few-shot și generarea simplă cu validarea/repararea, dar nu se interpretează drept dovezi confirmatorii când sunt alese retrospectiv.
+
+\subsection{Amenințări la validitate}
+Eșantionul de 18 teste este redus, sintetic și multilingvismul nu este evaluat. Adnotările pot conține interpretări subiective; alias-urile și clasele de echivalență afectează scorurile, iar latența unui LLM poate varia odată cu rețeaua. Nu extrapolăm rezultatele către proiecte industriale fără validare extinsă.

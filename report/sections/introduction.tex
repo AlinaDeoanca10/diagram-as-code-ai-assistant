@@ -1,0 +1,11 @@
+\section{Introducere}
+\subsection{Ideea de bază a proiectului}
+Proiectul \emph{Diagram-as-Code AI Assistant} urmărește transformarea descrierilor naturale ale sistemelor software într-un model arhitectural structurat din care se pot deriva vederi C4 (\emph{System Context} și \emph{Container}, în implementarea curentă). Modelul C4 oferă niveluri progresive de abstractizare, permițând comunicarea arhitecturii între părți interesate cu nevoi diferite \citep{c4model}. Codul Structurizr DSL este un artefact textual, reutilizabil și versionabil în Git \citep{structurizr}.
+
+\subsection{Motivație: de ce sunt necesari algoritmi inteligenți}
+Documentarea manuală a arhitecturii consumă timp, iar descrierile pot fi incomplete, ambigue sau formulate la niveluri de detaliu diferite. Un parser bazat pe reguli ajută la demonstrarea fluxului tehnic, însă depinde de expresii recunoscute explicit. Algoritmii de procesare a limbajului natural, în special modelele lingvistice preantrenate, oferă posibilitatea de a extrage informații și din formulări indirecte \citep{jurafsky2026,schmid2025}.
+
+Obiectivul științific nu este doar producerea unor imagini plauzibile, ci \emph{extragerea fidelă a elementelor și relațiilor justificabile în text}, construcția unei ierarhii valide și evitarea invenției arhitecturale. Studiile de sinteză asupra AI în arhitectură evidențiază necesitatea evaluării riguroase și a alinierii la nevoile practicienilor \citep{bucaioni2026}.
+
+\subsection{Contribuții și delimitare}
+În acest stadiu propunem: (i) 24 descrieri sintetice, cu adnotări \textbf{DRAFT}; (ii) validarea lor contra schemei existente; (iii) protocolul de matching și metricile; (iv) o structură LaTeX pentru experiment. Nu raportăm performanțe ale unui LLM și nu susținem că etichetele au fost încă verificate de un expert uman.
