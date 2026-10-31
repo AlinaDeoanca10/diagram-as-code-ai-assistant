@@ -23,6 +23,24 @@ class ParseResponse(BaseModel):
     warnings: list[str] = Field(default_factory=list)
 
 
-class GenerateResponse(ParseResponse):
+class ParserMetadata(BaseModel):
+    parser: Literal["rules", "llm"]
+    provider: Literal["rules", "ollama"]
+    model: str | None = None
+    base_url: str | None = None
+    temperature: float | None = None
+    max_tokens: int | None = None
+    timeout_seconds: float | None = None
+    max_retries: int | None = None
+    attempts: int | None = None
+    prompt_version: str | None = None
+    schema_version: str | None = None
+
+
+class GenerateResponse(BaseModel):
+    mode: Literal["rules_demo", "llm"]
+    model: ArchitectureModel
     views: dict[str, ArchitectureView]
     dsl: str
+    warnings: list[str] = Field(default_factory=list)
+    metadata: ParserMetadata

@@ -7,13 +7,13 @@ The tool turns a software architecture description into **C4 model** views (Syst
 
 All views and the DSL are derived from **one shared architecture model**, ensuring consistency between architectural representations.
 
-> **Lab 2 status: Rule-based demo, not AI yet.**
+> **Lab 3 status: local LLM extraction is available as an opt-in parser.**
 >
-> The current backend uses a deterministic, rule-based parser that recognizes a small fixed vocabulary (e.g. React, Spring Boot, FastAPI, PostgreSQL, Stripe, customer).
+> `parser=rules` remains the backwards-compatible default and experimental baseline. `parser=llm` invokes a local Ollama model (`qwen2.5:3b`) with Pydantic JSON-schema structured output.
 >
-> It does not use any machine-learning or LLM model. LLM-based extraction is planned for Lab 3.
+> The system does not train or fine-tune the model. A development-split smoke test has run; final held-out evaluation has not been performed.
 >
-> API responses from the rule-based parser contain `"mode": "rules_demo"`.
+> Generation responses identify the selected parser in `metadata.parser`; the legacy parse endpoint remains rule-based.
 
 ---
 
@@ -34,6 +34,7 @@ All views and the DSL are derived from **one shared architecture model**, ensuri
 - Loading, empty, warning and error states.
 - Input validation for empty or invalid descriptions.
 - Automated backend and frontend tests.
+- Optional local LLM extraction through Ollama; no silent fallback to rules.
 
 ---
 
@@ -42,6 +43,7 @@ All views and the DSL are derived from **one shared architecture model**, ensuri
 | Layer | Technology |
 |---|---|
 | Backend | Python 3.11+, FastAPI, Pydantic v2, Uvicorn |
+| Local LLM inference | Ollama, default model `qwen2.5:3b` |
 | Frontend | React 18, TypeScript, Vite 5 |
 | Diagrams | React Flow (`@xyflow/react`) |
 | Automatic layout | `@dagrejs/dagre` |
@@ -69,12 +71,14 @@ diagram-as-code-ai-assistant/
 │   │   │   └── views.py
 │   │   ├── services/
 │   │   │   ├── parser.py
+│   │   │   ├── llm_parser.py
 │   │   │   ├── validation.py
 │   │   │   ├── views.py
 │   │   │   └── structurizr.py
 │   │   └── main.py
 │   ├── tests/
 │   │   ├── test_api.py
+│   │   ├── test_llm_parser.py
 │   │   ├── test_models.py
 │   │   ├── test_parser.py
 │   │   ├── test_generation.py
@@ -190,8 +194,8 @@ http://localhost:8000/docs
 |---|---|---|
 | GET | `/api/health` | Check backend availability |
 | POST | `/api/architecture/parse` | Parse a natural-language architecture description |
-| POST | `/api/architecture/generate` | Generate the architecture model, C4 views and Structurizr DSL |
-| POST | `/api/architecture/generate/download` | Download generated Structurizr DSL |
+| POST | `/api/architecture/generate?parser=rules` (default) or `?parser=llm` | Generate the model, C4 views and DSL |
+| POST | `/api/architecture/generate/download?parser=rules` (default) or `?parser=llm` | Download generated Structurizr DSL |
 
 ### Backend Tests
 
@@ -313,12 +317,12 @@ The application then builds a shared architecture model and derives the supporte
 
 ## Current Limitations
 
-The Lab 2 implementation has several limitations:
+The current implementation has several limitations:
 
-- **No real AI model is integrated yet.**
-- The parser uses deterministic rules and regular expressions.
-- Only a predefined set of technologies and architectural roles can be recognized.
-- Unrecognized technologies may be ignored.
+- The default parser uses deterministic rules and regular expressions; LLM inference is selected explicitly.
+- LLM extraction quality depends on the local model and can omit or misclassify details.
+- The fixed prompt is `c4-extraction-v3`; no final test-set evaluation has been performed.
+- `qwen2.5:3b` is the default, though the Ollama model can be changed through environment configuration.
 - Relationship descriptions are relatively generic.
 - Only **System Context** and **Container** diagrams are currently supported.
 - Component, Dynamic and Deployment diagrams are not generated yet.
@@ -334,9 +338,9 @@ These limitations will guide future development.
 
 ## Lab 3 Objective
 
-The goal of Lab 3 is to prepare and evaluate an intelligent algorithm capable of extracting software architecture information from natural-language descriptions.
+The goal of Lab 3 is to implement and evaluate an intelligent algorithm capable of extracting software architecture information from natural-language descriptions.
 
-The future AI-based extractor will identify:
+The optional LLM-based extractor identifies:
 
 - Software systems.
 - Users and external actors.
@@ -521,7 +525,7 @@ The existing deterministic parser from Lab 2, used as a baseline.
 
 **B. LLM-Based Architecture Extractor**
 
-A future intelligent extraction algorithm based on a pretrained language model, to be implemented in the next development stage.
+A pretrained Ollama language model (`qwen2.5:3b`) with schema-constrained structured output and deterministic architecture validation.
 
 ### Evaluation Metrics
 
@@ -550,7 +554,7 @@ Therefore, results will be exploratory and may not generalize to large or comple
 
 The held-out test set must not be used for prompt optimization.
 
-**No LLM experimental accuracy results have been collected yet.**
+One local inference smoke test was run on a development example to verify the pipeline. No held-out test-set evaluation or LLM accuracy results have been collected.
 
 ---
 
@@ -608,42 +612,38 @@ No fabricated experimental results are included.
 
 ---
 
-## Planned AI Integration
+## LLM Setup and Usage
 
-The future AI component will replace or complement the deterministic rule-based parser.
+Install Ollama for Windows from [ollama.com/download](https://ollama.com/download), start its local service, and download the default model:
 
-The planned workflow is:
-
-```text
-Natural-Language Description
-          |
-          v
-FastAPI Backend
-          |
-          v
-LLM-Based Architecture Extractor
-          |
-          v
-ArchitectureModel (Pydantic)
-          |
-          v
-ArchitectureModelValidator
-          |
-          v
-C4ViewExtractor
-          |
-          v
-Structurizr DSL Generator
-          |
-          v
-React Frontend
+```powershell
+ollama pull qwen2.5:3b
 ```
 
-The LLM will return structured architectural data that conforms to the existing ArchitectureModel schema.
+With the backend running, use the existing request body and select the parser in the query string:
 
-The existing C4 view extraction and DSL generation components can then be reused.
+```powershell
+Invoke-RestMethod `
+  -Uri "http://localhost:8000/api/architecture/generate?parser=llm" `
+  -Method Post `
+  -ContentType "application/json" `
+  -Body '{"description":"A hotel booking system lets guests reserve rooms. Guests use a React web app which calls a Spring Boot booking API over HTTPS."}'
+```
 
-The rule-based parser will remain available for baseline comparison.
+Use `?parser=rules` or omit the query parameter to return to the deterministic baseline. The download endpoint accepts the same parser parameter. LLM errors are returned explicitly; the backend never falls back to rules while labeling output as LLM-generated.
+
+The model, Ollama URL, temperature, token limit, timeout, retry count, and failure log path are configurable through `OLLAMA_MODEL`, `OLLAMA_BASE_URL`, `OLLAMA_TEMPERATURE`, `OLLAMA_MAX_TOKENS`, `OLLAMA_TIMEOUT_SECONDS`, `OLLAMA_MAX_RETRIES`, and `LLM_FAILURE_LOG_PATH`. See [backend/README.md](./backend/README.md) for defaults, response metadata, error codes, tests, and CLI usage.
+
+The existing React UI still omits `parser` and therefore uses the default rules parser. Member 3 can expose a parser selector or pass `?parser=llm` from the client; the TypeScript response type should then accept `mode: "llm"` and the new `metadata` object.
+
+Run one actual inference on a development example (not a test-split example):
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m app.scripts.run_llm_example
+```
+
+The parser returns the existing `ArchitectureModel`; the existing validator, view extractor, and DSL generator are reused.
 
 ---
 
@@ -665,7 +665,7 @@ The rule-based parser will remain available for baseline comparison.
 
 - Architecture model validation and C4 view extraction.
 - Structurizr DSL generation.
-- Implementation of the LLM-based architecture extraction algorithm.
+- Implementation of the Ollama-based LLM architecture extraction algorithm.
 - AI configuration and prompt development.
 - Comparison with the rule-based baseline.
 
@@ -678,7 +678,7 @@ The rule-based parser will remain available for baseline comparison.
 - Integration of future AI functionality.
 - Experimental evaluation support and report completion.
 
-The responsibilities describe the project implementation and planned future work. The LLM implementation and experimental results are not completed yet.
+The LLM parser is implemented and smoke-tested on a development example. Final experimental results are not completed yet.
 
 ---
 
@@ -690,11 +690,9 @@ Before running the final experiments:
 1. Confirm the recorded human review of all 24 annotations and resolve any outstanding disagreements.
 2. Freeze the dataset version (commit ID or SHA-256 hash) and retain the annotation review checklist.
 3. Keep the 18 test examples isolated from prompt tuning.
-4. Implement the LLM-based extraction algorithm.
-5. Validate the predicted architecture models.
-6. Evaluate predictions using the documented metrics.
-7. Record real experimental results.
-8. Complete the corresponding LaTeX report sections.
+4. Keep the final prompt/configuration fixed and record its versions.
+5. Evaluate predictions on the held-out split only after the setup is frozen.
+6. Record measured results and complete the remaining report sections.
 
 ### Validate the Dataset and Run Tests
 
@@ -708,7 +706,7 @@ cd backend
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-The dataset has been structurally validated, and the combined backend test suite passed **37 tests** during the Lab 3 integration checks.
+The dataset has been structurally validated. The baseline suite passed 37 tests before the Lab 3 LLM additions; use the current backend test command above for the latest implementation result.
 
 These results concern software correctness and dataset structure, not LLM prediction accuracy.
 
@@ -718,7 +716,6 @@ These results concern software correctness and dataset structure, not LLM predic
 
 Potential future developments include:
 
-- LLM-based architecture extraction.
 - Component-level C4 diagrams.
 - Dynamic and Deployment diagrams.
 - Analysis of source code repositories.
@@ -737,7 +734,6 @@ Potential future developments include:
 **Lab 3 — Member 1:** Dataset, validation, evaluation protocol and LaTeX report foundation prepared.
 
 
-**Lab 3 — Future work:** Freeze the reviewed dataset, implement the LLM, run the experimental comparison and complete the scientific results. A second independent annotation review would strengthen the evaluation.
+**Lab 3 — Member 2:** Local LLM parser and inference configuration implemented; one development example used for smoke testing and prompt refinement.
 
-
-The current system remains a rule-based demonstration until the AI extraction component is implemented and evaluated.
+**Lab 3 — Remaining work:** Run the frozen held-out evaluation, report measured results, and complete scientific analysis. A second independent annotation review would strengthen the evaluation.

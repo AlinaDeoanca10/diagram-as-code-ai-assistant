@@ -158,3 +158,6 @@ __pycache__/
 .ruff_cache/
 .coverage
 htmlcov/
+
+# Local LLM evaluation output
+backend/evaluation-results/

@@ -1,6 +1,11 @@
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.api import routes
+from app.services.llm_parser import (
+    LLMArchitectureParser,
+    OllamaUnavailableError,
+)
 from tests.test_parser import EXAMPLE
 
 client = TestClient(app)
@@ -34,6 +39,73 @@ def test_generate_api_returns_model_views_and_dsl():
     assert body["views"]["context"]["view_type"] == "context"
     assert body["views"]["container"]["view_type"] == "container"
     assert 'workspace "Hotel Booking System"' in body["dsl"]
+    assert body["metadata"]["parser"] == "rules"
+    assert body["mode"] == "rules_demo"
+
+
+def test_generate_api_can_select_llm_parser(monkeypatch, tmp_path):
+    from tests.test_llm_parser import StubOllamaClient, extraction_json
+
+    ollama_client = StubOllamaClient([extraction_json()])
+    llm_parser = LLMArchitectureParser(
+        client=ollama_client,
+        failure_log_path=tmp_path / "failures.jsonl",
+    )
+    monkeypatch.setattr(routes, "llm_parser", llm_parser)
+    response = client.post(
+        "/api/architecture/generate?parser=llm",
+        json={"description": EXAMPLE},
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["mode"] == "llm"
+    assert body["metadata"]["parser"] == "llm"
+    assert body["metadata"]["provider"] == "ollama"
+    assert body["metadata"]["model"] == "qwen2.5:3b"
+    assert body["metadata"]["prompt_version"] == "c4-extraction-v12"
+    assert body["metadata"]["attempts"] == 1
+    assert body["views"]["container"]["nodes"]
+
+
+def test_generate_api_returns_clear_llm_service_error(monkeypatch):
+    class UnavailableParser:
+        def parse(self, description):
+            raise OllamaUnavailableError("Could not connect to Ollama.", attempts=1)
+
+    monkeypatch.setattr(routes, "llm_parser", UnavailableParser())
+    response = client.post(
+        "/api/architecture/generate?parser=llm",
+        json={"description": EXAMPLE},
+    )
+    assert response.status_code == 503
+    assert response.json()["detail"]["code"] == "ollama_unavailable"
+
+
+def test_generate_api_rejects_unknown_parser():
+    response = client.post(
+        "/api/architecture/generate?parser=other",
+        json={"description": EXAMPLE},
+    )
+    assert response.status_code == 422
+
+
+def test_download_endpoint_supports_llm_parser(monkeypatch, tmp_path):
+    from tests.test_llm_parser import StubOllamaClient, extraction_json
+
+    fake_parser = LLMArchitectureParser(
+        client=StubOllamaClient([extraction_json()]),
+        failure_log_path=tmp_path / "failures.jsonl",
+    )
+    monkeypatch.setattr(routes, "llm_parser", fake_parser)
+    response = client.post(
+        "/api/architecture/generate/download?parser=llm",
+        json={"description": EXAMPLE},
+    )
+    assert response.status_code == 200
+    assert response.headers["x-architecture-parser"] == "llm"
+    assert response.headers["x-architecture-model"] == "qwen2.5:3b"
+    assert response.text.startswith('workspace "Hotel Booking System"')
 
 
 def test_generate_api_handles_unrecognized_description_without_inventing_model():

@@ -14,6 +14,8 @@ from app.models.architecture import (
 class ParseResult:
     model: ArchitectureModel
     warnings: list[str]
+    metadata: dict[str, object] | None = None
+    raw_output: str | None = None
 
 
 class RuleBasedArchitectureParser:
