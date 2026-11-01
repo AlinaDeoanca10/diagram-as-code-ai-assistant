@@ -1,0 +1,115 @@
+{
+  "run_id": "run-20261101T132440Z",
+  "evaluation_version": "lab3-eval-v1",
+  "matching_policy": "match-v1",
+  "started_utc": "2026-11-01T13:24:40.130870+00:00",
+  "dataset_file": "data\\lab3\\examples.jsonl",
+  "dataset_sha256": "77ec696b1c02b13a93515f997ee4a7d83ba9b09a183cbd4121ffc7632a8f9cb2",
+  "split": "test",
+  "limit": null,
+  "example_ids": [
+    "arch-007",
+    "arch-008",
+    "arch-009",
+    "arch-010",
+    "arch-011",
+    "arch-012",
+    "arch-013",
+    "arch-014",
+    "arch-015",
+    "arch-016",
+    "arch-017",
+    "arch-018",
+    "arch-019",
+    "arch-020",
+    "arch-021",
+    "arch-022",
+    "arch-023",
+    "arch-024"
+  ],
+  "parsers": [
+    {
+      "name": "rules",
+      "kind": "baseline (non-AI, deterministic rules)",
+      "model_identifier": null,
+      "prompt_version": null,
+      "config": {
+        "description": "Lab 2 RuleBasedArchitectureParser, unchanged"
+      }
+    },
+    {
+      "name": "llm",
+      "kind": "intelligent (pretrained LLM, zero-shot)",
+      "model_identifier": "qwen2.5:3b",
+      "prompt_version": "c4-extraction-v12",
+      "config": {
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "temperature": 0.0,
+        "max_tokens": 2048,
+        "timeout_seconds": 300,
+        "max_retries": 1,
+        "schema_version": "architecture-extraction-v1",
+        "structured_output": "Ollama `format` = JSON Schema of ArchitectureExtraction",
+        "base_url": "http://localhost:11434"
+      }
+    },
+    {
+      "name": "llm-oneshot",
+      "kind": "intelligent (same LLM, one-shot ablation)",
+      "model_identifier": "qwen2.5:3b",
+      "prompt_version": "c4-extraction-v12+oneshot-dev:arch-002",
+      "config": {
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "temperature": 0.0,
+        "max_tokens": 2048,
+        "timeout_seconds": 300,
+        "max_retries": 1,
+        "schema_version": "architecture-extraction-v1",
+        "structured_output": "Ollama `format` = JSON Schema of ArchitectureExtraction",
+        "base_url": "http://localhost:11434",
+        "demonstration_example_id": "arch-002"
+      }
+    }
+  ],
+  "git_commit_sha": "4f0b37b15e0e1474918eb5834a628424fbb63cfc",
+  "git_worktree_dirty": true,
+  "environment": {
+    "python_version": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "cpu_count": 12
+  },
+  "complete": true,
+  "secrets_stored": false,
+  "ollama": {
+    "ollama_version": "0.40.13",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "model_details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "3.1B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 2048,
+      "runner": "ggml"
+    }
+  },
+  "warmup": {
+    "example_id": "arch-001",
+    "split": "dev",
+    "latency_ms": 113343.36619999885,
+    "status": "failure: InvalidArchitecturePredictionError",
+    "excluded_from_metrics": true
+  },
+  "finished_utc": "2026-11-01T15:28:22.738540+00:00",
+  "processed_records": 54,
+  "expected_records": 54,
+  "interrupted": false
+}

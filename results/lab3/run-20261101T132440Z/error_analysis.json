@@ -1,0 +1,1541 @@
+[
+  {
+    "example_id": "arch-007",
+    "difficulty": "hard",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "No explicitly named software system was recognized.",
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [],
+    "missed_elements": [
+      "Account Holder [person]",
+      "Android App [container]",
+      "Banking API [container]",
+      "Fraud Analysis Worker [container]",
+      "Interbank Clearing Network [external_system]",
+      "Kafka [container]",
+      "Mobile Banking Platform [software_system]",
+      "Transfers Database [container]"
+    ],
+    "unmatched_predicted_elements": [],
+    "missed_relations": [
+      "Banking API [container] -> Kafka [container]",
+      "Banking API [container] -> Interbank Clearing Network [external_system]",
+      "Banking API [container] -> Transfers Database [container]",
+      "Kafka [container] -> Fraud Analysis Worker [container]",
+      "Account Holder [person] -> Android App [container]",
+      "Android App [container] -> Banking API [container]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-007",
+    "difficulty": "hard",
+    "parser": "llm",
+    "status": "failure",
+    "error_category": "invalid_architecture_prediction",
+    "error_message": "Element IDs in the prediction must be unique.",
+    "warnings": [],
+    "missed_elements": [
+      "Account Holder [person]",
+      "Android App [container]",
+      "Banking API [container]",
+      "Fraud Analysis Worker [container]",
+      "Interbank Clearing Network [external_system]",
+      "Kafka [container]",
+      "Mobile Banking Platform [software_system]",
+      "Transfers Database [container]"
+    ]
+  },
+  {
+    "example_id": "arch-007",
+    "difficulty": "hard",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "Removed invalid parent 'p' from top-level external_system 'External Interbank Clearing Network'."
+    ],
+    "matched_elements": [
+      "Account Holder [person] == Account Holder [person]",
+      "Fraud Analysis Worker [container] == Fraud Analysis Worker [container]",
+      "Kafka [container] == Kafka [container]",
+      "Mobile Banking Platform [software_system] == Mobile Banking Platform [software_system]"
+    ],
+    "missed_elements": [
+      "Android App [container]",
+      "Banking API [container]",
+      "Interbank Clearing Network [external_system]",
+      "Transfers Database [container]"
+    ],
+    "unmatched_predicted_elements": [
+      "External Interbank Clearing Network [external_system]",
+      "Java Banking API [container]",
+      "Kotlin Android App [container]",
+      "Oracle Database [container]"
+    ],
+    "missed_relations": [
+      "Banking API [container] -> Kafka [container]",
+      "Banking API [container] -> Interbank Clearing Network [external_system]",
+      "Banking API [container] -> Transfers Database [container]",
+      "Kafka [container] -> Fraud Analysis Worker [container]",
+      "Account Holder [person] -> Android App [container]",
+      "Android App [container] -> Banking API [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "Account Holder [person] -> Kotlin Android App [container]",
+      "Java Banking API [container] -> External Interbank Clearing Network [external_system]",
+      "Java Banking API [container] -> Fraud Analysis Worker [container]",
+      "Java Banking API [container] -> Oracle Database [container]",
+      "Kotlin Android App [container] -> Java Banking API [container]"
+    ]
+  },
+  {
+    "example_id": "arch-008",
+    "difficulty": "medium",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "No explicitly named software system was recognized.",
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [],
+    "missed_elements": [
+      "Courier [person]",
+      "Diner [person]",
+      "Dispatch Web Portal [container]",
+      "Food Delivery Platform [software_system]",
+      "Mapbox [external_system]",
+      "Mobile Ordering App [container]",
+      "Ordering Service [container]",
+      "Orders Store [container]"
+    ],
+    "unmatched_predicted_elements": [],
+    "missed_relations": [
+      "Courier [person] -> Dispatch Web Portal [container]",
+      "Diner [person] -> Mobile Ordering App [container]",
+      "Dispatch Web Portal [container] -> Ordering Service [container]",
+      "Mobile Ordering App [container] -> Ordering Service [container]",
+      "Ordering Service [container] -> Orders Store [container]",
+      "Ordering Service [container] -> Mapbox [external_system]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-008",
+    "difficulty": "medium",
+    "parser": "llm",
+    "status": "failure",
+    "error_category": "invalid_architecture_prediction",
+    "error_message": "Architecture validation errors: Cannot assign a parent to container 'container-dispatch_web_portal': there is no unambiguous main software_system.",
+    "warnings": [],
+    "missed_elements": [
+      "Courier [person]",
+      "Diner [person]",
+      "Dispatch Web Portal [container]",
+      "Food Delivery Platform [software_system]",
+      "Mapbox [external_system]",
+      "Mobile Ordering App [container]",
+      "Ordering Service [container]",
+      "Orders Store [container]"
+    ]
+  },
+  {
+    "example_id": "arch-008",
+    "difficulty": "medium",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "The mobile ordering app and dispatch web portal are not explicitly named, so they are inferred as containers.",
+      "Removed invalid parent 'p' from top-level external_system 'Mapbox'.",
+      "person 'Courier' has no modeled runtime relationship; verify that no described interaction was omitted and that isolation is intentional."
+    ],
+    "matched_elements": [
+      "Courier [person] == Courier [person]",
+      "Diner [person] == Diner [person]",
+      "Dispatch Web Portal [container] == Dispatch Web Portal [container]",
+      "Food Delivery Platform [software_system] == Food Delivery Platform [software_system]",
+      "Mapbox [external_system] == Mapbox [external_system]",
+      "Mobile Ordering App [container] == Mobile Ordering App [container]",
+      "Ordering Service [container] == Ordering Service [container]"
+    ],
+    "missed_elements": [
+      "Orders Store [container]"
+    ],
+    "unmatched_predicted_elements": [
+      "Orders Database [container]"
+    ],
+    "missed_relations": [
+      "Courier [person] -> Dispatch Web Portal [container]",
+      "Ordering Service [container] -> Orders Store [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "Ordering Service [container] -> Orders Database [container]"
+    ]
+  },
+  {
+    "example_id": "arch-009",
+    "difficulty": "hard",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [
+      "Logistics Tracking System [software_system] == Logistics Tracking System [software_system]"
+    ],
+    "missed_elements": [
+      "Dispatcher [person]",
+      "Ingestion API [container]",
+      "Internal Dashboard [container]",
+      "RabbitMQ Queue [container]",
+      "Shipment Database [container]",
+      "Tracking Worker [container]",
+      "Warehouse Barcode Scanner [external_system]"
+    ],
+    "unmatched_predicted_elements": [
+      "PostgreSQL Database [container]"
+    ],
+    "missed_relations": [
+      "Ingestion API [container] -> RabbitMQ Queue [container]",
+      "Internal Dashboard [container] -> Tracking Worker [container]",
+      "Dispatcher [person] -> Internal Dashboard [container]",
+      "RabbitMQ Queue [container] -> Tracking Worker [container]",
+      "Warehouse Barcode Scanner [external_system] -> Ingestion API [container]",
+      "Tracking Worker [container] -> Shipment Database [container]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-009",
+    "difficulty": "hard",
+    "parser": "llm",
+    "status": "failure",
+    "error_category": "invalid_architecture_prediction",
+    "error_message": "Architecture validation errors: Cannot assign a parent to container 'warehouse_barcode_scanner': there is no unambiguous main software_system.",
+    "warnings": [],
+    "missed_elements": [
+      "Dispatcher [person]",
+      "Ingestion API [container]",
+      "Internal Dashboard [container]",
+      "Logistics Tracking System [software_system]",
+      "RabbitMQ Queue [container]",
+      "Shipment Database [container]",
+      "Tracking Worker [container]",
+      "Warehouse Barcode Scanner [external_system]"
+    ]
+  },
+  {
+    "example_id": "arch-009",
+    "difficulty": "hard",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "Removed relationship technology 'HTTP' from 'scanner' -> 'ingestion_api' because it is not stated in the description."
+    ],
+    "matched_elements": [
+      "Ingestion API [container] == Ingestion API [container]",
+      "Logistics Tracking System [software_system] == Logistics Tracking System [software_system]",
+      "RabbitMQ Queue [container] == RabbitMQ Queue [container]",
+      "Shipment Database [container] == Shipment Database [container]",
+      "Tracking Worker [container] == Tracking Worker [container]"
+    ],
+    "missed_elements": [
+      "Dispatcher [person]",
+      "Internal Dashboard [container]",
+      "Warehouse Barcode Scanner [external_system]"
+    ],
+    "unmatched_predicted_elements": [
+      "Internal Web Dashboard [container]",
+      "Warehouse Barcode Scanner [container]"
+    ],
+    "missed_relations": [
+      "Internal Dashboard [container] -> Tracking Worker [container]",
+      "Dispatcher [person] -> Internal Dashboard [container]",
+      "Warehouse Barcode Scanner [external_system] -> Ingestion API [container]",
+      "Tracking Worker [container] -> Shipment Database [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "Internal Web Dashboard [container] -> Tracking Worker [container]",
+      "Warehouse Barcode Scanner [container] -> Ingestion API [container]"
+    ]
+  },
+  {
+    "example_id": "arch-010",
+    "difficulty": "medium",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "No explicitly named software system was recognized.",
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [],
+    "missed_elements": [
+      "Campus Social Network [software_system]",
+      "Posts Store [container]",
+      "React Native App [container]",
+      "SendGrid [external_system]",
+      "Social API [container]",
+      "Student [person]"
+    ],
+    "unmatched_predicted_elements": [],
+    "missed_relations": [
+      "Social API [container] -> Posts Store [container]",
+      "Social API [container] -> SendGrid [external_system]",
+      "React Native App [container] -> Social API [container]",
+      "Student [person] -> React Native App [container]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-010",
+    "difficulty": "medium",
+    "parser": "llm",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "The React Native app and Flask API are assumed to be part of the overall product.",
+      "Removed invalid parent 'software_system-1' from top-level external_system 'SendGrid'.",
+      "Removed relationship technology 'null' from 'container-1' -> 'redis-1' because it is not stated in the description.",
+      "Removed relationship technology 'null' from 'container-2' -> 'redis-1' because it is not stated in the description.",
+      "Removed relationship technology 'null' from 'container-2' -> 'external_system-1' because it is not stated in the description."
+    ],
+    "matched_elements": [
+      "Campus Social Network [software_system] == Campus Social Network [software_system]",
+      "React Native App [container] == React Native App [container]",
+      "SendGrid [external_system] == SendGrid [external_system]"
+    ],
+    "missed_elements": [
+      "Posts Store [container]",
+      "Social API [container]",
+      "Student [person]"
+    ],
+    "unmatched_predicted_elements": [
+      "Flask API [container]",
+      "Redis [container]"
+    ],
+    "missed_relations": [
+      "Social API [container] -> Posts Store [container]",
+      "Social API [container] -> SendGrid [external_system]",
+      "React Native App [container] -> Social API [container]",
+      "Student [person] -> React Native App [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "Flask API [container] -> SendGrid [external_system]",
+      "Flask API [container] -> Redis [container]",
+      "React Native App [container] -> Redis [container]"
+    ]
+  },
+  {
+    "example_id": "arch-010",
+    "difficulty": "medium",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "Removed invalid parent 's' from top-level external_system 'SendGrid Service'."
+    ],
+    "matched_elements": [
+      "Campus Social Network [software_system] == Campus Social Network [software_system]",
+      "React Native App [container] == React Native App [container]",
+      "Student [person] == Student [person]"
+    ],
+    "missed_elements": [
+      "Posts Store [container]",
+      "SendGrid [external_system]",
+      "Social API [container]"
+    ],
+    "unmatched_predicted_elements": [
+      "Flask API [container]",
+      "Posts Database [container]",
+      "SendGrid Service [external_system]"
+    ],
+    "missed_relations": [
+      "Social API [container] -> Posts Store [container]",
+      "Social API [container] -> SendGrid [external_system]",
+      "React Native App [container] -> Social API [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "Flask API [container] -> SendGrid Service [external_system]",
+      "Flask API [container] -> Posts Database [container]",
+      "React Native App [container] -> Flask API [container]"
+    ]
+  },
+  {
+    "example_id": "arch-011",
+    "difficulty": "easy",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "No explicitly named software system was recognized.",
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [],
+    "missed_elements": [
+      "Catalog Service [container]",
+      "Librarian [person]",
+      "Public Library Catalog [software_system]",
+      "Search Index [container]",
+      "Svelte Web Client [container]"
+    ],
+    "unmatched_predicted_elements": [
+      "Customer [person]"
+    ],
+    "missed_relations": [
+      "Catalog Service [container] -> Search Index [container]",
+      "Librarian [person] -> Svelte Web Client [container]",
+      "Svelte Web Client [container] -> Catalog Service [container]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-011",
+    "difficulty": "easy",
+    "parser": "llm",
+    "status": "failure",
+    "error_category": "invalid_architecture_prediction",
+    "error_message": "Architecture validation errors: Element 'svelte-client' references missing parent 'public-library-catalog'.",
+    "warnings": [],
+    "missed_elements": [
+      "Catalog Service [container]",
+      "Librarian [person]",
+      "Public Library Catalog [software_system]",
+      "Search Index [container]",
+      "Svelte Web Client [container]"
+    ]
+  },
+  {
+    "example_id": "arch-011",
+    "difficulty": "easy",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [],
+    "matched_elements": [
+      "Catalog Service [container] == Catalog Service [container]",
+      "Librarian [person] == Librarian [person]",
+      "Public Library Catalog [software_system] == Public Library Catalog [software_system]",
+      "Svelte Web Client [container] == Svelte Web Client [container]"
+    ],
+    "missed_elements": [
+      "Search Index [container]"
+    ],
+    "unmatched_predicted_elements": [
+      "Elasticsearch Index [container]"
+    ],
+    "missed_relations": [
+      "Catalog Service [container] -> Search Index [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "Catalog Service [container] -> Elasticsearch Index [container]"
+    ]
+  },
+  {
+    "example_id": "arch-012",
+    "difficulty": "medium",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "No explicitly named software system was recognized.",
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [],
+    "missed_elements": [
+      "Cinema Ticketing Platform [software_system]",
+      "Next.js Website [container]",
+      "PayPal [external_system]",
+      "Reservation API [container]",
+      "Seats Database [container]",
+      "Visitor [person]"
+    ],
+    "unmatched_predicted_elements": [],
+    "missed_relations": [
+      "Reservation API [container] -> Seats Database [container]",
+      "Reservation API [container] -> PayPal [external_system]",
+      "Visitor [person] -> Next.js Website [container]",
+      "Next.js Website [container] -> Reservation API [container]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-012",
+    "difficulty": "medium",
+    "parser": "llm",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "The exact technologies used for HTTP requests and database interactions are not specified in the description.",
+      "Removed invalid parent 'software_system-1' from top-level external_system 'Reservation API (.NET)'.",
+      "Removed invalid parent 'software_system-1' from top-level external_system 'PayPal Service'.",
+      "Removed relationship technology 'HTTP' from 'container-1' -> 'external_system-1' because it is not stated in the description.",
+      "Removed relationship technology 'HTTP' from 'container-1' -> 'external_system-2' because it is not stated in the description."
+    ],
+    "matched_elements": [
+      "Cinema Ticketing Platform [software_system] == Cinema Ticketing Platform [software_system]",
+      "Next.js Website [container] == Next.js Website [container]"
+    ],
+    "missed_elements": [
+      "PayPal [external_system]",
+      "Reservation API [container]",
+      "Seats Database [container]",
+      "Visitor [person]"
+    ],
+    "unmatched_predicted_elements": [
+      "PayPal Service [external_system]",
+      "Reservation API (.NET) [external_system]",
+      "SQL Server [container]"
+    ],
+    "missed_relations": [
+      "Reservation API [container] -> Seats Database [container]",
+      "Reservation API [container] -> PayPal [external_system]",
+      "Visitor [person] -> Next.js Website [container]",
+      "Next.js Website [container] -> Reservation API [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "Reservation API (.NET) [external_system] -> SQL Server [container]",
+      "Next.js Website [container] -> PayPal Service [external_system]",
+      "Next.js Website [container] -> Reservation API (.NET) [external_system]"
+    ]
+  },
+  {
+    "example_id": "arch-012",
+    "difficulty": "medium",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "Removed invalid parent 'p' from top-level external_system 'PayPal Service'."
+    ],
+    "matched_elements": [
+      "Cinema Ticketing Platform [software_system] == Cinema Ticketing Platform [software_system]",
+      "Next.js Website [container] == Next.js Website [container]",
+      "Reservation API [container] == Reservation API [container]",
+      "Visitor [person] == Visitor [person]"
+    ],
+    "missed_elements": [
+      "PayPal [external_system]",
+      "Seats Database [container]"
+    ],
+    "unmatched_predicted_elements": [
+      "PayPal Service [external_system]",
+      "Seat Availability Database [container]"
+    ],
+    "missed_relations": [
+      "Reservation API [container] -> Seats Database [container]",
+      "Reservation API [container] -> PayPal [external_system]"
+    ],
+    "unmatched_predicted_relations": [
+      "Reservation API [container] -> PayPal Service [external_system]",
+      "Reservation API [container] -> Seat Availability Database [container]"
+    ]
+  },
+  {
+    "example_id": "arch-013",
+    "difficulty": "hard",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "No explicitly named software system was recognized.",
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [],
+    "missed_elements": [
+      "Applications Document Database [container]",
+      "Back-office Processing Service [container]",
+      "Browser Form [container]",
+      "Municipal Permit Service [software_system]",
+      "Resident [person]"
+    ],
+    "unmatched_predicted_elements": [],
+    "missed_relations": [
+      "Browser Form [container] -> Back-office Processing Service [container]",
+      "Back-office Processing Service [container] -> Applications Document Database [container]",
+      "Resident [person] -> Browser Form [container]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-013",
+    "difficulty": "hard",
+    "parser": "llm",
+    "status": "failure",
+    "error_category": "ambiguous_architecture",
+    "error_message": "The prediction must contain exactly one SOFTWARE_SYSTEM for the overall product named by project_name. Model internal web apps, APIs, and databases as CONTAINER elements; use EXTERNAL_SYSTEM only for independently operated dependencies.",
+    "warnings": [],
+    "missed_elements": [
+      "Applications Document Database [container]",
+      "Back-office Processing Service [container]",
+      "Browser Form [container]",
+      "Municipal Permit Service [software_system]",
+      "Resident [person]"
+    ]
+  },
+  {
+    "example_id": "arch-013",
+    "difficulty": "hard",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "The server programming language and document database vendor are not specified in the description."
+    ],
+    "matched_elements": [
+      "Browser Form [container] == Browser Form [container]",
+      "Municipal Permit Service [software_system] == Municipal Permit Service [software_system]",
+      "Resident [person] == Resident [person]"
+    ],
+    "missed_elements": [
+      "Applications Document Database [container]",
+      "Back-office Processing Service [container]"
+    ],
+    "unmatched_predicted_elements": [
+      "Document Database [container]",
+      "Processing Service [container]"
+    ],
+    "missed_relations": [
+      "Browser Form [container] -> Back-office Processing Service [container]",
+      "Back-office Processing Service [container] -> Applications Document Database [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "Browser Form [container] -> Processing Service [container]",
+      "Processing Service [container] -> Document Database [container]"
+    ]
+  },
+  {
+    "example_id": "arch-014",
+    "difficulty": "medium",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [],
+    "missed_elements": [
+      "Dispatch API [container]",
+      "Driver App [container]",
+      "Driver [person]",
+      "Google Maps [external_system]",
+      "Passenger App [container]",
+      "Passenger [person]",
+      "Ride Sharing Service [software_system]",
+      "Rides Database [container]"
+    ],
+    "unmatched_predicted_elements": [
+      "External System [software_system]"
+    ],
+    "missed_relations": [
+      "Dispatch API [container] -> Rides Database [container]",
+      "Dispatch API [container] -> Google Maps [external_system]",
+      "Driver App [container] -> Dispatch API [container]",
+      "Driver [person] -> Driver App [container]",
+      "Passenger App [container] -> Dispatch API [container]",
+      "Passenger [person] -> Passenger App [container]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-014",
+    "difficulty": "medium",
+    "parser": "llm",
+    "status": "failure",
+    "error_category": "invalid_architecture_prediction",
+    "error_message": "Architecture validation errors: Cannot assign a parent to container 'container-dispatch_api': there is no unambiguous main software_system.",
+    "warnings": [],
+    "missed_elements": [
+      "Dispatch API [container]",
+      "Driver App [container]",
+      "Driver [person]",
+      "Google Maps [external_system]",
+      "Passenger App [container]",
+      "Passenger [person]",
+      "Ride Sharing Service [software_system]",
+      "Rides Database [container]"
+    ]
+  },
+  {
+    "example_id": "arch-014",
+    "difficulty": "medium",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "Removed invalid parent 's' from top-level external_system 'Google Maps'."
+    ],
+    "matched_elements": [
+      "Dispatch API [container] == Dispatch API [container]",
+      "Driver App [container] == Driver App [container]",
+      "Google Maps [external_system] == Google Maps [external_system]",
+      "Passenger App [container] == Passenger App [container]",
+      "Ride Sharing Service [software_system] == Ride Sharing Service [software_system]"
+    ],
+    "missed_elements": [
+      "Driver [person]",
+      "Passenger [person]",
+      "Rides Database [container]"
+    ],
+    "unmatched_predicted_elements": [
+      "Ride Records Database [container]"
+    ],
+    "missed_relations": [
+      "Dispatch API [container] -> Rides Database [container]",
+      "Driver [person] -> Driver App [container]",
+      "Passenger [person] -> Passenger App [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "Dispatch API [container] -> Ride Records Database [container]"
+    ]
+  },
+  {
+    "example_id": "arch-015",
+    "difficulty": "medium",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [
+      "Weather Alert System [software_system] == Weather Alert System [software_system]"
+    ],
+    "missed_elements": [
+      "Forecast Collector [container]",
+      "Forecast Database [container]",
+      "OpenWeather API [external_system]",
+      "Resident [person]",
+      "Web Dashboard [container]"
+    ],
+    "unmatched_predicted_elements": [],
+    "missed_relations": [
+      "Forecast Collector [container] -> Forecast Database [container]",
+      "Forecast Collector [container] -> OpenWeather API [external_system]",
+      "Web Dashboard [container] -> Forecast Database [container]",
+      "Resident [person] -> Web Dashboard [container]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-015",
+    "difficulty": "medium",
+    "parser": "llm",
+    "status": "failure",
+    "error_category": "invalid_architecture_prediction",
+    "error_message": "Element IDs in the prediction must be unique.",
+    "warnings": [],
+    "missed_elements": [
+      "Forecast Collector [container]",
+      "Forecast Database [container]",
+      "OpenWeather API [external_system]",
+      "Resident [person]",
+      "Weather Alert System [software_system]",
+      "Web Dashboard [container]"
+    ]
+  },
+  {
+    "example_id": "arch-015",
+    "difficulty": "medium",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [],
+    "matched_elements": [
+      "Forecast Collector [container] == Forecast Collector [container]",
+      "OpenWeather API [external_system] == OpenWeather API [external_system]",
+      "Weather Alert System [software_system] == Weather Alert System [software_system]",
+      "Web Dashboard [container] == Web Dashboard [container]"
+    ],
+    "missed_elements": [
+      "Forecast Database [container]",
+      "Resident [person]"
+    ],
+    "unmatched_predicted_elements": [
+      "Residents [person]",
+      "TimescaleDB [container]"
+    ],
+    "missed_relations": [
+      "Forecast Collector [container] -> Forecast Database [container]",
+      "Web Dashboard [container] -> Forecast Database [container]",
+      "Resident [person] -> Web Dashboard [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "OpenWeather API [external_system] -> TimescaleDB [container]",
+      "Residents [person] -> Web Dashboard [container]",
+      "Forecast Collector [container] -> TimescaleDB [container]",
+      "TimescaleDB [container] -> Web Dashboard [container]"
+    ]
+  },
+  {
+    "example_id": "arch-016",
+    "difficulty": "medium",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [
+      "Retail Inventory System [software_system] == Retail Inventory System [software_system]"
+    ],
+    "missed_elements": [
+      "Desktop Client [container]",
+      "Inventory API [container]",
+      "Kafka Topic [container]",
+      "Replenishment Service [container]",
+      "Stock Database [container]",
+      "Store Manager [person]"
+    ],
+    "unmatched_predicted_elements": [
+      "Customer [person]"
+    ],
+    "missed_relations": [
+      "Inventory API [container] -> Stock Database [container]",
+      "Inventory API [container] -> Kafka Topic [container]",
+      "Desktop Client [container] -> Inventory API [container]",
+      "Store Manager [person] -> Desktop Client [container]",
+      "Kafka Topic [container] -> Replenishment Service [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "Customer [person] -> Retail Inventory System [software_system]"
+    ]
+  },
+  {
+    "example_id": "arch-016",
+    "difficulty": "medium",
+    "parser": "llm",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "The exact HTTP/HTTPS protocol used by the client and API is not specified in the description.",
+      "Removed relationship technology 'HTTP/HTTPS' from 'store_manager_client' -> 'inventory_api' because it is not stated in the description.",
+      "Removed relationship technology 'SQL' from 'inventory_api' -> 'cockroachdb' because it is not stated in the description."
+    ],
+    "matched_elements": [
+      "Inventory API [container] == Inventory API [container]",
+      "Replenishment Service [container] == Replenishment Service [container]",
+      "Retail Inventory System [software_system] == Retail Inventory System [software_system]"
+    ],
+    "missed_elements": [
+      "Desktop Client [container]",
+      "Kafka Topic [container]",
+      "Stock Database [container]",
+      "Store Manager [person]"
+    ],
+    "unmatched_predicted_elements": [
+      "CockroachDB [container]",
+      "Stock-Low Events Topic [container]",
+      "Store Manager Client [container]"
+    ],
+    "missed_relations": [
+      "Inventory API [container] -> Stock Database [container]",
+      "Inventory API [container] -> Kafka Topic [container]",
+      "Desktop Client [container] -> Inventory API [container]",
+      "Store Manager [person] -> Desktop Client [container]",
+      "Kafka Topic [container] -> Replenishment Service [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "Inventory API [container] -> CockroachDB [container]",
+      "Inventory API [container] -> Stock-Low Events Topic [container]",
+      "Replenishment Service [container] -> Stock-Low Events Topic [container]",
+      "Store Manager Client [container] -> Inventory API [container]"
+    ]
+  },
+  {
+    "example_id": "arch-016",
+    "difficulty": "medium",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "The exact desktop client technology is not specified."
+    ],
+    "matched_elements": [
+      "Desktop Client [container] == Desktop Client [container]",
+      "Inventory API [container] == Inventory API [container]",
+      "Kafka Topic [container] == Kafka Topic [container]",
+      "Replenishment Service [container] == Replenishment Service [container]",
+      "Retail Inventory System [software_system] == Retail Inventory System [software_system]",
+      "Stock Database [container] == Stock Database [container]",
+      "Store Manager [person] == Store Manager [person]"
+    ],
+    "missed_elements": [],
+    "unmatched_predicted_elements": [],
+    "missed_relations": [],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-017",
+    "difficulty": "hard",
+    "parser": "rules",
+    "status": "invalid",
+    "error_category": "architecture_validation",
+    "error_message": "container element 'database' must belong to a software_system.",
+    "warnings": [
+      "No explicitly named software system was recognized.",
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Some containers have no named parent system; specify the system name.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "missed_elements": [
+      "Employee Site [container]",
+      "Employee [person]",
+      "Support API [container]",
+      "Technical Support Portal [software_system]",
+      "TicketController [component]",
+      "TicketService [component]",
+      "Tickets Database [container]"
+    ]
+  },
+  {
+    "example_id": "arch-017",
+    "difficulty": "hard",
+    "parser": "llm",
+    "status": "failure",
+    "error_category": "invalid_architecture_prediction",
+    "error_message": "Architecture validation errors: Cannot assign a parent to container 'employee-facing-site': there is no unambiguous main software_system.",
+    "warnings": [],
+    "missed_elements": [
+      "Employee Site [container]",
+      "Employee [person]",
+      "Support API [container]",
+      "Technical Support Portal [software_system]",
+      "TicketController [component]",
+      "TicketService [component]",
+      "Tickets Database [container]"
+    ]
+  },
+  {
+    "example_id": "arch-017",
+    "difficulty": "hard",
+    "parser": "llm-oneshot",
+    "status": "failure",
+    "error_category": "invalid_architecture_prediction",
+    "error_message": "Architecture validation errors: container element 'service' must have a software_system parent; 'api' is container.",
+    "warnings": [],
+    "missed_elements": [
+      "Employee Site [container]",
+      "Employee [person]",
+      "Support API [container]",
+      "Technical Support Portal [software_system]",
+      "TicketController [component]",
+      "TicketService [component]",
+      "Tickets Database [container]"
+    ]
+  },
+  {
+    "example_id": "arch-018",
+    "difficulty": "medium",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "No explicitly named software system was recognized.",
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [],
+    "missed_elements": [
+      "CloudFront [external_system]",
+      "Flutter Mobile App [container]",
+      "Listener [person]",
+      "Music Streaming Service [software_system]",
+      "Streaming API [container]",
+      "Track Metadata Store [container]"
+    ],
+    "unmatched_predicted_elements": [],
+    "missed_relations": [
+      "Streaming API [container] -> CloudFront [external_system]",
+      "Streaming API [container] -> Track Metadata Store [container]",
+      "Flutter Mobile App [container] -> Streaming API [container]",
+      "Listener [person] -> Flutter Mobile App [container]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-018",
+    "difficulty": "medium",
+    "parser": "llm",
+    "status": "failure",
+    "error_category": "invalid_architecture_prediction",
+    "error_message": "Architecture validation errors: container element 'cassandra' must have a software_system parent; 'streaming_api' is container.",
+    "warnings": [],
+    "missed_elements": [
+      "CloudFront [external_system]",
+      "Flutter Mobile App [container]",
+      "Listener [person]",
+      "Music Streaming Service [software_system]",
+      "Streaming API [container]",
+      "Track Metadata Store [container]"
+    ]
+  },
+  {
+    "example_id": "arch-018",
+    "difficulty": "medium",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "Removed invalid parent 's' from top-level external_system 'CloudFront'."
+    ],
+    "matched_elements": [
+      "CloudFront [external_system] == CloudFront [external_system]",
+      "Flutter Mobile App [container] == Flutter Mobile App [container]",
+      "Listener [person] == Listener [person]",
+      "Music Streaming Service [software_system] == Music Streaming Service [software_system]",
+      "Streaming API [container] == Streaming API [container]"
+    ],
+    "missed_elements": [
+      "Track Metadata Store [container]"
+    ],
+    "unmatched_predicted_elements": [
+      "Metadata Database [container]"
+    ],
+    "missed_relations": [
+      "Streaming API [container] -> Track Metadata Store [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "Streaming API [container] -> Metadata Database [container]"
+    ]
+  },
+  {
+    "example_id": "arch-019",
+    "difficulty": "hard",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "No explicitly named software system was recognized.",
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [],
+    "missed_elements": [
+      "Farmer [person]",
+      "Field Sensor [external_system]",
+      "Irrigation Controller [external_system]",
+      "MQTT Broker [container]",
+      "Readings Store [container]",
+      "Rules Engine [container]",
+      "Smart Irrigation Platform [software_system]",
+      "Web Console [container]"
+    ],
+    "unmatched_predicted_elements": [],
+    "missed_relations": [
+      "Web Console [container] -> Readings Store [container]",
+      "Rules Engine [container] -> Irrigation Controller [external_system]",
+      "Rules Engine [container] -> Readings Store [container]",
+      "Farmer [person] -> Web Console [container]",
+      "MQTT Broker [container] -> Rules Engine [container]",
+      "Field Sensor [external_system] -> MQTT Broker [container]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-019",
+    "difficulty": "hard",
+    "parser": "llm",
+    "status": "failure",
+    "error_category": "invalid_architecture_prediction",
+    "error_message": "Element IDs in the prediction must be unique.",
+    "warnings": [],
+    "missed_elements": [
+      "Farmer [person]",
+      "Field Sensor [external_system]",
+      "Irrigation Controller [external_system]",
+      "MQTT Broker [container]",
+      "Readings Store [container]",
+      "Rules Engine [container]",
+      "Smart Irrigation Platform [software_system]",
+      "Web Console [container]"
+    ]
+  },
+  {
+    "example_id": "arch-019",
+    "difficulty": "hard",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "Removed invalid parent 'platform' from top-level external_system 'Irrigation Controller'."
+    ],
+    "matched_elements": [
+      "Irrigation Controller [external_system] == Irrigation Controller [external_system]",
+      "MQTT Broker [container] == MQTT Broker [container]",
+      "Rules Engine [container] == Rules Engine [container]",
+      "Smart Irrigation Platform [software_system] == Smart Irrigation Platform [software_system]",
+      "Web Console [container] == Web Console [container]"
+    ],
+    "missed_elements": [
+      "Farmer [person]",
+      "Field Sensor [external_system]",
+      "Readings Store [container]"
+    ],
+    "unmatched_predicted_elements": [
+      "Field Sensors [container]"
+    ],
+    "missed_relations": [
+      "Web Console [container] -> Readings Store [container]",
+      "Rules Engine [container] -> Readings Store [container]",
+      "Farmer [person] -> Web Console [container]",
+      "Field Sensor [external_system] -> MQTT Broker [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "Field Sensors [container] -> MQTT Broker [container]"
+    ]
+  },
+  {
+    "example_id": "arch-020",
+    "difficulty": "medium",
+    "parser": "rules",
+    "status": "invalid",
+    "error_category": "architecture_validation",
+    "error_message": "container element 'backend' must belong to a software_system.; container element 'database' must belong to a software_system.",
+    "warnings": [
+      "No explicitly named software system was recognized.",
+      "Some containers have no named parent system; specify the system name.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "missed_elements": [
+      "CRM Service [container]",
+      "CRM UI [container]",
+      "Contacts Database [container]",
+      "Customer Relationship Management Application [software_system]",
+      "Sales Agent [person]",
+      "Salesforce API [external_system]"
+    ]
+  },
+  {
+    "example_id": "arch-020",
+    "difficulty": "medium",
+    "parser": "llm",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "The CRM UI and FastAPI service are assumed to be part of the overall CRM application.",
+      "Removed invalid parent 'software_system' from top-level person 'Sales Agents'.",
+      "Removed invalid parent 'software_system' from top-level external_system 'Salesforce API'."
+    ],
+    "matched_elements": [
+      "CRM UI [container] == CRM UI [container]",
+      "Customer Relationship Management Application [software_system] == Customer Relationship Management Application [software_system]",
+      "Salesforce API [external_system] == Salesforce API [external_system]"
+    ],
+    "missed_elements": [
+      "CRM Service [container]",
+      "Contacts Database [container]",
+      "Sales Agent [person]"
+    ],
+    "unmatched_predicted_elements": [
+      "FastAPI Service [container]",
+      "PostgreSQL Database [container]",
+      "Sales Agents [person]"
+    ],
+    "missed_relations": [
+      "Sales Agent [person] -> CRM UI [container]",
+      "CRM Service [container] -> Contacts Database [container]",
+      "CRM Service [container] -> Salesforce API [external_system]",
+      "CRM UI [container] -> CRM Service [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "CRM UI [container] -> Sales Agents [person]",
+      "CRM UI [container] -> FastAPI Service [container]",
+      "FastAPI Service [container] -> Salesforce API [external_system]",
+      "FastAPI Service [container] -> PostgreSQL Database [container]"
+    ]
+  },
+  {
+    "example_id": "arch-020",
+    "difficulty": "medium",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "Removed invalid parent 'crm_app' from top-level external_system 'Salesforce API'."
+    ],
+    "matched_elements": [
+      "CRM UI [container] == CRM UI [container]",
+      "Customer Relationship Management Application [software_system] == Customer Relationship Management Application [software_system]",
+      "Sales Agent [person] == Sales Agent [person]",
+      "Salesforce API [external_system] == Salesforce API [external_system]"
+    ],
+    "missed_elements": [
+      "CRM Service [container]",
+      "Contacts Database [container]"
+    ],
+    "unmatched_predicted_elements": [
+      "PostgreSQL [container]",
+      "Python FastAPI Service [container]"
+    ],
+    "missed_relations": [
+      "CRM Service [container] -> Contacts Database [container]",
+      "CRM Service [container] -> Salesforce API [external_system]",
+      "CRM UI [container] -> CRM Service [container]"
+    ],
+    "unmatched_predicted_relations": [
+      "CRM UI [container] -> Python FastAPI Service [container]",
+      "Python FastAPI Service [container] -> Salesforce API [external_system]",
+      "Python FastAPI Service [container] -> PostgreSQL [container]"
+    ]
+  },
+  {
+    "example_id": "arch-021",
+    "difficulty": "easy",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [
+      "Dental Appointment System [software_system] == Dental Appointment System [software_system]"
+    ],
+    "missed_elements": [
+      "Appointments Database [container]",
+      "Patient [person]",
+      "Scheduling Backend [container]",
+      "Web Portal [container]"
+    ],
+    "unmatched_predicted_elements": [],
+    "missed_relations": [
+      "Scheduling Backend [container] -> Appointments Database [container]",
+      "Patient [person] -> Web Portal [container]",
+      "Web Portal [container] -> Scheduling Backend [container]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-021",
+    "difficulty": "easy",
+    "parser": "llm",
+    "status": "failure",
+    "error_category": "invalid_architecture_prediction",
+    "error_message": "Architecture validation errors: container element 'sqlite_database' must have a software_system parent; 'scheduling_backend' is container.",
+    "warnings": [],
+    "missed_elements": [
+      "Appointments Database [container]",
+      "Dental Appointment System [software_system]",
+      "Patient [person]",
+      "Scheduling Backend [container]",
+      "Web Portal [container]"
+    ]
+  },
+  {
+    "example_id": "arch-021",
+    "difficulty": "easy",
+    "parser": "llm-oneshot",
+    "status": "failure",
+    "error_category": "invalid_architecture_prediction",
+    "error_message": "Architecture validation errors: Cannot assign a parent to container 'w': there is no unambiguous main software_system.",
+    "warnings": [],
+    "missed_elements": [
+      "Appointments Database [container]",
+      "Dental Appointment System [software_system]",
+      "Patient [person]",
+      "Scheduling Backend [container]",
+      "Web Portal [container]"
+    ]
+  },
+  {
+    "example_id": "arch-022",
+    "difficulty": "medium",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "No explicitly named software system was recognized.",
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [],
+    "missed_elements": [
+      "Browser Dashboard [container]",
+      "Coordinator [person]",
+      "GraphQL API [container]",
+      "Mailgun [external_system]",
+      "Shifts Graph Database [container]",
+      "Volunteer Coordination Service [software_system]"
+    ],
+    "unmatched_predicted_elements": [],
+    "missed_relations": [
+      "Coordinator [person] -> Browser Dashboard [container]",
+      "Browser Dashboard [container] -> GraphQL API [container]",
+      "GraphQL API [container] -> Shifts Graph Database [container]",
+      "GraphQL API [container] -> Mailgun [external_system]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-022",
+    "difficulty": "medium",
+    "parser": "llm",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "The exact version of GraphQL API and its interactions with the dashboard are not specified.",
+      "Removed invalid parent '1' from top-level external_system 'Mailgun'."
+    ],
+    "matched_elements": [
+      "Browser Dashboard [container] == Browser Dashboard [container]",
+      "GraphQL API [container] == GraphQL API [container]",
+      "Mailgun [external_system] == Mailgun [external_system]",
+      "Volunteer Coordination Service [software_system] == Volunteer Coordination Service [software_system]"
+    ],
+    "missed_elements": [
+      "Coordinator [person]",
+      "Shifts Graph Database [container]"
+    ],
+    "unmatched_predicted_elements": [
+      "Neo4j [container]"
+    ],
+    "missed_relations": [
+      "Coordinator [person] -> Browser Dashboard [container]",
+      "GraphQL API [container] -> Shifts Graph Database [container]",
+      "GraphQL API [container] -> Mailgun [external_system]"
+    ],
+    "unmatched_predicted_relations": [
+      "GraphQL API [container] -> Neo4j [container]",
+      "Neo4j [container] -> Mailgun [external_system]"
+    ]
+  },
+  {
+    "example_id": "arch-022",
+    "difficulty": "medium",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "Removed invalid parent 's' from top-level external_system 'Mailgun Service'."
+    ],
+    "matched_elements": [
+      "Browser Dashboard [container] == Browser Dashboard [container]",
+      "Coordinator [person] == Coordinator [person]",
+      "GraphQL API [container] == GraphQL API [container]",
+      "Volunteer Coordination Service [software_system] == Volunteer Coordination Service [software_system]"
+    ],
+    "missed_elements": [
+      "Mailgun [external_system]",
+      "Shifts Graph Database [container]"
+    ],
+    "unmatched_predicted_elements": [
+      "Mailgun Service [external_system]",
+      "Shifts Database [container]"
+    ],
+    "missed_relations": [
+      "GraphQL API [container] -> Shifts Graph Database [container]",
+      "GraphQL API [container] -> Mailgun [external_system]"
+    ],
+    "unmatched_predicted_relations": [
+      "GraphQL API [container] -> Mailgun Service [external_system]",
+      "GraphQL API [container] -> Shifts Database [container]"
+    ]
+  },
+  {
+    "example_id": "arch-023",
+    "difficulty": "hard",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "No explicitly named software system was recognized.",
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [],
+    "missed_elements": [
+      "Art Gallery Website [software_system]",
+      "Visitor [person]"
+    ],
+    "unmatched_predicted_elements": [],
+    "missed_relations": [
+      "Visitor [person] -> Art Gallery Website [software_system]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-023",
+    "difficulty": "hard",
+    "parser": "llm",
+    "status": "failure",
+    "error_category": "invalid_architecture_prediction",
+    "error_message": "Architecture validation errors: Relationship destination 'person_visitor' does not exist.",
+    "warnings": [],
+    "missed_elements": [
+      "Art Gallery Website [software_system]",
+      "Visitor [person]"
+    ]
+  },
+  {
+    "example_id": "arch-023",
+    "difficulty": "hard",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "The future mobile app and recommendation engine are only ideas and not confirmed as implemented.",
+      "external_system 'Future Mobile App' has no modeled runtime relationship; verify that no described interaction was omitted and that isolation is intentional.",
+      "external_system 'Potential Recommendation Engine' has no modeled runtime relationship; verify that no described interaction was omitted and that isolation is intentional."
+    ],
+    "matched_elements": [
+      "Art Gallery Website [software_system] == Art Gallery Website [software_system]",
+      "Visitor [person] == Visitor [person]"
+    ],
+    "missed_elements": [],
+    "unmatched_predicted_elements": [
+      "Exhibition Dates [container]",
+      "Future Mobile App [external_system]",
+      "Gallery Website [container]",
+      "Potential Recommendation Engine [external_system]"
+    ],
+    "missed_relations": [
+      "Visitor [person] -> Art Gallery Website [software_system]"
+    ],
+    "unmatched_predicted_relations": [
+      "Visitor [person] -> Gallery Website [container]",
+      "Gallery Website [container] -> Exhibition Dates [container]"
+    ]
+  },
+  {
+    "example_id": "arch-024",
+    "difficulty": "hard",
+    "parser": "rules",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "No explicitly named software system was recognized.",
+      "Insufficient recognizable architectural information; please name a system, actor or supported technology.",
+      "No relationships could be established from explicit wording.",
+      "Rule-based demonstration only; output is not AI-generated and may be incomplete."
+    ],
+    "matched_elements": [],
+    "missed_elements": [
+      "Adyen [external_system]",
+      "Donation Page [container]",
+      "Nonprofit Donation Platform [software_system]",
+      "Payments Service [container]",
+      "Supporter [person]"
+    ],
+    "unmatched_predicted_elements": [],
+    "missed_relations": [
+      "Donation Page [container] -> Payments Service [container]",
+      "Payments Service [container] -> Adyen [external_system]",
+      "Supporter [person] -> Donation Page [container]"
+    ],
+    "unmatched_predicted_relations": []
+  },
+  {
+    "example_id": "arch-024",
+    "difficulty": "hard",
+    "parser": "llm",
+    "status": "failure",
+    "error_category": "ambiguous_architecture",
+    "error_message": "The prediction must contain exactly one SOFTWARE_SYSTEM for the overall product named by project_name. Model internal web apps, APIs, and databases as CONTAINER elements; use EXTERNAL_SYSTEM only for independently operated dependencies.",
+    "warnings": [],
+    "missed_elements": [
+      "Adyen [external_system]",
+      "Donation Page [container]",
+      "Nonprofit Donation Platform [software_system]",
+      "Payments Service [container]",
+      "Supporter [person]"
+    ]
+  },
+  {
+    "example_id": "arch-024",
+    "difficulty": "hard",
+    "parser": "llm-oneshot",
+    "status": "success",
+    "error_category": null,
+    "error_message": null,
+    "warnings": [
+      "The description does not mention a data store or an event bus, so their existence is inferred.",
+      "Removed invalid parent 'p' from top-level external_system 'Adyen Payment Gateway'."
+    ],
+    "matched_elements": [
+      "Donation Page [container] == Donation Page [container]",
+      "Nonprofit Donation Platform [software_system] == Nonprofit Donation Platform [software_system]",
+      "Payments Service [container] == Payments Service [container]",
+      "Supporter [person] == Supporter [person]"
+    ],
+    "missed_elements": [
+      "Adyen [external_system]"
+    ],
+    "unmatched_predicted_elements": [
+      "Adyen Payment Gateway [external_system]"
+    ],
+    "missed_relations": [
+      "Payments Service [container] -> Adyen [external_system]"
+    ],
+    "unmatched_predicted_relations": [
+      "Payments Service [container] -> Adyen Payment Gateway [external_system]"
+    ]
+  }
+]
