@@ -1,4 +1,3 @@
-
 # LaTeX Report — Lab 3
 
 This directory contains the scientific LaTeX report for the Diagram-as-Code AI Assistant project.
@@ -7,7 +6,7 @@ The report is written in Romanian and uses English technical terminology where a
 
 The bibliography is managed using BibTeX, and the graphical abstract is created directly in LaTeX using TikZ.
 
-No experimental results have been invented. Future measured values remain explicitly marked as TODO.
+All experimental values in the report are generated from an actual run (`results/lab3/run-20261101T132440Z`) through `report/generated/report_values.tex`; no value is typed by hand.
 
 ## Report Structure
 
@@ -20,6 +19,43 @@ No experimental results have been invented. Future measured values remain explic
 - `sections/experiments.tex` — Dataset and experiments.
 - `sections/conclusions.tex` — Conclusions and improvements.
 - `figures/graphical_abstract.tex` — TikZ graphical abstract.
+- `generated/report_values.tex` — LaTeX macros with every measured value (generated, do not edit).
+- `generated/fig1_f1_comparison.pdf`, `generated/fig2_validity_latency.pdf`, `generated/fig3_per_example_f1.pdf` — experimental figures (generated).
+
+## Regenerating the results, figures and report
+
+All commands run from the repository root on Windows (PowerShell), with Ollama running and the backend virtual environment activated:
+
+```powershell
+.\backend\.venv\Scripts\Activate.ps1
+pip install -r backend\requirements.txt -r backend\requirements-eval.txt
+ollama pull qwen2.5:3b
+```
+
+1. **Validate the dataset and run the tests**
+
+   ```powershell
+   python scripts\validate_lab3_dataset.py
+   python -m pytest
+   ```
+
+2. **Run a new experiment** (rules + LLM zero-shot + one-shot ablation on the 18 test examples; takes about 1–2 hours on a laptop CPU; never overwrites an existing run):
+
+   ```powershell
+   python backend\scripts\run_lab3_experiment.py --ablation
+   ```
+
+   The run is written to `results/lab3/run-<UTC timestamp>/` (`run_metadata.json`, `predictions.jsonl`, `per_example_results.csv`, `aggregate_metrics.json`, `error_analysis.json`, `report_values.tex`, `figures/`).
+
+3. **Recompute metrics and figures from saved predictions** (no inference) **and copy them into the report**:
+
+   ```powershell
+   python backend\scripts\run_lab3_experiment.py --rescore results\lab3\run-20261101T132440Z --export-report report\generated
+   ```
+
+   Metrics are deterministic given `predictions.jsonl` and the dataset; the dataset SHA-256 recorded in the run is checked before scoring.
+
+4. **Compile the report** (next section).
 
 ## Compilation with TeX Live
 
@@ -91,10 +127,8 @@ The dataset version and hash must be recorded before final evaluation.
 
 ## Scientific Integrity
 
-- No LLM accuracy scores are available yet.
-- Experimental results must be obtained from actual runs.
+- Experimental results come only from actual runs; the report reads them from generated files.
 - The held-out test split must not be used for prompt optimization.
-- TODO placeholders must remain until real results are available.
 - A second independent annotation review would improve the reliability of the reference dataset.
 
 ## Status
@@ -105,8 +139,10 @@ Dataset validation: PASSED
 
 Internal annotation review: COMPLETED
 
-LLM implementation: COMPLETED; local Ollama inference smoke-tested on a development example.
+LLM implementation: COMPLETED
 
-Experimental measurements: TODO
+Experimental evaluation: COMPLETED — run `run-20261101T132440Z`, 18 held-out test examples, three methods (rule-based baseline, LLM zero-shot, LLM one-shot ablation).
 
-Final report conclusions: TODO
+Report: results, statistical analysis and conclusions completed from measured values.
+
+Second independent intelligent algorithm: NOT IMPLEMENTED (planned for Lab 4).

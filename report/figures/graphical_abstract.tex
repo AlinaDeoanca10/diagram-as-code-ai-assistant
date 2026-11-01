@@ -8,7 +8,7 @@
  arrow/.style={-{Stealth[length=2mm]},line width=.7pt,draw=black!70}
 ]
 \node[data] (text) {Descrieri în\\limbaj natural $T$};
-\node[action,right=of text] (extract) {Extragere inteligentă\\(viitor LLM)};
+\node[action,right=of text] (extract) {Extragere: LLM\\\texttt{qwen2.5:3b}\\vs.\ parser pe reguli};
 \node[data,right=of extract] (model) {\texttt{ArchitectureModel}\\$E,R,H$};
 \node[action,below=9mm of model] (validation) {Validare Pydantic\\+ reguli C4};
 \node[outputbox,left=of validation] (views) {Context / Container\\Structurizr DSL};
