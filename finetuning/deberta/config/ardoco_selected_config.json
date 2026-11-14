@@ -1,0 +1,10 @@
+{
+  "model": "microsoft/deberta-v3-small",
+  "task": "ardoco_traceability",
+  "selected_on": "validation",
+  "best_epoch": 4,
+  "threshold": 0.9615342020988464,
+  "validation_f1": 0.94737,
+  "max_length": 192,
+  "test_used": false
+}
