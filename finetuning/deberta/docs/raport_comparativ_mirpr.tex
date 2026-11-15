@@ -1,0 +1,568 @@
+\documentclass[11pt,a4paper]{article}
+
+% Document autonom; se compileaza cu pdfLaTeX in Overleaf.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[romanian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{caption}
+\pgfplotsset{compat=1.18}
+\geometry{left=2.5cm,right=2.5cm,top=2.45cm,bottom=2.45cm}
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{petrol}{HTML}{087F8C}
+\definecolor{gold}{HTML}{B67824}
+\definecolor{slate}{HTML}{475569}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=petrol,citecolor=navy,
+  pdftitle={MIRPR - Raport comparativ Qwen, CodeT5+ si DeBERTa},
+  pdfauthor={Echipa Diagram-as-Code AI Assistant}}
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{0.7em}{}
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlength{\parindent}{1.05em}
+\setlength{\parskip}{0.17em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}Diagram-as-Code AI Assistant}
+\fancyhead[R]{\footnotesize\color{slate}Raport comparativ MIRPR}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\nrap}{\textit{neraportat}}
+\newcommand{\funu}{F$_1$}
+\newcommand{\smallcap}[1]{\textsf{\textbf{#1}}}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2.1cm}
+{\Large\bfseries Universitatea Babeș-Bolyai\par}
+\vspace{0.35cm}
+{\large Facultatea de Matematică și Informatică\par}
+\vspace{1.7cm}
+{\color{petrol}\rule{0.75\textwidth}{2pt}\par}
+\vspace{0.55cm}
+{\Huge\bfseries\color{navy}Raport comparativ\par}
+\vspace{0.35cm}
+{\Large Qwen2.5-3B, CodeT5+ și DeBERTa-v3-small\par}
+\vspace{0.55cm}
+{\large\itshape Extragere C4 din descrieri sintetice și recuperare de legături ArDoCo\par}
+\vspace{0.6cm}
+{\color{petrol}\rule{0.75\textwidth}{2pt}\par}
+\vspace{1.65cm}
+{\large Proiect MIRPR\par}
+{\Large\bfseries Diagram-as-Code AI Assistant\par}
+\vfill
+{\normalsize Raport de sinteză al experimentelor echipei\par}
+{\normalsize 15 noiembrie 2026\par}
+\vspace{0.5cm}
+\end{titlepage}
+
+\begin{abstract}
+Acest raport sintetizează trei abordări de învățare automată dezvoltate în proiectul
+\emph{Diagram-as-Code AI Assistant}: Qwen2.5-3B-Instruct adaptat prin QLoRA,
+CodeT5+ 220M ajustat integral și DeBERTa-v3-small cu clasificatoare specializate.
+Analiza acoperă două experimente distincte: (i) extragerea informațiilor C4 din
+150 de descrieri sintetice și (ii) recuperarea legăturilor propoziție--componentă
+din benchmarkul real ArDoCo. Pe \emph{Small Data}, CodeT5+ obține F1 micro 1,000
+pentru elemente și relații C4 la nivel de model generat, față de 0,971 și 0,971
+pentru Qwen QLoRA. DeBERTa obține F1 0,978 la recunoașterea mențiunilor de
+entități și F1 0,458 la clasificarea relațiilor dintre candidați \emph{gold};
+aceste metrici nu reprezintă aceeași evaluare de graf complet. Pe ArDoCo
+(BigBlueButton), F1 al legăturilor este 0,686 pentru DeBERTa, 0,544 pentru
+Qwen QLoRA și 0,368 pentru CodeT5+ cu context; o regulă fără antrenare de
+potrivire a numelor atinge 0,701. Sunt discutate condițiile de comparabilitate,
+resursele și limitele de generalizare, fără extrapolarea rezultatelor sintetice
+la documentația reală.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Obiectiv și întrebări de cercetare}
+
+Aplicația urmărește transformarea descrierilor în limbaj natural în reprezentări
+arhitecturale C4 care pot fi validate și utilizate pentru generarea de diagrame.
+Echipa a investigat trei familii de modele cu moduri diferite de adaptare și de
+predicție. Comparația urmărește patru întrebări:
+\begin{enumerate}[label=RQ\arabic*.,leftmargin=1.8cm]
+  \item Cât de corect generează modelele Qwen și CodeT5+ \emph{un model C4 complet}
+  pe același test sintetic?
+  \item Ce poate realiza DeBERTa prin extragerea separată a entităților și
+  clasificarea perechilor de elemente?
+  \item Cum se comportă cele trei metode pe sarcina \emph{comună} de trasabilitate
+  propoziție--componentă din ArDoCo?
+  \item Ce compromisuri apar între calitate, viteză, arhitectură și cost și ce
+  limitează concluziile?
+\end{enumerate}
+
+\section{Datele și protocolul experimental}
+
+\subsection{Small Data: 150 de descrieri sintetice}
+
+Versiunea comună \emph{Small Data v2} conține descrieri în engleză și modele C4
+de referință. Împărțirea, stabilită înaintea testării finale, este prezentată în
+Tabelul~\ref{tab:small}. Sunt evaluate tipurile arhitecturale acceptate de
+schema proiectului, relațiile orientate și, pentru modelele generative,
+validitatea structurii finale. Setul este \emph{sintetic}, nu o colecție de
+arhitecturi reale; revizuirea semantică umană independentă a etichetelor este
+încă incompletă \cite{qwen-small,codet5-small}.
+
+\begin{table}[H]
+\centering
+\caption{Dimensiunea partițiilor Small Data v2 (referințe C4).}
+\label{tab:small}
+\begin{tabular}{lrrr}
+\toprule
+Partiție & Descrieri & Elemente C4 & Relații orientate \\
+\midrule
+Antrenare & 110 & 587 & 403 \\
+Validare & 20 & 107 & 75 \\
+Test & 20 & 106 & 72 \\
+\midrule
+Total & 150 & 800 & 550 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pentru DeBERTa, aceleași 20 de descrieri de test au fost transformate în
+\textbf{160 de mențiuni de entități} (pentru token classification) și
+\textbf{494 de perechi ordonate} de candidați cunoscuți (72 pozitive, 422
+negative) pentru clasificarea relațiilor. Așadar, \emph{numitorii și unitățile
+de evaluare diferă} față de scorurile de modele JSON complete.
+
+\subsection{ArDoCo: documentație reală și separare pe proiecte}
+
+ArDoCo furnizează propoziții din documentația arhitecturală și legături de
+referință către componentele modelelor software. Nu oferă modele C4 complete:
+sarcina măsurată aici este identificarea \emph{perechilor propoziție--componentă}.
+Folosim împărțirea locală, fără proiecte comune între partiții:
+TEAMMATES și TeaStore pentru antrenare, JabRef pentru validare și
+BigBlueButton pentru test \cite{qwen-ardoco,codet5-small}.
+
+\begin{table}[H]
+\centering
+\caption{Partițiile ArDoCo utilizate pentru compararea metodelor.}
+\label{tab:ardoco-data}
+\begin{tabular}{llrrrr}
+\toprule
+Partiție & Proiect(e) & Propoziții & Perechi & Pozitive & Negative \\
+\midrule
+Train & TEAMMATES, TeaStore & 241 & 2057 & 84 & 1973 \\
+Validation & JabRef & 13 & 78 & 18 & 60 \\
+Test & BigBlueButton & 87 & 1044 & 62 & 982 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Numerele de perechi sunt cele rezultate din enumerarea tuturor candidaților
+pentru fiecare propoziție, în formatul utilizat de clasificatorul DeBERTa.
+Cele trei metode folosesc aceeași referință de \textbf{62 de legături pe test},
+dar nu exact aceeași reprezentare internă a intrării sau aceeași strategie de
+ieșire. Proiectul MediaStore a fost exclus din corpusul local din motive de
+proveniență/licență \cite{qwen-ardoco}.
+
+\section{Modelele investigate}
+
+\begin{table}[H]
+\centering
+\caption{Arhitectură și formularea sarcinilor.}
+\label{tab:methods}
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}p{2.4cm}X@{}}
+\toprule
+Metodă & Adaptare & Ce prezice modelul \\
+\midrule
+Qwen2.5-3B-Instruct & Decoder-only, QLoRA pe bază NF4 &
+Pe Small Data: JSON C4 complet; pe ArDoCo: lista componentelor din catalog la care face referire propoziția. \\
+\addlinespace
+CodeT5+ 220M & Encoder--decoder, toate greutățile ajustate &
+Pe Small Data: JSON C4 complet; pe ArDoCo: lista componentelor, cu context și marcaje de nume în varianta îmbunătățită. \\
+\addlinespace
+DeBERTa-v3-small & Encoder, clasificare de tokeni / clasificare binară &
+Pe Small Data: mențiuni de entități BIO și relația dintre două elemente cunoscute; pe ArDoCo: probabilitatea legăturii pentru fiecare pereche propoziție--componentă. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Qwen: adaptare eficientă prin QLoRA}
+
+Modelul Qwen/Qwen2.5-3B-Instruct are aproximativ 3,09 miliarde de parametri.
+Baza este cuantizată NF4, iar aproximativ \textbf{14.966.784 de parametri}
+LoRA sunt antrenați în experimentul sintetic. Pentru Small Data au fost
+folosite 3 epoci, rata de învățare $10^{-4}$ și selecția checkpointului
+exclusiv pe validare \cite{qwen-small}. Pentru ArDoCo se antrenează un adaptor
+nou pentru lista de componente, distinct de cel C4; checkpointul este ales
+după F1 pe JabRef \cite{qwen-ardoco}.
+
+\subsection{CodeT5+: ajustare integrală pentru generare}
+
+Modelul \texttt{Salesforce/codet5p-220m}, de tip encoder--decoder, are
+\textbf{222.882.048 parametri}; toate greutățile au fost ajustate. Pe Small
+Data au fost testate ratele de învățare $10^{-4}$ și $3\cdot 10^{-4}$,
+cu verificări periodice până la 30 de epoci; a fost aleasă configurația
+$3\cdot 10^{-4}$, epoca 20, exclusiv pe validare. Pe ArDoCo au fost testate
+varianta \texttt{sentence} și varianta \texttt{context\_hints}, care adaugă
+propozițiile vecine și marcaje pentru numele menționate explicit
+\cite{codet5-small}.
+
+\subsection{DeBERTa: două clasificatoare specializate}
+
+Modelul \texttt{microsoft/deberta-v3-small} a fost adaptat separat pentru
+recunoașterea entităților C4 cu etichete BIO (2 epoci) și clasificarea
+relațiilor orientate. Pentru relații s-au comparat antrenarea cu toate
+perechile, \emph{balanced sampling} (403 perechi pozitive + 403 negative) și
+\emph{hard-negative sampling}; a fost aleasă varianta echilibrată și un
+prag de decizie de 0,828218, pe validare. Pentru ArDoCo s-a folosit
+clasificare binară pe toate cele 2057 perechi de train, 4 epoci,
+\texttt{max\_length}=192 și \emph{cross-entropy} ponderată (pondere 12
+pentru clasa pozitivă). Pragul 0,961534 a fost fixat pe validare înaintea
+testului. Rezultatele DeBERTa provin din rapoartele de evaluare ale echipei
+\cite{deberta-reports}.
+
+\section{Comparația pe Small Data: extragerea arhitecturilor C4}
+
+\subsection{Rezultatele modelelor generative: comparație directă}
+
+Qwen și CodeT5+ au aceeași țintă JSON C4, același set de 20 de descrieri
+de test și aceleași reguli de validare și potrivire strictă. Prin urmare,
+Tabelul~\ref{tab:small-results} este o \textbf{comparație directă},
+în cadrul protocolului raportat de echipă.
+
+\begin{table}[H]
+\centering
+\caption{Test Small Data: calitatea modelelor C4 complete (F1 micro).}
+\label{tab:small-results}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Metodă & Valide & F1 elemente & F1 relații & Părinte corect & Modele exacte \\
+\midrule
+Qwen2.5 zero-shot & 1/20 & 0,055 & 0,054 & 0,000 & 1/20 \\
+Qwen2.5 one-shot & 12/20 & 0,683 & 0,649 & 0,554 & 6/20 \\
+\textbf{Qwen2.5 QLoRA} & \textbf{19/20} & \textbf{0,971} & \textbf{0,971} & \textbf{0,929} & \textbf{19/20} \\
+\textbf{CodeT5+ fine-tuned} & \textbf{20/20} & \textbf{1,000} & \textbf{1,000} & \textbf{1,000} & \textbf{20/20} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ width=0.94\textwidth,height=6.1cm,
+ ybar,bar width=13pt,ymin=0,ymax=1.12,
+ symbolic x coords={Validitate,Elemente,Relatii,Exact},
+ xtick=data,xticklabels={Validitate,F1 elemente,F1 relații,Exacte},
+ ylabel={Scor sau proporție (0--1)},
+ ymajorgrids=true,grid style={draw=gray!18},
+ legend style={at={(0.5,1.03)},anchor=south,legend columns=2,draw=none},
+ nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=3},
+ every node near coord/.append style={rotate=0},
+ enlarge x limits=0.19]
+\addplot[fill=petrol,draw=petrol] coordinates {(Validitate,0.95) (Elemente,0.971) (Relatii,0.971) (Exact,0.95)};
+\addplot[fill=gold,draw=gold] coordinates {(Validitate,1) (Elemente,1) (Relatii,1) (Exact,1)};
+\legend{Qwen QLoRA,CodeT5+}
+\end{axis}
+\end{tikzpicture}
+\caption{Comparație directă pe același test sintetic, pentru două modele generative.}
+\end{figure}
+
+CodeT5+ a produs 20 din 20 de modele valide și exacte, față de 19 din 20
+pentru Qwen QLoRA. Raportul CodeT5+ identifică un singur exemplu
+discordant: Qwen generează tipul invalid \texttt{data}, iar validatorul
+respinge întregul răspuns. Cum setul are numai 20 de cazuri, această
+diferență \textbf{nu demonstrează superioritate generală sau semnificație
+statistică} \cite{codet5-small}.
+
+\subsection{Rezultatele DeBERTa: utile, dar cu altă unitate de evaluare}
+
+\begin{table}[H]
+\centering
+\caption{Test Small Data: evaluări specializate DeBERTa, \emph{nu} graf C4 complet.}
+\label{tab:deberta-small}
+\begin{tabular}{@{}p{5.2cm}rrr@{}}
+\toprule
+Sarcină & Precision & Recall & F1 \\
+\midrule
+Entități C4 (mențiuni BIO) & 0,9752 & 0,9813 & \textbf{0,9782} \\
+Relații C4 (494 perechi \emph{gold}) & 0,4043 & 0,5278 & \textbf{0,4578} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pentru relații, matricea de confuzie a fost
+$TP=38$, $FP=56$, $FN=34$, $TN=366$ (72 de relații pozitive).
+F1 al entităților este calculat la nivel de mențiune BIO, în timp ce Qwen și
+CodeT5+ sunt evaluate la nivel de \emph{elemente unice ale unui model JSON},
+cu verificarea tipului și numelui. În plus, clasificatorul DeBERTa de relații
+primește drept candidați \emph{elementele corecte}, nu elementele prezise de un
+extractor. Prin urmare, \textbf{nu este corect} să spunem că 0,9782 este
+„mai mare decât” 0,971 pentru aceeași sarcină sau că 0,4578 măsoară
+aceeași extragere end-to-end ca F1 relații 1,000 al CodeT5+.
+
+\subsection{Costul inferenței pentru modelele generative}
+
+\begin{table}[H]
+\centering
+\caption{Latență mediană de generare raportată pe GPU Tesla T4, batch 1.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metodă & Mediană / exemplu & Raport față de CodeT5+ \\
+\midrule
+CodeT5+ fine-tuned & 7,9 s & 1,0$\times$ \\
+Qwen QLoRA & 38,7 s & aprox. 4,9$\times$ \\
+DeBERTa & \nrap & nu se aplică aceleiași ieșiri \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Diferența de latență este măsurată pentru \emph{generarea unui model JSON},
+nu pentru clasificarea per token/per pereche. Raportul CodeT5+ indică
+aproximativ 15,6 minute pentru antrenarea celor două rate candidate,
+excluzând generările de validare; raportul Qwen indică 50,48 minute incluzând
+validările. Duratele de antrenare \textbf{nu sunt definite identic}, astfel că
+nu este justificat un raport precis de accelerare la antrenare.
+
+\section{Comparația pe ArDoCo: legături propoziție--componentă}
+
+\subsection{Metrici comune pe BigBlueButton}
+
+Pe testul BigBlueButton, cele trei implementări estimează legături din
+aceeași mulțime de referință, cu 87 de propoziții și 62 de legături pozitive.
+Definim pentru toate metodele:
+\[
+ P=\frac{TP}{TP+FP},\qquad
+ R=\frac{TP}{TP+FN},\qquad
+ F_1=\frac{2TP}{2TP+FP+FN}.
+\]
+Tabelul~\ref{tab:ardoco-result} include cele trei variante ajustate și
+\emph{baseline-ul} fără învățare raportat în experimentul CodeT5+. Numărătorile TP/FP/FN ale
+CodeT5+ și ale regulii de nume sunt deduse din metricile publicate și din
+cele 62 de legături de referință; pentru Qwen și DeBERTa sunt raportate direct.
+
+\begin{table}[H]
+\centering
+\caption{ArDoCo BigBlueButton: legături micro-agregate, 62 de legături gold.}
+\label{tab:ardoco-result}
+\small
+\begin{tabular}{@{}p{5.05cm}rrrrrr@{}}
+\toprule
+Metodă & P & R & F1 & TP & FP & FN \\
+\midrule
+Potrivire de nume (regulă) & 0,971 & 0,548 & \textbf{0,701} & 34 & 1 & 28 \\
+\textbf{DeBERTa (clasificator perechi)} & \textbf{0,875} & \textbf{0,565} & \textbf{0,686} & 35 & 5 & 27 \\
+Qwen2.5 QLoRA & 0,833 & 0,403 & 0,544 & 25 & 5 & 37 \\
+CodeT5+ \texttt{context\_hints} & 1,000 & 0,226 & 0,368 & 14 & 0 & 48 \\
+CodeT5+ \texttt{sentence} & 0,800 & 0,129 & 0,222 & 8 & 2 & 54 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ xbar,width=0.84\textwidth,height=7.0cm,
+ xmin=0,xmax=0.85,bar width=15pt,
+ symbolic y coords={CodeT5 baza,CodeT5 context,Qwen QLoRA,DeBERTa,Potrivire nume},
+ ytick={CodeT5 baza,CodeT5 context,Qwen QLoRA,DeBERTa,Potrivire nume},
+ yticklabel style={font=\small},xlabel={F1 pentru legături (0--1)},
+ xmajorgrids=true,grid style={draw=gray!18},
+ nodes near coords={\pgfmathprintnumber[fixed,precision=3]{\pgfplotspointmeta}},
+ nodes near coords style={font=\small},point meta=x,
+ enlarge y limits=0.18,axis y line*=left,axis x line*=bottom]
+\addplot[bar shift=0pt,fill=gold!80,draw=gold] coordinates {(0.222,CodeT5 baza) (0.368,CodeT5 context)};
+\addplot[bar shift=0pt,fill=petrol,draw=petrol] coordinates {(0.544,Qwen QLoRA) (0.686,DeBERTa)};
+\addplot[bar shift=0pt,fill=navy!75,draw=navy] coordinates {(0.701,Potrivire nume)};
+\end{axis}
+\end{tikzpicture}
+\caption{F1 pe același proiect de test ArDoCo; metodele au intrări, ieșiri și bugete de antrenare diferite.}
+\end{figure}
+
+\subsection{Interpretare: precizie ridicată versus legături omise}
+
+DeBERTa identifică 35 dintre cele 62 de legături reale, cu 5 false pozitive,
+și obține \textbf{F1=0,6863} (accuracy pe cele 1044 de perechi: 0,96935;
+Average Precision: 0,76806; ROC-AUC: 0,93985). Qwen QLoRA identifică
+25 de legături cu 5 false pozitive, obținând \textbf{F1=0,5435}.
+CodeT5+ \texttt{context\_hints} prezice numai 14 legături corecte, fără false
+pozitive: precizia este 1,000, însă recall-ul este 0,226 și
+\textbf{F1=0,368} \cite{qwen-ardoco,codet5-small,deberta-reports}.
+
+Regula de potrivire explicită a numelor atinge \textbf{F1=0,701} și rămâne
+un reper competitiv: este cu circa 0,015 peste DeBERTa, la acest test.
+DeBERTa recuperează totuși cu o legătură în plus (35 față de 34),
+cu prețul a patru false pozitive suplimentare. Fără intervale de încredere
+\emph{pereche} pentru toate metodele, diferențele nu trebuie interpretate
+ca superiorități semnificative statistic.
+
+Într-un set cu 982 de perechi negative din 1044, un model care ar prezice
+întotdeauna clasa negativă ar atinge \textbf{94,06\% accuracy}, dar F1
+pentru clasa pozitivă ar fi zero. De aceea, selecția modelului trebuie să
+folosească precizia, recall-ul și F1, nu accuracy izolată.
+
+\subsection{De ce nu este un concurs perfect controlat?}
+
+Deși evaluarea ArDoCo urmărește aceeași legătură finală,
+\begin{itemize}
+  \item Qwen primește un catalog de componente și \emph{generează} lista aliasurilor;
+  \item CodeT5+ generează lista cu/fără context și marcaje deterministe de nume;
+  \item DeBERTa \emph{clasifică individual} fiecare pereche propoziție--candidat,
+  utilizând un prag de probabilitate ales pe validare;
+  \item optimizatorii, numărul de epoci, strategiile de selecție și bugetele de
+  căutare diferă; raportăm o comparație \emph{descriptivă}, nu cauzală.
+\end{itemize}
+În plus, CodeT5+ raportează pentru efectul marcajelor un interval bootstrap
+pereche de 95\% care include zero, deci îmbunătățirea față de varianta sa
+de bază nu este demonstrată statistic pe cele 87 de propoziții
+\cite{codet5-small}.
+
+\section{Discuție: puncte forte și limitări}
+
+\subsection{Când este utilă fiecare familie de modele?}
+
+\begin{table}[H]
+\centering
+\caption{Sinteză calitativă bazată pe experimentele observate.}
+\label{tab:conclusions}
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.55cm}X X@{}}
+\toprule
+Metodă & Punct forte demonstrat & Limitare principală \\
+\midrule
+Qwen QLoRA & Generare de JSON C4 aproape perfect pe corpusul sintetic; adaptor mic raportat & Model de bază mare; latență de generare de 38,7 s și test real cu recall 0,403 \\
+\addlinespace
+CodeT5+ & JSON complet valid/exact pe cele 20 de cazuri sintetice; mediană 7,9 s & Pe documentație reală, predicții foarte conservatoare: recall 0,226 în varianta principală \\
+\addlinespace
+DeBERTa & Recuperare a 35/62 legături ArDoCo, F1 0,686 și clasificare explicită pe perechi & Nu produce singur JSON C4 complet; F1 de relații 0,458 pe candidați gold \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Amenințări la validitate}
+
+\textbf{Date sintetice și saturație.} Rapoartele Qwen și CodeT5+ arată
+suprapunere de tipare structurale între train și test: toate cele 20 de
+cazuri de test au o formă arhitecturală întâlnită și în train, deși
+numele și descrierile nu sunt copii identice. Acest lucru poate explica
+performanțele aproape perfecte fără să demonstreze transfer la structuri
+noi. Etichetele sintetice nu au încă verificare umană independentă completă.
+
+\textbf{Dimensiunea testului și protocolul.} Pe Small Data, un singur exemplu
+reprezintă 5\% din setul de test. Raportul CodeT5+ consemnează că rezultatele
+Qwen pe test existau înaintea finalizării celei de-a doua metode, o abatere
+față de obiectivul echipei de a menține testul neconsultat până după toate
+modelele. Pentru CodeT5+ selecția proprie a rămas pe validation; afirmațiile
+despre independența tuturor deciziilor trebuie făcute cu această rezervă.
+
+\textbf{Schimbarea domeniului.} Setul ArDoCo folosește alte proiecte decât
+train și validation. În cazul DeBERTa, F1 scade de la 0,947 pe validarea
+JabRef (18 pozitive) la 0,686 pe BigBlueButton (62 pozitive). Setul de
+validare foarte mic și diferențele între proiecte sunt explicații
+plauzibile, nu cauze demonstrate experimental.
+
+\textbf{Comparabilitatea metricilor.} Scorurile BIO, cele ale clasificării
+perechilor \emph{gold}, cele ale modelelor JSON complete și cele ale
+trasabilității SAD--SAM nu sunt interschimbabile. Numai scorurile generate
+pentru \emph{aceeași sarcină și unitate de evaluare} trebuie puse direct în
+clasament. Nu există un pipeline DeBERTa C4 end-to-end evaluat în aceste
+rezultate.
+
+\textbf{Repetabilitate și semnificație.} Experimentele au folosit puține
+seed-uri și seturi de test mici. Diferențele dintre familiile de modele
+nu au fost supuse unui test statistic pereche comun. Compararea unor
+metrici, latențe sau memorii măsurate sub protocoale diferite nu justifică
+concluzii universale.
+
+\section{Concluzii și recomandări pentru proiect}
+
+Din rezultatele disponibile reies trei concluzii complementare:
+\begin{enumerate}
+  \item Pe \textbf{Small Data}, pentru obiectivul strict de a genera un model
+  \emph{C4 JSON complet}, CodeT5+ și Qwen QLoRA obțin rezultate aproape
+  identice și foarte ridicate; CodeT5+ are avantajul latenței mediane
+  raportate, dar diferența de corectitudine este de un singur caz.
+  \item DeBERTa arată că \textbf{extragerea discriminativă} este fezabilă
+  pentru entități C4 și pentru legături ArDoCo, însă clasificarea
+  relațiilor C4 rămâne dificilă și nu trebuie prezentată drept generare
+  completă de arhitecturi.
+  \item Pe \textbf{documentație reală ArDoCo}, rezultatele sunt substanțial
+  mai modeste decât pe date sintetice. DeBERTa are cel mai mare F1 dintre
+  modelele antrenate comparate aici, dar \emph{regula simplă de nume}
+  rămâne ușor peste acesta pe proiectul de test.
+\end{enumerate}
+
+Ca pas ulterior pentru MIRPR, recomandăm o evaluare comună pe mai multe
+proiecte reale, cu o politică unică de candidați și cu intervale de
+încredere pereche. Pentru utilizarea în aplicație este necesară și
+măsurarea pipeline-ului \emph{end-to-end}: de la text până la un model C4
+valid, fără candidați \emph{gold} furnizați la test.
+
+\section{Surse și reproducibilitate}
+
+Valorile sunt preluate din rapoartele individuale furnizate de membrii
+echipei, respectiv din evaluările JSON finale DeBERTa. Nu au fost
+recalculate din predicțiile brute ale celorlalte două modele.
+
+\begin{itemize}
+  \item \textbf{Qwen Small Data}: raportul de 23 pagini, „Adaptarea
+  Qwen2.5-3B-Instruct prin QLoRA” (4 noiembrie 2026).
+  \item \textbf{Qwen ArDoCo}: raportul de 11 pagini, „Recuperarea legăturilor
+  dintre documentația și modelele de arhitectură” (7 noiembrie 2026).
+  \item \textbf{CodeT5+}: raportul actualizat de 13 pagini,
+  „Small Data -- metoda Membrului 3” (13 noiembrie 2026), care include
+  și experimentele ArDoCo. Raportul anterior de 10 pagini acoperă doar
+  Small Data.
+  \item \textbf{DeBERTa}: fișierele JSON de evaluare din directorul
+  \path{finetuning/deberta/reports/}:\par
+  \path{small_entities_test.json}\par
+  \path{small_relations_balanced_test.json}\par
+  \path{ardoco_traceability_test.json}. Pragurile alese pe validare
+  sunt păstrate separat.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{qwen-small}
+Echipa MIRPR, \emph{Small Data: Adaptarea Qwen2.5-3B-Instruct prin QLoRA},
+raport experimental, 4 noiembrie 2026.
+\bibitem{qwen-ardoco}
+Echipa MIRPR, \emph{Recuperarea legăturilor dintre documentația și modelele
+de arhitectură: Adaptare QLoRA pe ArDoCo}, raport experimental,
+7 noiembrie 2026.
+\bibitem{codet5-small}
+Echipa MIRPR, \emph{Extragerea arhitecturilor C4 din descrieri în limbaj
+natural: CodeT5+ 220M, Small Data și ArDoCo}, raport actualizat,
+13 noiembrie 2026.
+\bibitem{deberta-reports}
+Echipa MIRPR, \emph{DeBERTa-v3-small: evaluările finale C4 și ArDoCo},
+rapoarte JSON pe test, noiembrie 2026.
+\bibitem{c4}
+Simon Brown, \emph{The C4 model for visualising software architecture}.
+\url{https://c4model.com/}
+\bibitem{qlora}
+Tim Dettmers și colab., \emph{QLoRA: Efficient Finetuning of Quantized
+LLMs}, 2023. \url{https://arxiv.org/abs/2305.14314}
+\bibitem{codet5paper}
+Yue Wang și colab., \emph{CodeT5+: Open Code Large Language Models for Code
+Understanding and Generation}, EMNLP 2023.
+\url{https://aclanthology.org/2023.emnlp-main.68/}
+\bibitem{debertapaper}
+Pengcheng He și colab., \emph{DeBERTaV3: Improving DeBERTa using
+ELECTRA-Style Pre-Training with Gradient-Disentangled Embedding Sharing},
+2021. \url{https://arxiv.org/abs/2111.09543}
+\end{thebibliography}
+
+\end{document}
