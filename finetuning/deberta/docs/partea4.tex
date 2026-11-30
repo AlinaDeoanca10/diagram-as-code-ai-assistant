@@ -1,0 +1,849 @@
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\usepackage[romanian]{babel}
+\usepackage[a4paper,margin=2.35cm,headheight=15pt]{geometry}
+\usepackage{microtype,booktabs,tabularx,array,longtable}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{pgfplots}
+
+\pgfplotsset{compat=1.18}
+
+\definecolor{navy}{HTML}{1E3556}
+\definecolor{teal}{HTML}{167D88}
+\definecolor{muted}{HTML}{5E6A7A}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=teal,
+    linkcolor=navy,
+    pdftitle={MIRPR - Laborator 4 DeBERTa ArDoCo}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily Diagram-as-Code AI Assistant}
+\fancyhead[R]{\small\sffamily Etapa 4 --- DeBERTa / ArDoCo}
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist[itemize]{topsep=2pt,itemsep=2pt}
+
+\newcommand{\scor}[1]{\textbf{#1}}
+\newcommand{\cod}[1]{\texttt{#1}}
+
+\newtcolorbox{summarybox}{
+    colback=navy!4,
+    colframe=navy!40,
+    boxrule=0.5pt,
+    arc=1mm,
+    left=3mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm
+}
+
+\newtcolorbox{warningbox}{
+    colback=orange!5,
+    colframe=orange!50!black,
+    boxrule=0.5pt,
+    arc=1mm,
+    left=3mm,
+    right=3mm,
+    top=2mm,
+    bottom=2mm
+}
+
+\begin{document}
+
+% ===================================================
+% PAGINA DE TITLU
+% ===================================================
+
+\begin{titlepage}
+\centering
+
+\vspace*{2.2cm}
+
+{\sffamily\large
+Universitatea Babeș-Bolyai ---
+Facultatea de Matematică și Informatică\par}
+
+\vspace{2.8cm}
+
+{\sffamily\bfseries\color{navy}\Huge
+Diagram-as-Code AI Assistant\par}
+
+\vspace{0.65cm}
+
+{\sffamily\Large
+Laboratorul 4: Îmbunătățirea algoritmului inteligent\par}
+
+\vspace{0.9cm}
+
+{\Large
+DeBERTa-v3-small + filtrare lexicală
+pentru trasabilitate ArDoCo\par}
+
+\vfill
+
+{\large
+Raport experimental ---
+metodologie, comparații și explicabilitate\par}
+
+\vspace{0.45cm}
+
+{\large Noiembrie 2026\par}
+
+\vspace{1.3cm}
+
+\begin{summarybox}
+\textbf{Rezultat-cheie pe testul BigBlueButton:}
+
+Precizia crește de la \scor{87,50\%}
+la \scor{97,06\%},
+iar F1 de la \scor{68,63\%}
+la \scor{68,75\%}.
+
+Se reduc predicțiile fals pozitive
+de la \scor{5} la \scor{1},
+cu prețul a două legături adevărate
+suplimentar ratate.
+\end{summarybox}
+
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ===================================================
+\section{Context și obiectiv}
+% ===================================================
+
+Proiectul MIRPR \emph{Diagram-as-Code AI Assistant}
+urmărește extragerea informației arhitecturale
+din limbaj natural.
+
+În etapa 3, modelul
+\cod{microsoft/deberta-v3-small}
+a fost adaptat pentru o sarcină conexă,
+dar \textbf{distinctă de generarea unui model C4
+complet}: recuperarea legăturilor dintre
+o propoziție de documentație și o componentă
+din catalogul arhitectural
+(\emph{sentence-to-component traceability}).
+
+În etapa 4 am urmărit
+\textbf{reducerea predicțiilor fals pozitive}
+fără reantrenarea checkpointului de la etapa 3.
+
+Am introdus reguli lexicale de verificare
+a denumirilor componentelor,
+am comparat variantele pe setul de validare
+și am evaluat configurația aleasă
+pe proiectul BigBlueButton.
+
+Analiza acoperă cele trei criterii solicitate:
+
+\begin{enumerate}
+    \item Performanță.
+    \item Dimensiune și viteză.
+    \item Transparență și explicabilitate.
+\end{enumerate}
+
+% ===================================================
+\section{Date și protocol experimental}
+% ===================================================
+
+Datasetul real ArDoCo este împărțit pe
+\emph{proiecte software},
+pentru a evita folosirea aceluiași proiect
+la antrenare și la testare.
+
+Modelul primește propoziția-țintă,
+propoziția anterioară și următoare
+și numele unei componente candidate.
+
+Ținta binară este \cod{LINK}
+sau \cod{NO\_LINK}.
+
+\begin{table}[H]
+\centering
+
+\caption{Împărțirea datelor, menținută din etapa 3.}
+
+\begin{tabular}{llrrr}
+\toprule
+Partiție & Proiect(e) &
+Propoziții & Perechi & Legături pozitive\\
+\midrule
+Train & TEAMMATES, TeaStore & 241 & 2\,057 & 84\\
+Validation & JabRef & 13 & 78 & 18\\
+Test & BigBlueButton & 87 & 1\,044 & 62\\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+În etapa 3, checkpointul DeBERTa
+a fost obținut prin fine-tuning supravegheat
+timp de 4 epoci, cu learning rate
+
+\[
+2\cdot10^{-5},
+\]
+
+batch de antrenare 8,
+lungime maximă 192 de tokeni
+și \emph{Weighted Cross-Entropy}
+cu ponderea 12 pentru clasa pozitivă.
+
+Pragul de decizie a fost selectat
+pe validation și fixat la
+
+\[
+\tau=0{,}9615342021.
+\]
+
+În etapa 4,
+\textbf{greutățile modelului nu au fost modificate}.
+
+S-au comparat reguli de decizie
+aplicate acelorași probabilități DeBERTa.
+
+Configurația a fost selectată pe validation,
+iar testul a fost folosit pentru raportarea
+rezultatului acestei alegeri.
+
+Totuși, același test fusese deja analizat
+la etapa 3; această limitare este discutată
+în secțiunea~\ref{sec:limite}.
+
+% ===================================================
+\section{Îmbunătățirea propusă}
+% ===================================================
+
+Fie
+
+\[
+p=P(\mathrm{LINK}\mid s,c)
+\]
+
+probabilitatea oferită de DeBERTa
+pentru propoziția $s$
+și componenta candidată $c$.
+
+Notăm cu
+
+\[
+n(s,c)\in\{0,1\}
+\]
+
+indicatorul potrivirii explicite a
+\emph{numelui complet normalizat}
+al componentei în propoziția-țintă.
+
+Normalizarea realizează:
+separarea \emph{CamelCase},
+Unicode NFKC,
+transformarea în litere mici,
+eliminarea punctuației
+și normalizarea spațiilor.
+
+Potrivirea se efectuează pe propoziția-țintă,
+nu pe context.
+
+Varianta inițială și cele trei variante hibride sunt:
+
+\begin{align*}
+D_{0} &= [p\ge\tau],\\
+D_{\mathrm{OR}} &= D_0\lor n,\\
+D_{\mathrm{guarded}} &=
+D_0\lor (n\land[p\ge0{,}50]),\\
+\boxed{D_{\mathrm{filtered}}} &=
+D_0\land\bigl(n\lor[p\ge0{,}995]\bigr).
+\end{align*}
+
+S-a evaluat separat și regula
+\emph{name-match-only}:
+
+\[
+D_{\mathrm{name}}=n.
+\]
+
+Aceasta constituie un reper euristic,
+nu o nouă variantă antrenată DeBERTa.
+
+\textbf{Intuiția filtrării:}
+
+O relație prezisă de DeBERTa este acceptată
+dacă numele componentei apare explicit
+în propoziție.
+
+Când numele lipsește,
+relația este acceptată numai cu o probabilitate
+foarte mare, de cel puțin $0{,}995$.
+
+Aceasta poate elimina predicții false,
+dar poate respinge și legături implicite corecte.
+
+% ===================================================
+\section{Selecția pe validation}
+% ===================================================
+
+\begin{table}[H]
+\centering
+
+\caption{
+Cele cinci metode comparate pe JabRef:
+78 perechi, dintre care 18 pozitive.
+}
+
+\begin{tabular}{lrrrrrr}
+\toprule
+Metodă & Precision & Recall & F1 & TP & FP & FN\\
+\midrule
+DeBERTa original
+& 0,90000 & 1,00000 & 0,94737 & 18 & 2 & 0\\
+
+Hybrid OR
+& 0,85714 & 1,00000 & 0,92308 & 18 & 3 & 0\\
+
+Hybrid Guarded
+& 0,90000 & 1,00000 & 0,94737 & 18 & 2 & 0\\
+
+\textbf{Hybrid Filtered}
+& \textbf{0,94737} & 1,00000
+& \textbf{0,97297} & 18 & 1 & 0\\
+
+Name-match-only
+& 0,90000 & 1,00000 & 0,94737 & 18 & 2 & 0\\
+
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+Configurația \textbf{Hybrid Filtered}
+a fost selectată pentru cel mai mare F1
+pe validation:
+
+\[
+F1=0{,}97297.
+\]
+
+Comparativ cu modelul inițial,
+a eliminat o predicție fals pozitivă
+fără a pierde o legătură adevărată
+pe acest set mic.
+
+% ===================================================
+\section{Rezultate pe test și comparația cu etapa 3}
+% ===================================================
+
+Evaluarea finală a folosit
+1\,044 perechi ale proiectului BigBlueButton,
+dintre care 62 pozitive și 982 negative.
+
+\begin{table}[H]
+\centering
+
+\caption{
+Comparația finală pe BigBlueButton:
+original, metodă îmbunătățită
+și reper lexical.
+}
+
+\begin{tabular}{lrrr}
+\toprule
+
+Metrică &
+DeBERTa inițial &
+Hybrid Filtered &
+Name-match-only\\
+
+\midrule
+
+Precision & 0,87500 & \textbf{0,97059} & 0,97143\\
+Recall & \textbf{0,56452} & 0,53226 & 0,54839\\
+F1 & 0,68627 & 0,68750 & \textbf{0,70103}\\
+Accuracy & 0,96935 & 0,97126 & 0,97222\\
+
+TP & \textbf{35} & 33 & 34\\
+FP & 5 & \textbf{1} & \textbf{1}\\
+FN & \textbf{27} & 29 & 28\\
+TN & 977 & \textbf{981} & \textbf{981}\\
+
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{figure}[H]
+\centering
+
+\begin{tikzpicture}
+
+\begin{axis}[
+    ybar,
+    bar width=12pt,
+    width=\linewidth,
+    height=6.0cm,
+    ymin=0,
+    ymax=1.1,
+    ytick={0,0.2,0.4,0.6,0.8,1},
+    symbolic x coords={Precision,Recall,F1},
+    xtick=data,
+    ylabel={Scor pe test},
+    enlarge x limits=0.23,
+    legend style={
+        at={(0.5,-0.24)},
+        anchor=north,
+        legend columns=2,
+        draw=none,
+        font=\footnotesize
+    },
+    grid=major,
+    ymajorgrids=true,
+    grid style={gray!15},
+    nodes near coords,
+    every node near coord/.append style={
+        font=\scriptsize,
+        rotate=90,
+        anchor=west
+    },
+    point meta=y,
+    scaled y ticks=false
+]
+
+\addplot+[
+    fill=navy!70,
+    draw=none
+] coordinates {
+    (Precision,0.87500)
+    (Recall,0.56452)
+    (F1,0.68627)
+};
+
+\addplot+[
+    fill=teal!85,
+    draw=none
+] coordinates {
+    (Precision,0.97059)
+    (Recall,0.53226)
+    (F1,0.68750)
+};
+
+\legend{DeBERTa inițial,Hybrid Filtered}
+
+\end{axis}
+
+\end{tikzpicture}
+
+\caption{
+Efectul filtrării asupra principalelor metrici
+de clasificare.
+}
+
+\end{figure}
+
+\textbf{Interpretare:}
+
+Precision a crescut cu
+$9{,}56$ puncte procentuale,
+iar numărul de false pozitive
+s-a redus de la 5 la 1.
+
+În schimb, recall a scăzut
+cu $3{,}23$ puncte procentuale.
+
+Modelul îmbunătățit a recuperat
+33 de legături corecte,
+față de 35 anterior.
+
+Creșterea F1 este de numai
+\textbf{0,12 puncte procentuale},
+de la $0{,}68627$ la $0{,}68750$.
+
+Nu prezentăm această diferență drept
+o îmbunătățire substanțială
+a calității globale.
+
+Reperul fără antrenare,
+bazat exclusiv pe potrivirea numelor,
+obține
+
+\[
+F1=0{,}70103,
+\]
+
+peste cele două variante DeBERTa.
+
+Alegerea finală a lui Hybrid Filtered
+rămâne cea făcută
+\emph{pe validation}.
+
+Scorul testului nu a fost folosit
+pentru schimbarea ulterioară a regulii.
+
+% ===================================================
+\section{Dimensiune, viteză și complexitate}
+% ===================================================
+
+\begin{table}[H]
+\centering
+
+\caption{
+Resurse înregistrate pentru evaluarea BigBlueButton.
+}
+
+\begin{tabularx}{\linewidth}{
+    >{\raggedright\arraybackslash}Xr
+}
+
+\toprule
+Măsurătoare & Valoare\\
+\midrule
+
+Dispozitiv & CPU\\
+
+Batch de inferență & 16\\
+
+Dimensiunea directorului checkpoint & 578,723 MB\\
+
+Inferență DeBERTa pe 1\,044 perechi & 311,4415 s\\
+
+Medie inferență DeBERTa / pereche & 298,316 ms\\
+
+Verificare lexicală pe toate perechile & 0,045622 s\\
+
+Medie verificare lexicală / pereche
+& $\approx0,0437$ ms\\
+
+\bottomrule
+
+\end{tabularx}
+
+\end{table}
+
+\textbf{Dimensiune:}
+
+Metoda hibridă reutilizează exact
+același checkpoint de 578,723 MB.
+
+Nu introduce parametri neuronali antrenabili.
+
+Valoarea reprezintă
+\emph{directorul checkpoint},
+nu numai fișierul tensorilor.
+
+\textbf{Viteză:}
+
+Verificarea lexicală are un cost redus
+față de inferența encoderului.
+
+Probabilitățile DeBERTa sunt calculate
+o singură dată pentru toate variantele.
+
+Cele 298,316 ms/pereche
+descriu inferența DeBERTa pe CPU și
+\textbf{nu} reprezintă
+un benchmark independent de latență
+pentru fiecare variantă.
+
+Numărul de parametri antrenabili este zero
+\emph{în timpul evaluării},
+deoarece nu se efectuează
+actualizări de greutăți.
+
+% ===================================================
+\section{Explicabilitate: exemple corecte și greșite}
+% ===================================================
+
+Metoda de explicare combină
+indicatorul determinist al potrivirii numelui
+cu o analiză \emph{leave-one-word-out}.
+
+Se elimină pe rând câte un cuvânt
+din propoziția-țintă
+și se recalculează probabilitatea
+
+\[
+P(\mathrm{LINK}).
+\]
+
+Raportăm variația
+
+\[
+\Delta p =
+p_{\mathrm{original}} -
+p_{\mathrm{fără\ cuvânt}}.
+\]
+
+O variație pozitivă mare arată
+că eliminarea cuvântului
+reduce scorul modelului.
+
+\subsection{Exemplu corect: \cod{bigbluebutton:4}}
+
+\begin{summarybox}
+
+\textbf{Propoziție:}
+``HTML5 client.''
+
+\textbf{Candidat:} HTML5 Client
+
+\textbf{Gold:} LINK
+
+\textbf{Predicție:} LINK
+
+$P(\mathrm{LINK})=0{,}995804$
+
+Potrivire explicită a numelui:
+\textbf{da}.
+
+\end{summarybox}
+
+Eliminarea cuvântului ``HTML5''
+reduce probabilitatea cu $0{,}96807$,
+iar eliminarea ``client''
+cu $0{,}43766$.
+
+Modelul este sensibil la indicii
+lexicale relevante,
+iar filtrul acceptă corect legătura.
+
+\subsection{Exemplu fals pozitiv: \cod{bigbluebutton:60}}
+
+\begin{summarybox}
+
+\textbf{Propoziție:}
+
+``Communication between apps and FreeSWITCH
+Event Socket Layer (fsels) uses messages
+through redis pubsub.''
+
+\textbf{Candidat:} FreeSWITCH
+
+\textbf{Gold:} NO\_LINK
+
+\textbf{Predicție:} LINK
+
+$P(\mathrm{LINK})=0{,}992995$
+
+Potrivire explicită:
+\textbf{da}.
+
+\end{summarybox}
+
+Cuvântul ``FreeSWITCH''
+are un efect de perturbare
+
+\[
+\Delta p=0{,}98883,
+\]
+
+mult mai mare decât celelalte cuvinte analizate.
+
+Deși numele apare în text,
+adnotarea de referință nu conține
+legătura cu componenta \emph{FreeSWITCH}.
+
+Expresia face referire la
+\emph{FreeSWITCH Event Socket Layer / FSESL},
+care este o componentă distinctă.
+
+Astfel, o verificare de subșir lexical
+nu poate garanta identitatea componentei
+și poate păstra erori fals pozitive.
+
+\subsection{Exemplu fals negativ: \cod{bigbluebutton:10}}
+
+\begin{summarybox}
+
+\textbf{Propoziție:}
+
+``The MongoDB database contains information
+about all meetings on the server and, in turn,
+each client connected to a meeting.''
+
+\textbf{Candidat:} HTML5 Client
+
+\textbf{Gold:} LINK
+
+\textbf{Predicție:} NO\_LINK
+
+$P(\mathrm{LINK})=0{,}030257$
+
+Potrivire explicită:
+\textbf{nu}.
+
+\end{summarybox}
+
+Legătura implică o referință generică
+la ``client'',
+fără numele complet ``HTML5 Client''.
+
+Filtrul lexical nu poate recupera
+această relație,
+iar modelul de bază îi atribuie
+probabilitate foarte mică.
+
+Efectele la eliminarea cuvintelor
+``contains'' ($0{,}01217$)
+și ``MongoDB'' ($0{,}00577$)
+sunt reduse în valoare absolută.
+
+Exemplul ilustrează limitele
+filtrării prin nume
+în cazul referințelor implicite.
+
+\textbf{Precauție:}
+
+Perturbările descriu
+\emph{sensibilitatea} scorului
+la eliminarea cuvintelor.
+
+Ele nu oferă o interpretare cauzală
+a deciziilor modelului
+și nu reprezintă valori SHAP
+sau explicații LIME.
+
+% ===================================================
+\section{Alegerea metodei pentru integrare și limitări}
+\label{sec:limite}
+% ===================================================
+
+\begin{warningbox}
+
+\textbf{Modelul preferat în acest experiment
+este Hybrid Filtered},
+selectat exclusiv pe validation,
+deoarece reduce erorile fals pozitive
+și adaugă o condiție de decizie
+ușor de explicat.
+
+Totuși, regula \emph{name-match-only}
+are F1 mai mare pe test,
+iar creșterea F1 a hibridului
+față de etapa 3 este foarte mică.
+
+\end{warningbox}
+
+Limitările rezultatului sunt:
+
+\begin{itemize}
+
+\item Validation conține doar 18 legături pozitive.
+O singură predicție schimbă vizibil F1.
+
+\item BigBlueButton fusese deja analizat
+în etapa 3.
+Deși metoda a fost aleasă pe validation,
+rezultatul etapei 4 nu este
+o evaluare pe un test complet nou.
+
+\item Evaluarea utilizează un singur proiect
+de test și nu stabilește robustețea
+pe alte aplicații sau pe mai multe
+semințe aleatoare.
+
+\item Filtrarea pe potrivire lexicală completă
+poate confunda nume suprapuse
+și poate omite referințe implicite
+sau sinonime.
+
+\item Timpul de inferență a fost măsurat pe CPU.
+Comparația separată a latenței end-to-end
+între original și variantele hibride
+nu a fost executată.
+
+\item Sarcina ArDoCo este de trasabilitate
+între documentație și componente deja existente.
+
+\textbf{Nu} demonstrează generarea
+unui model C4 complet
+sau integrarea funcțională în backend.
+
+\end{itemize}
+
+% ===================================================
+\section{Concluzii și pași următori}
+% ===================================================
+
+Etapa 4 a introdus o îmbunătățire
+la nivelul logicii de inferență,
+fără modificarea greutăților DeBERTa.
+
+\emph{Hybrid Filtered}
+combină probabilitățile modelului
+cu potrivirea explicită
+a numelui componentei.
+
+Metoda crește precizia de la
+87,50\% la 97,06\%
+și reduce falsele pozitive de la 5 la 1
+pe BigBlueButton.
+
+În schimb, recall scade,
+iar creșterea F1 este marginală:
+
+\[
+68,63\% \longrightarrow 68,75\%.
+\]
+
+Pentru etapa de integrare,
+se recomandă evaluarea end-to-end
+pe date noi,
+o analiză a aliasurilor
+și a referințelor implicite
+și o comparație cu baseline-ul lexical.
+
+Rapoartele originale și comparațiile
+au fost păstrate în fișiere JSON,
+iar checkpointul DeBERTa este reutilizat
+fără reantrenare.
+
+% ===================================================
+\section*{Artefacte pentru reproducere}
+\addcontentsline{toc}{section}{Artefacte pentru reproducere}
+% ===================================================
+
+\small
+
+Toate căile sunt relative la directorul
+\cod{finetuning/deberta}.
+
+Sursa este
+\cod{ardoco\_lab4\_hybrid.py}.
+
+Configurația selectată se află
+în folderul \cod{config},
+sub numele \cod{lab4\_selected.json}.
+
+Rapoartele sunt în folderul \cod{reports}:
+
+\begin{itemize}
+    \item \cod{lab4\_ardoco\_val.json}
+    \item \cod{lab4\_ardoco\_test.json}
+\end{itemize}
+
+Greutățile antrenate se păstrează local
+în folderul \cod{outputs}.
+
+\normalsize
+
+\end{document}

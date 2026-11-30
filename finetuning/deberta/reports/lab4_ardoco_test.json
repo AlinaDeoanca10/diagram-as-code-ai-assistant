@@ -1,0 +1,182 @@
+{
+  "task": "ArDoCo sentence-component traceability (not full C4)",
+  "split": "test",
+  "examples": 1044,
+  "positive_pairs": 62,
+  "negative_pairs": 982,
+  "projects": [
+    "bigbluebutton"
+  ],
+  "method_selected_on": "validation",
+  "selected_method": "hybrid_filtered",
+  "original_threshold": 0.9615342020988464,
+  "methods": {
+    "deberta_original": {
+      "precision": 0.875,
+      "recall": 0.56452,
+      "f1": 0.68627,
+      "accuracy": 0.96935,
+      "TP": 35,
+      "FP": 5,
+      "FN": 27,
+      "TN": 977
+    },
+    "hybrid_filtered": {
+      "precision": 0.97059,
+      "recall": 0.53226,
+      "f1": 0.6875,
+      "accuracy": 0.97126,
+      "TP": 33,
+      "FP": 1,
+      "FN": 29,
+      "TN": 981
+    },
+    "name_match_only": {
+      "precision": 0.97143,
+      "recall": 0.54839,
+      "f1": 0.70103,
+      "accuracy": 0.97222,
+      "TP": 34,
+      "FP": 1,
+      "FN": 28,
+      "TN": 981
+    }
+  },
+  "resources": {
+    "device": "cpu",
+    "batch_size": 16,
+    "model_inference_seconds_total": 311.4415,
+    "milliseconds_per_pair": 298.316,
+    "lexical_rule_seconds_total": 0.045622,
+    "checkpoint_directory_megabytes": 578.723,
+    "trainable_parameter_count_at_evaluation": 0
+  },
+  "explainability": {
+    "method": "explicit name matching + leave-one-word-out perturbation examples",
+    "note": "Occlusion explains score sensitivity, not causal interpretation of the model.",
+    "examples": [
+      {
+        "category": "correct_positive",
+        "example_id": "bigbluebutton:4",
+        "project": "bigbluebutton",
+        "sentence": "HTML5 client.",
+        "candidate_name": "HTML5 Client",
+        "gold": 1,
+        "prediction": 1,
+        "deberta_p_link": 0.995804,
+        "explicit_name_in_sentence": true,
+        "top_occlusion_effects": [
+          {
+            "word": "HTML5",
+            "probability_delta_when_removed": 0.96807
+          },
+          {
+            "word": "client",
+            "probability_delta_when_removed": 0.43766
+          }
+        ],
+        "explanation_method": "leave-one-word-out on target sentence; model-agnostic perturbation"
+      },
+      {
+        "category": "false_positive",
+        "example_id": "bigbluebutton:60",
+        "project": "bigbluebutton",
+        "sentence": "Communication between apps and FreeSWITCH Event Socket Layer (fsels) uses messages through redis pubsub.",
+        "candidate_name": "FreeSWITCH",
+        "gold": 0,
+        "prediction": 1,
+        "deberta_p_link": 0.992995,
+        "explicit_name_in_sentence": true,
+        "top_occlusion_effects": [
+          {
+            "word": "FreeSWITCH",
+            "probability_delta_when_removed": 0.98883
+          },
+          {
+            "word": "uses",
+            "probability_delta_when_removed": 0.0019
+          },
+          {
+            "word": "Layer",
+            "probability_delta_when_removed": 0.00134
+          },
+          {
+            "word": "and",
+            "probability_delta_when_removed": 0.00079
+          },
+          {
+            "word": "between",
+            "probability_delta_when_removed": -0.00059
+          },
+          {
+            "word": "Socket",
+            "probability_delta_when_removed": -0.0004
+          },
+          {
+            "word": "apps",
+            "probability_delta_when_removed": -0.00036
+          },
+          {
+            "word": "fsels",
+            "probability_delta_when_removed": 0.00035
+          }
+        ],
+        "explanation_method": "leave-one-word-out on target sentence; model-agnostic perturbation"
+      },
+      {
+        "category": "false_negative",
+        "example_id": "bigbluebutton:10",
+        "project": "bigbluebutton",
+        "sentence": "The MongoDB database contains information about all meetings on the server and, in turn, each client connected to a meeting.",
+        "candidate_name": "HTML5 Client",
+        "gold": 1,
+        "prediction": 0,
+        "deberta_p_link": 0.030257,
+        "explicit_name_in_sentence": false,
+        "top_occlusion_effects": [
+          {
+            "word": "contains",
+            "probability_delta_when_removed": 0.01217
+          },
+          {
+            "word": "The",
+            "probability_delta_when_removed": 0.00979
+          },
+          {
+            "word": "MongoDB",
+            "probability_delta_when_removed": 0.00577
+          },
+          {
+            "word": "database",
+            "probability_delta_when_removed": 0.00501
+          },
+          {
+            "word": "each",
+            "probability_delta_when_removed": 0.00448
+          },
+          {
+            "word": "meetings",
+            "probability_delta_when_removed": 0.00426
+          },
+          {
+            "word": "server",
+            "probability_delta_when_removed": 0.00383
+          },
+          {
+            "word": "about",
+            "probability_delta_when_removed": 0.00272
+          }
+        ],
+        "explanation_method": "leave-one-word-out on target sentence; model-agnostic perturbation"
+      }
+    ]
+  },
+  "method_definitions": {
+    "deberta_original": "P(LINK) >= original validation-selected threshold",
+    "hybrid_or": "original DeBERTa prediction OR explicit component name in target sentence",
+    "hybrid_guarded": "original DeBERTa prediction OR (explicit name AND P(LINK) >= 0.50)",
+    "hybrid_filtered": "original DeBERTa prediction AND (explicit name OR P(LINK) >= 0.995)",
+    "name_match_only": "explicit normalized full-name match in target sentence; heuristic reference"
+  },
+  "caution": "Test was already inspected for Lab 3. Lab 4 method choice uses validation only, but a new test result is not a wholly untouched external test."
+}

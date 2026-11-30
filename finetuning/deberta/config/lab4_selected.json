@@ -1,0 +1,11 @@
+{
+  "selected_method": "hybrid_filtered",
+  "selected_on": "validation_only",
+  "original_threshold": 0.9615342020988464,
+  "fixed_hybrid_settings": {
+    "guarded_min_probability": 0.5,
+    "filtered_strong_probability": 0.995
+  },
+  "validation_f1": 0.97297,
+  "test_used_for_selection": false
+}
