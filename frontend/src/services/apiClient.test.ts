@@ -50,7 +50,7 @@ describe("generateArchitecture", () => {
     });
 
     expect(fetchImpl).toHaveBeenCalledWith(
-      "http://api.test/api/architecture/generate",
+      "http://api.test/api/architecture/generate?parser=deberta",
       expect.objectContaining({
         method: "POST",
         body: JSON.stringify({ description: HOTEL_BOOKING_EXAMPLE }),

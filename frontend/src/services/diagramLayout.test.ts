@@ -33,6 +33,28 @@ describe("layoutView", () => {
     expect(boundaries[0].data).toEqual({ label: "Hotel Booking System [Software System]" });
   });
 
+  it("keeps people and external systems outside the container boundary", () => {
+    const { nodes, edges } = layoutView(response.views.container, response.model);
+    const boundary = nodes.find((node) => node.type === "boundary");
+    expect(boundary).toBeDefined();
+    if (!boundary) throw new Error("Missing system boundary");
+
+    const left = boundary.position.x;
+    const right = left + Number(boundary.width);
+    const modelById = new Map(response.model.elements.map((element) => [element.id, element]));
+
+    for (const node of nodes.filter((item) => item.type === "c4")) {
+      const type = modelById.get(node.id)?.type;
+      if (type === "person") {
+        expect(node.position.x + 230).toBeLessThan(left);
+      } else if (type === "external_system" || type === "software_system") {
+        expect(node.position.x).toBeGreaterThan(right);
+      }
+    }
+
+    expect(edges).toHaveLength(response.views.container.edges.length);
+  });
+
   it("assigns distinct positions to every node", () => {
     const { nodes } = layoutView(response.views.container, response.model);
     const positions = new Set(

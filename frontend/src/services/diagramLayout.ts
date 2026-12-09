@@ -82,6 +82,12 @@ export function layoutView(
     };
   });
 
+  // In a C4 Container view, people and external systems must remain
+  // outside the dashed boundary of the main software system.
+  if (view.view_type === "container" && model) {
+    positionExternalNodesOutsideSystem(model, elementNodes);
+  }
+
   const boundaries =
     view.view_type === "container" && model ? buildBoundaries(view, model, elementNodes) : [];
 
@@ -101,6 +107,57 @@ export function layoutView(
   }));
 
   return { nodes: [...boundaries, ...elementNodes], edges };
+}
+
+/**
+ * Keep people left of, and external systems right of, the system's containers.
+ * Dagre does not know about the C4 boundary; without this adjustment a node
+ * from a parallel branch can be drawn inside it despite parent_id === null.
+ * This changes layout only, never the C4 model or its relationships.
+ */
+function positionExternalNodesOutsideSystem(
+  model: ArchitectureModel,
+  nodes: C4FlowNode[],
+): void {
+  const elementsById = new Map(model.elements.map((element) => [element.id, element]));
+  const ownedContainers = nodes.filter((node) => {
+    const element = elementsById.get(node.id);
+    return element?.type === "container" && element.parent_id != null;
+  });
+  if (ownedContainers.length === 0) return;
+
+  const minContainerX = Math.min(...ownedContainers.map((node) => node.position.x));
+  const maxContainerRight = Math.max(
+    ...ownedContainers.map((node) => node.position.x + NODE_WIDTH),
+  );
+  const outerGap = BOUNDARY_PADDING + 100;
+  const leftLimit = minContainerX - NODE_WIDTH - outerGap;
+  const rightLimit = maxContainerRight + outerGap;
+
+  const people = nodes.filter((node) => elementsById.get(node.id)?.type === "person");
+  const externalSystems = nodes.filter((node) => {
+    const type = elementsById.get(node.id)?.type;
+    return type === "external_system" || type === "software_system";
+  });
+
+  // Preserve Dagre's vertical ordering; separate nodes that become aligned
+  // in the same outer column after the horizontal correction.
+  function shiftOutside(group: C4FlowNode[], side: "left" | "right") {
+    const ordered = [...group].sort(
+      (a, b) => a.position.y - b.position.y || a.id.localeCompare(b.id),
+    );
+    let nextY = -Infinity;
+    for (const node of ordered) {
+      node.position.x = side === "left"
+        ? Math.min(node.position.x, leftLimit)
+        : Math.max(node.position.x, rightLimit);
+      node.position.y = Math.max(node.position.y, nextY);
+      nextY = node.position.y + NODE_HEIGHT + 24;
+    }
+  }
+
+  shiftOutside(people, "left");
+  shiftOutside(externalSystems, "right");
 }
 
 /** Draws one dashed boundary per parent system around its containers. */

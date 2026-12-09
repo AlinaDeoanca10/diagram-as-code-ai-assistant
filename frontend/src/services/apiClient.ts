@@ -60,6 +60,10 @@ export function extractErrorDetails(body: unknown): string[] {
   if (typeof detail === "string") {
     return detail.split("; ").filter(Boolean);
   }
+  if (detail && typeof detail === "object" && "message" in detail) {
+    const message = (detail as { message?: unknown }).message;
+    return typeof message === "string" ? [message] : [];
+  }
   if (Array.isArray(detail)) {
     return detail.map((item: PydanticErrorItem) => {
       const field = item.loc?.filter((part) => part !== "body").join(".");
@@ -107,7 +111,7 @@ export async function generateArchitecture(
 
   let response: Response;
   try {
-    response = await fetchImpl(`${baseUrl}/api/architecture/generate`, {
+    response = await fetchImpl(`${baseUrl}/api/architecture/generate?parser=deberta`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),

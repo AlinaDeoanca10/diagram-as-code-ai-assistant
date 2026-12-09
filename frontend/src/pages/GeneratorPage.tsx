@@ -149,8 +149,7 @@ export function GeneratorPage() {
       )}
 
       <footer className="page-footer">
-        Lab 2 prototype · rule-based parser · views and DSL are produced by the backend from a single
-        architecture model.
+        C4 System Context and Container views are derived from one validated architecture model.
       </footer>
     </div>
   );

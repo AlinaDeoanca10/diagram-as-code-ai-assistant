@@ -1,0 +1,2175 @@
+{
+  "split": "test",
+  "examples": 20,
+  "partial_run": false,
+  "pipeline": "MIRPR FastAPI DeBERTa V3 + App V4 text rules + sparse rule-based fallback",
+  "no_gold_model_used_as_input": true,
+  "scoring": "Aceeasi potrivire nume + tip, relatii directionate si ierarhii ca evaluatorul V3",
+  "source_counts": {
+    "deberta_v4_hybrid": 20
+  },
+  "structurally_valid": {
+    "count": 20,
+    "total": 20
+  },
+  "exact_match": {
+    "count": 0,
+    "total": 20
+  },
+  "project_name_match": {
+    "count": 19,
+    "total": 20
+  },
+  "micro": {
+    "elements": {
+      "tp": 105,
+      "fp": 5,
+      "fn": 1,
+      "precision": 0.954545,
+      "recall": 0.990566,
+      "f1": 0.972222
+    },
+    "relationships": {
+      "tp": 43,
+      "fp": 2,
+      "fn": 29,
+      "precision": 0.955556,
+      "recall": 0.597222,
+      "f1": 0.735043
+    },
+    "parent": {
+      "correct": 53,
+      "total": 56,
+      "recall": 0.946429
+    }
+  },
+  "per_example": [
+    {
+      "id": "c4cur-131",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 9.804,
+      "metrics": {
+        "elements": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.666667
+        },
+        "parent": {
+          "correct": 4,
+          "total": 4,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "Some relationships were recovered by explicit rules, not by DeBERTa classification alone.",
+        "App V4: complete entity names and explicit relations were recovered using text rules. This output is NOT covered by the frozen V3 test scores."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Assembly Defect Tracker",
+        "description": "Assembly Defect Tracker separates operational capture from aggregate inspection. A Quality Inspector uses Operator Console (React), which calls Operations Service (Django) over HTTPS; Operations Service writes defect reports into Main Database (CouchDB). Analytics Dashboard (Grafana) reads aggregates directly from Main Database. These are internal parts of Assembly Defect Tracker. A voice assistant has been discussed, but no such feature has been built.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Assembly Defect Tracker",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Quality Inspector",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Operator Console",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e3",
+            "name": "Operations Service",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e4",
+            "name": "Main Database",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e5",
+            "name": "Analytics Dashboard",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e1",
+            "destination_id": "e2",
+            "description": "Uses (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e3",
+            "destination_id": "e4",
+            "description": "Writes (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-132",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 4.145,
+      "metrics": {
+        "elements": {
+          "tp": 5,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.714286,
+          "recall": 0.833333,
+          "f1": 0.769231
+        },
+        "relationships": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857143
+        },
+        "parent": {
+          "correct": 0,
+          "total": 3,
+          "recall": 0.0
+        },
+        "project_name_match": false,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Job Queue",
+        "description": "The machining scheduler has one shared UI rather than an auditor-specific client. A Machine Operator and an Auditor use Review Dashboard (Vue.js) of CNC Job Queue. Review Dashboard calls Management Service (Express); Management Service writes machining orders into Transaction Store (SQLite). The Auditor's inspection is an additional person-to-interface link, not evidence for a second application.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Job Queue",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "machining scheduler",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Machine Operator",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e3",
+            "name": "Auditor",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e4",
+            "name": "Review Dashboard",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e5",
+            "name": "Management Service",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e6",
+            "name": "Transaction Store",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e3",
+            "destination_id": "e4",
+            "description": "Use (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e4",
+            "destination_id": "e5",
+            "description": "Calls (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e5",
+            "destination_id": "e6",
+            "description": "Writes (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-133",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 2.252,
+      "metrics": {
+        "elements": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "f1": 0.8
+        },
+        "parent": {
+          "correct": 3,
+          "total": 3,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "App V4: complete entity names and explicit relations were recovered using text rules. This output is NOT covered by the frozen V3 test scores."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Tool Calibration Board",
+        "description": "Calibration dates are tracked through a technology-neutral chain. The Metrology Technician uses Browser Dashboard; Browser Dashboard passes calibration certificates to Records Service; Records Service saves the certificates in Activity Store. The enclosing tool is called Tool Calibration Board. Those names identify internal roles only: the source provides no implementation products or wire protocols.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Tool Calibration Board",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Metrology Technician",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Browser Dashboard",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e3",
+            "name": "Records Service",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e4",
+            "name": "Activity Store",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e1",
+            "destination_id": "e2",
+            "description": "Uses (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e3",
+            "destination_id": "e4",
+            "description": "Saves (explicit text rule)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-134",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 1.428,
+      "metrics": {
+        "elements": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.857143
+        },
+        "relationships": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.666667
+        },
+        "parent": {
+          "correct": 0,
+          "total": 0,
+          "recall": null
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Production Batch Ledger",
+        "description": "In the shift supervisor's account, Production Batch Ledger is the service used to record quantities produced. The Line Supervisor accesses that overall product, Production Batch Ledger. A lookup request goes from Production Batch Ledger to the independent Industrial Quality Registry. No application-level decomposition is available from this account.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Production Batch Ledger",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "shift supervisor",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Line Supervisor",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e3",
+            "name": "Industrial Quality Registry",
+            "type": "external_system",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e2",
+            "destination_id": "system",
+            "description": "Accesses (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-135",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 3.195,
+      "metrics": {
+        "elements": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857143
+        },
+        "parent": {
+          "correct": 3,
+          "total": 3,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "Some relationships were recovered by explicit rules, not by DeBERTa classification alone."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Factory Visitor Permits",
+        "description": "A contractor visit approval can cause an external notification. In Factory Visitor Permits, Security Coordinator uses Management Portal (Vue.js), Management Portal calls Service Backend (ASP.NET Core), and Service Backend writes visitor permits into Records Database (SQL Server). Service Backend submits notification requests over HTTPS to the independent Independent Notification Provider. There is no provider-to-product callback in the described process.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Factory Visitor Permits",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Security Coordinator",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Management Portal",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e3",
+            "name": "Service Backend",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e4",
+            "name": "Records Database",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e5",
+            "name": "Independent Notification Provider",
+            "type": "external_system",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e1",
+            "destination_id": "e2",
+            "description": "Uses (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e2",
+            "destination_id": "e3",
+            "description": "Calls (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e3",
+            "destination_id": "e4",
+            "description": "Writes (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-136",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 0.288,
+      "metrics": {
+        "elements": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "parent": {
+          "correct": 0,
+          "total": 0,
+          "recall": null
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Spare Part Reorder Hub",
+        "description": "The replacement-parts request tool is known as Spare Part Reorder Hub. Its Maintenance Planner accesses the software system to request industrial machine parts. No API, catalogue database or client application is specified, so those otherwise plausible details are not part of this context model.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Spare Part Reorder Hub",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Maintenance Planner",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          }
+        ],
+        "relationships": []
+      }
+    },
+    {
+      "id": "c4cur-137",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 2.097,
+      "metrics": {
+        "elements": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.333333,
+          "f1": 0.5
+        },
+        "parent": {
+          "correct": 3,
+          "total": 3,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "Some relationships were recovered by explicit rules, not by DeBERTa classification alone."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Chemical Lot Trace",
+        "description": "Chemical Lot Trace keeps chemical-movement records inside Workload Database, running PostgreSQL. Its writer is Coordination API (ASP.NET Core), called over HTTPS by Self-Service Site (Svelte); the Process Engineer uses Self-Service Site to enter movements. This store, backend and client are implementation containers of Chemical Lot Trace. The process engineer is a human user rather than another service in that chain.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Chemical Lot Trace",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Workload Database",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e2",
+            "name": "Coordination API",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e3",
+            "name": "Self-Service Site",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e4",
+            "name": "process engineer",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e4",
+            "destination_id": "e3",
+            "description": "Uses (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-138",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 3.26,
+      "metrics": {
+        "elements": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857143
+        },
+        "parent": {
+          "correct": 3,
+          "total": 3,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "App V4: complete entity names and explicit relations were recovered using text rules. This output is NOT covered by the frozen V3 test scores."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Packaging Artwork Approval",
+        "description": "A packaging approval may require an outside quality lookup. The Brand Reviewer uses Mobile App (Kotlin) in Packaging Artwork Approval; Mobile App calls Application API (Node.js). Application API writes artwork approvals to Domain Store (CouchDB) and requests a lookup from the independently operated Industrial Quality Registry. The registry's role is external even though its data concerns the same packaging workflow.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Packaging Artwork Approval",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Brand Reviewer",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Mobile App",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e3",
+            "name": "Application API",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e4",
+            "name": "Domain Store",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e5",
+            "name": "Industrial Quality Registry",
+            "type": "external_system",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e1",
+            "destination_id": "e2",
+            "description": "Uses (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e2",
+            "destination_id": "e3",
+            "description": "Calls (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e3",
+            "destination_id": "e4",
+            "description": "Writes (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-139",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 3.991,
+      "metrics": {
+        "elements": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.571429
+        },
+        "parent": {
+          "correct": 5,
+          "total": 5,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "Some relationships were recovered by explicit rules, not by DeBERTa classification alone."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Safety Drill Scheduler",
+        "description": "Drill attendance is accepted through Client Application (Electron), used by the Safety Manager in Safety Drill Scheduler. Client Application calls Core API (Flask); Core API publishes attendance events to Event Queue (RabbitMQ) over AMQP. Background Worker (Python) consumes from Event Queue over AMQP and writes drill attendance records into Application Database (MariaDB). The queue and worker are internal product containers, not extra personnel in the drill.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Safety Drill Scheduler",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Client Application",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e2",
+            "name": "Safety Manager",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e3",
+            "name": "Core API",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e4",
+            "name": "Event Queue",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e5",
+            "name": "Background Worker",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e6",
+            "name": "Application Database",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e1",
+            "destination_id": "e3",
+            "description": "Calls (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e3",
+            "destination_id": "e4",
+            "description": "Publishes (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-140",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 4.185,
+      "metrics": {
+        "elements": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        "parent": {
+          "correct": 4,
+          "total": 4,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "Some relationships were recovered by explicit rules, not by DeBERTa classification alone."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Machine Downtime Journal",
+        "description": "An operator's downtime entry and a supervisor's review meet at Workflow API (Quarkus). In Machine Downtime Journal, the Plant Technician uses Field Tablet App (Flutter), and a Supervisor uses Supervisor Dashboard (React); both interfaces call Workflow API. Workflow API writes downtime records into Event Archive (CouchDB). The two people remain distinct actors even though the backend is shared.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Machine Downtime Journal",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Supervisor",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Workflow API",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e3",
+            "name": "Plant Technician",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e4",
+            "name": "Field Tablet App",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e5",
+            "name": "Supervisor Dashboard",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e6",
+            "name": "Event Archive",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e1",
+            "destination_id": "e5",
+            "description": "Uses (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e2",
+            "destination_id": "e6",
+            "description": "Writes (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e3",
+            "destination_id": "e4",
+            "description": "Uses (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-141",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 3.11,
+      "metrics": {
+        "elements": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888889
+        },
+        "parent": {
+          "correct": 3,
+          "total": 3,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "Some relationships were recovered by explicit rules, not by DeBERTa classification alone."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Flood Sensor Watch",
+        "description": "Flood Sensor Watch exchanges verification messages with another operator's system. The independent Emergency Coordination Network sends completion callbacks to Domain API, and Domain API submits verification requests to Emergency Coordination Network. Internally, Emergency Analyst uses Staff Console (React), Staff Console calls Domain API (ASP.NET Core) over HTTPS, and Domain API writes river alert records into Registry Database (MariaDB). These parts belong to Flood Sensor Watch; its title alone does not justify adding a sensor container.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Flood Sensor Watch",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Emergency Coordination Network",
+            "type": "external_system",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Domain API",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e3",
+            "name": "Emergency Analyst",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e4",
+            "name": "Staff Console",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e5",
+            "name": "Registry Database",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e1",
+            "destination_id": "e2",
+            "description": "Sends (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e2",
+            "destination_id": "e5",
+            "description": "Writes (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e3",
+            "destination_id": "e4",
+            "description": "Uses (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e4",
+            "destination_id": "e2",
+            "description": "Calls (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-142",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 2.81,
+      "metrics": {
+        "elements": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857143
+        },
+        "parent": {
+          "correct": 4,
+          "total": 4,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "App V4: complete entity names and explicit relations were recovered using text rules. This output is NOT covered by the frozen V3 test scores."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Shelter Bed Allocation",
+        "description": "The shelter-allocation client cannot address the backend directly in this design. A Shelter Coordinator uses Public Kiosk (React), Public Kiosk calls API Gateway (Envoy) over HTTPS, and API Gateway forwards shelter-assignment requests to Request Service (Spring Boot) over HTTP. Request Service writes shelter assignments into Documents Database (SQLite). The complete product, containing those four parts, is Shelter Bed Allocation.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Shelter Bed Allocation",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Shelter Coordinator",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Public Kiosk",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e3",
+            "name": "API Gateway",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e4",
+            "name": "Request Service",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e5",
+            "name": "Documents Database",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e1",
+            "destination_id": "e2",
+            "description": "Uses (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e2",
+            "destination_id": "e3",
+            "description": "Calls (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e4",
+            "destination_id": "e5",
+            "description": "Writes (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-143",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 4.486,
+      "metrics": {
+        "elements": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.857143,
+          "recall": 1.0,
+          "f1": 0.923077
+        },
+        "relationships": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 3,
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.333333
+        },
+        "parent": {
+          "correct": 4,
+          "total": 4,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "Some relationships were recovered by explicit rules, not by DeBERTa classification alone.",
+        "App V4: complete entity names and explicit relations were recovered using text rules. This output is NOT covered by the frozen V3 test scores."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Fire Hydrant Inspection",
+        "description": "Hydrant inspections are examined periodically by Scheduled Worker (Go). It reads hydrant inspections from Main Database (CouchDB) and sends summaries to Operations Service (Django). A Fire Inspector separately uses Operator Console (Electron), and Operator Console calls Operations Service. All these elements sit within Fire Hydrant Inspection. The source asserts the worker's storage access, not storage access by the API.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Fire Hydrant Inspection",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Scheduled Worker",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e2",
+            "name": "Main Database",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e3",
+            "name": "Operations Service",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e4",
+            "name": "Fire Inspector",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e5",
+            "name": "Operator Console",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e6",
+            "name": "It",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e5",
+            "destination_id": "e3",
+            "description": "Calls (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e6",
+            "destination_id": "e2",
+            "description": "Reads (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-144",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 2.909,
+      "metrics": {
+        "elements": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888889
+        },
+        "parent": {
+          "correct": 4,
+          "total": 4,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "Some relationships were recovered by explicit rules, not by DeBERTa classification alone.",
+        "App V4: complete entity names and explicit relations were recovered using text rules. This output is NOT covered by the frozen V3 test scores."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Emergency Supply Ledger",
+        "description": "Supply reconciliation follows two explicit paths inside Emergency Supply Ledger. The Relief Logistician uses Review Dashboard (Vue.js); Review Dashboard calls Management Service (FastAPI). Management Service reads and updates supply distributions in Transaction Store (SQLite) and sends distribution summaries to Reporting Service (Go); Reporting Service reads that same Transaction Store. A proposed AI recommendation engine remains outside the current implementation.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Emergency Supply Ledger",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Relief Logistician",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Review Dashboard",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e3",
+            "name": "Management Service",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e4",
+            "name": "Transaction Store",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e5",
+            "name": "Reporting Service",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e1",
+            "destination_id": "e2",
+            "description": "Uses (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e2",
+            "destination_id": "e3",
+            "description": "Calls (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e3",
+            "destination_id": "e4",
+            "description": "Reads (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e5",
+            "destination_id": "e4",
+            "description": "Reads (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-145",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 1.242,
+      "metrics": {
+        "elements": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.857143
+        },
+        "relationships": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "parent": {
+          "correct": 0,
+          "total": 0,
+          "recall": null
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Community Alert Bulletin",
+        "description": "Community Alert Bulletin is available to the public: a Neighborhood Resident accesses Community Alert Bulletin to read official safety notices. The bulletin itself sends lookup requests to the independently operated Emergency Coordination Network. Nothing in this description identifies its internal web applications or stores. The resident should not be recast as internal emergency-service staff.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Community Alert Bulletin",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Neighborhood Resident",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Emergency Coordination Network",
+            "type": "external_system",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e3",
+            "name": "Resident",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e1",
+            "destination_id": "system",
+            "description": "Accesses (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e3",
+            "destination_id": "system",
+            "description": "Accesses (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-146",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 3.058,
+      "metrics": {
+        "elements": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857143
+        },
+        "parent": {
+          "correct": 4,
+          "total": 4,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "Some relationships were recovered by explicit rules, not by DeBERTa classification alone.",
+        "App V4: complete entity names and explicit relations were recovered using text rules. This output is NOT covered by the frozen V3 test scores."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Evacuation Route Checks",
+        "description": "An aggregate view and an operational write path coexist in Evacuation Route Checks. The Field Responder uses Web Client (React), Web Client calls Processing API (ASP.NET Core), and Processing API writes route obstruction reports to Operational Database (MariaDB). Analytics Dashboard (Apache Superset) reads aggregated reports directly from Operational Database. The dashboard is internal to the evacuation-route product; no additional dashboard user is specified.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Evacuation Route Checks",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Field Responder",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Web Client",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e3",
+            "name": "Processing API",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e4",
+            "name": "Operational Database",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e5",
+            "name": "Analytics Dashboard",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e1",
+            "destination_id": "e2",
+            "description": "Uses (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e2",
+            "destination_id": "e3",
+            "description": "Calls (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e3",
+            "destination_id": "e4",
+            "description": "Writes (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-147",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 2.958,
+      "metrics": {
+        "elements": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.666667
+        },
+        "parent": {
+          "correct": 3,
+          "total": 3,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "Some relationships were recovered by explicit rules, not by DeBERTa classification alone."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Rescue Equipment Registry",
+        "description": "Rescue readiness checks use a shared interface. The Rescue Technician and an Auditor each use Management Portal (Vue.js) in Rescue Equipment Registry; the Auditor has no private application. Management Portal calls Service Backend (Node.js) over HTTPS, and Service Backend reads equipment readiness records from Records Database (SQLite). This account specifies a read action, not a write to readiness data.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Rescue Equipment Registry",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Rescue Technician",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Auditor",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e3",
+            "name": "Management Portal",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e4",
+            "name": "Service Backend",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e5",
+            "name": "Records Database",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e3",
+            "destination_id": "e4",
+            "description": "Calls (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e4",
+            "destination_id": "e5",
+            "description": "Reads (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-148",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 2.37,
+      "metrics": {
+        "elements": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "f1": 0.8
+        },
+        "parent": {
+          "correct": 3,
+          "total": 3,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "App V4: complete entity names and explicit relations were recovered using text rules. This output is NOT covered by the frozen V3 test scores."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Storm Damage Triage",
+        "description": "The storm-damage description deliberately leaves the stack open. Its Damage Assessor uses Web Portal, which passes damage assessment tickets to Booking API; Booking API saves them in Records Store. Those three internal parts implement Storm Damage Triage. Their names do not establish database brands, service frameworks or protocols.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Storm Damage Triage",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Damage Assessor",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Web Portal",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e3",
+            "name": "Booking API",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e4",
+            "name": "Records Store",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e1",
+            "destination_id": "e2",
+            "description": "Uses (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e3",
+            "destination_id": "e4",
+            "description": "Saves (explicit text rule)",
+            "technology": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4cur-149",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 0.639,
+      "metrics": {
+        "elements": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "parent": {
+          "correct": 0,
+          "total": 0,
+          "recall": null
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Safety Training Roster",
+        "description": "A training officer records preparedness-drill participation by accessing Safety Training Roster. The Training Officer is the human actor. For cross-organization checks the product sends lookup requests to the independently operated Emergency Coordination Network; application-level components of the product have not been described. Safety Training Roster is the overall system's name.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Safety Training Roster",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Training Officer",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Emergency Coordination Network",
+            "type": "external_system",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          }
+        ],
+        "relationships": []
+      }
+    },
+    {
+      "id": "c4cur-150",
+      "origin": "deberta_v4_hybrid",
+      "valid_structural": true,
+      "seconds": 3.171,
+      "metrics": {
+        "elements": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "relationships": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.857143
+        },
+        "parent": {
+          "correct": 3,
+          "total": 3,
+          "recall": 1.0
+        },
+        "project_name_match": true,
+        "exact_match": false
+      },
+      "warnings": [
+        "Predictions come from DeBERTa-v3-small plus lexical rules (V3); review missing or ambiguous relationships.",
+        "App V4: complete entity names and explicit relations were recovered using text rules. This output is NOT covered by the frozen V3 test scores."
+      ],
+      "metadata": {
+        "parser": "deberta",
+        "provider": "local_transformers",
+        "model": "deberta-v3-small-C4-hybrid-v4-app"
+      },
+      "error": null,
+      "prediction": {
+        "project_name": "Heatwave Cooling Center",
+        "description": "Heatwave Cooling Center has an outward notification dependency, not an incoming provider callback. Its Center Operator uses Mobile App (React Native); Mobile App calls Application API (Quarkus); Application API writes center capacity reports into Domain Store (CouchDB). Application API also submits capacity-notification requests over HTTPS to the independent Independent Notification Provider. The three implementation parts belong to Heatwave Cooling Center, whereas the provider does not.",
+        "elements": [
+          {
+            "id": "system",
+            "name": "Heatwave Cooling Center",
+            "type": "software_system",
+            "description": "Main software system",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e1",
+            "name": "Center Operator",
+            "type": "person",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          },
+          {
+            "id": "e2",
+            "name": "Mobile App",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e3",
+            "name": "Application API",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e4",
+            "name": "Domain Store",
+            "type": "container",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": "system"
+          },
+          {
+            "id": "e5",
+            "name": "Independent Notification Provider",
+            "type": "external_system",
+            "description": "Detected by DeBERTa or lexical rule",
+            "technology": null,
+            "parent_id": null
+          }
+        ],
+        "relationships": [
+          {
+            "source_id": "e1",
+            "destination_id": "e2",
+            "description": "Uses (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e2",
+            "destination_id": "e3",
+            "description": "Calls (text evidence)",
+            "technology": null
+          },
+          {
+            "source_id": "e3",
+            "destination_id": "e4",
+            "description": "Writes (text evidence)",
+            "technology": null
+          }
+        ]
+      }
+    }
+  ]
+}

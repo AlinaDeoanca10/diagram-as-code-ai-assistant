@@ -24,8 +24,8 @@ class ParseResponse(BaseModel):
 
 
 class ParserMetadata(BaseModel):
-    parser: Literal["rules", "llm"]
-    provider: Literal["rules", "ollama"]
+    parser: Literal["rules", "llm", "deberta"]
+    provider: Literal["rules", "ollama", "local_transformers"]
     model: str | None = None
     base_url: str | None = None
     temperature: float | None = None
@@ -38,7 +38,7 @@ class ParserMetadata(BaseModel):
 
 
 class GenerateResponse(BaseModel):
-    mode: Literal["rules_demo", "llm"]
+    mode: Literal["rules_demo", "llm", "deberta"]
     model: ArchitectureModel
     views: dict[str, ArchitectureView]
     dsl: str
