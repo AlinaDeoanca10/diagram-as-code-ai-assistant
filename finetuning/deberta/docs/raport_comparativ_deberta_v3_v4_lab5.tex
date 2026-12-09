@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+
+% Raport autonom, compatibil cu pdfLaTeX si Overleaf.
+% Proiect MIRPR -- contributia DeBERTa, Laboratorul 5.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[romanian]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,left=2.4cm,right=2.4cm,top=2.45cm,bottom=2.4cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{longtable}
+\emergencystretch=3em
+
+\definecolor{navy}{HTML}{1E3652}
+\definecolor{teal}{HTML}{0B7A77}
+\definecolor{amber}{HTML}{B88332}
+\definecolor{muted}{HTML}{607086}
+\definecolor{linecol}{HTML}{DCE4EB}
+\definecolor{soft}{HTML}{F3F7FA}
+\definecolor{codebg}{HTML}{F5F7F9}
+\definecolor{alert}{HTML}{9C5342}
+
+\hypersetup{
+ colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=navy,
+ pdftitle={MIRPR Laboratorul 5 -- Raport comparativ DeBERTa V3 vs V4},
+ pdfauthor={Echipa MIRPR -- contributia DeBERTa}
+}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{17pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\captionsetup{font=small,labelfont={bf,color=navy}}
+\setlist[itemize]{leftmargin=1.4em,itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=3pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Diagram-as-Code AI Assistant}
+\fancyhead[R]{\small\color{muted}MIRPR -- Lab 5 -- DeBERTa V3/V4}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\lstdefinestyle{commands}{
+ basicstyle=\ttfamily\footnotesize,
+ backgroundcolor=\color{codebg},frame=single,rulecolor=\color{linecol},
+ breaklines=true,columns=fullflexible,keepspaces=true,
+ showstringspaces=false,xleftmargin=5pt,xrightmargin=5pt
+}
+\newcommand{\metric}[1]{\textbf{#1}}
+\newcommand{\vtrei}{\textbf{V3}}
+\newcommand{\vpatru}{\textbf{V4}}
+\newcommand{\smallpath}[1]{\begingroup\small\path{#1}\endgroup}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+ {\large\color{muted}\textsc{Universitatea Babeș--Bolyai}}\\[4pt]
+ {\normalsize\color{muted}Facultatea de Matematică și Informatică}\\[29mm]
+ {\color{teal}\rule{50mm}{2.2pt}}\\[11mm]
+ {\Huge\bfseries\color{navy}Raport comparativ}\\[5mm]
+ {\LARGE\bfseries\color{navy}DeBERTa V3 vs. DeBERTa V4}\\[10mm]
+ {\Large Pipeline hibrid pentru extragerea arhitecturilor C4}\\[2mm]
+ {\large Din descrieri textuale în JSON C4 și diagrame interactive}\\[13mm]
+ {\color{teal}\rule{50mm}{1pt}}\\[14mm]
+ {\large Proiect MIRPR -- Laboratorul 5}\\[3mm]
+ {\Large\bfseries Diagram-as-Code AI Assistant}\\[19mm]
+ \begin{minipage}{0.84\textwidth}
+ \centering\small\color{muted}
+ Comparație experimentală și analiză a integrării în aplicație.\\
+ Contribuția DeBERTa-v3-small; evaluare de pipeline hibrid, nu evaluare exclusiv neurală.
+ \end{minipage}
+ \vfill
+ {\small\color{muted}9 decembrie 2026}
+\end{center}
+\end{titlepage}
+
+\section*{Rezumat}
+\addcontentsline{toc}{section}{Rezumat}
+Lucrarea compară două versiuni ale fluxului \emph{text $\rightarrow$ JSON C4} bazat pe
+\textbf{DeBERTa-v3-small}: \vtrei, evaluat ca pipeline independent, și \vpatru,
+integrat în aplicația MIRPR (FastAPI și React) și extins cu reguli de extragere
+a dovezilor explicite. Ambele refolosesc checkpointurile pentru recunoașterea
+entităților și clasificarea relațiilor; schimbările V4 apar în integrare și în
+postprocesare, \textbf{fără o nouă antrenare a rețelelor}.
+
+Pe cele 20 de descrieri de \emph{validation}, V3 rămâne ușor superior:
+F1 micro pentru elemente \textbf{98,62\% vs. 98,17\%} și pentru relații
+\textbf{69,42\% vs. 68,85\%}. Pe cele 20 de descrieri de \emph{test}, V4
+obține \textbf{F1 relații = 73,50\%}, față de \textbf{71,93\%} pentru V3,
+dar F1 elemente scade de la 97,67\% la 97,22\%. În ambele versiuni, toate
+modelele de test sunt valide structural (20/20), dar \textbf{exact match = 0/20}.
+Rezultatele descriu o îmbunătățire punctuală a recall-ului relațiilor, nu
+rezolvarea completă a extragerii arhitecturii.
+
+Comparația pe test este \textbf{orientativă, nu un nou holdout independent}:
+setul de test fusese deja consultat la analiza V3. Sunt documentate protocolul,
+evoluția V4 pe validare, verificările funcționale și limitările metodologice.
+
+\noindent\textbf{Cuvinte-cheie:} DeBERTa-v3-small, C4, arhitectură software,
+NER, relații orientate, postprocesare lexicală, FastAPI, React, micro-F1.
+
+\begingroup\footnotesize\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\newpage
+
+\section{Context și obiectiv}
+Proiectul MIRPR \emph{Diagram-as-Code AI Assistant} transformă descrieri ale
+sistemelor software în modele C4 structurate, apoi le afișează ca diagrame
+\emph{System Context} și \emph{Container}. În această contribuție, DeBERTa
+nu generează direct un JSON complet: clasificatoarele sale prezic entități
+și relații, iar o etapă algoritmică construiește modelul C4, validează
+ierarhia și produce reprezentarea utilizată de aplicație.
+
+Raportul răspunde la următoarele întrebări:
+\begin{enumerate}[label=RQ\arabic*.]
+ \item Ce extinderi aduce V4 față de fluxul V3, fără reantrenare?
+ \item Cum se compară V3 și V4 în condiții de evaluare end-to-end comune?
+ \item Ce demonstrează testarea în FastAPI/React și ce rămâne neacoperit?
+ \item Ce limitări trebuie comunicate la prezentarea Laboratorului 5?
+\end{enumerate}
+
+\section{Date și protocol de evaluare}
+\subsection{Corpusul și împărțirea datelor}
+Experimentul C4 utilizează \emph{Small Data}: 150 de descrieri sintetice,
+cu partiții de \textbf{110 train / 20 validation / 20 test}. Fiecare exemplu
+conține o descriere și un model C4 de referință. Pe validation există
+107 elemente și 75 de relații de referință; pe test există 106 elemente
+și 72 de relații de referință \cite{v3report,v4val,v4test}.
+
+Regulile V4 au fost analizate și ajustate iterativ pe \emph{validation};
+rezultatul final pe test a fost obținut după fixarea versiunii candidate.
+Totuși, același test fusese deja inspectat în dezvoltarea V3; de aceea
+comparația nu reprezintă un test independent de întreaga dezvoltare.
+
+\subsection{Criterii de potrivire}
+Elementele sunt asociate referinței după \textbf{tip C4 și nume normalizat},
+nu după identificatorul intern. Relațiile sunt verificate prin
+\textbf{perechea orientată} sursă--destinație dintre elementele asociate.
+Scorurile sunt calculate \emph{micro}: însumăm TP, FP și FN pe toate
+exemplele înainte de a calcula:
+\begin{equation}
+  P=\frac{TP}{TP+FP},\qquad
+  R=\frac{TP}{TP+FN},\qquad
+  F_1=\frac{2TP}{2TP+FP+FN}.
+  \label{eq:f1}
+\end{equation}
+Urmărim separat validitatea structurală a JSON-ului, corectitudinea
+apartenenței la părinte (\texttt{parent\_id}) și \emph{exact match}, care
+impune potrivirea completă a modelului, nu doar a câtorva elemente.
+
+\subsection{Separarea predicției de referință}
+Evaluatorul V4 apelează parserul integrat cu \textbf{doar descrierea textuală}.
+Modelul \texttt{gold\_model} este consultat ulterior, exclusiv pentru
+compararea predicției și calculul metricilor. Erorile de execuție sunt
+contabilizate, nu eliminate din rezultate. Evaluatorul distinge între
+\texttt{deberta\_v4\_hybrid}, \texttt{rule\_based\_fallback} și
+\texttt{failed}; în evaluările finale V4 toate cele 20 de exemple din
+fiecare partiție au fost raportate ca \texttt{deberta\_v4\_hybrid}
+\cite{v4eval,v4val,v4test}.
+
+\section{Comparație metodologică: V3 și V4}
+\subsection{Elementele comune}
+Ambele variante reutilizează două checkpointuri DeBERTa-v3-small:
+\begin{itemize}
+ \item un model \textbf{NER/BIO}, care identifică mențiuni de persoane, sisteme,
+       containere și alte elemente arhitecturale;
+ \item un clasificator al \textbf{relațiilor orientate}, aplicat perechilor
+       de elemente candidate, cu pragul selectat anterior pe validare
+       (aproximativ $\tau=0{,}828218$).
+\end{itemize}
+
+V3 efectuează curățarea mențiunilor, deduplicarea, recunoașterea actorilor
+și sistemelor externe, verificarea direcțională a verbelor și construcția
+\texttt{ArchitectureModel}. Rezultatul se validează și poate fi exportat
+în Structurizr DSL \cite{v3report}.
+
+\subsection{Extinderile specifice V4}
+V4 încorporează fluxul anterior în aplicația web și adaugă reguli explicite
+pentru cazuri întâlnite în descrieri noi:
+\begin{enumerate}
+ \item \textbf{Completarea denumirilor și a entităților explicite.}
+       Extragerea unor nume întregi, precum \texttt{Check-in Portal},
+       în locul unor fragmente separate; recuperarea containerelor și
+       bazelor de date menționate explicit.
+ \item \textbf{Recuperarea relațiilor susținute direct de text.}
+       Formulări de tip \emph{A calls B} sau \emph{A writes to B} pot furniza
+       o relație orientată chiar când clasificatorul neural nu o reține.
+       Aceste muchii trebuie declarate drept \emph{recuperate lexical},
+       nu atribuite exclusiv DeBERTa.
+ \item \textbf{Tratarea negațiilor și a intențiilor viitoare.}
+       Sunt evitate, când regula recunoaște contextul, entități descrise
+       ca inexistente sau doar planificate. O versiune intermediară
+       elimina prea agresiv nume din propoziții cu \emph{not}; s-a
+       corectat domeniul de aplicare al negației.
+ \item \textbf{Normalizarea aliasurilor.}
+       Prefixe precum \emph{The}, \emph{Its}, \emph{A} în numele actorilor
+       și variantele redundante de containere sunt tratate conservator
+       pentru a evita duplicatele și muchiile asociate unor nume greșite.
+ \item \textbf{Integrarea în FastAPI/React.}
+       Endpointul acceptă selectarea parserului prin
+       \texttt{?parser=deberta}. Diagramele C4 sunt afișate în React Flow;
+       a fost corectată poziționarea sistemelor externe în afara graniței
+       sistemului în \emph{Container View}.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+ font=\small,
+ boxflow/.style={draw=linecol,rounded corners=3pt,fill=soft,text width=10.4cm,
+   minimum height=0.76cm,align=center,inner sep=5pt},
+ arrow/.style={-{Latex[length=2.1mm]},thick,draw=teal},
+ node distance=0.24cm
+]
+ \node[boxflow] (a) {Descriere de arhitectură introdusă în interfața React};
+ \node[boxflow,below=of a] (b) {FastAPI: selectarea parserului DeBERTa};
+ \node[boxflow,below=of b] (c) {Checkpoint DeBERTa NER $\rightarrow$ entități candidate};
+ \node[boxflow,below=of c] (d) {Checkpoint DeBERTa relații $\rightarrow$ perechi orientate candidate};
+ \node[boxflow,below=of d,fill=teal!7,draw=teal!45] (e)
+   {Postprocesare V3 + dovezi textuale V4:\newline nume, negații, relații explicite, deduplicare};
+ \node[boxflow,below=of e] (f) {Validare \texttt{ArchitectureModel} $\rightarrow$ JSON C4 / Structurizr DSL};
+ \node[boxflow,below=of f] (g) {System Context / Container View în React Flow};
+ \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g} \draw[arrow] (\x.south)--(\y.north);
+\end{tikzpicture}
+\caption{Fluxul operațional al parserului hibrid V4 în aplicația MIRPR.
+Checkpointurile sunt reutilizate, nu reantrenate.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Fallback și atribuirea corectă a rezultatelor}
+În aplicație există un mecanism demonstrativ de rezervă, bazat pe reguli,
+pentru cazurile în care predicția DeBERTa este prea săracă. Acest mecanism
+este însoțit de avertismente explicite, pentru a nu fi confundat cu o
+predicție neurală. \textbf{Niciunul dintre cele 20 de exemple ale evaluării
+V4 finale pe validation sau test nu a utilizat acest fallback}; originea
+predicției în ambele rapoarte este \texttt{deberta\_v4\_hybrid}.
+
+\section{Dezvoltarea V4: analiză pe validation}
+\subsection{Evoluția corecțiilor}
+Varianta integrată inițial a avut regresii importante față de V3.
+Cauzele evidențiate de analiza erorilor au fost regula prea largă pentru
+negații și prefixele nedorite ale numelor, care afectau concomitent
+potrivirea elementelor și a relațiilor.
+
+\begin{table}[H]
+\centering\small
+\caption{Evoluția V4 pe aceleași 20 de exemple de validation. Scorurile
+intermediare sunt diagnostice, nu teste independente.}
+\label{tab:iterations}
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+Etapă & F1 elem. & F1 relații & JSON valid & Exact \\
+\midrule
+V4 inițială & 84,62\% & 50,42\% & 18/20 & 2/20 \\
+Corectarea domeniului negațiilor & 90,00\% & 54,84\% & 20/20 & 2/20 \\
+Normalizarea numelor actorilor & 97,72\% & 68,29\% & 20/20 & 4/20 \\
+\textbf{Normalizarea containerelor -- candidat final} & \textbf{98,17\%} & \textbf{68,85\%} & \textbf{20/20} & \textbf{4/20} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Un exemplu de eroare a fost transformarea lui \texttt{Building Auditor}
+în \texttt{The Building Auditor}. Legătura către \texttt{Public Kiosk}
+rămânea inteligibilă, însă evaluatorul cu potrivire exactă după nume
+penaliza atât elementul, cât și relația. De asemenea, variante precum
+\texttt{The Booking API} introduceau duplicate. Corecțiile au fost
+implementate în postprocesare, nu în criteriile evaluatorului și nu prin
+consultarea modelului gold în inferență.
+
+\subsection{Comparația finală V3--V4 pe validation}
+\begin{table}[H]
+\centering\small
+\caption{Validation: rezultate micro pentru elemente C4 și relații orientate.}
+\label{tab:validation}
+\begin{tabularx}{\textwidth}{@{}lXrrrrrr@{}}
+\toprule
+Sarcină & Variantă & P (\%) & R (\%) & F1 (\%) & TP & FP & FN\\
+\midrule
+\multirow{2}{*}{Elemente} & V3 & 97,27 & 100,00 & \textbf{98,62} & 107 & 3 & 0\\
+ & V4 & 96,40 & 100,00 & 98,17 & 107 & 4 & 0\\
+\addlinespace
+\multirow{2}{*}{Relații} & V3 & 91,30 & 56,00 & \textbf{69,42} & 42 & 4 & 33\\
+ & V4 & 89,36 & 56,00 & 68,85 & 42 & 5 & 33\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ambele versiuni obțin \textbf{58/58} asocieri corecte de părinte,
+\textbf{20/20} modele valide structural și \textbf{4/20} modele exacte.
+Pe validation, V3 rămâne mai precisă: V4 păstrează același număr de
+predicții corecte, dar introduce un element fals pozitiv și o relație
+fals pozitivă în plus. Diferențele de F1 sunt de \textbf{$-0{,}45$}
+puncte procentuale la elemente și \textbf{$-0{,}57$} la relații.
+
+\section{Comparația V3--V4 pe test}
+\subsection{Rezultate cantitative}
+\begin{table}[H]
+\centering\small
+\caption{Test: rezultate micro pe 20 de descrieri (106 elemente și 72 relații gold).}
+\label{tab:test}
+\begin{tabularx}{\textwidth}{@{}lXrrrrrr@{}}
+\toprule
+Sarcină & Variantă & P (\%) & R (\%) & F1 (\%) & TP & FP & FN\\
+\midrule
+\multirow{2}{*}{Elemente} & V3 & \textbf{96,33} & 99,06 & \textbf{97,67} & 105 & 4 & 1\\
+ & V4 & 95,45 & 99,06 & 97,22 & 105 & 5 & 1\\
+\addlinespace
+\multirow{2}{*}{Relații} & V3 & \textbf{97,62} & 56,94 & 71,93 & 41 & 1 & 31\\
+ & V4 & 95,56 & \textbf{59,72} & \textbf{73,50} & \textbf{43} & 2 & \textbf{29}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Indicatori structurali -- comparație pe test.}
+\label{tab:structure}
+\begin{tabularx}{0.87\textwidth}{@{}Xcc@{}}
+\toprule
+Indicator & V3 & V4\\
+\midrule
+\texttt{parent\_id} corect (recall) & 53/56 & 53/56\\
+JSON valide structural & 20/20 & 20/20\\
+Exact match integral & 0/20 & 0/20\\
+Origine V4: \texttt{deberta\_v4\_hybrid} & -- & 20/20\\
+Fallback rule-based la evaluare & -- & 0/20\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+ ybar,width=0.91\textwidth,height=6.0cm,
+ ymin=0,ymax=105,ylabel={F1 micro (\%)},
+ symbolic x coords={Elemente,Relatii},xtick=data,
+ xticklabels={Elemente,Relații},
+ ymajorgrids=true,grid style={draw=linecol},
+ bar width=18pt,enlarge x limits=0.37,
+ legend style={at={(0.5,-0.23)},anchor=north,draw=none,legend columns=-1},
+ nodes near coords,every node near coord/.append style={font=\footnotesize},
+ point meta=explicit symbolic
+]
+ \addplot[fill=navy,draw=navy] coordinates
+   {(Elemente,97.67) [97,67] (Relatii,71.93) [71,93]};
+ \addplot[fill=teal,draw=teal] coordinates
+   {(Elemente,97.22) [97,22] (Relatii,73.50) [73,50]};
+ \legend{V3,V4}
+\end{axis}
+\end{tikzpicture}
+\caption{F1 micro pe setul de test: V4 favorizează recuperarea relațiilor,
+cu o mică scădere la elemente.}
+\label{fig:testf1}
+\end{figure}
+
+\subsection{Interpretare și compromisuri}
+Comparativ cu V3, V4 recuperează \textbf{două relații corecte suplimentare}
+(TP: 41 $\rightarrow$ 43), ratează cu două mai puține (FN: 31
+$\rightarrow$ 29), dar introduce o relație fals pozitivă suplimentară
+(FP: 1 $\rightarrow$ 2). Astfel, recall-ul relațiilor crește cu
+\textbf{2,78 puncte procentuale}, iar F1 cu \textbf{1,57 puncte}, în timp
+ce precizia scade cu 2,06 puncte procentuale. Pentru elemente,
+numărul TP și FN rămâne neschimbat, dar V4 introduce un fals pozitiv
+suplimentar (FP: 4 $\rightarrow$ 5).
+
+Câștigul observat pe test \textbf{nu este uniform}: pe validation V3 are
+scoruri puțin mai bune. Nu pretindem că diferența măsurată pe 20 de
+exemple demonstrează un avantaj statistic sau generalizare la proiecte
+reale. În plus, \textbf{exact match = 0/20} indică faptul că niciuna
+dintre variante nu reproduce integral modelele gold pe test.
+
+\section{Integrare și testare funcțională}
+\subsection{Integrarea API și vizualizarea C4}
+Modulul \texttt{deberta\_parser.py} adaptează pipeline-ul la contractul
+backendului și încarcă checkpointurile locale la prima utilizare, cu
+reutilizare ulterioară. Cererile de generare folosesc
+\texttt{POST /api/architecture/generate?parser=deberta}; răspunsul poate
+fi transformat în vizualizări C4 și în Structurizr DSL. Fișierul
+\texttt{deberta\_evidence.py} gestionează dovezile textuale și regulile V4.
+În frontend, \texttt{apiClient.ts} trimite cererea, iar
+\texttt{diagramLayout.ts} poziționează nodurile și granița sistemului.
+
+\subsection{Exemple manuale în aplicație}
+Au fost verificate funcțional șapte scenarii de demonstrație, inclusiv
+arhitecturi cu containere, sisteme externe și cazuri fără containere.
+Această verificare inspectează elementele și muchiile afișate;
+\textbf{nu reprezintă un nou set statistic de test}. Un al optulea scenariu
+planificat (Vehicle Maintenance) nu este inclus aici, deoarece nu există
+confirmare de execuție în rezultatele documentate.
+
+\begin{table}[H]
+\centering\small
+\caption{Scenarii funcționale verificate prin interfața aplicației.}
+\label{tab:manual}
+\begin{tabularx}{\textwidth}{@{}XccX@{}}
+\toprule
+Scenariu & Elemente & Relații & Observație\\
+\midrule
+Library Management & 6 & 4 & Containere, sistem extern\\
+Online Shopping & 6 & 4 & Recuperare Storefront și database\\
+Campus Attendance & 8 & 6 & Doi actori, notificări externe\\
+Fleet Tracking & 3 & 2 & Fără containere\\
+Clinic Check-in & 4 & 2 & Negații și funcționalități viitoare\\
+University Course Management & 7 & 5 & Doi actori, portal, API, database\\
+Delivery Tracking & 3 & 2 & Fără containere, Maps Service extern\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+În \emph{Container View}, sistemele externe trebuie desenate în afara
+chenarului sistemului principal; această cerință a fost verificată după
+corectarea poziționării React Flow. Exemplele nu demonstrează că orice
+descriere nouă va fi interpretată corect.
+
+\subsection{Teste automate și construire}
+După integrare și corecții, verificările executate în proiect au raportat:
+\begin{itemize}
+ \item \textbf{backend: 137 teste trecute, 1 omis, 1 avertisment de deprecere};
+ \item \textbf{frontend: 18 teste trecute} (Vitest);
+ \item \textbf{TypeScript + Vite: build de producție reușit};
+ \item \textbf{Git: integrarea a fost inclusă în branch-ul comun \texttt{main}}.
+\end{itemize}
+
+Avertismentele locale de tokenizer (expresie regulată) și de depreciere
+\texttt{torch.jit.script} nu au împiedicat predicțiile sau testele
+raportate. Nu s-au modificat retroactiv tokenizatoarele, deoarece schimbarea
+ar putea afecta comparabilitatea rezultatelor.
+
+\section{Limitări și amenințări la validitate}
+\begin{enumerate}
+ \item \textbf{Seturi mici și sintetice.} Cele 20 de descrieri pe validation
+ și test nu sunt reprezentative pentru toate arhitecturile reale.
+ \item \textbf{Test consultat anterior.} Setul de test a fost examinat în
+ etapa V3; comparația V4 este utilă ca verificare reproductibilă, dar nu
+ un nou holdout independent și nici dovadă de superioritate statistică.
+ \item \textbf{Rezultat hibrid, nu exclusiv neural.} Relațiile recuperate
+ prin dovezi lexicale trebuie atribuite corect pipeline-ului complet.
+ \item \textbf{Recall incomplet.} V4 ratează încă 29 din cele 72 de relații
+ de referință pe test, chiar dacă precizia este ridicată.
+ \item \textbf{Exact match nul pe test.} Validitatea JSON 20/20 certifică
+ forma structurală, nu corectitudinea semantică integrală.
+ \item \textbf{Generalizarea regulilor.} Formulările indirecte, negațiile
+ complexe, aliasurile rare și relațiile fără verbe explicite pot produce
+ predicții incomplete ori incorecte.
+ \item \textbf{Reproductibilitatea inferenței.} Codul este în \texttt{main},
+ dar checkpointurile antrenate trebuie furnizate și configurate separat
+ pe calculatorul folosit pentru prezentare.
+ \item \textbf{Fallback-ul și demonstrațiile.} Fallback-ul rule-based
+ este admis în aplicație numai cu avertisment transparent. Scorurile V4
+ raportate aici nu îi atribuie predicții, iar verificările manuale nu
+ înlocuiesc evaluarea pe un corpus separat.
+\end{enumerate}
+
+\section{Concluzii și recomandări}
+\textbf{V4 constituie o integrare funcțională a DeBERTa în aplicația MIRPR},
+cu extinderi explicabile pentru nume, relații, negații și vizualizare.
+Pe validation, V3 are F1 puțin mai bun la ambele sarcini. Pe setul de test
+comparativ, V4 crește F1-ul relațiilor de la \textbf{71,93\% la 73,50\%}
+și păstrează validitatea structurală de \textbf{20/20}; în schimb,
+F1-ul elementelor scade ușor de la \textbf{97,67\% la 97,22\%}.
+
+\textbf{Contribuția principală a Laboratorului 5} nu este un nou
+checkpoint antrenat, ci transformarea pipeline-ului de cercetare într-o
+funcționalitate testabilă în FastAPI/React, susținută de reguli trasabile,
+teste automate și evaluări reproductibile. Pentru dezvoltări viitoare,
+prioritățile sunt un set de test independent pe arhitecturi reale, o
+abordare mai bună a relațiilor indirecte și evaluarea separată a
+contribuției modelului neural față de postprocesarea lexicală.
+
+\section{Reproductibilitate: fișiere și comenzi}
+\subsection{Fișiere din repository}
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.34\textwidth}X@{}}
+\toprule
+Componentă & Cale în proiect\\
+\midrule
+Pipeline DeBERTa V3 & \smallpath{finetuning/deberta/c4_from_text.py}\\
+Postprocesare V4 & \smallpath{backend/app/services/deberta_evidence.py}\\
+Adaptor FastAPI & \smallpath{backend/app/services/deberta_parser.py}\\
+Endpoint API & \smallpath{backend/app/api/routes.py}\\
+Client React & \smallpath{frontend/src/services/apiClient.ts}\\
+Layout diagrame & \smallpath{frontend/src/services/diagramLayout.ts}\\
+Evaluator V3 & \smallpath{finetuning/deberta/evaluate_c4_end_to_end.py}\\
+Evaluator V4 & \smallpath{finetuning/deberta/evaluate_c4_app_v4.py}\\
+Rapoarte V3 & \smallpath{finetuning/deberta/reports/c4_end_to_end_*_v3.json}\\
+Rapoarte V4 & \smallpath{finetuning/deberta/reports/c4_end_to_end_val_v4_final_candidate.json}\\
+ & \smallpath{finetuning/deberta/reports/c4_end_to_end_test_v4_final.json}\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\subsection{Comenzi pentru verificare}
+Din rădăcina repository-ului, în Windows PowerShell, cu mediul DeBERTa
+și checkpointurile disponibile local:
+\begin{lstlisting}[style=commands]
+# Evaluarea pipeline-ului V4 integrat, fara gold la inferenta
+& ".\finetuning\deberta\.venv\Scripts\python.exe" `
+  "finetuning\deberta\evaluate_c4_app_v4.py" `
+  --split val
+
+& ".\finetuning\deberta\.venv\Scripts\python.exe" `
+  "finetuning\deberta\evaluate_c4_app_v4.py" `
+  --split test
+
+# Teste backend si frontend
+& ".\finetuning\deberta\.venv\Scripts\python.exe" `
+  -m pytest backend/tests -q
+npm --prefix frontend test -- --run
+npm --prefix frontend run build
+\end{lstlisting}
+
+\noindent\textbf{Notă de reproducere.} Evaluatorul necesită corpusul
+Small Data și checkpointurile locale; acestea nu trebuie presupuse ca
+fiind incluse automat în Git. Rularea exactă poate depinde de versiunile
+Python, PyTorch și Transformers folosite inițial.
+
+\section*{Sinteză pentru prezentarea orală}
+\addcontentsline{toc}{section}{Sinteză pentru prezentarea orală}
+\emph{„Am pornit de la două checkpointuri DeBERTa, unul pentru extragerea
+entităților C4 și altul pentru relații. În V3 aveam deja un pipeline
+text--JSON evaluat; pentru Laboratorul 5 am integrat acest flux în
+FastAPI și React și am adăugat postprocesarea V4 pentru nume complete,
+negații și relații explicite. Pe testul comparativ de 20 de exemple,
+F1-ul relațiilor a crescut de la 71,93\% la 73,50\%, în timp ce F1-ul
+elementelor a scăzut ușor de la 97,67\% la 97,22\%. Toate JSON-urile
+sunt valide structural, dar exact match este 0/20, deci sistemul rămâne
+un prototip hibrid cu limite clare. Codul este integrat în main și
+verificat cu teste backend și frontend.”}
+
+\begin{thebibliography}{9}
+\bibitem{v3report} Echipa MIRPR, \emph{Îmbunătățirea algoritmului
+DeBERTa-v3-small: de la clasificatoare specializate la un flux
+text--JSON C4}, raport tehnic, decembrie 2026;
+\path{finetuning/deberta/docs/partea4.tex} și
+\path{finetuning/deberta/reports/c4_end_to_end_{val,test}_v3.json}.
+\bibitem{v4val} Echipa MIRPR, \emph{Rezultate DeBERTa V4 pe validation},
+raport JSON final,
+\path{finetuning/deberta/reports/c4_end_to_end_val_v4_final_candidate.json},
+9 decembrie 2026.
+\bibitem{v4test} Echipa MIRPR, \emph{Rezultate DeBERTa V4 pe test},
+raport JSON final,
+\path{finetuning/deberta/reports/c4_end_to_end_test_v4_final.json},
+9 decembrie 2026.
+\bibitem{v4eval} Echipa MIRPR, \emph{Evaluatorul pipeline-ului DeBERTa
+integrat}, \path{finetuning/deberta/evaluate_c4_app_v4.py},
+versiunea din branch-ul comun \texttt{main}, decembrie 2026.
+\bibitem{c4} Simon Brown, \emph{The C4 model for visualising software
+architecture}. \url{https://c4model.com/}.
+\bibitem{debertapaper} Pengcheng He și colab., \emph{DeBERTaV3:
+Improving DeBERTa using ELECTRA-Style Pre-Training with
+Gradient-Disentangled Embedding Sharing}, 2021.
+\url{https://arxiv.org/abs/2111.09543}.
+\end{thebibliography}
+
+\end{document}
