@@ -10,6 +10,7 @@ from app.models.api import (
     ParserMetadata,
 )
 from app.services.llm_parser import LLMArchitectureParser, OllamaParserError
+from app.services.deberta_parser import DebertaArchitectureParser, DebertaParserError
 from app.services.parser import RuleBasedArchitectureParser
 from app.services.structurizr import StructurizrDSLGenerator
 from app.services.validation import ArchitectureValidationError
@@ -17,6 +18,7 @@ from app.services.views import C4ViewExtractor
 
 router = APIRouter(prefix="/api")
 parser = RuleBasedArchitectureParser()
+deberta_parser = DebertaArchitectureParser()
 llm_parser = LLMArchitectureParser()
 view_extractor = C4ViewExtractor()
 dsl_generator = StructurizrDSLGenerator()
@@ -41,7 +43,7 @@ def _rules_metadata() -> dict[str, object]:
 
 
 def _generate_architecture(
-    payload: ParseRequest, parser_choice: Literal["rules", "llm"]
+    payload: ParseRequest, parser_choice: Literal["rules", "llm", "deberta"]
 ) -> GenerateResponse:
     if parser_choice == "llm":
         try:
@@ -57,6 +59,18 @@ def _generate_architecture(
             ) from exc
         metadata = result.metadata or llm_parser.metadata()
         mode = "llm"
+    elif parser_choice == "deberta":
+        try:
+            result = deberta_parser.parse(payload.description)
+        except DebertaParserError as exc:
+            raise HTTPException(
+                status_code=exc.http_status,
+                detail={"code": exc.code, "message": str(exc)},
+            ) from exc
+        metadata = result.metadata or {
+            "parser": "deberta", "provider": "local_transformers"
+        }
+        mode = "deberta"
     else:
         result = parser.parse(payload.description)
         metadata = _rules_metadata()
@@ -82,7 +96,7 @@ def _generate_architecture(
 @router.post("/architecture/generate", response_model=GenerateResponse)
 def generate_architecture(
     payload: ParseRequest,
-    parser_choice: Literal["rules", "llm"] = Query("rules", alias="parser"),
+    parser_choice: Literal["rules", "llm", "deberta"] = Query("rules", alias="parser"),
 ) -> GenerateResponse:
     return _generate_architecture(payload, parser_choice)
 
@@ -90,7 +104,7 @@ def generate_architecture(
 @router.post("/architecture/generate/download")
 def download_architecture_dsl(
     payload: ParseRequest,
-    parser_choice: Literal["rules", "llm"] = Query("rules", alias="parser"),
+    parser_choice: Literal["rules", "llm", "deberta"] = Query("rules", alias="parser"),
 ) -> Response:
     result = _generate_architecture(payload, parser_choice)
     headers = {

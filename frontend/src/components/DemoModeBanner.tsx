@@ -1,24 +1,29 @@
 interface DemoModeBannerProps {
-  /** `mode` from the backend response; shown when available. */
   mode?: string;
 }
 
-/** States clearly that Lab 2 uses a rule-based parser, not an AI model. */
+/** Reflect the actual backend parser; avoid labeling DeBERTa as rule-based. */
 export function DemoModeBanner({ mode }: DemoModeBannerProps) {
+  const isDeberta = mode === "deberta";
+  const label = isDeberta
+    ? "DeBERTa AI + rules"
+    : mode === "llm"
+      ? "LLM extraction"
+      : mode === "rules_demo"
+        ? "Rule-based demo"
+        : "Architecture extraction";
+  const message = isDeberta
+    ? "Architecture extraction uses the local DeBERTa-v3-small hybrid pipeline (NER, relation classifier and lexical rules). Please review predicted edges."
+    : mode === "llm"
+      ? "Architecture extraction uses the configured local language model."
+      : mode === "rules_demo"
+        ? "Architecture extraction uses the rule-based baseline."
+        : "Describe your software architecture to generate C4 diagrams.";
+
   return (
     <div className="demo-banner" role="note">
-      <span className="demo-banner__badge">Rule-based demo</span>
-      <p>
-        This Lab 2 prototype uses a <strong>deterministic, rule-based parser</strong> that only
-        recognizes a fixed vocabulary (e.g. React, Spring Boot, FastAPI, PostgreSQL, Stripe). It is{" "}
-        <strong>not AI-powered yet</strong>; LLM-based extraction is planned for Lab 3.
-        {mode ? (
-          <>
-            {" "}
-            Backend mode: <code>{mode}</code>.
-          </>
-        ) : null}
-      </p>
+      <span className="demo-banner__badge">{label}</span>
+      <p>{message}</p>
     </div>
   );
 }

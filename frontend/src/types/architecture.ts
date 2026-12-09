@@ -72,8 +72,8 @@ export interface GenerateRequest {
 
 /** Response of POST /api/architecture/generate (backend `GenerateResponse`). */
 export interface GenerateResponse {
-  /** Always "rules_demo" in Lab 2: the backend uses a rule-based parser, not AI. */
-  mode: "rules_demo";
+  /** Active parser mode returned by the backend. */
+  mode: "rules_demo" | "llm" | "deberta";
   model: ArchitectureModel;
   /** Keyed by view name; the backend currently returns "context" and "container". */
   views: Record<string, ArchitectureView>;

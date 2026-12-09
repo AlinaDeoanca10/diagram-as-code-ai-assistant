@@ -1,0 +1,467 @@
+
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[romanian]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{hyperref}
+
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\title{
+    \textbf{Diagram-as-Code AI Assistant}\\[0.5cm]
+    \large Raport experimental -- Partea a III-a\\
+    Fine-tuning DeBERTa-v3-small pe date reale ArDoCo
+}
+
+\author{
+    Universitatea Babeș-Bolyai\\
+    Facultatea de Matematică și Informatică\\
+    Proiect MIRPR
+}
+
+\date{Noiembrie 2026}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introducere}
+
+În această etapă a proiectului Diagram-as-Code
+AI Assistant a fost investigată adaptarea
+modelului \textbf{DeBERTa-v3-small}
+pentru o sarcină de trasabilitate software
+(\textit{software traceability}).
+
+Spre deosebire de partea a doua,
+care a utilizat descrieri sintetice
+pentru identificarea elementelor și
+relațiilor C4, această etapă a utilizat
+date reale din datasetul ArDoCo.
+
+Obiectivul este determinarea existenței
+unei legături între o propoziție din
+documentația software și o componentă
+candidată din modelul arhitectural.
+
+\section{Definirea problemei}
+
+Sarcina a fost formulată ca o problemă
+de clasificare binară.
+
+Modelul primește două intrări:
+
+\begin{enumerate}
+    \item Propoziția din documentație,
+    împreună cu propozițiile anterioară
+    și următoare;
+    \item Numele componentei software
+    candidate.
+\end{enumerate}
+
+Etichetele sunt:
+
+\begin{itemize}
+    \item \texttt{NO\_LINK} (0):
+    nu există o legătură de trasabilitate;
+    \item \texttt{LINK} (1):
+    există o legătură de trasabilitate.
+\end{itemize}
+
+Această sarcină nu este identică
+cu identificarea relațiilor direcționate
+dintre elementele C4.
+
+În ArDoCo, clasificarea se referă
+la asocierea dintre documentație
+și componentele software.
+
+\section{Datasetul ArDoCo}
+
+Datasetul utilizat conține propoziții
+extrase din documentația unor proiecte
+software și componente candidate.
+
+Fiecare exemplu include:
+
+\begin{itemize}
+    \item Proiectul de proveniență;
+    \item Propoziția analizată;
+    \item Contextul anterior și următor;
+    \item Componenta candidată;
+    \item Identificatorul componentei;
+    \item Eticheta de referință.
+\end{itemize}
+
+Identificatorul componentei a fost
+folosit pentru păstrarea corespondenței,
+nu ca informație semantică de intrare.
+
+\subsection{Împărțirea datelor}
+
+\begin{table}[H]
+\centering
+\caption{Distribuția datasetului ArDoCo}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Split} &
+\textbf{Propoziții} &
+\textbf{Perechi} &
+\textbf{Pozitive} \\
+\midrule
+Train & 241 & 2057 & 84 \\
+Validation & 13 & 78 & 18 \\
+Test & 87 & 1044 & 62 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Distribuția claselor}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Split} &
+\textbf{Pozitive} &
+\textbf{Negative} \\
+\midrule
+Train & 84 & 1973 \\
+Validation & 18 & 60 \\
+Test & 62 & 982 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Datasetul este puternic dezechilibrat.
+În train, exemplele pozitive reprezintă
+aproximativ 4,08\% din perechi.
+
+Această distribuție poate determina
+un clasificator să favorizeze
+clasa negativă.
+
+\subsection{Separarea pe proiecte}
+
+Nu au fost identificate proiecte comune
+între train și validation.
+
+Setul de test provine din proiectul
+\textit{BigBlueButton}, care nu apare
+în train sau validation.
+
+Prin urmare, evaluarea pe test
+investighează capacitatea modelului
+de generalizare la un proiect software
+diferit de cele folosite la antrenare.
+
+\section{Modelul utilizat}
+
+A fost utilizat modelul preantrenat
+\texttt{microsoft/deberta-v3-small}.
+
+Pentru adaptarea la sarcina ArDoCo,
+modelului i-a fost adăugat un cap
+de clasificare binară.
+
+Intrarea a fost construită din
+propoziția principală, contextul
+adiacent și numele componentei candidate.
+
+Tokenizerul a transformat cele două
+segmente textuale într-o secvență
+cu lungime maximă de 192 de tokeni.
+
+\section{Metodologia de antrenare}
+
+Antrenarea a fost realizată în
+Google Colab, utilizând un GPU
+NVIDIA Tesla T4.
+
+\begin{table}[H]
+\centering
+\caption{Hiperparametrii experimentului}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parametru} & \textbf{Valoare} \\
+\midrule
+Model & DeBERTa-v3-small \\
+Epoci & 4 \\
+Batch size & 8 \\
+Learning rate & $2 \cdot 10^{-5}$ \\
+Lungime maximă & 192 tokeni \\
+Optimizator & AdamW \\
+Seed & 42 \\
+Pondere clasă pozitivă & 12 \\
+Gradient clipping & 1,0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tratarea dezechilibrului}
+
+Pentru antrenare au fost păstrate
+toate cele 2057 de perechi disponibile.
+
+A fost utilizată funcția de pierdere
+Cross-Entropy ponderată:
+
+\[
+\mathcal{L}
+=
+-\frac{1}{N}
+\sum_{i=1}^{N}
+w_{y_i}
+\log p(y_i \mid x_i).
+\]
+
+În această formulare, clasa
+\texttt{NO\_LINK} a avut ponderea 1,
+iar clasa \texttt{LINK} ponderea 12.
+
+Scopul ponderării a fost creșterea
+importanței exemplelor pozitive,
+fără eliminarea exemplelor negative.
+
+Ponderea 12 reprezintă o alegere
+experimentală inițială.
+
+\section{Evaluarea pe validation}
+
+Performanța a fost calculată după
+fiecare epocă.
+
+Pentru selecția checkpointului
+a fost utilizat scorul F1 obținut
+cu un prag ales pe validation.
+
+\begin{table}[H]
+\centering
+\caption{Evoluția performanței pe validation}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Epocă} &
+\textbf{F1 la prag 0,5} &
+\textbf{F1 ajustat} \\
+\midrule
+1 & 0,00000 & 0,50000 \\
+2 & 0,63158 & 0,68421 \\
+3 & 0,80000 & 0,84848 \\
+4 & 0,94737 & \textbf{0,94737} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cel mai bun checkpoint a fost obținut
+după epoca a patra.
+
+Pragul ales pe validation a fost:
+
+\[
+\tau = 0,961534.
+\]
+
+Rezultatele finale pe validation:
+
+\begin{itemize}
+    \item Precision: 0,90000;
+    \item Recall: 1,00000;
+    \item F1-score: 0,94737;
+    \item Average Precision: 0,96822;
+    \item ROC-AUC: 0,99074.
+\end{itemize}
+
+Matricea de confuzie pe validation:
+
+\begin{itemize}
+    \item True Positive: 18;
+    \item False Positive: 2;
+    \item False Negative: 0;
+    \item True Negative: 58.
+\end{itemize}
+
+Trebuie observat că validation
+conține numai 18 perechi pozitive.
+Prin urmare, estimarea performanței
+poate fi sensibilă la modificarea
+unui număr mic de predicții.
+
+\section{Evaluarea finală pe test}
+
+Checkpointul din epoca a patra
+și pragul selectat pe validation
+au fost păstrate neschimbate.
+
+Evaluarea a fost efectuată pe
+1044 de perechi de test,
+dintre care 62 pozitive și
+982 negative.
+
+\begin{table}[H]
+\centering
+\caption{Rezultatele finale ArDoCo pe test}
+\begin{tabular}{lr}
+\toprule
+\textbf{Metrică} & \textbf{Valoare} \\
+\midrule
+Precision & 0,87500 \\
+Recall & 0,56452 \\
+F1-score & \textbf{0,68627} \\
+Accuracy & 0,96935 \\
+Average Precision & 0,76806 \\
+ROC-AUC & 0,93985 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Matricea de confuzie}
+
+\begin{table}[H]
+\centering
+\caption{Predicțiile pe setul de test}
+\begin{tabular}{lr}
+\toprule
+\textbf{Categorie} & \textbf{Număr} \\
+\midrule
+True Positive & 35 \\
+False Positive & 5 \\
+False Negative & 27 \\
+True Negative & 977 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Modelul a identificat corect
+35 dintre cele 62 de legături reale,
+cu numai 5 predicții fals pozitive.
+
+Cu toate acestea, au fost ratate
+27 de legături reale, ceea ce
+explică valoarea Recall de 0,56452.
+
+\section{Analiza rezultatelor}
+
+F1 pe validation a fost 0,94737,
+iar pe test 0,68627.
+
+Diferența este de aproximativ
+26,11 puncte procentuale.
+
+O explicație posibilă este faptul
+că setul de test provine dintr-un
+alt proiect software și prezintă
+o distribuție diferită a exemplelor.
+
+De asemenea, setul validation
+este foarte mic, iar selecția
+checkpointului și a pragului pe
+acest set poate favoriza o estimare
+optimistă a performanței.
+
+Acestea sunt ipoteze de interpretare,
+nu cauze demonstrate experimental.
+
+\subsection{Interpretarea metricilor}
+
+Precision de 0,875 indică faptul
+că majoritatea legăturilor prezise
+ca pozitive sunt corecte.
+
+Recall de 0,56452 indică însă
+că modelul ratează o parte
+importantă dintre legăturile reale.
+
+Accuracy de 0,96935 trebuie
+interpretată cu atenție din cauza
+dezechilibrului dintre clase.
+
+Un clasificator care ar prezice
+întotdeauna clasa negativă
+ar obține aproximativ 94,06\%
+accuracy pe acest set.
+
+Prin urmare, F1, Precision, Recall,
+Average Precision și ROC-AUC
+sunt mai informative decât
+accuracy analizată izolat.
+
+\section{Limitări}
+
+Principalele limitări ale
+experimentului sunt:
+
+\begin{itemize}
+    \item Număr redus de exemple
+    pozitive în train și validation.
+    \item Distribuții diferite
+    ale claselor între splituri.
+    \item Un singur proiect software
+    în setul de test utilizat.
+    \item Evaluarea unei sarcini
+    de trasabilitate, nu a întregului
+    proces de generare a diagramelor C4.
+    \item Un singur seed și o singură
+    configurație principală de
+    fine-tuning pe ArDoCo.
+    \item Posibilă sensibilitate a
+    pragului ales la dimensiunea
+    redusă a setului validation.
+\end{itemize}
+
+\section{Concluzii}
+
+Experimentul a demonstrat că
+modelul DeBERTa-v3-small poate fi
+adaptat pentru identificarea
+legăturilor de trasabilitate
+dintre documentația software
+și componente arhitecturale.
+
+Modelul a obținut un F1 de
+0,68627 pe setul real de test
+ArDoCo, provenit dintr-un
+proiect software diferit
+de cele utilizate pentru antrenare.
+
+Rezultatele indică o precizie
+ridicată a legăturilor prezise,
+dar și un număr semnificativ
+de legături reale omise.
+
+Această etapă completează
+experimentele pe date sintetice
+din partea a doua, oferind
+o evaluare suplimentară
+pe date software reale.
+
+\begin{thebibliography}{9}
+
+\bibitem{debertav3}
+P. He, J. Gao și W. Chen,
+\textit{DeBERTaV3: Improving DeBERTa using
+ELECTRA-Style Pre-Training with
+Gradient-Disentangled Embedding Sharing},
+2021.
+
+\bibitem{ardoco}
+ArDoCo,
+\textit{Dataset și resurse pentru
+trasabilitatea dintre documentația
+arhitecturală și modelele software}.
+Materialele utilizate în experiment.
+
+\end{thebibliography}
+
+\end{document}

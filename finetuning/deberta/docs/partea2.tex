@@ -1,0 +1,480 @@
+
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[romanian]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{hyperref}
+
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue
+}
+
+\title{
+    \textbf{Diagram-as-Code AI Assistant}\\[0.5cm]
+    \large Raport experimental -- Partea a II-a\\
+    Fine-tuning DeBERTa-v3-small pe date sintetice C4
+}
+
+\author{
+    Universitatea Babeș-Bolyai\\
+    Facultatea de Matematică și Informatică\\
+    Proiect MIRPR
+}
+
+\date{Noiembrie 2026}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Introducere}
+
+Proiectul Diagram-as-Code AI Assistant urmărește
+transformarea descrierilor în limbaj natural ale
+arhitecturilor software în modele arhitecturale
+structurate, care pot fi reprezentate prin diagrame C4.
+
+În această etapă a fost investigată utilizarea modelului
+\textbf{DeBERTa-v3-small}, adaptat prin fine-tuning
+pentru două sarcini distincte:
+
+\begin{enumerate}
+    \item Recunoașterea entităților arhitecturale C4.
+    \item Clasificarea relațiilor direcționate
+    dintre elementele arhitecturale.
+\end{enumerate}
+
+Obiectivul experimentului a fost evaluarea capacității
+unui model de tip encoder de a identifica informații
+arhitecturale din descrieri textuale scurte.
+
+\section{Modelul utilizat}
+
+A fost selectat modelul preantrenat
+\texttt{microsoft/deberta-v3-small}.
+
+DeBERTa este un model Transformer de tip encoder,
+potrivit pentru sarcini de înțelegere și clasificare
+a textului.
+
+Au fost antrenate două configurații separate,
+pornind de la același model preantrenat.
+
+\subsection{Recunoașterea entităților}
+
+Pentru identificarea elementelor C4 a fost utilizat
+un cap de clasificare la nivel de token
+(\textit{token classification}).
+
+Etichetele urmează convenția BIO:
+
+\begin{itemize}
+    \item \texttt{B} -- începutul unei entități;
+    \item \texttt{I} -- continuarea unei entități;
+    \item \texttt{O} -- token în afara entităților.
+\end{itemize}
+
+Au fost considerate cinci tipuri de elemente:
+\texttt{person}, \texttt{software\_system},
+\texttt{external\_system}, \texttt{container}
+și \texttt{component}.
+
+\subsection{Clasificarea relațiilor}
+
+Pentru relații a fost utilizat un cap de
+clasificare binară:
+
+\begin{itemize}
+    \item \texttt{NO\_RELATION} -- nu există
+    o relație direcționată;
+    \item \texttt{RELATION} -- există
+    relația direcționată.
+\end{itemize}
+
+Modelul primește descrierea arhitecturii și
+informații despre elementele sursă și destinație.
+
+Direcția este importantă: o relație
+$A \rightarrow B$ nu implică automat
+existența relației $B \rightarrow A$.
+
+\section{Datasetul sintetic C4}
+
+Experimentul a utilizat un dataset sintetic
+cu 150 de descrieri de arhitectură software.
+
+\begin{table}[H]
+\centering
+\caption{Împărțirea datasetului sintetic}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Split} & \textbf{Descrieri} & \textbf{Procent} \\
+\midrule
+Train & 110 & 73,33\% \\
+Validation & 20 & 13,33\% \\
+Test & 20 & 13,33\% \\
+\midrule
+Total & 150 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fiecare descriere include un model de referință
+(\texttt{gold\_model}) cu elemente și relații C4.
+
+\subsection{Pregătirea datelor pentru entități}
+
+Entitățile au fost adnotate prin identificarea
+mențiunilor literale ale elementelor în text.
+
+Au fost utilizate pozițiile de început și sfârșit
+ale fiecărei mențiuni, precum și tipul C4 asociat.
+
+În cazul suprapunerii unor denumiri, a fost
+preferată mențiunea mai lungă.
+
+Etichetele au fost apoi convertite în format BIO,
+folosind offseturile returnate de tokenizer.
+
+\subsection{Pregătirea datelor pentru relații}
+
+Pentru fiecare descriere au fost generate
+perechi ordonate de elemente distincte.
+
+Fiecare pereche a fost etichetată cu:
+
+\[
+y =
+\begin{cases}
+1, & \text{dacă relația apare în modelul de referință},\\
+0, & \text{în caz contrar}.
+\end{cases}
+\]
+
+Distribuția perechilor este prezentată mai jos.
+
+\begin{table}[H]
+\centering
+\caption{Distribuția perechilor pentru relații}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Split} & \textbf{Pozitive}
+& \textbf{Negative} & \textbf{Total} \\
+\midrule
+Train & 403 & 2379 & 2782 \\
+Validation & 75 & 429 & 504 \\
+Test & 72 & 422 & 494 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Se observă un dezechilibru între clase,
+majoritatea perechilor neavând o relație directă.
+
+\section{Fine-tuning pentru entități C4}
+
+Modelul DeBERTa a fost antrenat pentru
+clasificarea tokenilor, utilizând următoarea
+configurație:
+
+\begin{itemize}
+    \item Epoci: 2;
+    \item Learning rate: $2 \cdot 10^{-5}$;
+    \item Batch size: 2;
+    \item Lungime maximă: 256 tokeni;
+    \item Seed: 42.
+\end{itemize}
+
+Antrenarea a fost efectuată local, pe CPU.
+
+Evaluarea a utilizat biblioteca
+\texttt{seqeval}, cu Precision, Recall și
+F1 calculate la nivel de entitate.
+
+\begin{table}[H]
+\centering
+\caption{Rezultatele recunoașterii entităților C4}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Split} & \textbf{Precision}
+& \textbf{Recall} & \textbf{F1} \\
+\midrule
+Validation & 0,98225 & 0,98225 & 0,98225 \\
+Test & 0,97516 & 0,98125 & 0,97819 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rezultatul pe test indică o performanță
+ridicată în identificarea mențiunilor
+entităților C4 din descrierile sintetice.
+
+\section{Fine-tuning pentru relații C4}
+
+Pentru clasificarea relațiilor au fost
+investigate trei strategii de antrenare.
+
+\subsection{Experimentul 1: antrenarea inițială}
+
+Primul experiment a utilizat toate cele
+2782 de perechi de antrenare.
+
+Au fost efectuate două epoci, folosind
+batch size 2 și learning rate
+$2 \cdot 10^{-5}$.
+
+A fost utilizată o funcție de pierdere
+ponderată pentru clasa pozitivă.
+
+La pragul standard de 0,5,
+modelul a prezis exclusiv clasa negativă
+pe validation, obținând F1 egal cu zero.
+
+Această situație a motivat investigarea
+altor strategii de selecție a datelor.
+
+\subsection{Experimentul 2: Balanced Sampling}
+
+Au fost păstrate toate cele 403
+perechi pozitive și au fost selectate
+aleatoriu 403 perechi negative.
+
+Datasetul rezultat a conținut 806 perechi,
+cu distribuție echilibrată.
+
+Configurația antrenării:
+
+\begin{itemize}
+    \item Epoci: 4;
+    \item Batch size: 4;
+    \item Learning rate: $2 \cdot 10^{-5}$;
+    \item Lungime maximă: 192 tokeni;
+    \item Seed: 42;
+    \item Dispozitiv: NVIDIA Tesla T4.
+\end{itemize}
+
+F1 pe validation, la pragul 0,5,
+a crescut de la 0,35663 în prima epocă
+la 0,47097 în epoca a patra.
+
+\subsection{Experimentul 3: Hard Negative Sampling}
+
+A treia strategie a păstrat aceleași
+403 exemple pozitive, dar a selectat
+exemple negative dificile pe baza
+structurii relațiilor.
+
+\begin{table}[H]
+\centering
+\caption{Exemple negative selectate}
+\begin{tabular}{lr}
+\toprule
+\textbf{Categorie} & \textbf{Număr} \\
+\midrule
+Relații inversate & 170 \\
+Relații indirecte (doi pași) & 120 \\
+Perechi cu noduri participante & 73 \\
+Alte perechi negative & 40 \\
+\midrule
+Total & 403 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Au fost utilizate patru epoci și
+batch size 4.
+
+Modelul a obținut F1 de 0,43582
+la pragul standard de 0,5.
+
+\subsection{Compararea experimentelor}
+
+\begin{table}[H]
+\centering
+\caption{Compararea strategiilor pe validation}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Strategie} & \textbf{F1 la 0,5}
+& \textbf{F1 cu prag ajustat} \\
+\midrule
+Inițial & 0,00000 & 0,33230 \\
+Balanced & 0,47097 & \textbf{0,50790} \\
+Hard Negative & 0,43582 & 0,44240 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Valorile cu prag ajustat au fost
+obținute exclusiv pe validation.
+
+Cea mai bună configurație a fost
+Balanced Sampling, cu pragul:
+
+\[
+\tau = 0,828218
+\]
+
+Checkpointul și pragul au fost selectate
+înaintea evaluării finale pe test.
+
+\section{Evaluarea finală pe test}
+
+\subsection{Entități C4}
+
+Modelul pentru entități a fost evaluat pe
+20 de descrieri, conținând 160 de
+mențiuni etichetate.
+
+Rezultatele au fost:
+
+\begin{itemize}
+    \item Precision: 0,97516;
+    \item Recall: 0,98125;
+    \item F1-score: 0,97819.
+\end{itemize}
+
+\subsection{Relații C4}
+
+Modelul Balanced a fost evaluat pe
+494 de perechi de test, dintre care
+72 pozitive și 422 negative.
+
+A fost utilizat pragul fixat anterior
+pe validation, fără ajustări ulterioare.
+
+\begin{table}[H]
+\centering
+\caption{Rezultate finale pentru relațiile C4}
+\begin{tabular}{lr}
+\toprule
+\textbf{Metrică} & \textbf{Valoare} \\
+\midrule
+Precision & 0,4043 \\
+Recall & 0,5278 \\
+F1-score & 0,4578 \\
+Accuracy & 0,8178 \\
+Average Precision & 0,4981 \\
+ROC-AUC & 0,8619 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Matricea de confuzie pentru relații}
+\begin{tabular}{lr}
+\toprule
+\textbf{Categorie} & \textbf{Număr} \\
+\midrule
+True Positive & 38 \\
+False Positive & 56 \\
+False Negative & 34 \\
+True Negative & 366 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rezultatele arată că modelul
+identifică o parte dintre relațiile
+reale, dar produce și relații false.
+
+\section{Analiza erorilor}
+
+Pe validation, pentru configurația
+Balanced cu prag ajustat, au fost
+identificate 66 de relații false.
+
+Dintre acestea, 24 reprezentau
+inversări ale unor relații reale,
+iar 42 aparțineau altor categorii
+de relații inexistente.
+
+Analiza indică dificultăți în
+recunoașterea corectă a direcției și
+a conectivității directe dintre elemente.
+
+Experimentul Hard Negative a urmărit
+reducerea acestor erori, dar nu a
+depășit varianta Balanced în F1.
+
+\section{Limitări}
+
+Experimentele prezintă mai multe limitări.
+
+\begin{itemize}
+    \item Datasetul C4 este sintetic și relativ mic.
+    \item Verificarea umană independentă
+    a etichetelor nu este încă finalizată.
+    \item Performanța ridicată pentru
+    entități nu garantează generalizarea
+    la descrieri reale, mai variate.
+    \item Clasificarea relațiilor folosește
+    elemente candidate corecte
+    (\textit{gold candidates}).
+    \item Nu a fost evaluată performanța
+    unui pipeline C4 complet, end-to-end.
+    \item Ajustarea pragului pe validation
+    poate introduce optimism în estimarea
+    performanței înainte de evaluarea pe test.
+\end{itemize}
+
+\section{Concluzii}
+
+Experimentul a demonstrat că
+DeBERTa-v3-small poate fi adaptat
+pentru extragerea informațiilor
+arhitecturale C4.
+
+Recunoașterea entităților a obținut
+F1 de 0,97819 pe test, indicând
+rezultate bune pe datele sintetice.
+
+Clasificarea relațiilor s-a dovedit
+mai dificilă, obținând F1 de 0,4578
+pe test pentru configurația selectată.
+
+Balanced Sampling a oferit cel mai
+bun rezultat pe validation dintre
+strategiile investigate.
+
+Rezultatele reprezintă evaluări
+separate ale recunoașterii entităților
+și relațiilor, constituind o bază
+pentru dezvoltarea ulterioară a
+unui sistem de extragere arhitecturală.
+
+\begin{thebibliography}{9}
+
+\bibitem{debertav3}
+P. He, J. Gao și W. Chen,
+\textit{DeBERTaV3: Improving DeBERTa using
+ELECTRA-Style Pre-Training with
+Gradient-Disentangled Embedding Sharing},
+2021.
+
+\bibitem{c4}
+S. Brown,
+\textit{The C4 Model for Visualising
+Software Architecture}.
+\url{https://c4model.com/}
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,180 @@
+{
+  "task": "ArDoCo sentence-component traceability (not full C4)",
+  "split": "val",
+  "examples": 78,
+  "positive_pairs": 18,
+  "negative_pairs": 60,
+  "projects": [
+    "jabref"
+  ],
+  "method_selected_on": "validation",
+  "selected_method": "hybrid_filtered",
+  "original_threshold": 0.9615342020988464,
+  "methods": {
+    "deberta_original": {
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1": 0.94737,
+      "accuracy": 0.97436,
+      "TP": 18,
+      "FP": 2,
+      "FN": 0,
+      "TN": 58
+    },
+    "hybrid_or": {
+      "precision": 0.85714,
+      "recall": 1.0,
+      "f1": 0.92308,
+      "accuracy": 0.96154,
+      "TP": 18,
+      "FP": 3,
+      "FN": 0,
+      "TN": 57
+    },
+    "hybrid_guarded": {
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1": 0.94737,
+      "accuracy": 0.97436,
+      "TP": 18,
+      "FP": 2,
+      "FN": 0,
+      "TN": 58
+    },
+    "hybrid_filtered": {
+      "precision": 0.94737,
+      "recall": 1.0,
+      "f1": 0.97297,
+      "accuracy": 0.98718,
+      "TP": 18,
+      "FP": 1,
+      "FN": 0,
+      "TN": 59
+    },
+    "name_match_only": {
+      "precision": 0.9,
+      "recall": 1.0,
+      "f1": 0.94737,
+      "accuracy": 0.97436,
+      "TP": 18,
+      "FP": 2,
+      "FN": 0,
+      "TN": 58
+    }
+  },
+  "resources": {
+    "device": "cpu",
+    "batch_size": 16,
+    "model_inference_seconds_total": 12.1036,
+    "milliseconds_per_pair": 155.175,
+    "lexical_rule_seconds_total": 0.008165,
+    "checkpoint_directory_megabytes": 578.723,
+    "trainable_parameter_count_at_evaluation": 0
+  },
+  "explainability": {
+    "method": "explicit name matching + leave-one-word-out perturbation examples",
+    "note": "Occlusion explains score sensitivity, not causal interpretation of the model.",
+    "examples": [
+      {
+        "category": "correct_positive",
+        "example_id": "jabref:1",
+        "project": "jabref",
+        "sentence": "We have been successfully transitioning from a spaghetti to a more structured architecture with the model in the center, and the logic as an intermediate layer towards the gui which is the outer shell.",
+        "candidate_name": "gui",
+        "gold": 1,
+        "prediction": 1,
+        "deberta_p_link": 0.995115,
+        "explicit_name_in_sentence": true,
+        "top_occlusion_effects": [
+          {
+            "word": "architecture",
+            "probability_delta_when_removed": 0.00141
+          },
+          {
+            "word": "with",
+            "probability_delta_when_removed": 0.0006
+          },
+          {
+            "word": "structured",
+            "probability_delta_when_removed": 0.00019
+          },
+          {
+            "word": "the",
+            "probability_delta_when_removed": 0.00017
+          },
+          {
+            "word": "spaghetti",
+            "probability_delta_when_removed": -0.00015
+          },
+          {
+            "word": "successfully",
+            "probability_delta_when_removed": -0.00011
+          },
+          {
+            "word": "more",
+            "probability_delta_when_removed": 0.00011
+          },
+          {
+            "word": "been",
+            "probability_delta_when_removed": -8e-05
+          }
+        ],
+        "explanation_method": "leave-one-word-out on target sentence; model-agnostic perturbation"
+      },
+      {
+        "category": "false_positive",
+        "example_id": "jabref:7",
+        "project": "jabref",
+        "sentence": "Only the gui knows the user and his preferences and can interact with him to help him solve tasks.",
+        "candidate_name": "preferences",
+        "gold": 0,
+        "prediction": 1,
+        "deberta_p_link": 0.993388,
+        "explicit_name_in_sentence": true,
+        "top_occlusion_effects": [
+          {
+            "word": "preferences",
+            "probability_delta_when_removed": 0.9929
+          },
+          {
+            "word": "gui",
+            "probability_delta_when_removed": 0.00286
+          },
+          {
+            "word": "the",
+            "probability_delta_when_removed": 0.00203
+          },
+          {
+            "word": "knows",
+            "probability_delta_when_removed": 0.00179
+          },
+          {
+            "word": "Only",
+            "probability_delta_when_removed": -0.00126
+          },
+          {
+            "word": "his",
+            "probability_delta_when_removed": 0.00112
+          },
+          {
+            "word": "and",
+            "probability_delta_when_removed": -0.00092
+          },
+          {
+            "word": "interact",
+            "probability_delta_when_removed": 0.00046
+          }
+        ],
+        "explanation_method": "leave-one-word-out on target sentence; model-agnostic perturbation"
+      }
+    ]
+  },
+  "method_definitions": {
+    "deberta_original": "P(LINK) >= original validation-selected threshold",
+    "hybrid_or": "original DeBERTa prediction OR explicit component name in target sentence",
+    "hybrid_guarded": "original DeBERTa prediction OR (explicit name AND P(LINK) >= 0.50)",
+    "hybrid_filtered": "original DeBERTa prediction AND (explicit name OR P(LINK) >= 0.995)",
+    "name_match_only": "explicit normalized full-name match in target sentence; heuristic reference"
+  },
+  "caution": "Test was already inspected for Lab 3. Lab 4 method choice uses validation only, but a new test result is not a wholly untouched external test."
+}

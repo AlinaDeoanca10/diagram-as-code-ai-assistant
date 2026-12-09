@@ -1,0 +1,22 @@
+{
+  "model": "microsoft/deberta-v3-small",
+  "experiment": "small_entities",
+  "task": "c4_entity_recognition",
+  "dataset": "synthetic_small_data_150",
+  "evaluation_split": "test",
+  "test_used": true,
+  "test_examples": 20,
+  "gold_mentions": 160,
+  "max_length": 256,
+  "metric_library": "seqeval",
+  "metric_method": "original_calculate_scores",
+  "independent_human_review_complete": false,
+  "end_to_end_c4_evaluation": false,
+  "test_sha256": "fa70e666dbff84d5c7c501f3cc0cd054a3473b5af095ad00cf4a7a589b6d614b",
+  "metrics": {
+    "loss": 0.01876,
+    "entity_precision": 0.97516,
+    "entity_recall": 0.98125,
+    "entity_f1": 0.97819
+  }
+}

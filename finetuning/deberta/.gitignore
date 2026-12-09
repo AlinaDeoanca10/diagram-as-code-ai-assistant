@@ -1,0 +1,8 @@
+﻿input/
+prepared/
+outputs/
+checkpoints/
+models/
+__pycache__/
+*.pyc
+.venv/

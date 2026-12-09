@@ -1,0 +1,31 @@
+{
+  "model": "microsoft/deberta-v3-small",
+  "experiment": "small_relations_balanced",
+  "task": "directed_c4_relation_classification",
+  "dataset": "synthetic_small_data_150",
+  "evaluation_split": "test",
+  "threshold": 0.8282180428504944,
+  "threshold_selected_on": "validation",
+  "threshold_changed_after_test": false,
+  "test_used": true,
+  "gold_element_candidates": true,
+  "end_to_end_c4_evaluation": false,
+  "independent_human_review_complete": false,
+  "test_sha256": "b06409e0a9e3f8705a39b5b68cd23829abb3caf9b4080d430eaad05705889d9b",
+  "test_examples": 20,
+  "test_pairs": 494,
+  "positive_pairs": 72,
+  "negative_pairs": 422,
+  "metrics": {
+    "precision": 0.40426,
+    "recall": 0.52778,
+    "f1": 0.45783,
+    "accuracy": 0.81781,
+    "average_precision": 0.49811,
+    "roc_auc": 0.8619,
+    "TP": 38,
+    "FP": 56,
+    "FN": 34,
+    "TN": 366
+  }
+}
