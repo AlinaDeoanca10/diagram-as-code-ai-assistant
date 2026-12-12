@@ -2,7 +2,13 @@ import { ELEMENT_TYPE_LABELS } from "../../services/c4Labels";
 import type { ElementType } from "../../types/architecture";
 import type { DiagramSelection } from "./DiagramCanvas";
 
-const LEGEND: ElementType[] = ["person", "software_system", "container", "external_system"];
+const LEGEND: ElementType[] = [
+  "person",
+  "software_system",
+  "container",
+  "component",
+  "external_system",
+];
 
 /** Side panel showing details of the selected element or relationship. */
 export function ElementInspector({ selection }: { selection: DiagramSelection }) {
@@ -69,10 +75,14 @@ export function ElementInspector({ selection }: { selection: DiagramSelection })
           ))}
           <li>
             <span className="legend__swatch legend__swatch--boundary" aria-hidden="true" />
-            System boundary
+            System / container boundary
+          </li>
+          <li>
+            <span className="legend__swatch legend__swatch--deployment" aria-hidden="true" />
+            Deployment node
           </li>
         </ul>
       </div>
     </aside>
   );
-}
+}

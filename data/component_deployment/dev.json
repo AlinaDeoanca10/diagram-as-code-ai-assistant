@@ -1,0 +1,167 @@
+{
+  "name": "component_deployment_dev",
+  "version": 1,
+  "note": "Development set used while writing the extraction rules. Results on this set are not reported as final results.",
+  "examples": [
+    {
+      "id": "d01",
+      "description": "The Hotel Booking System allows customers to reserve rooms. Customers use the Booking Website, a React frontend. The Booking Website calls the Booking API. The Booking API contains a Reservation Controller, a Room Service and a Payment Client. The Reservation Controller uses the Room Service. The Payment Client calls Stripe. The Room Service stores rooms in the Hotel Database. The Booking API runs on AWS EC2 and the Hotel Database runs on Amazon RDS.",
+      "system": "Hotel Booking System",
+      "containers": ["Booking Website", "Booking API", "Hotel Database"],
+      "components": [
+        {"name": "Reservation Controller", "container": "Booking API"},
+        {"name": "Room Service", "container": "Booking API"},
+        {"name": "Payment Client", "container": "Booking API"}
+      ],
+      "component_relationships": [
+        {"source": "Reservation Controller", "destination": "Room Service"},
+        {"source": "Payment Client", "destination": "Stripe"},
+        {"source": "Room Service", "destination": "Hotel Database"}
+      ],
+      "deployment": [
+        {"node": "Amazon Web Services", "parent": null, "containers": []},
+        {"node": "EC2", "parent": "Amazon Web Services", "containers": ["Booking API"]},
+        {"node": "RDS", "parent": "Amazon Web Services", "containers": ["Hotel Database"]}
+      ]
+    },
+    {
+      "id": "d02",
+      "description": "The Chat Platform lets users send messages. Users use the Chat Client. The Chat Client connects to the Chat Server over WebSockets. The Chat Server is composed of a Connection Manager, a Message Router and a Presence Tracker. The Message Router uses the Presence Tracker. Messages are stored in Cassandra. The Chat Server runs on a Kubernetes cluster in AWS.",
+      "system": "Chat Platform",
+      "containers": ["Chat Client", "Chat Server", "Cassandra"],
+      "components": [
+        {"name": "Connection Manager", "container": "Chat Server"},
+        {"name": "Message Router", "container": "Chat Server"},
+        {"name": "Presence Tracker", "container": "Chat Server"}
+      ],
+      "component_relationships": [
+        {"source": "Message Router", "destination": "Presence Tracker"}
+      ],
+      "deployment": [
+        {"node": "Amazon Web Services", "parent": null, "containers": []},
+        {"node": "Kubernetes cluster", "parent": "Amazon Web Services", "containers": ["Chat Server"]}
+      ]
+    },
+    {
+      "id": "d03",
+      "description": "The Library Management System is used by librarians. Librarians use the Web Dashboard. The Web Dashboard calls the Catalog API. Inside the Catalog API there are two components: the Search Component and the Inventory Component. The Inventory Component writes to the Books Database. The Web Dashboard is deployed on Netlify.",
+      "system": "Library Management System",
+      "containers": ["Web Dashboard", "Catalog API", "Books Database"],
+      "components": [
+        {"name": "Search Component", "container": "Catalog API"},
+        {"name": "Inventory Component", "container": "Catalog API"}
+      ],
+      "component_relationships": [
+        {"source": "Inventory Component", "destination": "Books Database"}
+      ],
+      "deployment": [
+        {"node": "Netlify", "parent": null, "containers": ["Web Dashboard"]}
+      ]
+    },
+    {
+      "id": "d04",
+      "description": "The Invoice System is used by accountants. Accountants use the Invoice Portal. The Invoice Portal calls the Invoice Service. The Invoice Service includes a PDF Renderer and a Tax Calculator. The Invoice Service stores invoices in SQL Server. The Invoice Portal and the Invoice Service are hosted on Azure App Service.",
+      "system": "Invoice System",
+      "containers": ["Invoice Portal", "Invoice Service", "SQL Server"],
+      "components": [
+        {"name": "PDF Renderer", "container": "Invoice Service"},
+        {"name": "Tax Calculator", "container": "Invoice Service"}
+      ],
+      "component_relationships": [],
+      "deployment": [
+        {"node": "Azure", "parent": null, "containers": []},
+        {"node": "App Service", "parent": "Azure", "containers": ["Invoice Portal", "Invoice Service"]}
+      ]
+    },
+    {
+      "id": "d05",
+      "description": "The Survey Tool lets researchers create questionnaires. Researchers use the Survey Editor. The Survey Editor calls the Survey API. The Survey API stores answers in MongoDB. The Survey API is deployed to Heroku.",
+      "system": "Survey Tool",
+      "containers": ["Survey Editor", "Survey API", "MongoDB"],
+      "components": [],
+      "component_relationships": [],
+      "deployment": [
+        {"node": "Heroku", "parent": null, "containers": ["Survey API"]}
+      ]
+    },
+    {
+      "id": "d06",
+      "description": "The Payroll System is used by HR staff. HR staff use the Payroll Web App. The Payroll Web App calls the Payroll Engine. The Payroll Engine consists of a Salary Calculator, a Tax Module and a Payslip Generator. The Salary Calculator uses the Tax Module. The Payslip Generator sends payslips through SendGrid.",
+      "system": "Payroll System",
+      "containers": ["Payroll Web App", "Payroll Engine"],
+      "components": [
+        {"name": "Salary Calculator", "container": "Payroll Engine"},
+        {"name": "Tax Module", "container": "Payroll Engine"},
+        {"name": "Payslip Generator", "container": "Payroll Engine"}
+      ],
+      "component_relationships": [
+        {"source": "Salary Calculator", "destination": "Tax Module"},
+        {"source": "Payslip Generator", "destination": "SendGrid"}
+      ],
+      "deployment": []
+    },
+    {
+      "id": "d07",
+      "description": "The Photo Sharing App lets users share pictures. Users use the Photo Mobile App. The Photo Mobile App uploads photos to the Media Service. The Media Service has an Upload Handler component and a Thumbnail Generator component. The Thumbnail Generator stores images in Amazon S3. The Media Service runs as Docker containers on Amazon ECS.",
+      "system": "Photo Sharing App",
+      "containers": ["Photo Mobile App", "Media Service"],
+      "components": [
+        {"name": "Upload Handler", "container": "Media Service"},
+        {"name": "Thumbnail Generator", "container": "Media Service"}
+      ],
+      "component_relationships": [
+        {"source": "Thumbnail Generator", "destination": "Amazon S3"}
+      ],
+      "deployment": [
+        {"node": "Amazon Web Services", "parent": null, "containers": []},
+        {"node": "ECS", "parent": "Amazon Web Services", "containers": ["Media Service"]}
+      ]
+    },
+    {
+      "id": "d08",
+      "description": "The Helpdesk System is used by support agents. Agents use the Agent Console. The Agent Console calls the Ticket Service. The Ticket Service contains the Ticket Controller, the SLA Monitor and the Email Ingestor. The Email Ingestor reads emails from Gmail. Everything is hosted on a single virtual machine in the company data center.",
+      "system": "Helpdesk System",
+      "containers": ["Agent Console", "Ticket Service"],
+      "components": [
+        {"name": "Ticket Controller", "container": "Ticket Service"},
+        {"name": "SLA Monitor", "container": "Ticket Service"},
+        {"name": "Email Ingestor", "container": "Ticket Service"}
+      ],
+      "component_relationships": [
+        {"source": "Email Ingestor", "destination": "Gmail"}
+      ],
+      "deployment": [
+        {"node": "Company data center", "parent": null, "containers": []},
+        {"node": "Virtual machine", "parent": "Company data center", "containers": ["Agent Console", "Ticket Service"]}
+      ]
+    },
+    {
+      "id": "d09",
+      "description": "The Parcel Locker System lets couriers drop packages. Couriers use the Locker Terminal. The Locker Terminal calls the Locker Backend. The Locker Backend stores data in PostgreSQL. The Locker Terminal runs on an embedded Linux device inside each locker.",
+      "system": "Parcel Locker System",
+      "containers": ["Locker Terminal", "Locker Backend", "PostgreSQL"],
+      "components": [],
+      "component_relationships": [],
+      "deployment": [
+        {"node": "Embedded Linux device", "parent": null, "containers": ["Locker Terminal"]}
+      ]
+    },
+    {
+      "id": "d10",
+      "description": "The Conference App helps attendees plan sessions. Attendees use the Conference Mobile App. The Conference Mobile App calls the Agenda API. The Agenda API has two main components: the Session Planner and the Speaker Directory. The Session Planner uses the Speaker Directory. The Agenda API is deployed on Google Cloud Run.",
+      "system": "Conference App",
+      "containers": ["Conference Mobile App", "Agenda API"],
+      "components": [
+        {"name": "Session Planner", "container": "Agenda API"},
+        {"name": "Speaker Directory", "container": "Agenda API"}
+      ],
+      "component_relationships": [
+        {"source": "Session Planner", "destination": "Speaker Directory"}
+      ],
+      "deployment": [
+        {"node": "Google Cloud", "parent": null, "containers": []},
+        {"node": "Cloud Run", "parent": "Google Cloud", "containers": ["Agenda API"]}
+      ]
+    }
+  ]
+}

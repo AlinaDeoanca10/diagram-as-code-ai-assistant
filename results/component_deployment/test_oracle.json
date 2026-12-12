@@ -1,0 +1,1379 @@
+{
+  "split": "test",
+  "parser": "oracle",
+  "examples": 20,
+  "parser_errors": 0,
+  "seconds": 0.02,
+  "ms_per_description": 1.2,
+  "matching": "case-insensitive, token Jaccard >= 0.5, one-to-one",
+  "summary": {
+    "components": {
+      "before": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 43,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "after": {
+        "tp": 40,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.9302,
+        "f1": 0.9639
+      },
+      "bootstrap": {
+        "f1_after_low": 0.8696,
+        "f1_after_high": 1.0,
+        "difference_low": 0.8696,
+        "difference_high": 1.0,
+        "resamples": 10000,
+        "seed": 20261210
+      }
+    },
+    "component_relationships": {
+      "before": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 32,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "after": {
+        "tp": 27,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0.9643,
+        "recall": 0.8438,
+        "f1": 0.9
+      },
+      "bootstrap": {
+        "f1_after_low": 0.7647,
+        "f1_after_high": 1.0,
+        "difference_low": 0.7647,
+        "difference_high": 1.0,
+        "resamples": 10000,
+        "seed": 20261210
+      }
+    },
+    "deployment_nodes": {
+      "before": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 29,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "after": {
+        "tp": 29,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "bootstrap": {
+        "f1_after_low": 1.0,
+        "f1_after_high": 1.0,
+        "difference_low": 1.0,
+        "difference_high": 1.0,
+        "resamples": 10000,
+        "seed": 20261210
+      }
+    },
+    "deployment_assignments": {
+      "before": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 31,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "after": {
+        "tp": 31,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "bootstrap": {
+        "f1_after_low": 1.0,
+        "f1_after_high": 1.0,
+        "difference_low": 1.0,
+        "difference_high": 1.0,
+        "resamples": 10000,
+        "seed": 20261210
+      }
+    }
+  },
+  "per_example": [
+    {
+      "id": "t01",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          0,
+          0,
+          3
+        ],
+        "predicted": []
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          0,
+          0,
+          3
+        ],
+        "predicted": []
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Vercel"
+          ],
+          [
+            "Amazon Web Services"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Web Application",
+            "Vercel"
+          ],
+          [
+            "Library API",
+            "Amazon Web Services"
+          ],
+          [
+            "Library Database",
+            "Amazon Web Services"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t02",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Order Controller",
+            "Order Service"
+          ],
+          [
+            "Pricing Engine",
+            "Order Service"
+          ],
+          [
+            "Order Repository",
+            "Order Service"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Order Controller",
+            "Pricing Engine"
+          ],
+          [
+            "Order Repository",
+            "MongoDB database"
+          ]
+        ]
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Google Cloud"
+          ],
+          [
+            "Kubernetes cluster"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Order Service",
+            "Kubernetes cluster"
+          ],
+          [
+            "Delivery Service",
+            "Kubernetes cluster"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t03",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Scheduling Module",
+            "Appointment API"
+          ],
+          [
+            "Reminder Module",
+            "Appointment API"
+          ],
+          [
+            "Patient Repository",
+            "Appointment API"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          2,
+          1,
+          1
+        ],
+        "predicted": [
+          [
+            "Scheduling Module",
+            "Patient Repository"
+          ],
+          [
+            "Patient Repository",
+            "Clinic Database"
+          ],
+          [
+            "Reminder Module",
+            "SMS"
+          ]
+        ]
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Azure"
+          ],
+          [
+            "App Service"
+          ],
+          [
+            "Azure SQL"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Appointment API",
+            "App Service"
+          ],
+          [
+            "Clinic Database",
+            "Azure SQL"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t04",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Receipt Parser",
+            "Expense Backend"
+          ],
+          [
+            "Approval Workflow",
+            "Expense Backend"
+          ],
+          [
+            "Report Generator",
+            "Expense Backend"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          1,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Approval Workflow",
+            "Report Generator"
+          ]
+        ]
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          1,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "On-premise server"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Expense Web App",
+            "On-premise server"
+          ],
+          [
+            "Expense Backend",
+            "On-premise server"
+          ],
+          [
+            "PostgreSQL database",
+            "On-premise server"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t05",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Checkout Controller",
+            "Ticket API"
+          ],
+          [
+            "Seat Allocator",
+            "Ticket API"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Checkout Controller",
+            "Stripe"
+          ],
+          [
+            "Seat Allocator",
+            "Redis"
+          ]
+        ]
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Netlify"
+          ],
+          [
+            "Heroku"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Ticket Shop",
+            "Netlify"
+          ],
+          [
+            "Ticket API",
+            "Heroku"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t06",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Device Registry",
+            "Device Gateway"
+          ],
+          [
+            "Command Dispatcher",
+            "Device Gateway"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          1,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Command Dispatcher",
+            "Device Registry"
+          ]
+        ]
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          1,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Raspberry Pi"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          1,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Device Gateway",
+            "Raspberry Pi"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t07",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Grade Controller",
+            "Grades API"
+          ],
+          [
+            "Statistics Service",
+            "Grades API"
+          ],
+          [
+            "Audit Logger",
+            "Grades API"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Grade Controller",
+            "Statistics Service"
+          ],
+          [
+            "Grade Controller",
+            "Audit Logger"
+          ]
+        ]
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Amazon Web Services"
+          ],
+          [
+            "EC2"
+          ],
+          [
+            "RDS"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Grading Portal",
+            "EC2"
+          ],
+          [
+            "Grades API",
+            "EC2"
+          ],
+          [
+            "MySQL database",
+            "RDS"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t08",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "GPS Ingestor",
+            "Tracking Service"
+          ],
+          [
+            "Route Calculator",
+            "Tracking Service"
+          ],
+          [
+            "Position Store",
+            "Tracking Service"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "GPS Ingestor",
+            "Position Store"
+          ],
+          [
+            "Route Calculator",
+            "Google Maps"
+          ]
+        ]
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      }
+    },
+    {
+      "id": "t09",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Vercel"
+          ],
+          [
+            "DigitalOcean"
+          ],
+          [
+            "Docker container"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Recipe Website",
+            "Vercel"
+          ],
+          [
+            "Recipe API",
+            "Docker container"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t10",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Authentication Component",
+            "Accounts API"
+          ],
+          [
+            "Transfer Component",
+            "Accounts API"
+          ],
+          [
+            "Statement Component",
+            "Accounts API"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Transfer Component",
+            "Authentication Component"
+          ],
+          [
+            "Transfer Component",
+            "Core Banking Database"
+          ],
+          [
+            "Statement Component",
+            "Core Banking Database"
+          ]
+        ]
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      }
+    },
+    {
+      "id": "t11",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Progress Tracker",
+            "Course API"
+          ],
+          [
+            "Quiz Engine",
+            "Course API"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          1,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Quiz Engine",
+            "Progress Tracker"
+          ]
+        ]
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Azure"
+          ],
+          [
+            "Kubernetes cluster"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Course Player",
+            "Kubernetes cluster"
+          ],
+          [
+            "Course API",
+            "Kubernetes cluster"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t12",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Amazon Web Services"
+          ],
+          [
+            "Lambda"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          1,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Parking API",
+            "Lambda"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t13",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Leave Manager",
+            "HR Service"
+          ],
+          [
+            "Payroll Calculator",
+            "HR Service"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Leave Manager",
+            "Microsoft Teams"
+          ],
+          [
+            "Payroll Calculator",
+            "HR Database"
+          ]
+        ]
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          1,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Company data center"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "HR Service",
+            "Company data center"
+          ],
+          [
+            "HR Database",
+            "Company data center"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t14",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          4,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Product Controller",
+            "Catalog Service"
+          ],
+          [
+            "Search Index",
+            "Catalog Service"
+          ],
+          [
+            "Cart Controller",
+            "Cart Service"
+          ],
+          [
+            "Discount Calculator",
+            "Cart Service"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Product Controller",
+            "Search Index"
+          ],
+          [
+            "Cart Controller",
+            "Discount Calculator"
+          ]
+        ]
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      }
+    },
+    {
+      "id": "t15",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Scheduler",
+            "Forecast Collector"
+          ],
+          [
+            "Forecast Parser",
+            "Forecast Collector"
+          ],
+          [
+            "Alert Publisher",
+            "Forecast Collector"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Scheduler",
+            "Forecast Parser"
+          ],
+          [
+            "Alert Publisher",
+            "Firebase Cloud Messaging"
+          ]
+        ]
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          1,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Linux virtual machine"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          1,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Forecast Collector",
+            "Linux virtual machine"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t16",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      }
+    },
+    {
+      "id": "t17",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Exhibit Controller",
+            "Content API"
+          ],
+          [
+            "Translation Service",
+            "Content API"
+          ],
+          [
+            "Media Cache",
+            "Content API"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Translation Service",
+            "DeepL"
+          ],
+          [
+            "Exhibit Controller",
+            "Content Database"
+          ]
+        ]
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Google Cloud"
+          ],
+          [
+            "Cloud Run"
+          ],
+          [
+            "Cloud SQL"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Content API",
+            "Cloud Run"
+          ],
+          [
+            "Content Database",
+            "Cloud SQL"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t18",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          1,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Billing Module",
+            "Membership API"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          0,
+          0,
+          1
+        ],
+        "predicted": []
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Tablet"
+          ],
+          [
+            "Hetzner server"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          2,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Gym Kiosk App",
+            "Tablet"
+          ],
+          [
+            "Membership API",
+            "Hetzner server"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t19",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Feed Crawler",
+            "Feed Service"
+          ],
+          [
+            "Deduplicator",
+            "Feed Service"
+          ],
+          [
+            "Ranking Engine",
+            "Feed Service"
+          ]
+        ]
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Feed Crawler",
+            "Deduplicator"
+          ],
+          [
+            "Deduplicator",
+            "Ranking Engine"
+          ],
+          [
+            "Ranking Engine",
+            "Redis"
+          ]
+        ]
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          1,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "Docker Swarm cluster"
+          ]
+        ]
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          3,
+          0,
+          0
+        ],
+        "predicted": [
+          [
+            "News Website",
+            "Docker Swarm cluster"
+          ],
+          [
+            "Feed Service",
+            "Docker Swarm cluster"
+          ],
+          [
+            "Redis",
+            "Docker Swarm cluster"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t20",
+      "error": false,
+      "components": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      },
+      "component_relationships": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      },
+      "deployment_nodes": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      },
+      "deployment_assignments": {
+        "tp_fp_fn": [
+          0,
+          0,
+          0
+        ],
+        "predicted": []
+      }
+    }
+  ]
+}

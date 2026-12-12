@@ -1,4 +1,4 @@
-import { VIEW_LABELS, viewTitle } from "../services/c4Labels";
+import { viewInfo, viewTitle } from "../services/c4Labels";
 import type { ArchitectureView } from "../types/architecture";
 
 interface ViewSwitcherProps {
@@ -14,20 +14,20 @@ export function ViewSwitcher({ viewKeys, views, active, onChange }: ViewSwitcher
     <div className="view-switcher" role="tablist" aria-label="C4 view">
       {viewKeys.map((key) => {
         const view = views[key];
-        const subtitle = (VIEW_LABELS as Record<string, { subtitle: string }>)[key]?.subtitle;
+        const subtitle = viewInfo(key, view)?.subtitle;
         return (
           <button
             key={key}
             type="button"
             role="tab"
-            id={`tab-${key}`}
+            id={`tab-${key.replace(/[^A-Za-z0-9_-]/g, "-")}`}
             aria-selected={active === key}
             aria-controls="diagram-panel"
             title={subtitle}
             className={`view-tab${active === key ? " view-tab--active" : ""}`}
             onClick={() => onChange(key)}
           >
-            {viewTitle(key)} view
+            {viewTitle(key, view)} view
             <span className="view-tab__count">
               {view.nodes.length} el · {view.edges.length} rel
             </span>
@@ -36,4 +36,4 @@ export function ViewSwitcher({ viewKeys, views, active, onChange }: ViewSwitcher
       })}
     </div>
   );
-}
+}

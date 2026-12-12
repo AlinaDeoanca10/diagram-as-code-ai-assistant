@@ -38,6 +38,10 @@ class StructurizrDSLGenerator:
             lines.append(
                 f'        {source} -> {destination} "{description}"{technology}'
             )
+        if any(node.container_ids for node in model.deployment_nodes):
+            lines.append('        deploymentEnvironment "Production" {')
+            self._emit_deployment(lines, model, identifiers, parent_id=None, depth=3)
+            lines.append("        }")
         lines.extend(["    }"])
 
         main_system = C4ViewExtractor.select_main_system(model)
@@ -54,9 +58,33 @@ class StructurizrDSLGenerator:
                     "            include *",
                     "            autolayout lr",
                     "        }",
-                    "    }",
                 ]
             )
+            for element in model.elements:
+                has_components = any(
+                    child.type == ElementType.COMPONENT and child.parent_id == element.id
+                    for child in model.elements
+                )
+                if element.type == ElementType.CONTAINER and has_components:
+                    key = f"Components_{identifiers[element.id][2:]}"
+                    lines.extend(
+                        [
+                            f'        component {identifiers[element.id]} "{key}" {{',
+                            "            include *",
+                            "            autolayout lr",
+                            "        }",
+                        ]
+                    )
+            if any(node.container_ids for node in model.deployment_nodes):
+                lines.extend(
+                    [
+                        f'        deployment {system_identifier} "Production" "Deployment" {{',
+                        "            include *",
+                        "            autolayout lr",
+                        "        }",
+                    ]
+                )
+            lines.append("    }")
         lines.append("}")
         return "\n".join(lines) + "\n"
 
@@ -98,6 +126,44 @@ class StructurizrDSLGenerator:
             lines.append(f"{indent}}}")
         else:
             lines.append(f"{indent}{declaration}")
+
+    @classmethod
+    def _emit_deployment(
+        cls,
+        lines: list[str],
+        model: ArchitectureModel,
+        identifiers: dict[str, str],
+        parent_id: str | None,
+        depth: int,
+    ) -> None:
+        """Nested deploymentNode blocks with one containerInstance per deployed container."""
+        indent = "    " * depth
+        for node in model.deployment_nodes:
+            if node.parent_id != parent_id or not cls._deploys_anything(model, node.id):
+                continue
+            technology = cls._escape(node.technology or "")
+            lines.append(
+                f'{indent}deploymentNode "{cls._escape(node.name)}" '
+                f'"{cls._escape(node.description)}" "{technology}" {{'
+            )
+            cls._emit_deployment(lines, model, identifiers, node.id, depth + 1)
+            for container_id in node.container_ids:
+                lines.append(f"{indent}    containerInstance {identifiers[container_id]}")
+            lines.append(f"{indent}}}")
+
+    @staticmethod
+    def _deploys_anything(model: ArchitectureModel, node_id: str) -> bool:
+        children = {node_id}
+        changed = True
+        while changed:
+            changed = False
+            for node in model.deployment_nodes:
+                if node.parent_id in children and node.id not in children:
+                    children.add(node.id)
+                    changed = True
+        return any(
+            node.container_ids for node in model.deployment_nodes if node.id in children
+        )
 
     @staticmethod
     def _identifiers(elements: list[ArchitectureElement]) -> dict[str, str]:

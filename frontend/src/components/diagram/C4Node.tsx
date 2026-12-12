@@ -28,11 +28,11 @@ export function C4Node({ data, selected }: NodeProps<Node<C4NodeData, "c4">>) {
   );
 }
 
-/** Dashed boundary of the software system that owns the containers. */
+/** Dashed boundary: software system, container (Component view) or deployment node. */
 export function BoundaryNode({ data }: NodeProps<Node<BoundaryNodeData, "boundary">>) {
   return (
-    <div className="c4-boundary">
+    <div className={`c4-boundary${data.variant ? ` c4-boundary--${data.variant}` : ""}`}>
       <span className="c4-boundary__label">{data.label}</span>
     </div>
   );
-}
+}

@@ -34,11 +34,23 @@ export interface ArchitectureRelationship {
   technology: string | null;
 }
 
+/** Infrastructure node (cloud, cluster, server, device) of the Deployment view. */
+export interface DeploymentNode {
+  id: string;
+  name: string;
+  description: string;
+  technology: string | null;
+  parent_id: string | null;
+  container_ids: string[];
+}
+
 export interface ArchitectureModel {
   project_name: string;
   description: string;
   elements: ArchitectureElement[];
   relationships: ArchitectureRelationship[];
+  /** Added in App V5; older responses may omit it. */
+  deployment_nodes?: DeploymentNode[];
 }
 
 export interface ViewNode {
@@ -47,6 +59,8 @@ export interface ViewNode {
   type: ElementType;
   description: string;
   technology: string | null;
+  /** Boundary (ViewGroup id) the node is drawn inside, in Component/Deployment views. */
+  group_id?: string | null;
 }
 
 export interface ViewEdge {
@@ -56,13 +70,27 @@ export interface ViewEdge {
   technology: string | null;
 }
 
-/** `view_type` is a Literal["context", "container"] on the backend. */
-export type ViewType = "context" | "container";
+/** `view_type` is a Literal on the backend. */
+export type ViewType = "context" | "container" | "component" | "deployment";
+
+/** A boundary around nodes: a container (Component view) or a deployment node. */
+export interface ViewGroup {
+  id: string;
+  name: string;
+  kind: "container" | "deployment_node";
+  technology: string | null;
+  parent_id: string | null;
+}
 
 export interface ArchitectureView {
   view_type: ViewType;
   nodes: ViewNode[];
   edges: ViewEdge[];
+  /** e.g. "Component: Library API"; null for the Context and Container views. */
+  title?: string | null;
+  /** Container id of a Component view. */
+  scope_id?: string | null;
+  groups?: ViewGroup[];
 }
 
 /** Body of POST /api/architecture/generate (backend `ParseRequest`). */
@@ -75,11 +103,11 @@ export interface GenerateResponse {
   /** Active parser mode returned by the backend. */
   mode: "rules_demo" | "llm" | "deberta";
   model: ArchitectureModel;
-  /** Keyed by view name; the backend currently returns "context" and "container". */
+  /** Keyed by view name: "context", "container", "component:<container id>", "deployment". */
   views: Record<string, ArchitectureView>;
   dsl: string;
   warnings: string[];
 }
 
 /** Backend `ParseRequest.description` has max_length=20000. */
-export const MAX_DESCRIPTION_LENGTH = 20000;
+export const MAX_DESCRIPTION_LENGTH = 20000;

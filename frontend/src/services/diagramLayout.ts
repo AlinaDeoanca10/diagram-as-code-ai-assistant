@@ -5,6 +5,7 @@ import type {
   ArchitectureModel,
   ArchitectureView,
   ViewEdge,
+  ViewGroup,
   ViewNode,
 } from "../types/architecture";
 
@@ -15,7 +16,8 @@ import type {
  * It never adds, removes or reinterprets architecture elements; every node and
  * edge comes 1:1 from `ArchitectureView.nodes` / `ArchitectureView.edges`.
  * The only extra lookup is `parent_id` from the backend model, used to draw a
- * system boundary around containers in the Container view.
+ * system boundary around containers in the Container view. Component and
+ * Deployment views carry their own boundaries in `view.groups`.
  */
 
 export const NODE_WIDTH = 230;
@@ -29,6 +31,8 @@ export interface C4NodeData extends Record<string, unknown> {
 
 export interface BoundaryNodeData extends Record<string, unknown> {
   label: string;
+  /** Visual style; omitted for the software-system boundary of the Container view. */
+  variant?: "container" | "deployment";
 }
 
 export interface C4EdgeData extends Record<string, unknown> {
@@ -52,13 +56,25 @@ export function layoutView(
   view: ArchitectureView,
   model?: ArchitectureModel,
 ): { nodes: C4FlowNode[]; edges: C4FlowEdge[] } {
-  const graph = new dagre.graphlib.Graph();
+  const groups = view.groups ?? [];
+  const graph = new dagre.graphlib.Graph({ compound: groups.length > 0 });
   graph.setGraph({ rankdir: "LR", nodesep: 70, ranksep: 140, marginx: 20, marginy: 20 });
   graph.setDefaultEdgeLabel(() => ({}));
 
   const nodeIds = new Set(view.nodes.map((node) => node.id));
   for (const node of view.nodes) {
     graph.setNode(node.id, { width: NODE_WIDTH, height: NODE_HEIGHT });
+  }
+  // Groups become dagre clusters so their members are laid out next to each other.
+  const groupIds = new Set(groups.map((group) => group.id));
+  for (const group of groups) graph.setNode(`group:${group.id}`, {});
+  for (const group of groups) {
+    if (group.parent_id && groupIds.has(group.parent_id)) {
+      graph.setParent(`group:${group.id}`, `group:${group.parent_id}`);
+    }
+  }
+  for (const node of view.nodes) {
+    if (node.group_id && groupIds.has(node.group_id)) graph.setParent(node.id, `group:${node.group_id}`);
   }
   // Only edges whose endpoints exist in the view are drawn.
   const drawableEdges = view.edges.filter(
@@ -89,7 +105,11 @@ export function layoutView(
   }
 
   const boundaries =
-    view.view_type === "container" && model ? buildBoundaries(view, model, elementNodes) : [];
+    groups.length > 0
+      ? buildGroupBoundaries(groups, view.nodes, elementNodes)
+      : view.view_type === "container" && model
+        ? buildBoundaries(view, model, elementNodes)
+        : [];
 
   const nameById = new Map(view.nodes.map((node) => [node.id, node.name]));
   const edges: C4FlowEdge[] = drawableEdges.map((relationship) => ({
@@ -201,5 +221,98 @@ function buildBoundaries(
       focusable: false,
       zIndex: 0,
     };
+  });
+}
+
+/** Label of a Component/Deployment boundary, e.g. "Library API [Container: Spring Boot]". */
+export function groupLabel(group: ViewGroup): string {
+  const role = group.kind === "container" ? "Container" : "Deployment Node";
+  const technology = group.technology && group.technology !== group.name ? `: ${group.technology}` : "";
+  return `${group.name} [${role}${technology}]`;
+}
+
+/**
+ * Boundaries for `view.groups`: each box encloses its member nodes and its child
+ * groups (nested deployment nodes such as "AWS" > "EC2"), with room for the label.
+ */
+function buildGroupBoundaries(
+  groups: ViewGroup[],
+  viewNodes: ViewNode[],
+  elementNodes: C4FlowNode[],
+): C4FlowNode[] {
+  type Box = { minX: number; minY: number; maxX: number; maxY: number };
+  const positions = new Map(elementNodes.map((node) => [node.id, node.position]));
+  const boxes = new Map<string, Box | null>();
+
+  function box(group: ViewGroup, depth = 0): Box | null {
+    if (boxes.has(group.id)) return boxes.get(group.id) ?? null;
+    if (depth > groups.length) return null; // defensive: ignore cyclic input
+    const parts: Box[] = [];
+    for (const node of viewNodes) {
+      const position = positions.get(node.id);
+      if (node.group_id === group.id && position) {
+        parts.push({
+          minX: position.x,
+          minY: position.y,
+          maxX: position.x + NODE_WIDTH,
+          maxY: position.y + NODE_HEIGHT,
+        });
+      }
+    }
+    for (const child of groups) {
+      if (child.parent_id === group.id) {
+        const childBox = box(child, depth + 1);
+        if (childBox) parts.push(childBox);
+      }
+    }
+    const result =
+      parts.length === 0
+        ? null
+        : {
+            minX: Math.min(...parts.map((p) => p.minX)) - BOUNDARY_PADDING,
+            minY: Math.min(...parts.map((p) => p.minY)) - BOUNDARY_PADDING - BOUNDARY_LABEL_SPACE,
+            maxX: Math.max(...parts.map((p) => p.maxX)) + BOUNDARY_PADDING,
+            maxY: Math.max(...parts.map((p) => p.maxY)) + BOUNDARY_PADDING,
+          };
+    boxes.set(group.id, result);
+    return result;
+  }
+
+  const depthOf = (group: ViewGroup): number => {
+    let depth = 0;
+    let current = group;
+    while (current.parent_id && depth < groups.length) {
+      const parent = groups.find((candidate) => candidate.id === current.parent_id);
+      if (!parent) break;
+      current = parent;
+      depth += 1;
+    }
+    return depth;
+  };
+
+  return groups.flatMap((group) => {
+    const bounds = box(group);
+    if (!bounds) return [];
+    const width = bounds.maxX - bounds.minX;
+    const height = bounds.maxY - bounds.minY;
+    return [
+      {
+        id: `boundary:${group.id}`,
+        type: "boundary" as const,
+        position: { x: bounds.minX, y: bounds.minY },
+        data: {
+          label: groupLabel(group),
+          variant: group.kind === "container" ? ("container" as const) : ("deployment" as const),
+        },
+        width,
+        height,
+        style: { width, height },
+        selectable: false,
+        draggable: false,
+        focusable: false,
+        // Outer boundaries behind inner ones, all behind the element boxes.
+        zIndex: -10 + depthOf(group),
+      },
+    ];
   });
 }

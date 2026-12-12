@@ -66,6 +66,7 @@ class ArchitectureModelValidator:
                 )
 
         errors.extend(self._hierarchy_cycle_errors(model))
+        errors.extend(self._deployment_errors(model, elements_by_id))
         element_ids = set(elements_by_id)
         for relationship in model.relationships:
             if relationship.source_id not in element_ids:
@@ -82,6 +83,32 @@ class ArchitectureModelValidator:
         errors = self.validate(model)
         if errors:
             raise ArchitectureValidationError(errors)
+
+    @staticmethod
+    def _deployment_errors(model: ArchitectureModel, elements_by_id: dict) -> list[str]:
+        errors: list[str] = []
+        nodes = {node.id: node for node in model.deployment_nodes}
+        for node in model.deployment_nodes:
+            if node.parent_id is not None and node.parent_id not in nodes:
+                errors.append(
+                    f"Deployment node '{node.id}' references missing parent '{node.parent_id}'."
+                )
+            for container_id in node.container_ids:
+                element = elements_by_id.get(container_id)
+                if element is None or element.type != ElementType.CONTAINER:
+                    errors.append(
+                        f"Deployment node '{node.id}' can only host containers; "
+                        f"'{container_id}' is not a container."
+                    )
+            seen: set[str] = set()
+            current = node
+            while current is not None and current.parent_id is not None:
+                if current.id in seen:
+                    errors.append(f"Deployment node cycle detected at '{node.id}'.")
+                    break
+                seen.add(current.id)
+                current = nodes.get(current.parent_id)
+        return errors
 
     @staticmethod
     def _hierarchy_cycle_errors(model: ArchitectureModel) -> list[str]:
