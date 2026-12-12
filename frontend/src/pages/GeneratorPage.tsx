@@ -12,7 +12,7 @@ import { ViewSwitcher } from "../components/ViewSwitcher";
 import { HOTEL_BOOKING_EXAMPLE } from "../data/examples";
 import { useArchitectureGenerator } from "../hooks/useArchitectureGenerator";
 import { validateDescription } from "../services/apiClient";
-import { VIEW_LABELS, VIEW_ORDER } from "../services/c4Labels";
+import { orderViewKeys, viewInfo as describeView } from "../services/c4Labels";
 
 export function GeneratorPage() {
   const [description, setDescription] = useState("");
@@ -25,8 +25,7 @@ export function GeneratorPage() {
   // Views come from the backend; known ones first, any extra ones after.
   const viewKeys = useMemo(() => {
     if (!result) return [];
-    const keys = Object.keys(result.views);
-    return [...VIEW_ORDER.filter((key) => keys.includes(key)), ...keys.filter((key) => !VIEW_ORDER.includes(key))];
+    return orderViewKeys(Object.keys(result.views));
   }, [result]);
 
   useEffect(() => {
@@ -42,7 +41,7 @@ export function GeneratorPage() {
   };
 
   const currentView = result?.views[activeView];
-  const viewInfo = (VIEW_LABELS as Record<string, { title: string; subtitle: string }>)[activeView];
+  const viewInfo = describeView(activeView, currentView);
 
   return (
     <div className="page">
@@ -53,8 +52,9 @@ export function GeneratorPage() {
             <span className="hero__title-line">Assistant</span>
           </h1>
           <p className="hero__lead">
-            Describe a software architecture in plain English and get C4 System Context and
-            Container diagrams, plus the matching Structurizr DSL, all derived from one shared model.
+            Describe a software architecture in plain English and get C4 System Context, Container,
+            Component and Deployment diagrams, plus the matching Structurizr DSL, all derived from
+            one shared model.
           </p>
           <DemoModeBanner mode={result?.mode} />
         </div>
@@ -106,7 +106,7 @@ export function GeneratorPage() {
           )}
         </div>
 
-        <div className="diagram-layout" id="diagram-panel" role="tabpanel" aria-labelledby={`tab-${activeView}`}>
+        <div className="diagram-layout" id="diagram-panel" role="tabpanel" aria-labelledby={`tab-${activeView.replace(/[^A-Za-z0-9_-]/g, "-")}`}>
           <div className="diagram-canvas">
             {loading && (
               <div className="loading-overlay">
@@ -149,8 +149,9 @@ export function GeneratorPage() {
       )}
 
       <footer className="page-footer">
-        C4 System Context and Container views are derived from one validated architecture model.
+        C4 System Context, Container, Component and Deployment views are derived from one validated
+        architecture model.
       </footer>
     </div>
   );
-}
+}

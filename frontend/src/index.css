@@ -693,6 +693,25 @@ a {
   pointer-events: none;
 }
 
+.c4-boundary--container {
+  border-color: rgba(13, 148, 136, 0.55);
+  background: rgba(95, 207, 200, 0.08);
+}
+
+.c4-boundary--container .c4-boundary__label {
+  background: #0f766e;
+}
+
+.c4-boundary--deployment {
+  border: 2px solid rgba(71, 85, 105, 0.45);
+  border-radius: 14px;
+  background: rgba(100, 116, 139, 0.06);
+}
+
+.c4-boundary--deployment .c4-boundary__label {
+  background: #475569;
+}
+
 .c4-boundary__label {
   position: absolute;
   top: 8px;
@@ -839,6 +858,8 @@ a {
 .legend__swatch--container { background: var(--container); }
 .legend__swatch--external_system { background: var(--external); }
 .legend__swatch--boundary { border: 2px dashed var(--system); }
+.legend__swatch--component { background: #5fcfc8; }
+.legend__swatch--deployment { border: 2px solid #475569; background: rgba(100, 116, 139, 0.12); }
 
 /* ---------- DSL ---------- */
 
@@ -993,4 +1014,4 @@ a {
   .demo-banner {
     flex-direction: column;
   }
-}
+}

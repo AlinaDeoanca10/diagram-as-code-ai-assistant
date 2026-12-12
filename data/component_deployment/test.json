@@ -1,0 +1,338 @@
+{
+  "name": "component_deployment_test",
+  "version": 1,
+  "note": "Held-out test set for Component and Deployment extraction. Written before the extraction rules; do not tune rules on it. Names are matched case-insensitively after normalization (see backend/scripts/evaluate_component_deployment.py).",
+  "examples": [
+    {
+      "id": "t01",
+      "description": "The Online Library System is used by Readers and Librarians. Readers search and borrow books through the Web Application, a React single-page application. The Web Application calls the Library API over HTTPS. The Library API is a Spring Boot service that contains a Book Controller, a Loan Service and a Notification Sender. The Book Controller uses the Loan Service. The Loan Service reads and writes data in the Library Database, a PostgreSQL database. The Notification Sender sends emails through SendGrid. The Web Application is deployed on Vercel, while the Library API and the Library Database run on Amazon Web Services.",
+      "system": "Online Library System",
+      "containers": ["Web Application", "Library API", "Library Database"],
+      "components": [
+        {"name": "Book Controller", "container": "Library API"},
+        {"name": "Loan Service", "container": "Library API"},
+        {"name": "Notification Sender", "container": "Library API"}
+      ],
+      "component_relationships": [
+        {"source": "Book Controller", "destination": "Loan Service"},
+        {"source": "Loan Service", "destination": "Library Database"},
+        {"source": "Notification Sender", "destination": "SendGrid"}
+      ],
+      "deployment": [
+        {"node": "Vercel", "parent": null, "containers": ["Web Application"]},
+        {"node": "Amazon Web Services", "parent": null, "containers": ["Library API", "Library Database"]}
+      ]
+    },
+    {
+      "id": "t02",
+      "description": "Customers use the Food Delivery Platform to order meals. The platform has a Mobile App written in Flutter, an Order Service written in Node.js and a Delivery Service written in Python. The Order Service is composed of an Order Controller, a Pricing Engine and an Order Repository. The Order Controller calls the Pricing Engine. The Order Repository stores orders in a MongoDB database. The Order Service and the Delivery Service run as Docker containers on a Kubernetes cluster hosted in Google Cloud.",
+      "system": "Food Delivery Platform",
+      "containers": ["Mobile App", "Order Service", "Delivery Service", "MongoDB database"],
+      "components": [
+        {"name": "Order Controller", "container": "Order Service"},
+        {"name": "Pricing Engine", "container": "Order Service"},
+        {"name": "Order Repository", "container": "Order Service"}
+      ],
+      "component_relationships": [
+        {"source": "Order Controller", "destination": "Pricing Engine"},
+        {"source": "Order Repository", "destination": "MongoDB database"}
+      ],
+      "deployment": [
+        {"node": "Google Cloud", "parent": null, "containers": []},
+        {"node": "Kubernetes cluster", "parent": "Google Cloud", "containers": ["Order Service", "Delivery Service"]}
+      ]
+    },
+    {
+      "id": "t03",
+      "description": "The Clinic Appointment System lets patients book visits. Patients use the Patient Portal, an Angular web application. The Patient Portal sends requests to the Appointment API. Inside the Appointment API there are three components: the Scheduling Module, the Reminder Module and the Patient Repository. The Scheduling Module uses the Patient Repository. The Patient Repository queries the Clinic Database. The Reminder Module sends SMS messages through Twilio. The Appointment API is hosted on an Azure App Service and the Clinic Database is hosted on Azure SQL.",
+      "system": "Clinic Appointment System",
+      "containers": ["Patient Portal", "Appointment API", "Clinic Database"],
+      "components": [
+        {"name": "Scheduling Module", "container": "Appointment API"},
+        {"name": "Reminder Module", "container": "Appointment API"},
+        {"name": "Patient Repository", "container": "Appointment API"}
+      ],
+      "component_relationships": [
+        {"source": "Scheduling Module", "destination": "Patient Repository"},
+        {"source": "Patient Repository", "destination": "Clinic Database"},
+        {"source": "Reminder Module", "destination": "Twilio"}
+      ],
+      "deployment": [
+        {"node": "Azure", "parent": null, "containers": []},
+        {"node": "App Service", "parent": "Azure", "containers": ["Appointment API"]},
+        {"node": "Azure SQL", "parent": "Azure", "containers": ["Clinic Database"]}
+      ]
+    },
+    {
+      "id": "t04",
+      "description": "The Expense Tracker is a web system for employees. Employees use the Expense Web App to submit receipts. The Expense Web App calls the Expense Backend, a FastAPI application. The Expense Backend includes a Receipt Parser, an Approval Workflow and a Report Generator. The Approval Workflow uses the Report Generator. The Expense Backend stores data in a PostgreSQL database. Everything runs on a single on-premise server.",
+      "system": "Expense Tracker",
+      "containers": ["Expense Web App", "Expense Backend", "PostgreSQL database"],
+      "components": [
+        {"name": "Receipt Parser", "container": "Expense Backend"},
+        {"name": "Approval Workflow", "container": "Expense Backend"},
+        {"name": "Report Generator", "container": "Expense Backend"}
+      ],
+      "component_relationships": [
+        {"source": "Approval Workflow", "destination": "Report Generator"}
+      ],
+      "deployment": [
+        {"node": "On-premise server", "parent": null, "containers": ["Expense Web App", "Expense Backend", "PostgreSQL database"]}
+      ]
+    },
+    {
+      "id": "t05",
+      "description": "The Ticketing Platform is used by event organizers and attendees. Attendees buy tickets in the Ticket Shop, a Vue.js frontend. The Ticket Shop communicates with the Ticket API. The Ticket API contains the Checkout Controller and the Seat Allocator. The Checkout Controller calls Stripe to process payments. The Seat Allocator writes reservations to Redis. The Ticket Shop is deployed to Netlify and the Ticket API is deployed to Heroku.",
+      "system": "Ticketing Platform",
+      "containers": ["Ticket Shop", "Ticket API", "Redis"],
+      "components": [
+        {"name": "Checkout Controller", "container": "Ticket API"},
+        {"name": "Seat Allocator", "container": "Ticket API"}
+      ],
+      "component_relationships": [
+        {"source": "Checkout Controller", "destination": "Stripe"},
+        {"source": "Seat Allocator", "destination": "Redis"}
+      ],
+      "deployment": [
+        {"node": "Netlify", "parent": null, "containers": ["Ticket Shop"]},
+        {"node": "Heroku", "parent": null, "containers": ["Ticket API"]}
+      ]
+    },
+    {
+      "id": "t06",
+      "description": "The Smart Home Hub allows homeowners to control their devices. Homeowners use the Home Mobile App. The Home Mobile App talks to the Device Gateway over MQTT. The Device Gateway has a Device Registry component and a Command Dispatcher component. The Command Dispatcher uses the Device Registry. Telemetry is stored in an InfluxDB database. The Device Gateway runs on a Raspberry Pi in each home.",
+      "system": "Smart Home Hub",
+      "containers": ["Home Mobile App", "Device Gateway", "InfluxDB database"],
+      "components": [
+        {"name": "Device Registry", "container": "Device Gateway"},
+        {"name": "Command Dispatcher", "container": "Device Gateway"}
+      ],
+      "component_relationships": [
+        {"source": "Command Dispatcher", "destination": "Device Registry"}
+      ],
+      "deployment": [
+        {"node": "Raspberry Pi", "parent": null, "containers": ["Device Gateway"]}
+      ]
+    },
+    {
+      "id": "t07",
+      "description": "The University Grading System is used by teachers and students. Teachers enter grades in the Grading Portal. The Grading Portal calls the Grades API. The Grades API consists of a Grade Controller, a Statistics Service and an Audit Logger. The Grade Controller uses the Statistics Service and the Audit Logger. The Grades API stores grades in a MySQL database. The Grading Portal and the Grades API are deployed on AWS EC2, and the MySQL database runs on Amazon RDS.",
+      "system": "University Grading System",
+      "containers": ["Grading Portal", "Grades API", "MySQL database"],
+      "components": [
+        {"name": "Grade Controller", "container": "Grades API"},
+        {"name": "Statistics Service", "container": "Grades API"},
+        {"name": "Audit Logger", "container": "Grades API"}
+      ],
+      "component_relationships": [
+        {"source": "Grade Controller", "destination": "Statistics Service"},
+        {"source": "Grade Controller", "destination": "Audit Logger"}
+      ],
+      "deployment": [
+        {"node": "Amazon Web Services", "parent": null, "containers": []},
+        {"node": "EC2", "parent": "Amazon Web Services", "containers": ["Grading Portal", "Grades API"]},
+        {"node": "RDS", "parent": "Amazon Web Services", "containers": ["MySQL database"]}
+      ]
+    },
+    {
+      "id": "t08",
+      "description": "The Fleet Tracking System helps dispatchers follow delivery trucks. Dispatchers use the Dispatch Dashboard. The Dispatch Dashboard reads positions from the Tracking Service. The Tracking Service is made up of a GPS Ingestor, a Route Calculator and a Position Store. The GPS Ingestor sends positions to the Position Store. The Route Calculator uses Google Maps. The Tracking Service publishes alerts to a Kafka topic.",
+      "system": "Fleet Tracking System",
+      "containers": ["Dispatch Dashboard", "Tracking Service", "Kafka topic"],
+      "components": [
+        {"name": "GPS Ingestor", "container": "Tracking Service"},
+        {"name": "Route Calculator", "container": "Tracking Service"},
+        {"name": "Position Store", "container": "Tracking Service"}
+      ],
+      "component_relationships": [
+        {"source": "GPS Ingestor", "destination": "Position Store"},
+        {"source": "Route Calculator", "destination": "Google Maps"}
+      ],
+      "deployment": []
+    },
+    {
+      "id": "t09",
+      "description": "The Recipe Sharing Platform lets cooks publish recipes. Cooks use the Recipe Website, built with Next.js. The Recipe Website calls the Recipe API, written in Go. The Recipe API stores recipes in a PostgreSQL database and images in Amazon S3. The Recipe Website is deployed on Vercel and the Recipe API runs in a Docker container on DigitalOcean.",
+      "system": "Recipe Sharing Platform",
+      "containers": ["Recipe Website", "Recipe API", "PostgreSQL database"],
+      "components": [],
+      "component_relationships": [],
+      "deployment": [
+        {"node": "Vercel", "parent": null, "containers": ["Recipe Website"]},
+        {"node": "DigitalOcean", "parent": null, "containers": []},
+        {"node": "Docker container", "parent": "DigitalOcean", "containers": ["Recipe API"]}
+      ]
+    },
+    {
+      "id": "t10",
+      "description": "The Banking App allows clients to manage their accounts. Clients use the Mobile Banking App. The Mobile Banking App calls the Accounts API. The Accounts API contains an Authentication Component, a Transfer Component and a Statement Component. The Transfer Component uses the Authentication Component. The Transfer Component writes transactions to the Core Banking Database. The Statement Component reads from the Core Banking Database.",
+      "system": "Banking App",
+      "containers": ["Mobile Banking App", "Accounts API", "Core Banking Database"],
+      "components": [
+        {"name": "Authentication Component", "container": "Accounts API"},
+        {"name": "Transfer Component", "container": "Accounts API"},
+        {"name": "Statement Component", "container": "Accounts API"}
+      ],
+      "component_relationships": [
+        {"source": "Transfer Component", "destination": "Authentication Component"},
+        {"source": "Transfer Component", "destination": "Core Banking Database"},
+        {"source": "Statement Component", "destination": "Core Banking Database"}
+      ],
+      "deployment": []
+    },
+    {
+      "id": "t11",
+      "description": "The Learning Management System is used by instructors and learners. Learners watch lessons in the Course Player. The Course Player calls the Course API. The Course API includes a Progress Tracker and a Quiz Engine. The Quiz Engine uses the Progress Tracker. Videos are streamed from Cloudflare Stream. The Course Player and the Course API run in a Kubernetes cluster on Azure.",
+      "system": "Learning Management System",
+      "containers": ["Course Player", "Course API"],
+      "components": [
+        {"name": "Progress Tracker", "container": "Course API"},
+        {"name": "Quiz Engine", "container": "Course API"}
+      ],
+      "component_relationships": [
+        {"source": "Quiz Engine", "destination": "Progress Tracker"}
+      ],
+      "deployment": [
+        {"node": "Azure", "parent": null, "containers": []},
+        {"node": "Kubernetes cluster", "parent": "Azure", "containers": ["Course Player", "Course API"]}
+      ]
+    },
+    {
+      "id": "t12",
+      "description": "The Parking Finder System shows drivers free parking spots. Drivers use the Parking Mobile App. The Parking Mobile App requests data from the Parking API. The Parking API reads sensor data from the Sensor Database. The Parking API is deployed on AWS Lambda and the Sensor Database is an Amazon DynamoDB table.",
+      "system": "Parking Finder System",
+      "containers": ["Parking Mobile App", "Parking API", "Sensor Database"],
+      "components": [],
+      "component_relationships": [],
+      "deployment": [
+        {"node": "Amazon Web Services", "parent": null, "containers": []},
+        {"node": "Lambda", "parent": "Amazon Web Services", "containers": ["Parking API"]}
+      ]
+    },
+    {
+      "id": "t13",
+      "description": "The HR Portal is used by employees and HR managers. Employees request holidays in the HR Web App. The HR Web App calls the HR Service. The HR Service has two main components, the Leave Manager and the Payroll Calculator. The Leave Manager notifies managers through Microsoft Teams. The Payroll Calculator reads salaries from the HR Database. The HR Service and the HR Database are hosted in the company data center.",
+      "system": "HR Portal",
+      "containers": ["HR Web App", "HR Service", "HR Database"],
+      "components": [
+        {"name": "Leave Manager", "container": "HR Service"},
+        {"name": "Payroll Calculator", "container": "HR Service"}
+      ],
+      "component_relationships": [
+        {"source": "Leave Manager", "destination": "Microsoft Teams"},
+        {"source": "Payroll Calculator", "destination": "HR Database"}
+      ],
+      "deployment": [
+        {"node": "Company data center", "parent": null, "containers": ["HR Service", "HR Database"]}
+      ]
+    },
+    {
+      "id": "t14",
+      "description": "The Online Shop sells clothes to shoppers. Shoppers browse products in the Storefront, a React application. The Storefront calls the Catalog Service and the Cart Service. The Catalog Service contains a Product Controller and a Search Index. The Product Controller uses the Search Index. The Cart Service contains a Cart Controller and a Discount Calculator. The Cart Controller calls the Discount Calculator. The Catalog Service reads products from Elasticsearch.",
+      "system": "Online Shop",
+      "containers": ["Storefront", "Catalog Service", "Cart Service", "Elasticsearch"],
+      "components": [
+        {"name": "Product Controller", "container": "Catalog Service"},
+        {"name": "Search Index", "container": "Catalog Service"},
+        {"name": "Cart Controller", "container": "Cart Service"},
+        {"name": "Discount Calculator", "container": "Cart Service"}
+      ],
+      "component_relationships": [
+        {"source": "Product Controller", "destination": "Search Index"},
+        {"source": "Cart Controller", "destination": "Discount Calculator"}
+      ],
+      "deployment": []
+    },
+    {
+      "id": "t15",
+      "description": "The Weather Alert System warns farmers about storms. Farmers receive alerts through the Alert Mobile App. The Forecast Collector downloads forecasts from OpenWeatherMap. The Forecast Collector is built from a Scheduler, a Forecast Parser and an Alert Publisher. The Scheduler triggers the Forecast Parser. The Alert Publisher sends notifications to Firebase Cloud Messaging. The Forecast Collector runs as a cron job on a Linux virtual machine.",
+      "system": "Weather Alert System",
+      "containers": ["Alert Mobile App", "Forecast Collector"],
+      "components": [
+        {"name": "Scheduler", "container": "Forecast Collector"},
+        {"name": "Forecast Parser", "container": "Forecast Collector"},
+        {"name": "Alert Publisher", "container": "Forecast Collector"}
+      ],
+      "component_relationships": [
+        {"source": "Scheduler", "destination": "Forecast Parser"},
+        {"source": "Alert Publisher", "destination": "Firebase Cloud Messaging"}
+      ],
+      "deployment": [
+        {"node": "Linux virtual machine", "parent": null, "containers": ["Forecast Collector"]}
+      ]
+    },
+    {
+      "id": "t16",
+      "description": "The Car Rental System lets customers rent cars online. Customers use the Rental Website. The Rental Website calls the Booking Backend. The Booking Backend stores bookings in an Oracle database and checks driver licenses through the License Verification Service, an external system. The Booking Backend is not deployed yet; it will later run on AWS.",
+      "system": "Car Rental System",
+      "containers": ["Rental Website", "Booking Backend", "Oracle database"],
+      "components": [],
+      "component_relationships": [],
+      "deployment": []
+    },
+    {
+      "id": "t17",
+      "description": "The Museum Guide System helps visitors explore exhibitions. Visitors use the Guide App on their phones. The Guide App downloads content from the Content API. The Content API contains an Exhibit Controller, a Translation Service and a Media Cache. The Translation Service calls DeepL. The Exhibit Controller reads exhibits from the Content Database. The Content API and the Content Database are deployed on Google Cloud Run and Cloud SQL.",
+      "system": "Museum Guide System",
+      "containers": ["Guide App", "Content API", "Content Database"],
+      "components": [
+        {"name": "Exhibit Controller", "container": "Content API"},
+        {"name": "Translation Service", "container": "Content API"},
+        {"name": "Media Cache", "container": "Content API"}
+      ],
+      "component_relationships": [
+        {"source": "Translation Service", "destination": "DeepL"},
+        {"source": "Exhibit Controller", "destination": "Content Database"}
+      ],
+      "deployment": [
+        {"node": "Google Cloud", "parent": null, "containers": []},
+        {"node": "Cloud Run", "parent": "Google Cloud", "containers": ["Content API"]},
+        {"node": "Cloud SQL", "parent": "Google Cloud", "containers": ["Content Database"]}
+      ]
+    },
+    {
+      "id": "t18",
+      "description": "The Gym Membership System is used by members and trainers. Members check in with the Gym Kiosk App. The Gym Kiosk App calls the Membership API. The Membership API uses a Membership Database. It also contains a Billing Module that charges members through PayPal. The Gym Kiosk App runs on a tablet at the reception desk, and the Membership API runs on a Hetzner server.",
+      "system": "Gym Membership System",
+      "containers": ["Gym Kiosk App", "Membership API", "Membership Database"],
+      "components": [
+        {"name": "Billing Module", "container": "Membership API"}
+      ],
+      "component_relationships": [
+        {"source": "Billing Module", "destination": "PayPal"}
+      ],
+      "deployment": [
+        {"node": "Tablet", "parent": null, "containers": ["Gym Kiosk App"]},
+        {"node": "Hetzner server", "parent": null, "containers": ["Membership API"]}
+      ]
+    },
+    {
+      "id": "t19",
+      "description": "The News Aggregator collects articles for readers. Readers use the News Website. The News Website calls the Feed Service. The Feed Service is composed of a Feed Crawler, a Deduplicator and a Ranking Engine. The Feed Crawler sends articles to the Deduplicator. The Deduplicator sends unique articles to the Ranking Engine. The Ranking Engine stores scores in Redis. All containers run on a Docker Swarm cluster.",
+      "system": "News Aggregator",
+      "containers": ["News Website", "Feed Service", "Redis"],
+      "components": [
+        {"name": "Feed Crawler", "container": "Feed Service"},
+        {"name": "Deduplicator", "container": "Feed Service"},
+        {"name": "Ranking Engine", "container": "Feed Service"}
+      ],
+      "component_relationships": [
+        {"source": "Feed Crawler", "destination": "Deduplicator"},
+        {"source": "Deduplicator", "destination": "Ranking Engine"},
+        {"source": "Ranking Engine", "destination": "Redis"}
+      ],
+      "deployment": [
+        {"node": "Docker Swarm cluster", "parent": null, "containers": ["News Website", "Feed Service", "Redis"]}
+      ]
+    },
+    {
+      "id": "t20",
+      "description": "The Volunteer Matching Platform connects volunteers with charities. Volunteers and charity coordinators use the Matching Web App. The Matching Web App calls the Matching API. The Matching API uses the Matching Database. The Matching API sends confirmation emails through Mailgun.",
+      "system": "Volunteer Matching Platform",
+      "containers": ["Matching Web App", "Matching API", "Matching Database"],
+      "components": [],
+      "component_relationships": [],
+      "deployment": []
+    }
+  ]
+}
