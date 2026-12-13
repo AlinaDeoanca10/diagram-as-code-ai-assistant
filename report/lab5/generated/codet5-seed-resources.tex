@@ -1,0 +1,23 @@
+\begingroup\fontsize{8.5}{10.5}\selectfont\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}@{}}
+\caption{CodeT5: numărători și resurse individuale pe seed. CPU și GPU sunt probe separate.}\label{tab:codet5-seed-resources}\\
+\toprule Variantă /\allowbreak{} seed & TP/\allowbreak{}FP/\allowbreak{}FN & P test & R test & Training s & GPU ms & CPU ms \\\midrule\endfirsthead
+\multicolumn{7}{l}{\small Tabelul \ref{tab:codet5-seed-resources} (continuare)}\\\toprule Variantă /\allowbreak{} seed & TP/\allowbreak{}FP/\allowbreak{}FN & P test & R test & Training s & GPU ms & CPU ms \\\midrule\endhead
+\bottomrule\endfoot
+V0\_\allowbreak{}baseline/\allowbreak{}42 & 8/\allowbreak{}0/\allowbreak{}54 & 1,000000 & 0,129032 & 208,312952 & 86,152695 & 555,865147 \\
+V0\_\allowbreak{}baseline/\allowbreak{}43 & 13/\allowbreak{}0/\allowbreak{}49 & 1,000000 & 0,209677 & 209,081103 & 86,328247 & -- \\
+V0\_\allowbreak{}baseline/\allowbreak{}44 & 11/\allowbreak{}0/\allowbreak{}51 & 1,000000 & 0,177419 & 209,290691 & 89,022573 & -- \\
+V1\_\allowbreak{}balanced/\allowbreak{}42 & 13/\allowbreak{}0/\allowbreak{}49 & 1,000000 & 0,209677 & 327,866961 & 77,302280 & 576,746296 \\
+V1\_\allowbreak{}balanced/\allowbreak{}43 & 10/\allowbreak{}0/\allowbreak{}52 & 1,000000 & 0,161290 & 328,569260 & 75,231397 & -- \\
+V1\_\allowbreak{}balanced/\allowbreak{}44 & 24/\allowbreak{}0/\allowbreak{}38 & 1,000000 & 0,387097 & 329,185590 & 93,134876 & -- \\
+V2\_\allowbreak{}regularized/\allowbreak{}42 & 4/\allowbreak{}0/\allowbreak{}58 & 1,000000 & 0,064516 & 328,631750 & 92,070088 & 589,849343 \\
+V2\_\allowbreak{}regularized/\allowbreak{}43 & 6/\allowbreak{}1/\allowbreak{}56 & 0,857143 & 0,096774 & 328,124786 & 78,520708 & -- \\
+V2\_\allowbreak{}regularized/\allowbreak{}44 & 11/\allowbreak{}0/\allowbreak{}51 & 1,000000 & 0,177419 & 328,946328 & 81,533917 & -- \\
+V3\_\allowbreak{}adafactor/\allowbreak{}42 & 0/\allowbreak{}0/\allowbreak{}62 & -- & 0,000000 & 338,980522 & 77,854349 & 572,507978 \\
+V3\_\allowbreak{}adafactor/\allowbreak{}43 & 0/\allowbreak{}0/\allowbreak{}62 & -- & 0,000000 & 338,386564 & 94,192029 & -- \\
+V3\_\allowbreak{}adafactor/\allowbreak{}44 & 0/\allowbreak{}0/\allowbreak{}62 & -- & 0,000000 & 338,518556 & 74,939373 & -- \\
+V4\_\allowbreak{}small/\allowbreak{}42 & 8/\allowbreak{}1/\allowbreak{}54 & 0,888889 & 0,129032 & 96,469934 & 52,458962 & 183,657176 \\
+V4\_\allowbreak{}small/\allowbreak{}43 & 6/\allowbreak{}0/\allowbreak{}56 & 1,000000 & 0,096774 & 96,049614 & 40,770037 & -- \\
+V4\_\allowbreak{}small/\allowbreak{}44 & 9/\allowbreak{}0/\allowbreak{}53 & 1,000000 & 0,145161 & 97,295313 & 44,411188 & -- \\
+\end{longtable}\endgroup
+\evidence{E21, E23; fișierele runs/\allowbreak{}variant/\allowbreak{}seed/\allowbreak{}run.json din e9f957d}

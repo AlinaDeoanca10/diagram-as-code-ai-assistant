@@ -1,0 +1,10 @@
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.1625\linewidth}>{\raggedright\arraybackslash}p{0.1625\linewidth}>{\raggedright\arraybackslash}p{0.1625\linewidth}>{\raggedright\arraybackslash}p{0.1625\linewidth}@{}}
+\caption{Diagnostic DeBERTa: mențiuni BIO și perechi gold.}\label{tab:deberta-subtasks}\\
+\toprule Task & Precizie & Recall & F1 & Diagnostice salvate \\\midrule\endfirsthead
+\multicolumn{5}{l}{\small Tabelul \ref{tab:deberta-subtasks} (continuare)}\\\toprule Task & Precizie & Recall & F1 & Diagnostice salvate \\\midrule\endhead
+\bottomrule\endfoot
+Mențiuni BIO & 0,97516 & 0,98125 & 0,97819 & 20 descriptions; 160 gold mentions; loss 0.01876 \\
+Relații pe candidați gold & 0,40426 & 0,52778 & 0,45783 & 494 pairs; TP/\allowbreak{}FP/\allowbreak{}FN/\allowbreak{}TN 38/\allowbreak{}56/\allowbreak{}34/\allowbreak{}366; AP 0.49811; ROC-AUC 0.86190 \\
+\end{longtable}\endgroup
+\evidence{E10}

@@ -1,0 +1,34 @@
+\subsection{Metrici de validare și pierderi de antrenare}
+
+\resulttable{c4-validation}
+
+\resulttable{qwen-resources}
+
+\resulttable{qwen-efficiency}
+
+\resulttable{adapter-sizes}
+
+\resulttable{codet5-resources}
+
+\resulttable{codet5-seed-resources}
+
+\noindent Liniuța indică o măsurătoare indisponibilă pentru acel seed. Mărimea CodeT5 pe disc nu este măsurată uniform: raportul estimează stocarea FP32 din parametri, iar unele câmpuri state\_dict\_bytes includ tensorii partajați de mai multe ori. Nu le confundăm cu dimensiunea fizică a checkpointului. Directorul DeBERTa și adaptoarele Qwen au definițiile separate din tabele.\par
+
+\subsection{Predicții efective și probabilități}
+
+\paragraph{correct\_\allowbreak{}positive / bigbluebutton:4} \textit{Intrare:} HTML5 client.\par Candidat: HTML5 Client; gold 1; predicție 1; $P(\mathrm{LINK})=0,995804$.\par
+
+\paragraph{false\_\allowbreak{}positive / bigbluebutton:60} \textit{Intrare:} Communication between apps and FreeSWITCH Event Socket Layer (fsels) uses messages through redis pubsub.\par Candidat: FreeSWITCH; gold 0; predicție 1; $P(\mathrm{LINK})=0,992995$.\par
+
+\paragraph{false\_\allowbreak{}negative / bigbluebutton:10} \textit{Intrare:} The MongoDB database contains information about all meetings on the server and, in turn, each client connected to a meeting.\par Candidat: HTML5 Client; gold 1; predicție 0; $P(\mathrm{LINK})=0,030257$.\par
+
+\evidence{E13; explainability.examples. Probabilități salvate, nu estimate la redactare.}
+
+\paragraph{Qwen C4: ieșire respinsă c4cur-146} ValidationError: 1 validation error for ArchitectureExtraction
+elements.5.type
+  Input should be 'person', 'software\_\allowbreak{}system', 'external\_\allowbreak{}system', 'container' or 'component' [type=enum, input\_\allowbreak{}value='data', input\_\allowbreak{}type=str]
+    For further information visit https:/\allowbreak{}/\allowbreak{}errors.pydantic.dev/\allowbreak{}2.14/\allowbreak{}v/\allowbreak{}enum\par\begin{lstlisting}[language={}]
+{"project_name":"Evacuation Route Checks","elements":[{"id":"system","name":"Evacuation Route Checks","type":"software_system","description":"","technology":null,"parent_id":null},{"id":"user","name":"Field Responder","type":"person","description":"","technology":null,"parent_id":null},{"id":"interface","name":"Web Client","type":"container","description":"","technology":"React","parent_id":"system"},{"id":"api","name":"Processing API","type":"container","description":"","technology":"ASP.NET Core","parent_id":"system"},{"id":"database","name":"Operational Database","type":"container","description":"","technology":"MariaDB","parent_id":"system"},{"id":"report","name":"Route obstruction reports","type":"data","description":"","technology":null,"parent_id":"api"},{"id":"dashboard","name":"Analytics Dashboard","type":"container","description":"","technology":"Apache Superset","parent_id":"system"}],"relationships":[{"source_id":"user","destination_id":"interface","description":"Uses Web Client","technology":null},{"source_id":"interface","destination_id":"api","description":"Calls Processing API","technology":null},{"source_id":"api","destination_id":"database","description":"Writes route obstruction reports","technology":null},{"source_id":"dashboard","destination_id":"database","description":"Reads aggregated route obstruction reports","technology":null}],"uncertainty_notes":[]}
+\end{lstlisting}
+
+\evidence{E05; test/finetuned.jsonl, revizia 3305fd2. Ieșire brută păstrată fără reparare.}

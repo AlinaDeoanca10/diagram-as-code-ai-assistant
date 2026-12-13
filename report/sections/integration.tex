@@ -1,0 +1,74 @@
+\section{Integrarea în aplicație și validarea utilizării}
+\label{sec:app}
+\subsection{Arhitectura efectivă React/FastAPI}
+Interfața React/TypeScript gestionează descrierea, exemplele, stările loading/error/warning și afișarea rezultatelor. Clientul trimite explicit \texttt{POST} \path{/api/architecture/generate?parser=deberta}. FastAPI permite și \texttt{rules} sau \texttt{llm}; valoarea implicită la nivel de API rămâne \texttt{rules}, deși frontend-ul alege DeBERTa. Endpointul vechi \texttt{/parse} este determinist. Aceste comportamente sunt definite în \path{frontend/src/services/apiClient.ts} și \path{backend/app/api/routes.py}, la revizia App V5 din registrul surselor.
+
+Adaptorul încarcă local, lazy și în mod evaluare două checkpointuri: \path{outputs/small_entities/best_model} și \path{outputs/small_relations_balanced/best_model}, sub modulul DeBERTa. Tokenizerul rapid păstrează offseturile de la antrenare. Un lock serializează inferențele, iar obiectele model sunt reutilizate în proces. Se selectează CPU sau CUDA în funcție de disponibilitate; lipsa fișierelor sau dependențelor produce eroare de disponibilitate, nu un model substitut descărcat automat.
+
+NER produce mențiuni, iar clasificatorul analizează perechi orientate. Încă din V3, acceptarea relațiilor este condiționată de dovezi lexicale de direcție; verbe stricte pot adăuga relații și sub prag. V4 recuperează numele complete, sistemul introductiv, aliasurile și relațiile explicite, cu tratarea conservatoare a negației și intențiilor viitoare. Prin urmare, ieșirea este hibridă și nu trebuie atribuită exclusiv rețelei. Există un fallback limitat pentru rezultatul care conține doar sistemul: un rezultat demonstrativ pe reguli poate fi acceptat dacă trece validarea și verificările adaptorului, cu avertisment și metadate explicite.
+
+\subsection{Modelul unificat, vederile și DSL}
+\texttt{ArchitectureModel} păstrează elementele, relațiile, apartenențele și nodurile de deployment. App V5 aplică \texttt{enrich\_architecture} după orice parser. Declarațiile de tip ``API contains Controller'' pot crea componente sau reclasifica elemente existente când condițiile de protecție permit. Apelurile explicite adaugă relații de componente; formulările de deployment adaugă noduri și plasări. Reguli distincte pot introduce un furnizor necunoscut ca sistem extern, dar nu corectează în general un element deja existent cu tip greșit, precum Stripe din demonstrație.
+
+Pydantic verifică ID-uri și referințe. Validatorul C4 verifică proprietari, tipuri, cicluri și plasări. Vederile Context și Container proiectează relațiile la nivelul adecvat; Component reprezintă componentele unui container și vecinii lor; Deployment afișează containerele plasate și infrastructura ierarhică. Aceste vederi apar condiționat de model, nu pentru orice intrare. React Flow și Dagre gestionează layoutul, zoomul, deplasarea și inspecția elementelor. DSL este generat din același model validat, incluzând definiții de vederi, \texttt{deploymentNode} și \texttt{containerInstance}, apoi poate fi copiat sau descărcat. Generarea unui șir DSL nu este o dovadă a compilării într-un motor extern Structurizr; o asemenea verificare App V5 nu este arhivată.
+
+\subsection{Selecția științifică versus checkpointurile integrate}
+Modelul ales în comparația echipei este clasificatorul ArDoCo Hybrid Filtered, care primește un catalog cunoscut și produce probabilități de legătură. Aplicația folosește alte două checkpointuri, ajustate pentru entități și relații C4. Nu există un endpoint de trasabilitate ArDoCo sau o interfață care afișează toate probabilitățile LINK. Recomandarea comparativă de a le expune nu este implementare. Ruta Ollama folosește baza configurată, nu adaptoarele QLoRA istorice; CodeT5 nu este înregistrat ca parser al aplicației.
+
+\subsection{Verificări funcționale comunicate}
+Echipa confirmă instalarea ambelor modele și inferență locală efectivă, 38 de teste backend trecute, 23 de teste frontend trecute și build frontend reușit. Aceste numărători sunt rezultatele verificării anterioare comunicate în cerința de redactare, numită aici \textbf{U-VERIFY}; nu sunt teste rerulate pentru acest raport. Loguri integrale datate pentru acel lot nu sunt disponibile în pachet. Testele verifică integrarea și contractele, nu estimează F1. Inferența reală și capturile au un rol diferit de fixture-urile și mock-urile din testele unitare.
+
+\Needspace{20\baselineskip}
+\subsection{Scenariul Hotel Booking System}
+\label{sec:hotel}
+Intrarea verificată manual, \textbf{U-DEMO}, este reprodusă fără modificări:
+\begin{quote}\small
+The Hotel Booking System lets guests reserve rooms. Guests use the Booking Website. The Booking Website calls the Booking API. The Booking API contains a Reservation Controller, a Room Service and a Payment Client. The Reservation Controller uses the Room Service. The Payment Client calls Stripe. The Room Service stores rooms in the Hotel Database. The Booking Website is deployed on Vercel, while the Booking API runs on AWS EC2 and the Hotel Database runs on Amazon RDS.
+\end{quote}
+Cele patru capturi originale au fost furnizate în \path{report/lab5/screenshots/}. Copiile cu nume stabile din \path{report/lab5/figures/screenshots/} sunt identice octet-cu-octet; amprentele sunt în \path{screenshot-manifest.json}. Capturile complete sunt incluse mai jos; detaliile mărite folosesc aceeași imagine, doar decupată la afișare. Nu s-au reparat noduri, relații sau etichete. Nu există un răspuns JSON/DSL arhivat pentru această rulare, deci nu reconstruim ID-uri ori timpi dintr-un fixture mai vechi.
+
+\Needspace{18\baselineskip}
+\subsubsection{Context: proiecție corectă local, graniță incompletă semantic}
+Captura afișează două noduri: Guests și Hotel Booking System, cu o relație Guests $\to$ sistem, ``Use (text evidence)''. Containerele interne sunt agregate la sistem. Stripe lipsește din context, deoarece a fost clasificat intern în model. Deși vederea este coerentă cu modelul, ea nu comunică dependența externă reală de plăți. Acesta este un exemplu concret al diferenței dintre consistență și fidelitate.
+\begin{figure}[H]\centering
+\begin{minipage}[c]{.40\linewidth}\centering
+\includegraphics[width=\linewidth]{lab5/figures/screenshots/hotel-context.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{.58\linewidth}\centering
+\includegraphics[width=\linewidth,trim=36bp 117bp 219bp 192bp,clip]{lab5/figures/screenshots/hotel-context.png}
+\end{minipage}
+\caption{Captura reală Context: imagine completă (stânga) și detaliu mărit al aceluiași graf (dreapta), cu Guests, sistemul Hotel și relația de utilizare. Stripe nu este afișat extern. Sursa U-DEMO; nicio corecție semantică.}\label{fig:hotel-context}
+\end{figure}\FloatBarrier
+
+\clearpage
+\subsubsection{Container: interacțiuni și clasificarea Stripe}
+Vederea afișează cinci noduri și patru relații: Guests $\to$ Booking Website, Website $\to$ Booking API, API $\to$ Hotel Database și API $\to$ Stripe. Ultimele relații sunt proiecții ale interacțiunilor componentelor. Website, API și baza de date sunt în granița sistemului, dar și Stripe apare acolo ca \emph{Container}. Acesta este tipul greșit observat; Stripe ar trebui să fie o dependență externă operată independent. Nu interpretăm prezența a patru muchii ca acuratețe perfectă a modelului.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{lab5/figures/screenshots/hotel-container.png}\par\medskip
+\includegraphics[width=.94\linewidth,trim=45bp 102bp 225bp 192bp,clip]{lab5/figures/screenshots/hotel-container.png}
+\caption{Container: captura completă și detaliu mărit al aceluiași graf. Stripe este păstrat ca nod intern, conform ieșirii reale. Sursa U-DEMO.}\label{fig:hotel-container}
+\end{figure}\FloatBarrier
+
+\clearpage
+\subsubsection{Component: structură explicită în Booking API}
+Reservation Controller, Room Service și Payment Client sunt componente în granița Booking API. Se văd trei relații: Controller $\to$ Room Service, Room Service $\to$ Hotel Database și Payment Client $\to$ Stripe. Nu apare o relație Controller $\to$ Payment Client, deoarece textul nu o declară. Hotel Database și Stripe sunt vecini ai componentelor; Stripe rămâne etichetat Container. Componentele sunt recuperate prin regulile V5, nu prin supervizare Component absentă din Small Data.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{lab5/figures/screenshots/hotel-component.png}\par\medskip
+\includegraphics[width=.94\linewidth,trim=45bp 81bp 228bp 183bp,clip]{lab5/figures/screenshots/hotel-component.png}
+\caption{Component: captura și detaliu al Booking API, cu cele trei componente și dependențele lor. Tipul Stripe nu a fost corectat. Sursa U-DEMO.}\label{fig:hotel-component}
+\end{figure}\FloatBarrier
+
+\clearpage
+\subsubsection{Deployment: plasări și grupare pe furnizor}
+Booking Website este plasat pe Vercel; Booking API pe EC2; Hotel Database pe RDS. EC2 și RDS sunt grupate sub Amazon Web Services. Cele trei noduri de container sunt conectate prin Website $\to$ API $\to$ Database; Stripe nu are plasare în descriere și nu este inventat într-un nod de deployment. Gruparea pe furnizor este o regulă de reprezentare a infrastructurii. Vercel, EC2 și RDS sunt ținte ale sistemului descris, nu dovada găzduirii acestui asistent pe acele platforme.
+\begin{figure}[H]\centering
+\includegraphics[width=.90\linewidth]{lab5/figures/screenshots/hotel-deployment.png}\par\medskip
+\includegraphics[width=.94\linewidth,trim=45bp 138bp 231bp 228bp,clip]{lab5/figures/screenshots/hotel-deployment.png}
+\caption{Deployment: captura completă și detaliu al plasărilor Vercel/EC2/RDS. Sursa U-DEMO; nu este o configurație de hosting a asistentului.}\label{fig:hotel-deployment}
+\end{figure}\FloatBarrier
+
+\subsection{Limite observate și funcții planificate}
+Pe lângă Stripe, verificările manuale comunicate semnalează dificultăți cu actori coordonați, construcții pasive, recunoașterea sistemului principal și clasificarea nivelurilor arhitecturale. Acestea sunt categorii calitative: lipsesc un corpus dedicat și loguri complete pentru a atribui rate de eroare. Nu pretindem că orice pasivă eșuează; regulile acoperă unele formulări și rămân sensibile la vocabular și domeniul negației. Lipsa unui nume introductiv clar poate conduce la un model prea sărac ori fallback.
+
+\looseness=-1
+Sunt implementate intrarea textuală, vizualizarea, avertismentele, inspecția și exportul DSL. Extragerea din repository, analiza IaC, extensia VS Code, Virtual Proxy și integrarea GitHub sunt dezvoltări planificate. Reutilizarea în memorie a modelelor încărcate este implementată; un cache persistent al rezultatelor, cu invalidare și sincronizare GitHub, nu este demonstrat. Nu există salvare persistentă a pozițiilor trase manual, editare colaborativă sau export Mermaid/C4-PlantUML. Aceste distincții previn transformarea obiectivelor inițiale în afirmații de funcționalitate finalizată.

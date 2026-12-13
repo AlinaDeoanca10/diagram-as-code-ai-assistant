@@ -1,75 +1,51 @@
-\section{Metode efectiv folosite pentru rezolvarea problemei}
+\section{Metode propuse și configurații}
+\label{sec:metode}
+\subsection{Referința deterministă și prompting-ul inițial}
+Parserul Lab. 2 folosește vocabular și expresii regulate pentru a construi un model C4. Nu învață din date; este baseline ne-AI. În Lab. 3, Qwen prin Ollama primește schema JSON Pydantic și instrucțiuni care cer un sistem principal, ID-uri coerente și informații susținute de text. O predicție invalidă poate primi feedback și o reîncercare. Configurația evaluată este \texttt{qwen2.5:3b}, Q4\_K\_M, temperatură 0, maximum 2048 tokeni, timeout 300 secunde, o reîncercare și prompt \texttt{c4-extraction-v12} (\ev{E02}). Varianta one-shot adaugă exemplul dev \texttt{arch-002}; nu este un al doilea algoritm independent. Prompturile anterioare au identificat probleme de ID-uri și ierarhii pe dezvoltare; nu există o căutare cantitativă completă pentru fiecare versiune.
+Structurarea ieșirii urmează mecanismul Ollama \citep{ollamastructuredoutputs}, iar demonstrația din prompt este o formă de învățare în context \citep{brown2020}, fără actualizarea ponderilor.
+În dezvoltare, promptul v1 a agregat tehnologii și a omis elemente; v2 a produs ierarhii invalide și ID-uri duplicate; v3 a permis un smoke test local nevid și valid pe \texttt{arch-001}. Etapele ulterioare au fixat v12 pentru evaluare. Aceste observații sunt calitative, din sursa raportului Lab. 3 păstrată în arhiva istorică; nu atribuim un F1 fiecărei versiuni intermediare.
 
-\subsection{Baseline: parser determinist}
-Baseline-ul este \texttt{RuleBasedArchitectureParser} din Lab 2. Acesta recunoaște un vocabular limitat de actori, tehnologii și interacțiuni prin reguli și expresii regulate. Nu este un model învățat. Rezultatul este convertit în același \texttt{ArchitectureModel} și trece prin aceleași etape de validare, proiecție C4 și generare DSL ca rezultatul LLM.
+\subsection{Modele preantrenate și proveniența ponderilor}
+Qwen2.5-3B-Instruct este un Transformer decoder cu 3,09 miliarde de parametri, 36 straturi și context specific modelului de 32768 tokeni. Raportul familiei descrie preantrenare scalată la 18 trilioane de tokeni; lista completă a documentelor nu este disponibilă \citep{qwen25techreport,qwenmodel}. Experimentele fixează revizia \texttt{aa8e72537993ba99e69dfaafa59ed015b17504d1} (\ev{E05}).
 
-\subsection{Extragere arhitecturală cu un LLM preantrenat}
-Metoda inteligentă folosește modelul instruct \texttt{qwen2.5:3b}, servit local de Ollama. Seria Qwen2.5 este un LLM preantrenat și optimizat ulterior pentru urmarea instrucțiunilor; în această implementare, modelul existent este folosit la inferență, fără modificarea ponderilor \citep{qwen25techreport}. Interfața Ollama primește un JSON Schema și constrânge răspunsul structurat conform acestuia \citep{ollamastructuredoutputs}.
+DeBERTa-v3-small este un encoder cu șase straturi și dimensiune ascunsă 768. Fișa oficială separă aproximativ 44 milioane parametri backbone de aproximativ 98 milioane embedding; preantrenarea folosește corpusul de 160 GB descris ca în DeBERTa V2 \citep{debertamodel,he2023debertav3}. Configurațiile locale indică 12 capete de atenție, vocabular 128100 și maximum 512 poziții (\ev{E30}). Arhitectura Transformers poartă numele \texttt{DebertaV2For...}, deși baza este familia V3. Nu s-a recuperat revizia inițială exactă a ponderilor de bază sau manifestul complet de preantrenare.
 
-Spre deosebire de matching-ul prin expresii regulate, interpretarea semantică poate lega formulări diferite de aceeași relație arhitecturală, de exemplu identificarea unui actor care folosește un portal, iar portalul trimite cereri unui API. Această flexibilitate nu garantează corectitudinea: modelul poate omite sau clasifica greșit informații, iar predicțiile sunt verificate structural, nu considerate adevăr semantic.
+CodeT5+ 220M este un encoder--decoder T5, cu 222882048 parametri ajustați integral; revizia salvată este \texttt{2b92f36e2782341a50551759fdba0dd15e821f99} (\ev{E19}). Fișa acestui checkpoint descrie un subset deduplicat de cod GitHub cu licențe permisive și obiective de denoising/modelare cauzală \citep{codet5pmodel}. Varianta ulterioară CodeT5-small are 60492288 parametri și revizia \texttt{b1ee9570c289f21b5922b9c768a1ce12957bf968} (\ev{E23}); preantrenarea originală utilizează CodeSearchNet și date C/CSharp, circa 8,35 milioane instanțe \citep{codet5model,wang2021codet5}. Nu confundăm CodeT5-small cu CodeT5+ 220M și nu atribuim acestui checkpoint toate etapele modelelor mai mari din familie.
 
-Formal, funcția de inferență este:
-\[
-f_{\theta}(T) \rightarrow \widehat{M},
-\]
-unde \(T\) este descrierea arhitecturală în limbaj natural, \(\widehat{M}\) este modelul \texttt{ArchitectureModel} prezis, iar \(\theta\) reprezintă parametrii preantrenați ai modelului Qwen2.5. În Lab 3 nu s-a realizat fine-tuning și nu s-au actualizat ponderile \(\theta\). Prompting-ul modifică doar contextul furnizat la inferență; nu este antrenare.
+\subsection{Qwen: QLoRA și optimizări}
+Baza este cuantizată NF4 pe 4 biți, cu double quantization și calcul FP16. Se ajustează modulele \texttt{q\_proj, k\_proj, v\_proj, o\_proj, gate\_proj, up\_proj, down\_proj}. Pentru un strat, adaptarea este $W'=W+\alpha BA/r$, cu matrice de rang $r$; baza cuantizată rămâne fixă. Pierderea este cross-entropy cauzală pe răspuns, cu promptul și padding-ul mascate.
 
-Qwen2.5 folosește arhitectura Transformer: atenția permite reprezentărilor tokenilor să țină cont de contextul relevant, iar modelul generează secvența JSON autoregresiv, condiționat de instrucțiuni și textul \(T\) \citep{vaswani2017,qwen25techreport}. Inferența are loc pe instanța locală Ollama, nu printr-un serviciu cloud.
+\begin{table}[htbp]\centering\small
+\caption{Configurații Qwen. Surse E05, E06, E08, E16.}
+\begin{tabularx}{\linewidth}{lXX}\toprule
+Setare & C4 Small Data & ArDoCo și optimizări\\\midrule
+Seed; buget & 42; 3 epoci & 42; referință 3 epoci; A/B 183 pași\\
+LR; batch; acumulare & 0,0001; 1; 4 & Identic\\
+LoRA r/alpha/dropout & 8/16/0,05 & Referință/A identic; B 16/32/0,05\\
+Optimizator & paged AdamW 8-bit & Identic\\
+Schedule; warmup & cosine; 0,03 & Identic\\
+Weight decay; clipping & 0,01; 0,3 & Identic\\
+Lungime; ieșire & 2560; 1536 tokeni & 2560; 64 tokeni\\
+Memorie & gradient checkpointing & Identic\\\bottomrule
+\end{tabularx}\end{table}
 
-\subsection{Reprezentarea intrării și ieșirii}
-Intrarea este textul original \(T\), transmis fără rescriere semantică. Promptul cere un obiect JSON cu numele proiectului/sistemului principal, lista de elemente, relațiile orientate și note privind incertitudinea. Elementele folosesc direct tipurile și clasele existente în Lab 2: \texttt{person}, \texttt{software\_system}, \texttt{external\_system}, \texttt{container} și \texttt{component}. Fiecare relație referă identificatori de elemente, are o descriere și poate include o tehnologie de comunicare.
+Selecția C4 maximizează media F1 elemente/relații pe validare; egalitățile favorizează checkpointul mai timpuriu. ArDoCo maximizează F1 al legăturilor. Inferența este greedy, batch unu, fără gramatică JSON, reîncercare sau reparare, spre deosebire de Ollama Lab. 3. A dublează propozițiile pozitive: 309 intrări efective, dintre care 136 pozitive și 173 fără legături; B păstrează 241 intrări și crește rangul. Bugetul egal de pași face ca A să parcurgă aproximativ 2,35 epoci efective (\ev{E16}). Numărul parametrilor LoRA crește de la 14966784 la 29933568. Nu există un test final pentru varianta A respinsă.
 
-DTO-ul de extragere Pydantic este apropiat de schema \texttt{ArchitectureModel}; aplicația atribuie textul \(T\) câmpului \texttt{description} al modelului final. Identificatorii sunt normalizați determinist din tipul, numele și calea ierarhică a elementului, iar aceleași mapări sunt aplicate câmpurilor \texttt{parent\_id} și capetelor relațiilor. Astfel, ID-urile generate de LLM nu devin identitatea persistentă a modelului.
+\subsection{DeBERTa: entități, perechi și filtrare}
+NER prezice etichete BIO, apoi offseturile recuperează mențiunile. Antrenarea raportată: două epoci pe CPU, batch 2, LR $2\cdot10^{-5}$, lungime 256, seed 42. Clasificarea relațiilor ia perechi orientate și folosește cross-entropy ponderată. Varianta inițială utilizează toate perechile; Balanced reține 403 pozitive și 403 negative; Hard Negative selectează 170 relații inversate, 120 indirecte, 73 perechi cu noduri participante și 40 alte negative (\ev{E11}). Variantele Balanced/Hard Negative sunt raportate cu patru epoci și batch 4; Balanced pe Tesla T4, lungime 192. AdamW folosește weight decay 0,01. Ponderile de clasă sunt calculate din distribuția selectată; la balanced sunt egale.
 
-\subsection{Prompt și reguli C4}
-Promptul fix \texttt{c4-extraction-v12} explică explicit semantica ierarhiei C4:
-\begin{itemize}
-  \item \texttt{PERSON}: utilizator sau actor uman menționat explicit;
-  \item \texttt{SOFTWARE\_SYSTEM}: produsul/sistemul principal;
-  \item \texttt{EXTERNAL\_SYSTEM}: dependență operată independent;
-  \item \texttt{CONTAINER}: aplicație, serviciu, datastore, coadă, broker sau worker din limita sistemului; termenul C4 nu înseamnă automat container Docker;
-  \item \texttt{COMPONENT}: bloc logic major într-un container numit, doar dacă descrierea îl justifică explicit.
-\end{itemize}
-Instrucțiunile cer ca \texttt{PERSON}, \texttt{SOFTWARE\_SYSTEM} și \texttt{EXTERNAL\_SYSTEM} să nu aibă părinte și ca fiecare container/componentă să indice părintele de tip corect. La conversie, orice părinte invalid al elementelor de nivel superior este eliminat înainte de normalizarea ID-urilor și apare ca avertisment. Dacă lipsește un părinte pentru un container sau o componentă, aplicația îl repară determinist numai când există un singur software system identificabil, respectiv un singur container posibil; reparația este inclusă în avertismente. Referințele către părinți inexistenți pentru elemente ierarhice, tipurile incorecte și cazurile ambigue rămân erori, nu sunt ghicite. Nu se inventează servicii convenționale, autentificare, tehnologii sau legături implicite. Schema JSON compactată este transmisă și în prompt, pe lângă câmpul \texttt{format} din API-ul Ollama.
+Pragul C4 $\tau=0,8282180428504944$ este ales pe validare (\ev{E10}). Pentru ArDoCo, antrenarea raportată folosește patru epoci, batch 8, LR $2\cdot10^{-5}$, lungime 192, seed 42 și pondere pozitivă 12; este selectată epoca 4, cu $\tau_A=0,9615342020988464$ (\ev{E12}). Pentru probabilitatea $p$, regula de nume $n$ și $D_0=[p\geq\tau_A]$:
+\begin{align}
+D_{\rm OR}&=D_0\lor n,\\
+D_{\rm guarded}&=D_0\lor(n\land[p\geq0,50]),\\
+D_{\rm filtered}&=D_0\land(n\lor[p\geq0,995]).
+\end{align}
+Metoda Filtered este selectată fără reantrenare, exclusiv după validare. Această regulă de trasabilitate nu este identică regulilor de extragere C4 V4.
 
-Promptul separă explicit ierarhia \texttt{parent\_id} de relațiile runtime: proprietatea/containment-ul nu devine o muchie de comunicare. Bazele de date, broker-ele și cozile accesate la runtime sunt clasificate drept containere, nu componente logice. La extragerea relațiilor, modelul este instruit să parcurgă toate interacțiunile descrise pentru utilizatori, apeluri între servicii, citiri/scrieri în data stores, mesaje prin broker/cozi și integrări externe. Direcția muchiei urmează inițiatorul și receptorul din text; serviciul este sursa unei muchii de citire/scriere către data store, iar apelantul intern este sursa unei integrări externe. Descrierea păstrează acțiunea concretă, nu un generic „Uses”. Protocolul/tehnologia este atașat doar acelei interacțiuni pentru care a fost enunțat; de exemplu, protocolul unui apel web/API nu este propagat la muchia spre baza de date. Elementele \texttt{PERSON} și \texttt{EXTERNAL\_SYSTEM} fără muchii produc avertismente non-blocante, deoarece izolarea poate fi intenționată.
+\subsection{CodeT5: generare și variante de optimizare}
+CodeT5+ generează întregul JSON C4 sau numele componentelor din ArDoCo. Se ajustează toate ponderile prin cross-entropy pe tokeni. În C4: seed 42, AdamW, LR candidate $10^{-4}$/$3\cdot10^{-4}$, 30 epoci cu validare la fiecare cinci, batch 4 cu acumulare 2, weight decay 0,01, warmup liniar 0,05 și clipping 1; limite 256 tokeni sursă și 1024 țintă/ieșire (\ev{E19}). ArDoCo folosește batch 8, 20 epoci, validare din patru în patru, sursă 512 și ieșire 64; compară \texttt{sentence} cu \texttt{context\_hints} (\ev{E20}). Decodarea este greedy, fără reparații. Numele necunoscute sunt ignorate la rezolvarea catalogului și numărate ca diagnostic.
 
-\subsection{Structurare și validare}
-Schema JSON este generată din modelul Pydantic \texttt{ArchitectureExtraction} și trimisă Ollama drept schema de ieșire structurată. Răspunsul brut este decodat cu Pydantic, convertit la \texttt{ArchitectureModel}, apoi verificat cu \texttt{ArchitectureModelValidator}. Sunt verificate ID-urile, capetele relațiilor, tipurile parent--child și ciclurile ierarhice. Se verifică și posibilitatea de a identifica sistemul principal. Predicțiile ambigue sau fără niciun element suportat nu sunt transformate în diagrame fabricate.
+Studiul ulterior folosește seed-urile 42, 43, 44; păstrează 20 epoci, batch 8 și selecție pe validare. V0 este referința AdamW $10^{-4}$; V1 adaugă echilibrare; V2 adaugă weight decay 0,05, dropout 0,2 și label smoothing 0,1; V3 folosește Adafactor $10^{-3}$, weight decay 0; V4 folosește CodeT5-small, AdamW $3\cdot10^{-4}$, cu regularizarea V2 (\ev{E21}). Echilibrarea repetă de trei ori propozițiile legate, rezultând 377 intrări (\ev{E23}). Evaluăm votul majoritar și reuniunea cu regula de nume. Configurațiile sunt intervenții predefinite, nu căutări exhaustive; eșecul V3 nu demonstrează că Adafactor eșuează în general.
 
-Pentru răspunsuri JSON malformate sau modele structural invalide se permite cel mult o nouă inferență de corectare (\texttt{OLLAMA\_MAX\_RETRIES=1}); promptul de retry conține erorile precise de validare și răspunsul structurat respins. Nu există fallback automat la parserul pe reguli. Erorile terminale au coduri HTTP explicite pentru serviciu indisponibil, model lipsă, timeout, JSON invalid, structură invalidă, arhitectură ambiguă sau intrare nesuportată. Eșecurile sunt înregistrate în JSONL cu metadate de eroare/configurație, fără descrierea utilizatorului sau răspunsul brut. Răspunsul original rămâne disponibil pe rezultatul/excepția parserului în memorie.
-
-\subsection{Configurație de inferență și reproducibilitate}
-Configurația implicită este Ollama la \texttt{http://localhost:11434}, model \texttt{qwen2.5:3b}, temperatură \(0\), limită de \(2048\) tokeni generați, timeout de \(300\) secunde și cel mult o reîncercare. Toate valorile operaționale pot fi furnizate prin variabile de mediu. Versiunea curentă a promptului este \texttt{c4-extraction-v12}, iar versiunea schemei de ieșire este \texttt{architecture-extraction-v1}. Versiunea v12 clarifică faptul că un data store menționat ca țintă runtime trebuie să fie un element distinct și că o muchie nu poate folosi un container substitut pentru endpoint-ul descris. Răspunsul API include modelul efectiv returnat de Ollama și metadatele acestor setări. O rulare CLI reproductibilă folosește exemplul \texttt{arch-001} din split-ul \emph{dev}.
-
-\subsection{Dezvoltarea promptului și rolul exemplelor dev}
-Cele șase exemple \emph{dev} sunt permise pentru debugging și proiectarea promptului; cele 18 exemple \emph{test} nu au fost folosite la modificarea promptului; evaluarea lor este raportată în secțiunea~\ref{sec:experimente}. Pe exemplul \texttt{arch-001}, versiunea \texttt{v1} a agregat tehnologii la nivelul sistemului și a omis elemente explicite. O rulare de diagnostic cu \texttt{v2} a returnat ierarhii invalide și identificatori duplicați. Versiunea \texttt{v3} a întărit regulile privind sistemul principal unic, unicitatea entităților și proveniența numelor/descrierilor exclusiv din textul sursă. Testul de integrare cu modelul local pentru \texttt{arch-001} a trecut cu versiunea \texttt{v3}, configurația implicită de timeout de \(300\) secunde și cel mult o reîncercare; rezultatul a fost un model nevid acceptat de validatori. Acesta este un smoke test tehnic, nu o măsurare a performanței de extragere. Nu s-au rulat căutări cantitative de prompt. Iterațiile ulterioare pe exemplele \emph{dev} au condus la versiunea \texttt{c4-extraction-v12}, care a fost înghețată și folosită nemodificată în evaluarea finală.
-
-\subsection{Pseudocodul algoritmului}
-\begin{lstlisting}[caption={Inferența structurată și validarea modelului C4}]
-Input: architecture description T
-Output: accepted ArchitectureModel M_hat or recorded failure
-
-P <- build_prompt(T, prompt_version)
-for attempt = 1 to 1 + max_retries:
-    raw <- Ollama.generate(model, P, JSON_schema, temperature, max_tokens)
-    try:
-        dto <- Pydantic.parse(raw, ArchitectureExtraction)
-        M_hat <- convert_to_existing_ArchitectureModel(dto, T)
-        normalize_ids_and_references(M_hat)
-        ArchitectureModelValidator.validate_or_raise(M_hat)
-        require_unambiguous_main_system(M_hat)
-        return M_hat, raw, run_metadata
-    except structured_or_architecture_validation_error as error:
-        if attempt <= max_retries:
-            P <- build_correction_prompt(T, error)
-        else:
-            record_failure_metadata(error, model, prompt_version)
-            return explicit_failure(error, raw)
-    except Ollama_service_error as error:
-        record_failure_metadata(error, model, prompt_version)
-        return explicit_failure(error)
-\end{lstlisting}
-
-\subsection{Proiecția arhitecturală și evaluarea}
-După acceptarea modelului, \texttt{C4ViewExtractor} existent derivă vederile Context și Container, iar \texttt{StructurizrDSLGenerator} produce DSL-ul. Aceste etape sunt deterministe și nu sunt executate de LLM. Calitatea semantică trebuie măsurată separat prin protocolul de matching din \texttt{docs/lab3-evaluation-protocol.md}; validarea structurală nu este echivalentă cu acuratețea extragerii.
+\subsection{Lungimi valide și trunchiere}
+Preflight Qwen C4 raportează maxime train/validare 1020/1007 tokeni, sub limita 2560 (\ev{E07}); ArDoCo 290/241 și 395 pentru one-shot (\ev{E08}). CodeT5 C4 verifică round-trip-ul tokenizerului și interzice trunchierea: maxime sursă/țintă 145/394 train și 132/399 validare (\ev{E29}). DeBERTa trunchiază la 256/192 tokeni în NER/relații. Dimensiunile sunt acceptate de model, însă lipsa unui audit al trunchierii împiedică afirmarea că fiecare text este procesat integral.

@@ -1,0 +1,13 @@
+\begingroup\fontsize{8.5}{10.5}\selectfont\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}@{}}
+\caption{CodeT5+: ArDoCo înaintea optimizărilor ulterioare.}\label{tab:codet5-ardoco}\\
+\toprule Partiție & Metodă & TP/\allowbreak{}FP/\allowbreak{}FN & Precizie & Recall & F1 & Selected epoch /\allowbreak{} LR \\\midrule\endfirsthead
+\multicolumn{7}{l}{\small Tabelul \ref{tab:codet5-ardoco} (continuare)}\\\toprule Partiție & Metodă & TP/\allowbreak{}FP/\allowbreak{}FN & Precizie & Recall & F1 & Selected epoch /\allowbreak{} LR \\\midrule\endhead
+\bottomrule\endfoot
+validare & sentence & 6/\allowbreak{}1/\allowbreak{}12 & 0,857143 & 0,333333 & 0,480000 & 20 /\allowbreak{} 0.0001 \\
+validare & context\_\allowbreak{}hints & 12/\allowbreak{}2/\allowbreak{}6 & 0,857143 & 0,666667 & 0,750000 & 16 /\allowbreak{} 0.0001 \\
+test & sentence & 8/\allowbreak{}2/\allowbreak{}54 & 0,800000 & 0,129032 & 0,222222 & -- \\
+test & context\_\allowbreak{}hints & 14/\allowbreak{}0/\allowbreak{}48 & 1,000000 & 0,225806 & 0,368421 & -- \\
+test & name match & 34/\allowbreak{}1/\allowbreak{}28 & 0,971429 & 0,548387 & 0,701031 & -- \\
+\end{longtable}\endgroup
+\evidence{E20}

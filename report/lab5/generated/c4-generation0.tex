@@ -1,0 +1,12 @@
+\begingroup\fontsize{8.5}{10.5}\selectfont\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}@{}}
+\caption{Generarea C4 pe Small Data, test. Elemente și validitate.}\label{tab:c4-generation0}\\
+\toprule Metodă & E TP/\allowbreak{}FP/\allowbreak{}FN & F1 elemente & Recall părinte & Valide & Exacte & Mediană ms \\\midrule\endfirsthead
+\multicolumn{7}{l}{\small Tabelul \ref{tab:c4-generation0} (continuare)}\\\toprule Metodă & E TP/\allowbreak{}FP/\allowbreak{}FN & F1 elemente & Recall părinte & Valide & Exacte & Mediană ms \\\midrule\endhead
+\bottomrule\endfoot
+Qwen zero-shot & 3/\allowbreak{}0/\allowbreak{}103 & 0,055046 & 0,000000 & 1/\allowbreak{}20 & 1 & 33568,807953 \\
+Qwen one-shot & 56/\allowbreak{}2/\allowbreak{}50 & 0,682927 & 0,553571 & 12/\allowbreak{}20 & 6 & 25365,990776 \\
+Qwen QLoRA & 100/\allowbreak{}0/\allowbreak{}6 & 0,970874 & 0,928571 & 19/\allowbreak{}20 & 19 & 38695,984760 \\
+CodeT5+ fine-tuned & 106/\allowbreak{}0/\allowbreak{}0 & 1,000000 & 1,000000 & 20/\allowbreak{}20 & 20 & 7895,717132 \\
+\end{longtable}\endgroup
+\evidence{E05, E19}

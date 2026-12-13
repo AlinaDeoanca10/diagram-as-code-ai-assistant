@@ -1,0 +1,77 @@
+{
+  "checked": "2026-12-13",
+  "source": "https://api.crossref.org/works/10.1016%2Fj.jss.2018.10.013",
+  "supplied_authors": "Clemente & Cândea",
+  "supplied_title": "Software architecture documentation: A systematic mapping study",
+  "supplied_year": 2019,
+  "registered_doi": "10.1016/j.jss.2018.10.013",
+  "registered_title": [
+    "On the analysis of spectrum based fault localization using hitting sets"
+  ],
+  "registered_authors": [
+    {
+      "given": "Jingxuan",
+      "family": "Tu",
+      "sequence": "first",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Xiaoyuan",
+      "family": "Xie",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Tsong Yueh",
+      "family": "Chen",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    },
+    {
+      "given": "Baowen",
+      "family": "Xu",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "role": "author",
+          "vocabulary": "crossref"
+        }
+      ]
+    }
+  ],
+  "journal": [
+    "Journal of Systems and Software"
+  ],
+  "volume": "147",
+  "pages": "106-123",
+  "issued": {
+    "date-parts": [
+      [
+        2019,
+        1
+      ]
+    ]
+  },
+  "publisher": "Elsevier BV",
+  "publisher_url": "https://linkinghub.elsevier.com/retrieve/pii/S0164121218302231",
+  "verdict": "DOI metadata mismatch; supplied Clemente-Candea work remains unverified"
+}

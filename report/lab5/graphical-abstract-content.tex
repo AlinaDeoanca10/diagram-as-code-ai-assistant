@@ -1,0 +1,41 @@
+\begin{tikzpicture}[font=\sffamily\small,
+stage/.style={draw=rule,line width=.9pt,rounded corners=3pt,fill=rule!6,
+ text width=3.65cm,minimum height=1.65cm,align=left,inner sep=8pt},
+learn/.style={stage,draw=neural,fill=neural!7},
+arrow/.style={-{Latex[length=2.4mm]},line width=1pt,draw=navy!75}]
+\node[anchor=west,font=\sffamily\bfseries\Large,text=navy] at (-2,2.1)
+ {Din descriere în arhitectură verificabilă};
+\node[anchor=west,font=\sffamily\small,text=navy!85] at (-2,1.55)
+ {Diagram-as-Code AI Assistant \quad | \quad App V5 \quad | \quad flux hibrid};
+\node[stage] (input) at (0,0) {\textbf{1. Descriere naturală}\\[3pt]
+ Nume, apeluri, apartenență și infrastructură exprimate în text.};
+\node[learn] (neural) at (4.8,0) {\textbf{2. Extragere DeBERTa}\\[3pt]
+ NER/BIO pentru mențiuni; clasificare a perechilor orientate.};
+\node[stage] (hybrid) at (9.6,0) {\textbf{3. Dovezi hibride V4}\\[3pt]
+ Nume complete, direcție, aliasuri și negații; reguli explicite.};
+\node[stage,draw=teal,fill=teal!6] (model) at (14.4,0) {\textbf{4. Model unificat}\\[3pt]
+ \texttt{ArchitectureModel}: elemente, relații, părinți, deployment.};
+\node[stage] (enrich) at (14.4,-2.8) {\textbf{5. Îmbogățire V5}\\[3pt]
+ Componente, noduri și plasări recuperate prin reguli, fără reantrenare.};
+\node[stage] (valid) at (9.6,-2.8) {\textbf{6. Validare}\\[3pt]
+ Referințe, tipuri, ierarhii C4 și cicluri. Valid nu înseamnă exact.};
+\node[stage,draw=teal,fill=teal!6] (views) at (4.8,-2.8) {\textbf{7. Vederi C4}\\[3pt]
+ Context, Container, Component și Deployment, când sunt susținute.};
+\node[stage,draw=teal,fill=teal!6] (dsl) at (0,-2.8) {\textbf{Export Structurizr DSL}\\[3pt]
+ Același model validat; artefact textual de copiat și versionat.};
+\foreach \a/\b in {input/neural,neural/hybrid,hybrid/model,model/enrich,enrich/valid,valid/views}
+ \draw[arrow] (\a)--(\b);
+\draw[arrow] (valid.south)--++(0,-.25)-|(dsl.south);
+\node[anchor=west,font=\sffamily\bfseries,text=navy] at (-2,-4.55)
+ {Ieșiri reale: Hotel Booking System};
+\foreach \name/\label/\x in {context/Context/0,container/Container/4.8,component/Component/9.6,deployment/Deployment/14.4} {
+ \node[draw=navy!25,fill=white,inner sep=2pt] at (\x,-6.2)
+  {\includegraphics[width=4.35cm]{\shotroot/hotel-\name.png}};
+ \node[font=\sffamily\bfseries\small,text=navy] at (\x,-7.75) {\label};
+}
+\node[anchor=west,font=\sffamily\footnotesize,text=navy,align=left,text width=18cm] at (-2,-8.5)
+ {Capturi necorectate: Stripe este clasificat greșit drept container intern. Vederile și DSL moștenesc această eroare semantică.};
+\node[anchor=west,draw=neural,fill=neural!7,font=\sffamily\footnotesize,inner sep=4pt] at (-2,-9.4) {Operație învățată};
+\node[anchor=west,draw=rule,fill=rule!6,font=\sffamily\footnotesize,inner sep=4pt] at (2.1,-9.4) {Procesare deterministă};
+\node[anchor=west,draw=teal,fill=teal!6,font=\sffamily\footnotesize,inner sep=4pt] at (7.4,-9.4) {Model și reprezentări comune};
+\end{tikzpicture}

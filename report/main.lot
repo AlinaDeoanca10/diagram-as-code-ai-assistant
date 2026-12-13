@@ -1,0 +1,33 @@
+\babel@toc {romanian}{}\relax 
+\contentsline {table}{\numberline {1}{\ignorespaces Configurații Qwen. Surse E05, E06, E08, E16.\relax }}{10}{table.caption.5}%
+\contentsline {table}{\numberline {2}{\ignorespaces Distribuția corpusului Lab. 3. Numărători din adnotări.\relax }}{11}{table.2}%
+\contentsline {table}{\numberline {3}{\ignorespaces Small Data: distribuția elementelor și relațiilor.\relax }}{11}{table.3}%
+\contentsline {table}{\numberline {4}{\ignorespaces ArDoCo: propoziții, legături și perechi candidate.\relax }}{12}{table.4}%
+\contentsline {table}{\numberline {5}{\ignorespaces Corpusul separat Component/Deployment; fără antrenare neurală.\relax }}{12}{table.5}%
+\contentsline {table}{\numberline {6}{\ignorespaces Lab. 3: evaluarea strictă pe test. Elemente și validitate.\relax }}{14}{table.6}%
+\contentsline {table}{\numberline {7}{\ignorespaces Lab. 3: evaluarea strictă pe test. Relații orientate.\relax }}{15}{table.7}%
+\contentsline {table}{\numberline {8}{\ignorespaces Lab. 3: latențe, inclusiv eșecuri și reîncercări.\relax }}{15}{table.8}%
+\contentsline {table}{\numberline {9}{\ignorespaces Lab. 3: diferențe bootstrap pereche și intervale de încredere.\relax }}{15}{table.9}%
+\contentsline {table}{\numberline {10}{\ignorespaces Generarea C4 pe Small Data, test. Elemente și validitate.\relax }}{15}{table.10}%
+\contentsline {table}{\numberline {11}{\ignorespaces Generarea C4 pe Small Data, test. Relații orientate.\relax }}{16}{table.11}%
+\contentsline {table}{\numberline {12}{\ignorespaces Diagnostic DeBERTa: mențiuni BIO și perechi gold.\relax }}{16}{table.12}%
+\contentsline {table}{\numberline {13}{\ignorespaces Qwen: rezultate ArDoCo, înainte și după optimizare.\relax }}{18}{table.13}%
+\contentsline {table}{\numberline {14}{\ignorespaces DeBERTa: variante lexicale și clasificatorul ArDoCo.\relax }}{18}{table.14}%
+\contentsline {table}{\numberline {15}{\ignorespaces CodeT5+: ArDoCo înaintea optimizărilor ulterioare.\relax }}{19}{table.15}%
+\contentsline {table}{\numberline {16}{\ignorespaces CodeT5: medii și abateri standard populaționale pe seed-uri.\relax }}{19}{table.16}%
+\contentsline {table}{\numberline {17}{\ignorespaces Ablații de ensemble, la precizia raportului original.\relax }}{20}{table.17}%
+\contentsline {table}{\numberline {18}{\ignorespaces CodeT5: contraste bootstrap salvate.\relax }}{20}{table.18}%
+\contentsline {table}{\numberline {19}{\ignorespaces Comparația finală a echipei pe trasabilitate. F1 derivat din numărători.\relax }}{20}{table.19}%
+\contentsline {table}{\numberline {20}{\ignorespaces Pipeline C4 hibrid: V3 versus App V4. Elemente și validitate.\relax }}{21}{table.20}%
+\contentsline {table}{\numberline {21}{\ignorespaces Pipeline C4 hibrid: V3 versus App V4. Relații orientate.\relax }}{21}{table.21}%
+\contentsline {table}{\numberline {22}{\ignorespaces App V5: îmbogățire deterministă cu intrări oracle și DeBERTa.\relax }}{22}{table.22}%
+\contentsline {table}{\numberline {23}{\ignorespaces Toate evaluările candidate CodeT5+ C4 pe validare.\relax }}{33}{table.23}%
+\contentsline {table}{\numberline {24}{\ignorespaces Qwen ArDoCo: toate checkpointurile și variantele pe validare.\relax }}{33}{table.24}%
+\contentsline {table}{\numberline {25}{\ignorespaces CodeT5+ ArDoCo: evoluția fiecărei configurații pe validare.\relax }}{33}{table.25}%
+\contentsline {table}{\numberline {26}{\ignorespaces Rezultate individuale CodeT5 pentru fiecare seed.\relax }}{34}{table.26}%
+\contentsline {table}{\numberline {27}{\ignorespaces Qwen C4: validarea referințelor și a checkpointului selectat.\relax }}{34}{table.27}%
+\contentsline {table}{\numberline {28}{\ignorespaces Qwen ArDoCo: costuri de training; runtime-ul include evaluarea.\relax }}{35}{table.28}%
+\contentsline {table}{\numberline {29}{\ignorespaces Generare Qwen pe același T4: intrări și protocol comune.\relax }}{35}{table.29}%
+\contentsline {table}{\numberline {30}{\ignorespaces Dimensiuni pe disc ale adaptoarelor, nu ale întregii baze Qwen.\relax }}{35}{table.30}%
+\contentsline {table}{\numberline {31}{\ignorespaces CodeT5+ candidați: training și memorie; cronometru propriu, nu runtime Trainer.\relax }}{35}{table.31}%
+\contentsline {table}{\numberline {32}{\ignorespaces CodeT5: numărători și resurse individuale pe seed. CPU și GPU sunt probe separate.\relax }}{35}{table.32}%

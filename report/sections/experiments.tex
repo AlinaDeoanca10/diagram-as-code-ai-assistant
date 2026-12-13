@@ -1,194 +1,77 @@
-\section{Rezultate experimentale obținute}
+\section{Rezultate experimentale și optimizări}
 \label{sec:experimente}
+\subsection{Laboratoarele inițiale: reguli, zero-shot și one-shot}
+Lab. 2 validează fluxul inginereasc și oferă parserul determinist. Evaluarea Lab. 3, \texttt{run-20261101T132440Z}, arată generalizarea limitată a acestuia pe descrieri noi. Qwen zero-shot recuperează mai multe elemente, dar generează multe modele invalide. One-shot îmbunătățește atât elementele, cât și relațiile; este o ablație a aceluiași model și protocol, nu o familie suplimentară de algoritmi.
+\resulttable{lab3-results0}
+\Needspace{10\baselineskip}
+\resulttable{lab3-results1}
+\resulttable{lab3-latency}
+Latența mare și coada one-shot afectată de sleep limitează utilizarea mediei ca rezumat. O predicție structural validă nu implică acuratețe: baseline-ul validează frecvent, dar omite aproape toate elementele. Printre erori se află actori inventați din cuvinte-cheie, nume tehnologice folosite drept containere, relații care ocolesc un broker și ierarhii incompatibile. Exemplele sunt păstrate în predicțiile și analiza erorilor E01/E02.
+\resulttable{lab3-bootstrap}
+Intervalul diferenței zero-shot--reguli pentru elemente include zero. Creșterea one-shot este mare în această rulare, dar datele sunt puține, adnotate de un singur autor și există o singură rulare. Nici temperatura zero nu garantează determinismul serviciului local.
 
-\texttt{\resRunId} este rularea experimentală analizată. Toate valorile numerice din această secțiune sunt generate automat din ea, prin fișierul \path{report/generated/report_values.tex}. Astfel, raportul și artefactele experimentale din directorul \path{results/lab3/} conțin aceleași cifre. Comenzile de regenerare sunt documentate în \texttt{report/README.md}.
+\subsection{Small Data: Qwen QLoRA și CodeT5+}
+Adaptarea supervizată îmbunătățește puternic performanța generatoarelor față de prompting. Tabelul include validitatea, apartenența și exactitatea, nu doar F1. CodeT5+ recuperează toate modelele sintetice de test, iar Qwen are un eșec: un tip invalid respins de validator. Rezultatul este compatibil cu învățarea convențiilor și șabloanelor; nu dovedește generalizare industrială.
+\resulttable{c4-generation0}
+\resulttable{c4-generation1}
+Qwen selectează checkpoint-56: F1 de validare 0,990654 pentru elemente și 0,973333 pentru relații, cu 18 modele exacte. CodeT5+ selectează LR 0,0003, epoca 20, cu scorul de validare 1,0 (\ev{E05}, \ev{E19}). Candidatul LR mai mic și checkpointurile ulterioare nu sunt ascunse: anexa prezintă toate evaluările candidate. Diferența CodeT5+/Qwen de pe acest test mic nu stabilește superioritate statistică generală.
 
-\subsection{Setul de date}
-\label{sec:dataset}
+\subsection{Small Data: DeBERTa NER și relații}
+\resulttable{deberta-subtasks}
+NER obține pe validare F1 0,98225 (raport), iar relațiile Balanced la pragul ales au P/R/F1 0,421053/0,640000/0,507937 și matricea 48 TP, 66 FP, 27 FN, 363 TN (\ev{E10}, \ev{E11}). Testul de relații folosește candidați gold, nu entități prezise, deci nu poate fi comparat direct cu scorul generatoarelor.
 
-\paragraph{Dimensiune și sursă.} Setul de date (\texttt{data/lab3/examples.jsonl}) conține 24 de descrieri sintetice, distincte, de arhitecturi software, redactate în limba engleză de Membrul~1. Fiecare înregistrare cuprinde identificatorul, descrierea, nivelul de dificultate, split-ul și un model de referință (\emph{gold}) conform schemei \texttt{ArchitectureModel} din Lab~2. Descrierile acoperă domenii diferite: rezervări hoteliere, comerț electronic, educație, sănătate, servicii financiare, livrări, IoT, evenimente, logistică și aplicații sociale. Rezumatul SHA-256 al fișierului evaluat începe cu \texttt{\resDatasetHash}.
+Configurația inițială, pe toate perechile, prezice doar clasa negativă pe validare la prag 0,5: F1 0. Ajustarea pragului atinge 0,33230. Balanced crește F1 la pragul standard de la 0,35663 în prima epocă la 0,47097 în epoca a patra; pragul ales ulterior produce scorul de mai sus. Hard Negative atinge 0,43582 la pragul standard și 0,44240 ajustat, sub Balanced (\ev{E11}, rezultate din raport, fără arhivă completă brută). Echilibrarea ajută față de configurația inițială, dar multe FP și FN rămân. Un rezultat NER ridicat nu compensează automat clasificarea relațiilor.
 
-\paragraph{Categorii.} Exemplele sunt clasificate după dificultate: \emph{easy} (arhitectură clară, puține elemente), \emph{medium} (mai multe containere, dependențe sau sisteme externe) și \emph{hard} (formulări indirecte sau incomplete, mesagerie, componente, elemente speculative). Split-ul de test conține 2 exemple \emph{easy}, 9 \emph{medium} și 7 \emph{hard}; cele 6 exemple de dezvoltare sunt distribuite câte 2 pe fiecare nivel.
+\chart{qwen-convergence}{Qwen: pierderi train/validation, selecție C4 și evoluția variantelor ArDoCo. Punctele reprezintă checkpointuri salvate; segmentele doar le conectează. Surse E05, E16, E28.}{qwen-conv}{.94}
+\chart{codet5-convergence}{CodeT5: curbe ale candidaților C4, validarea variantelor ArDoCo și train loss pentru variantele ulterioare. Liniile subțiri reprezintă seed-uri distincte, nu intervale de încredere. Surse E19--E23.}{codet5-conv}{.94}
+\chart{ardoco-training}{Pierderile de antrenare pe ArDoCo, la scară logaritmică. Citite din training\_history și istorii candidate; axele pas/epocă nu definesc costuri comparabile. Scăderea train loss nu garantează creșterea F1 pe un proiect nou. Surse E16, E20, E28.}{ardoco-training}{1}
+\FloatBarrier
 
-\paragraph{Metodologia de adnotare.} Modelele de referință au fost pregătite asistat și revizuite manual de Membrul~1 la data de 2026-10-31, conform ghidului \texttt{annotation\_guidelines.md} și listei de verificare \texttt{annotation\_review\_checklist.md}. Regulile principale sunt: un singur \texttt{software\_system} principal, containere pentru aplicații, servicii, baze de date și brokeri, sisteme externe pentru dependențe operate independent, relații adăugate numai când sunt enunțate explicit și preferința pentru absență în locul invenției. Revizuirea a fost realizată de un singur membru al echipei; nu a existat o a doua adnotare independentă.
+\subsection{Real Data: Qwen și optimizările Lab. 4}
+\resulttable{qwen-ardoco}
+Modelul adaptat preferă precizie mare, dar omite multe legături. Varianta A, care dublează propozițiile pozitive, nu depășește referința pe criteriul selectat. Varianta B, rang 16, câștigă pe validare și este singura evaluată ulterior pe test. Selecția B este fixată înaintea acelei inferențe, dar testul fusese deja analizat în Lab. 3. Nu există un interval de semnificație salvat pentru câștigul final Qwen.
 
-\paragraph{Separarea dev/test.} Cele 6 exemple \emph{dev} au fost permise pentru dezvoltarea promptului, depanare și construirea exemplului demonstrativ al ablației. Cele \resNExamples{} exemple \emph{test} au fost folosite exclusiv pentru evaluarea finală. Pe split-ul de test, modelele de referință conțin în total \resGoldElements{} elemente, \resGoldRelations{} relații orientate distincte și \resGoldParentLinks{} legături copil--părinte.
+\subsection{Real Data: DeBERTa și filtrarea hibridă}
+\resulttable{deberta-ardoco}
+Clasificatorul original obține pe test AP 0,76806 și ROC-AUC 0,93985 (\ev{E12}). Hybrid OR și Guarded nu sunt selectate; Filtered elimină FP, dar și legături adevărate. Pe test precizia crește, recall-ul scade, iar F1 se modifică foarte puțin. Regula completă de nume rămâne competitivă. Acuratețea mare pe perechi reflectă și predominanța negativelor. Cele 18 legături de validare sunt prea puține pentru a transforma diferența într-o concluzie robustă între proiecte.
 
-\subsection{Metodologie experimentală}
-\label{sec:metodologie}
+\subsection{Real Data: CodeT5+ și contextul}
+\resulttable{codet5-ardoco}
+Contextul ajută față de propoziția izolată, dar regula de nume depășește modelul. Contrastul context--sentence are diferența F1 0,146199 și IC salvat [-0,077941; 0,348862]; contrastul context--regulă este -0,332610, IC [-0,478792; -0,211777], 10000 resamplinguri, seed 20261113 (\ev{E20}). Primul interval include zero. Selecția variantei de context s-a făcut pe validare, nu pe scorul test.
 
-\paragraph{Întrebări de cercetare.}
-\begin{itemize}
-  \item \textbf{RQ1:} Identifică extragerea bazată pe LLM mai multe entități arhitecturale relevante decât baseline-ul pe reguli?
-  \item \textbf{RQ2:} Recuperează extragerea bazată pe LLM relațiile orientate mai precis?
-  \item \textbf{RQ3:} Cât de des generează cele două abordări modele C4 valide structural?
-  \item \textbf{RQ4:} Ce compromis există între calitatea extragerii și latența inferenței?
-\end{itemize}
+\subsection{CodeT5: optimizări, seed-uri și ensemble-uri}
+\resulttable{codet5-seeds}
+Echilibrarea V1 este cel mai bun model învățat după media de validare. Regularizarea V2 reduce performanța în setup-ul ales; V3 Adafactor nu recuperează legături pe test. V4 este mai mic, dar fără regulă are performanță modestă. Abaterile sunt populaționale pe cele trei seed-uri, nu erori standard sau intervale de încredere. Nu alegem retrospectiv seed-ul cu testul cel mai bun.
+\resulttable{codet5-ensembles}
+\resulttable{codet5-bootstrap}
+Sistemul final \texttt{V4\_small+vote+rule} este ales pe validare dintre șase configurații la egalitate, prin departajare după parametri. Predicțiile lui coincid cu regula lexicală pe partițiile raportate. Creșterea față de CodeT5+ context este reală pentru sistemul hibrid, dar nu demonstrează că modelele învățate au depășit regula. Media test 0,705 pentru V1 unit cu regula nu este rezultatul sistemului selectat și nu îl înlocuiește.
 
-\paragraph{Metode evaluate.} Tabelul~\ref{tab:metode} distinge explicit baseline-ul ne-AI de algoritmul inteligent. Parserul pe reguli \textbf{nu} este un algoritm inteligent: este un set fix de expresii regulate, fără învățare. Varianta \emph{one-shot} nu este un al doilea algoritm inteligent, ci o \emph{ablație} a aceluiași algoritm: același model, aceiași parametri de decodare, aceeași schemă, aceeași validare și aceeași politică de reîncercare; diferă doar promptul, care conține un exemplu rezolvat din split-ul \emph{dev} (\texttt{arch-002}), adică învățare în context de tip \emph{one-shot} \citep{brown2020}.
+\subsection{Comparația finală a echipei}
+\resulttable{team}
+Decizia oficială din 9 decembrie 2026 favorizează DeBERTa Hybrid Filtered pentru F1 de validare, rulare CPU, probabilități per legătură și contribuția clasificatorului învățat (\ev{E27}). CodeT5 hibrid are F1 mai mare pe test, dar coincide cu baseline-ul lexical; nu ascundem această observație. Diferența față de DeBERTa este mică și nu are un test statistic pereche salvat. Selecția privește trasabilitatea, nu generarea completă a unui model C4. Aplicația integrează alte checkpointuri DeBERTa, specifice C4.
+\chart{model-comparisons}{Comparația ArDoCo pe validare/test și variabilitatea modelelor CodeT5 fără regulă. Barele de eroare din dreapta sunt SD populaționale pe seed-uri. Nu sunt IC și nu susțin superioritate semnificativă. Surse E13, E16, E17, E21, E27.}{comparison}{1}
+\FloatBarrier
 
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{p{3.0cm}p{3.3cm}p{8.0cm}}
-\toprule
-Metodă & Rol & Descriere \\
-\midrule
-Parser pe reguli & Baseline ne-AI & \texttt{RuleBasedArchitectureParser} din Lab~2, nemodificat. \\
-LLM zero-shot & Algoritm inteligent & \texttt{LLMArchitectureParser}: \texttt{qwen2.5:3b} prin Ollama, ieșire structurată JSON Schema, prompt \texttt{c4-extraction-v12}, validare Pydantic și C4. \\
-LLM one-shot & Ablație a algoritmului inteligent & Identic cu LLM zero-shot, plus un exemplu rezolvat din split-ul \emph{dev} inserat înaintea descrierii de intrare. \\
-\bottomrule
-\end{tabular}
-\caption{Metodele comparate. Comparația principală este LLM zero-shot versus baseline-ul ne-AI; varianta one-shot este o ablație a aceluiași algoritm.}
-\label{tab:metode}
-\end{table}
+\subsection{DeBERTa V3--V4: extragerea C4 end-to-end}
+\resulttable{deberta-v340}
+\resulttable{deberta-v341}
+V3 combină deja NER, clasificator și dovezi lexicale de direcție. V4 recuperează nume complete și entități, tratează aliasuri/negații și adaugă relații susținute explicit, fără reantrenare. Pe test relațiile adevărate cresc de la 41 la 43, dar FP cresc de la 1 la 2 și apare un element fals suplimentar. Validarea nu arată îmbunătățire, iar exact match pe test rămâne nul. Cele 20 cazuri din fiecare partiție V4 sunt atribuite pipeline-ului hibrid, nu fallback-ului (\ev{E14}). Textul intern al raportului V3 păstrează un identificator vechi ``v2''; fișierul și raportul comparativ identifică versiunea evaluată. Testul fusese inspectat în dezvoltarea V3 (\ev{E15}); analiza nu este o nouă validare independentă.
 
-\paragraph{Controale experimentale.} Toate metodele au primit exact aceleași \resNExamples{} descrieri de test, în aceeași ordine, și au fost comparate cu aceleași modele de referință. Fiecare predicție acceptată a fost validată din nou de evaluator (\texttt{ArchitectureModel} și \texttt{ArchitectureModelValidator}). Configurația promptului și a modelului a fost fixată înaintea evaluării; exemplele de test nu au fost folosite pentru modificarea promptului sau a regulilor de matching. Înaintea rulării principale s-a efectuat o verificare tehnică a infrastructurii pe două exemple de test (\texttt{arch-007}, \texttt{arch-008}); aceasta nu a condus la nicio modificare de prompt, configurație sau metrici, iar rezultatele ei nu sunt raportate. Pentru a nu măsura timpul de încărcare a modelului, rularea principală a început cu o inferență de încălzire pe exemplul \emph{dev} \texttt{arch-001}, exclusă din metrici. Rularea a fost efectuată o singură dată, cu temperatura $0$, secvențial, pe un singur calculator. Rularea s-a bazat pe commit-ul Git \texttt{4f0b37b}, cu codul de evaluare încă necomis la momentul execuției.
+\subsection{App V5: Component și Deployment}
+\resulttable{v5}
+Oracle primește sistemul și containerele gold, pentru a izola regulile. Evaluarea DeBERTa este end-to-end și include trei erori de parsare, \texttt{t10}, \texttt{t14}, \texttt{t19}, ca predicții vide. Cauzele detaliate nu sunt salvate în JSON (\ev{E24}). Toate categoriile au F1 inițial nul; câștigul măsoară adăugarea funcției, nu superioritatea față de un extractor independent. Pentru aceste baseline-uri, intervalul diferenței coincide cu cel al F1 după îmbogățire.
 
-\paragraph{Parametrii modelului și mediul de execuție.} Tabelul~\ref{tab:config} prezintă configurația efectiv înregistrată în \texttt{run\_metadata.json}. Informațiile despre utilizarea unui GPU nu au fost înregistrate.
+Intervalele sunt bootstrap pereche la 95\%, cu 10000 resamplinguri, seed 20261210. Sunt condiționate de corpusul mic și de potrivirea relaxată a numelor (\ev{E25}). Timpurile salvate sunt 0,02 secunde oracle, respectiv 142,72 secunde DeBERTa; 1,2 și 7136,2 ms/descriere. Câmpurile sunt rotunjite separat, includ parsare/îmbogățire și pot include inițializarea; nu măsoară randarea în browser (\ev{E24}). Nu există evaluare completă a ierarhiei deployment sau a calității vizuale.
+\chart{confidence-intervals}{Intervale statistice deja salvate: diferențe Lab. 3 și F1 după îmbogățire App V5. Nu au fost generate intervale noi la redactare. Surse E01, E24, E25.}{intervals}{1}
+\FloatBarrier
 
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{ll}
-\toprule
-Parametru & Valoare \\
-\midrule
-Furnizor de inferență & Ollama \resOllamaVersion{}, local (\texttt{localhost}) \citep{ollamastructuredoutputs} \\
-Model & \texttt{qwen2.5:3b} \citep{qwen25techreport} (\resModelParams{} parametri, cuantizare \resModelQuant{}) \\
-Versiune prompt / schemă & \texttt{c4-extraction-v12} / \texttt{architecture-extraction-v1} \\
-Ieșire structurată & câmpul \texttt{format} = JSON Schema a DTO-ului \texttt{ArchitectureExtraction} \\
-Temperatură & $0$ \\
-Limită de tokeni generați & 2048 \\
-Timeout / reîncercări & 300 s / cel mult 1 reîncercare de corectare \\
-Exemplu one-shot & \texttt{arch-002} (split \emph{dev}) \\
-Mediu & Windows 11, procesor Intel (\resCpuCount{} nuclee logice), Python \resPythonVersion{} \\
-\bottomrule
-\end{tabular}
-\caption{Configurația înregistrată a rulării \texttt{\resRunId}.}
-\label{tab:config}
-\end{table}
+\subsection{Resurse, convergență și explicabilitate}
+\chart{optimization-ablations}{Ablații și rezultate negative: Qwen A nu este selectat; Balanced depășește Hard Negative în setup-ul DeBERTa; mascarea schimbă mai des B. Panoul central combină valori din raport cu pragul Balanced din JSON, nu o rulare nouă. Surse E10, E11, E16, E18.}{ablations}{1}
+Qwen C4 are train loss final 0,0650223 și runtime Trainer 3028,5211 secunde, incluzând validarea. Qwen ArDoCo referință are loss 0,1770052 și 678,1933 secunde; B are 0,1798224 și 690,1947 secunde (\ev{E28}, \ev{E16}). Aceste durate nu sunt comparabile cu un cronometru care exclude evaluarea. Istoriile ArDoCo consemnează o normă de gradient nefinita la primul pas; aceasta nu este ascunsă și nu implică prin ea însăși ponderi finale nefinite.
 
-\paragraph{Metrici și reguli de matching.} Evaluarea, implementată în pachetul \path{backend/app/evaluation}, urmează politica de potrivire \texttt{match-v1} definită în protocolul experimental al echipei (\path{docs/lab3-evaluation-protocol.md}).
-\begin{itemize}
-  \item \textbf{Potrivirea elementelor (strictă, metrica principală).} O pereche (gold, predicție) este candidată numai dacă tipul C4 este identic și numele normalizate (Unicode NFKC, \emph{casefold}, spații comprimate) sunt egale sau devin egale după un tabel mic, fixat dinainte, de alias-uri la nivel de token (\texttt{postgres}$\to$\texttt{postgresql}, \texttt{db}$\to$\texttt{database}, \texttt{app}$\to$\texttt{application}). Potrivirea este unu-la-unu, deterministă, cu departajare după potrivirea numelui părintelui și ordine lexicografică. Identificatorii generați nu sunt comparați.
-  \item \textbf{Potrivirea relaxată (metrică secundară, exploratorie).} Același tip C4, similaritate Jaccard $\ge 0{,}5$ între mulțimile de tokeni ale numelui și tehnologiei, cu o regulă simplă de plural. Este raportată separat, deoarece numele libere precum „Oracle Database'' versus „Transfers Database'' sunt penalizate de potrivirea strictă.
-  \item \textbf{Relații.} Capetele relațiilor prezise sunt mapate prin potrivirea elementelor; o relație este corectă numai dacă perechea orientată mapată există în modelul gold. Perechile duplicate sunt reduse la una. Concordanța tehnologiei este o metrică secundară, calculată pe relațiile corecte.
-  \item \textbf{Ierarhie.} Acuratețea părintelui este proporția legăturilor copil--părinte din gold pentru care copilul și părintele sunt potriviți, iar predicția atribuie același părinte; numitorul include toate legăturile gold (\resGoldParentLinks{}).
-  \item \textbf{Validitate.} Proporția predicțiilor care trec validarea Pydantic și validatorul \texttt{Architecture\-Model\-Validator}; numitorul este \resNExamples{}.
-  \item \textbf{Potrivire exactă a modelului.} Toate elementele potrivite bijectiv cu tipuri corecte, toate relațiile orientate distincte și toate atribuirile de părinte corecte; numele, descrierile libere și tehnologiile nu influențează decizia.
-  \item \textbf{Eșecuri.} O inferență eșuată sau un model invalid primește $P=R=F_1=0$ și rămâne în toți numitorii ($TP=FP=0$, $FN$ = numărul de elemente/relații gold).
-  \item \textbf{Agregare și latență.} Valorile principale sunt micro-medii din sumele TP/FP/FN pe cele \resNExamples{} exemple; macro-mediile sunt raportate exploratoriu. Latența este măsurată cu \texttt{time.perf\_counter()} în jurul apelului parserului și include eventualele reîncercări.
-\end{itemize}
+Proba Qwen controlată pe același T4 are opt intrări JabRef, trei repetiții și două warm-up-uri. Mediana baseline/B este 1063,990506/1277,495923 ms pentru generare sincronizată CUDA; B produce mai mulți tokeni. Maximele de memorie și mărimea adaptoarelor sunt prezentate în anexă. Medianele istorice de test, 416,245933/391,867939 ms, provin din sesiuni diferite și nu stabilesc accelerare (\ev{E18}, \ev{E08}, \ev{E17}).
 
-\subsection{Rezultate măsurate}
-\label{sec:rezultate}
+DeBERTa ArDoCo raportează CPU batch 16, 311,4415 secunde pe 1044 perechi, 0,045622 secunde verificări lexicale și director checkpoint 578,723 MB. Numărul de parametri antrenabili zero la evaluare indică modul inferență, nu un model fără parametri (\ev{E13}). Evoluția F1 ajustat pe validare este raportată ca 0,50000; 0,68421; 0,84848; 0,94737, dar curbele brute complete nu sunt disponibile (\ev{E12}).
 
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{lccc}
-\toprule
-Metrică (potrivire strictă) & Parser pe reguli & LLM zero-shot & LLM one-shot (ablație) \\
-\midrule
-Element precizie & \resRulesElemP & \resLlmElemP & \resLlmoneshotElemP \\
-Element recall & \resRulesElemR & \resLlmElemR & \resLlmoneshotElemR \\
-Element $F_1$ (micro) & \resRulesElemF & \resLlmElemF & \textbf{\resLlmoneshotElemF} \\
-Element $F_1$ (macro) & \resRulesElemMacroF & \resLlmElemMacroF & \resLlmoneshotElemMacroF \\
-Relație precizie & \resRulesRelP & \resLlmRelP & \resLlmoneshotRelP \\
-Relație recall & \resRulesRelR & \resLlmRelR & \resLlmoneshotRelR \\
-Relație $F_1$ (micro) & \resRulesRelF & \resLlmRelF & \textbf{\resLlmoneshotRelF} \\
-Relație $F_1$ (macro) & \resRulesRelMacroF & \resLlmRelMacroF & \resLlmoneshotRelMacroF \\
-Acuratețea părintelui & \resRulesParent & \resLlmParent & \resLlmoneshotParent \\
-Modele valide & \resRulesValid{} (\resRulesValidCount/\resNExamples) & \resLlmValid{} (\resLlmValidCount/\resNExamples) & \resLlmoneshotValid{} (\resLlmoneshotValidCount/\resNExamples) \\
-Potrivire exactă & \resRulesExact{} (\resRulesExactCount) & \resLlmExact{} (\resLlmExactCount) & \resLlmoneshotExact{} (\resLlmoneshotExactCount) \\
-Concordanța tehnologiei relațiilor & \resRulesTechAgree & \resLlmTechAgree & \resLlmoneshotTechAgree \\
-\midrule
-Latență mediană (ms) & \resRulesLatMedian & \resLlmLatMedian & \resLlmoneshotLatMedian \\
-Latență p95 (ms) & \resRulesLatPNF & \resLlmLatPNF & \resLlmoneshotLatPNF \\
-Latență min--max (ms) & \resRulesLatMin--\resRulesLatMax & \resLlmLatMin--\resLlmLatMax & \resLlmoneshotLatMin--\resLlmoneshotLatMax \\
-\bottomrule
-\end{tabular}
-\caption{Rezultatele pe cele \resNExamples{} exemple de test (rularea \texttt{\resRunId}). Eșecurile sunt incluse în toți numitorii. N/A: numitor zero. Latența maximă a variantei one-shot este afectată de intrarea calculatorului în modul \emph{sleep} (vezi secțiunea~\ref{sec:statistica}).}
-\label{tab:rezultate}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{lccc}
-\toprule
-Metrică (potrivire relaxată, exploratorie) & Parser pe reguli & LLM zero-shot & LLM one-shot \\
-\midrule
-Element $F_1$ (micro) & \resRulesLenElemF & \resLlmLenElemF & \resLlmoneshotLenElemF \\
-Relație $F_1$ (micro) & \resRulesLenRelF & \resLlmLenRelF & \resLlmoneshotLenRelF \\
-Acuratețea părintelui & \resRulesLenParent & \resLlmLenParent & \resLlmoneshotLenParent \\
-Potrivire exactă & \resRulesLenExact{} (\resRulesLenExactCount) & \resLlmLenExact{} (\resLlmLenExactCount) & \resLlmoneshotLenExact{} (\resLlmoneshotLenExactCount) \\
-\bottomrule
-\end{tabular}
-\caption{Metrici secundare cu potrivirea relaxată a numelor (Jaccard $\ge 0{,}5$, același tip C4). Validitatea și latența sunt identice cu Tabelul~\ref{tab:rezultate}.}
-\label{tab:rezultate-relaxat}
-\end{table}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.78\textwidth]{generated/fig1_f1_comparison.pdf}
-\caption{$F_1$ micro pentru elemente și relații orientate (potrivire strictă), cu intervale de încredere bootstrap de 95\% (10\,000 de re-eșantionări pereche ale exemplelor).}
-\label{fig:f1}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{generated/fig2_validity_latency.pdf}
-\caption{Stânga: proporția modelelor C4 valide structural. Dreapta: latența per exemplu, în milisecunde, pe scară logaritmică. Punctul izolat de peste $10^6$~ms al variantei one-shot corespunde exemplului \texttt{arch-022}, în timpul căruia calculatorul a intrat în modul \emph{sleep}.}
-\label{fig:validitate-latenta}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{generated/fig3_per_example_f1.pdf}
-\caption{$F_1$ per exemplu pentru elemente (stânga) și relații (dreapta), potrivire strictă. Valoarea 0 include predicțiile invalide sau eșuate.}
-\label{fig:per-exemplu}
-\end{figure}
-
-\paragraph{RQ1 -- entități.} LLM-ul zero-shot obține $F_1 = \resLlmElemF$ pentru elemente, față de \resRulesElemF{} pentru parserul pe reguli (Figura~\ref{fig:f1}). Baseline-ul are o precizie moderată (\resRulesElemP) dar un recall foarte mic (\resRulesElemR): recunoaște doar vocabularul fix din Lab~2 (de exemplu \emph{React}, \emph{Spring Boot}, \emph{PostgreSQL}, \emph{Stripe}) și ratează majoritatea elementelor ($FN = \resRulesElemFN$ din \resGoldElements). LLM-ul zero-shot este mai bun, dar diferența este limitată de numărul mare de modele invalide: pe exemplele invalide toate cele \resGoldElements{} elemente gold contribuie ca $FN$ fără nicio predicție. Varianta one-shot ajunge la $F_1 = \resLlmoneshotElemF$ (precizie \resLlmoneshotElemP, recall \resLlmoneshotElemR).
-
-\paragraph{RQ2 -- relații orientate.} Parserul pe reguli nu recuperează nicio relație corectă ($F_1 = \resRulesRelF$), iar LLM-ul zero-shot recuperează una singură ($TP = \resLlmRelTP$, $F_1 = \resLlmRelF$). Relațiile depind de potrivirea ambelor capete; când un capăt este numit diferit (de exemplu \emph{Flask API} în loc de \emph{Social API}), relația devine $FP$ chiar dacă direcția este plauzibilă. Varianta one-shot recuperează \resLlmoneshotRelTP{} din \resGoldRelations{} relații ($F_1 = \resLlmoneshotRelF$). Pentru relațiile corect recuperate, concordanța tehnologiei este \resLlmoneshotTechAgree{} pentru varianta one-shot.
-
-\paragraph{RQ3 -- validitate structurală.} Parserul pe reguli produce modele valide în \resRulesValidCount{} din \resNExamples{} cazuri. Cele \resRulesOutArchitectureValidation{} modele invalide apar când recunoaște containere, dar nu și un nume de sistem care se termină în „system'' (de exemplu „customer relationship management \emph{application}''), astfel încât containerele rămân fără părinte. LLM-ul zero-shot este acceptat numai în \resLlmValidCount{} din \resNExamples{} cazuri, după cel mult o reîncercare: \resLlmOutInvalidArchitecturePrediction{} predicții au încălcat regulile structurale (identificatori duplicați, containere plasate în interiorul altor containere, containere fără un sistem principal identificabil, părinți inexistenți, relații către elemente nedeclarate), iar \resLlmOutAmbiguousArchitecture{} au conținut mai multe sisteme software principale. Varianta one-shot este validă în \resLlmoneshotValidCount{} din \resNExamples{} cazuri.
-
-\paragraph{RQ4 -- calitate versus latență.} Parserul pe reguli răspunde în sub o milisecundă (mediană \resRulesLatMedian{}~ms), dar calitatea extragerii este foarte scăzută. LLM-ul local are o latență mediană de \resLlmLatMedian{}~ms pentru zero-shot și \resLlmoneshotLatMedian{}~ms pentru one-shot, adică ordine de mărime de \emph{minute} pe exemplu, cu cinci ordine de mărime peste baseline (Figura~\ref{fig:validitate-latenta}). Latența mai mare a variantei zero-shot nu provine din prompt, care este mai scurt, ci din reîncercări: când prima predicție este invalidă, se face o a doua inferență de corectare, iar timpul total se cumulează. Aceste valori descriu inferența locală pe un laptop și nu sunt comparabile cu inferența pe un server cu accelerator.
-
-\paragraph{Calitate pe subsetul comun de predicții valide.} Pentru a separa calitatea extragerii de eșecurile structurale, am calculat metricile și pe cele \resCommonN{} exemple pentru care toate cele trei metode au produs modele valide (\texttt{arch-}\resCommonIds). Pe acest subset, elementele obțin $F_1$ = \resCommonRulesElemF{} (reguli), \resCommonLlmElemF{} (zero-shot) și \resCommonLlmoneshotElemF{} (one-shot), iar relațiile \resCommonRulesRelF{}, \resCommonLlmRelF{} și respectiv \resCommonLlmoneshotRelF. Subsetul este foarte mic și nu este reprezentativ (conține numai exemple \emph{medium}), dar sugerează că exemplul demonstrativ îmbunătățește și modelarea relațiilor, nu doar validitatea.
-
-\subsection{Analiză calitativă a erorilor}
-\label{sec:erori}
-
-Exemplele de mai jos provin din \texttt{error\_analysis.json} al rulării și ilustrează mecanismele care explică metricile.
-
-\paragraph{Extragere LLM corectă (\texttt{arch-016}, one-shot).} Descrierea unui sistem de inventar (manager $\to$ client desktop $\to$ API $\to$ CockroachDB și topic Kafka $\to$ serviciu de reaprovizionare) este reconstruită complet: 7/7 elemente, 5/5 relații și 5/5 părinți. Este singura potrivire exactă strictă din experiment. Pe același exemplu, varianta zero-shot produce un model valid, dar numește baza de date după tehnologie (\emph{CockroachDB} în loc de \emph{Stock Database}) și introduce un container \emph{Store Manager Client} în locul persoanei \emph{Store Manager}, deci obține 0 relații corecte.
-
-\paragraph{Eșec al baseline-ului (\texttt{arch-016} și \texttt{arch-020}).} La \texttt{arch-016}, cuvântul „client'' din „desktop client'' declanșează regula pentru actorul \emph{Customer}: baseline-ul introduce o persoană inexistentă și o relație nesusținută. La \texttt{arch-020}, regulile recunosc \emph{FastAPI} și \emph{PostgreSQL}, dar nu și un sistem numit „... system'', astfel încât containerele rămân fără părinte și modelul este invalid. Aceste cazuri explică precizia de doar \resRulesElemP{} și validitatea de \resRulesValid.
-
-\paragraph{Eșec și halucinație LLM (\texttt{arch-023} și eșecurile zero-shot).} Descrierea unui site de galerie de artă menționează explicit că o aplicație mobilă și un motor de recomandări sunt doar idei neconfirmate. Varianta one-shot recunoaște corect sistemul și vizitatorul, dar adaugă \emph{Future Mobile App} și \emph{Potential Recommendation Engine} ca sisteme externe și transformă „exhibition dates'' într-un container: 4 elemente nesusținute de text. În varianta zero-shot, erorile sunt în principal structurale: același identificator atribuit la două elemente (\texttt{arch-007}, \texttt{arch-015}, \texttt{arch-019}), o bază de date plasată ca fiu al unui serviciu (\texttt{arch-018}, \texttt{arch-021}), containere fără un sistem principal identificabil (\texttt{arch-008}, \texttt{arch-009}, \texttt{arch-014}, \texttt{arch-017}), un părinte inexistent (\texttt{arch-011}), o relație către un element nedeclarat (\texttt{arch-023}) sau mai multe sisteme software principale (\texttt{arch-013}, \texttt{arch-024}). Nici după reîncercarea de corectare aceste predicții nu au devenit valide, în 13 din 18 cazuri.
-
-\paragraph{Descriere ambiguă (\texttt{arch-013}).} Textul precizează că furnizorul bazei de date și limbajul serverului nu sunt specificate. Varianta one-shot extrage corect structura (formular $\to$ serviciu $\to$ bază de date), dar numește elementele \emph{Processing Service} și \emph{Document Database}, în timp ce adnotarea folosește \emph{Back-office Processing Service} și \emph{Applications Document Database}. Potrivirea strictă penalizează aceste nume, iar cea relaxată le acceptă, ceea ce explică diferența dintre Tabelul~\ref{tab:rezultate} și Tabelul~\ref{tab:rezultate-relaxat}.
-
-\paragraph{Relații și părinți incorecți (\texttt{arch-007} și \texttt{arch-008}).} La \texttt{arch-007}, varianta one-shot include tehnologia în nume (\emph{Java Banking API}, \emph{Kotlin Android App}, \emph{Oracle Database}), deci patru elemente nu se potrivesc strict și toate cele 6 relații devin erori în cascadă. În plus, modelul leagă API-ul direct de \emph{Fraud Analysis Worker}, ocolind brokerul Kafka descris în text. La \texttt{arch-008}, modelul omite relația \emph{Courier} $\to$ \emph{Dispatch Web Portal}, deși ambele elemente sunt extrase. Erorile de nume se propagă astfel în relații și ierarhie, motiv pentru care $F_1$ al relațiilor rămâne sub cel al elementelor.
-
-\subsection{Analiză statistică}
-\label{sec:statistica}
-
-\paragraph{Statistici descriptive.} Pe lângă micro-mediile din Tabelul~\ref{tab:rezultate}, macro-media $F_1$ pe exemple este \resRulesElemMacroF{} (reguli), \resLlmElemMacroF{} (zero-shot) și \resLlmoneshotElemMacroF{} (one-shot) pentru elemente. La nivel de exemplu, LLM-ul zero-shot are un $F_1$ al elementelor mai mare decât baseline-ul în \resLlmElemWins{} exemple, mai mic în \resLlmElemLosses{} și egal în \resLlmElemTies{}. Varianta one-shot este mai bună decât baseline-ul în \resLlmoneshotElemWins{} exemple, mai slabă în \resLlmoneshotElemLosses{} și egală în \resLlmoneshotElemTies{}.
-
-\paragraph{Intervale de incertitudine.} Am estimat intervale bootstrap percentile \citep{efron1993} de 95\% prin 10\,000 de re-eșantionări cu revenire ale celor \resNExamples{} exemple (sămânța 20261101). Re-eșantionarea este pereche: aceleași exemple sunt folosite pentru toate metodele, iar diferența este calculată în fiecare re-eșantionare. Pentru $F_1$ al elementelor, intervalele sunt [\resRulesElemCILow, \resRulesElemCIHigh] (reguli), [\resLlmElemCILow, \resLlmElemCIHigh] (zero-shot) și [\resLlmoneshotElemCILow, \resLlmoneshotElemCIHigh] (one-shot). Diferența zero-shot minus reguli are media \resLlmDiffElemMean{} și intervalul [$\resLlmDiffElemLow$, \resLlmDiffElemHigh], care \emph{include zero}; diferența one-shot minus reguli are intervalul [\resLlmoneshotDiffElemLow, \resLlmoneshotDiffElemHigh]. Pentru relații, intervalul diferenței zero-shot minus reguli este [\resLlmDiffRelLow, \resLlmDiffRelHigh], iar pentru one-shot minus reguli [\resLlmoneshotDiffRelLow, \resLlmoneshotDiffRelHigh]. Aceste intervale sunt descriptive și cuantifică variabilitatea datorată alegerii exemplelor; \textbf{nu} reprezintă un test de semnificație statistică și nu au fost aplicate corecții pentru comparații multiple.
-
-\paragraph{Ablație: zero-shot versus one-shot.} Ablația păstrează fixe modelul, setul de test și toți parametrii, schimbând doar prezența unui exemplu demonstrativ din split-ul \emph{dev}. Diferența de $F_1$ al elementelor (one-shot minus zero-shot) are media \resAblElemDiffMean{} și intervalul bootstrap [\resAblElemDiffLow, \resAblElemDiffHigh]; pentru relații, media este \resAblRelDiffMean{} și intervalul [\resAblRelDiffLow, \resAblRelDiffHigh]. Varianta one-shot este mai bună în \resAblElemWins{} exemple, mai slabă în \resAblElemLosses{} și egală în \resAblElemTies{} pentru elemente; pentru relații, raportul este \resAblRelWins/\resAblRelLosses/\resAblRelTies. Efectul principal este validitatea: de la \resLlmValidCount{} la \resLlmoneshotValidCount{} modele valide. Un factor de confuzie trebuie menționat: exemplul demonstrativ folosește convenția de denumire a adnotărilor (de exemplu \emph{Orders Database} în loc de \emph{MySQL}), iar potrivirea strictă recompensează această convenție. Diferența rămâne însă mare și cu potrivirea relaxată ($F_1$ al elementelor \resLlmLenElemF{} versus \resLlmoneshotLenElemF), ceea ce indică faptul că îmbunătățirea nu se reduce la stilul numelor. Această ablație compară două variante de prompt ale aceluiași algoritm inteligent; nu este o comparație între doi algoritmi inteligenți diferiți.
-
-\paragraph{Limitări asociate setului mic de date.} Cu doar \resNExamples{} exemple de test, câte un singur exemplu modifică semnificativ valorile agregate, iar subgrupurile pe dificultate (2 \emph{easy}, 9 \emph{medium}, 7 \emph{hard}) sunt prea mici pentru concluzii separate. S-a efectuat o singură rulare. Deși temperatura este $0$, inferența nu a fost perfect reproductibilă: aceeași descriere \emph{dev} folosită pentru încălzire (\texttt{arch-001}) a produs un model valid în verificarea tehnică și un model invalid în rularea principală. Rezultatele pot varia deci între rulări. Valoarea maximă a latenței one-shot (\resLlmoneshotLatMax{}~ms pentru \texttt{arch-022}) și media corespunzătoare sunt distorsionate de intrarea calculatorului în modul \emph{sleep} în timpul inferenței; predicția acelui exemplu este validă și a fost păstrată nemodificată, iar pentru latență raportăm mediana, care nu este afectată.
-
-\subsection{Al doilea algoritm inteligent}
-Șablonul raportului final cere compararea a doi algoritmi inteligenți. În Lab~3 a fost implementat și evaluat un singur algoritm inteligent (extragerea cu LLM), comparat cu un baseline ne-AI și analizat printr-o ablație de prompt. Un al doilea algoritm inteligent, independent (de exemplu un alt model preantrenat sau o metodă de extragere supervizată), \textbf{nu} a fost implementat și nu este raportat aici; comparația dintre doi algoritmi inteligenți aparține etapei experimentale următoare.
-
-\subsection{Amenințări la validitate}
-Setul de date este mic, sintetic și în limba engleză, iar adnotările au fost revizuite de un singur membru al echipei. Exemplul demonstrativ și adnotările au fost scrise de aceeași persoană, ceea ce poate favoriza varianta one-shot prin convenția de denumire. Potrivirea strictă subestimează sinonimele reale, iar cea relaxată poate accepta potriviri prea permisive; de aceea le raportăm separat. Latența depinde de hardware și de starea sistemului. Nu extrapolăm rezultatele către arhitecturi industriale complexe.
+Mascarea Qwen schimbă o ieșire din opt pentru referință și patru pentru B, cu vecini/catalog fixați. Câmpul \texttt{link\_change\_measurable} indică evaluabilitatea, nu schimbarea; numărătoarea compară mulțimile prezise (\ev{E18}). Pentru DeBERTa, exemplele de occludere includ HTML5 Client corect, FreeSWITCH fals pozitiv și HTML5 Client implicit omis. De exemplu, pentru FreeSWITCH probabilitatea LINK 0,992995 și scăderea la eliminarea numelui 0,98883 arată dependența lexicală, fără a proba o explicație cauzală (\ev{E13}). CodeT5 folosește LIME cu 300 perturbări și cel mult șase caracteristici; explicațiile sunt locale și uneori se concentrează pe nume (\ev{E21}, \ev{E23}). Anexa include predicții efective și diagnostice suplimentare.
+\FloatBarrier

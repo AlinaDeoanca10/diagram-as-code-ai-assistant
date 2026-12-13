@@ -1,0 +1,96 @@
+\babel@toc {romanian}{}\relax 
+\contentsline {section}{\numberline {1}Introducere și motivație}{5}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Necesitatea algoritmilor inteligenți}{5}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Evoluția pe laboratoare și contribuțiile echipei}{5}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Întrebări de cercetare}{5}{subsection.1.3}%
+\contentsline {section}{\numberline {2}Problema științifică și abstractul grafic}{6}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Formulare intuitivă}{6}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Formulare matematică}{6}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Metode existente în literatura de specialitate}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Sinteze despre AI și arhitectură}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Generare C4 prin agenți LLM}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Trasabilitate și entități arhitecturale}{8}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Modele și adaptare}{8}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Verificarea surselor}{8}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Metode propuse și configurații}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Referința deterministă și prompting-ul inițial}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Modele preantrenate și proveniența ponderilor}{9}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Qwen: QLoRA și optimizări}{9}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}DeBERTa: entități, perechi și filtrare}{10}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}CodeT5: generare și variante de optimizare}{10}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Lungimi valide și trunchiere}{10}{subsection.4.6}%
+\contentsline {section}{\numberline {5}Seturi de date și preprocesare}{11}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Corpusul inițial Lab. 3}{11}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Small Data: corpus sintetic pentru fine-tuning}{11}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Real Data: ArDoCo}{12}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Corpusul Component/Deployment}{12}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Metodologie experimentală}{13}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Unități, comparabilitate și predicții invalide}{13}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Selecție și controlul expunerii la test}{13}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Convergență, hardware și timp}{14}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Incertitudine și explicabilitate}{14}{subsection.6.4}%
+\contentsline {section}{\numberline {7}Rezultate experimentale și optimizări}{14}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Laboratoarele inițiale: reguli, zero-shot și one-shot}{14}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Small Data: Qwen QLoRA și CodeT5+}{15}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Small Data: DeBERTa NER și relații}{16}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Real Data: Qwen și optimizările Lab. 4}{18}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Real Data: DeBERTa și filtrarea hibridă}{18}{subsection.7.5}%
+\contentsline {subsection}{\numberline {7.6}Real Data: CodeT5+ și contextul}{19}{subsection.7.6}%
+\contentsline {subsection}{\numberline {7.7}CodeT5: optimizări, seed-uri și ensemble-uri}{19}{subsection.7.7}%
+\contentsline {subsection}{\numberline {7.8}Comparația finală a echipei}{20}{subsection.7.8}%
+\contentsline {subsection}{\numberline {7.9}DeBERTa V3--V4: extragerea C4 end-to-end}{21}{subsection.7.9}%
+\contentsline {subsection}{\numberline {7.10}App V5: Component și Deployment}{22}{subsection.7.10}%
+\contentsline {subsection}{\numberline {7.11}Resurse, convergență și explicabilitate}{23}{subsection.7.11}%
+\contentsline {section}{\numberline {8}Integrarea în aplicație și validarea utilizării}{24}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Arhitectura efectivă React/FastAPI}{24}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Modelul unificat, vederile și DSL}{24}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Selecția științifică versus checkpointurile integrate}{24}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Verificări funcționale comunicate}{25}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Scenariul Hotel Booking System}{25}{subsection.8.5}%
+\contentsline {subsubsection}{\numberline {8.5.1}Context: proiecție corectă local, graniță incompletă semantic}{25}{subsubsection.8.5.1}%
+\contentsline {subsubsection}{\numberline {8.5.2}Container: interacțiuni și clasificarea Stripe}{26}{subsubsection.8.5.2}%
+\contentsline {subsubsection}{\numberline {8.5.3}Component: structură explicită în Booking API}{27}{subsubsection.8.5.3}%
+\contentsline {subsubsection}{\numberline {8.5.4}Deployment: plasări și grupare pe furnizor}{28}{subsubsection.8.5.4}%
+\contentsline {subsection}{\numberline {8.6}Limite observate și funcții planificate}{28}{subsection.8.6}%
+\contentsline {section}{\numberline {9}Concluzii, limitări și dezvoltări ulterioare}{29}{section.9}%
+\contentsline {section}{\numberline {10}Referințe}{30}{section.10}%
+\contentsline {section}{\numberline {A}Rezultate suplimentare și selecția checkpointurilor}{33}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Metrici de validare și pierderi de antrenare}{34}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Predicții efective și probabilități}{36}{subsection.A.2}%
+\contentsline {paragraph}{correct\_\allowbreak {}positive / bigbluebutton:4}{36}{section*.17}%
+\contentsline {paragraph}{false\_\allowbreak {}positive / bigbluebutton:60}{36}{section*.18}%
+\contentsline {paragraph}{false\_\allowbreak {}negative / bigbluebutton:10}{36}{section*.19}%
+\contentsline {paragraph}{Qwen C4: ieșire respinsă c4cur-146}{36}{section*.20}%
+\contentsline {section}{\numberline {B}Reproducerea documentului și integritatea artefactelor}{37}{appendix.B}%
+\contentsline {section}{\numberline {C}Completitudinea dovezilor față de cerințele MIRPR}{37}{appendix.C}%
+\contentsline {section}{\numberline {D}Registrul de proveniență E01--E30}{37}{appendix.D}%
+\contentsline {paragraph}{E01}{38}{section*.21}%
+\contentsline {paragraph}{E02}{38}{section*.22}%
+\contentsline {paragraph}{E03}{38}{section*.23}%
+\contentsline {paragraph}{E04}{38}{section*.24}%
+\contentsline {paragraph}{E05}{38}{section*.25}%
+\contentsline {paragraph}{E06}{38}{section*.26}%
+\contentsline {paragraph}{E07}{38}{section*.27}%
+\contentsline {paragraph}{E08}{38}{section*.28}%
+\contentsline {paragraph}{E09}{38}{section*.29}%
+\contentsline {paragraph}{E10}{38}{section*.30}%
+\contentsline {paragraph}{E11}{38}{section*.31}%
+\contentsline {paragraph}{E12}{38}{section*.32}%
+\contentsline {paragraph}{E13}{38}{section*.33}%
+\contentsline {paragraph}{E14}{39}{section*.34}%
+\contentsline {paragraph}{E15}{39}{section*.35}%
+\contentsline {paragraph}{E16}{39}{section*.36}%
+\contentsline {paragraph}{E17}{39}{section*.37}%
+\contentsline {paragraph}{E18}{39}{section*.38}%
+\contentsline {paragraph}{E19}{39}{section*.39}%
+\contentsline {paragraph}{E20}{39}{section*.40}%
+\contentsline {paragraph}{E21}{39}{section*.41}%
+\contentsline {paragraph}{E22}{39}{section*.42}%
+\contentsline {paragraph}{E23}{39}{section*.43}%
+\contentsline {paragraph}{E24}{39}{section*.44}%
+\contentsline {paragraph}{E25}{39}{section*.45}%
+\contentsline {paragraph}{E26}{39}{section*.46}%
+\contentsline {paragraph}{E27}{40}{section*.47}%
+\contentsline {paragraph}{E28}{40}{section*.48}%
+\contentsline {paragraph}{E29}{40}{section*.49}%
+\contentsline {paragraph}{E30}{40}{section*.50}%

@@ -1,24 +1,30 @@
-\section{Problema științifică abordată}
-\subsection{Descriere informală}
-Intrarea este un text care descrie un sistem software, actorii săi, servicii, stocări și interacțiuni. Ieșirea dorită este un model care distinge sistemele externe de cele interne, aplicațiile executabile de componentele lor și relațiile direcționate. Nu completăm prin presupunere ceea ce textul nu specifică. Exemplu: un magazin cu interfață web, API și bază de date generează aceste elemente numai dacă sunt exprimate în intrare.
+\section{Problema științifică și abstractul grafic}
+\label{sec:problema}
+\subsection{Formulare intuitivă}
+Intrarea este o descriere în limba engleză a unui sistem software. Ieșirea trebuie să distingă utilizatori, sistemul principal, dependențe externe, aplicații și stocări interne, componente logice, interacțiuni și plasări pe infrastructură. Enumerarea numelor nu este suficientă: relațiile au direcție, componentele au proprietari, iar granița sistemului trebuie justificată de text. Informația doar planificată sau negată nu trebuie prezentată ca implementată.
 
-\subsection{Descriere formală}
-Fie $T$ o descriere în limbaj natural și $f_{\theta}$ un extractor. Predicția $\hat{M}=f_{\theta}(T)$ are forma
+\subsection{Formulare matematică}
+Pentru textul $T$, extractorul $f_\theta$ și procesarea deterministă $g$, modelul estimat este
 \begin{equation}
- M=(E,R,H),\qquad R\subseteq E\times E,\qquad H\subseteq E\times E,
+\widehat M=g(f_\theta(T),T),\qquad M=(E,R,H,D),
 \end{equation}
-unde $E$ este mulțimea elementelor tipizate, $R$ mulțimea relațiilor orientate, iar $H$ mulțimea legăturilor copil--părinte. Schema Pydantic \texttt{ArchitectureModel} asociază câmpuri \texttt{elements}, \texttt{relationships}, \texttt{project\_name} și \texttt{description} cu aceste concepte. $H$ este derivată din \texttt{parent\_id}, nu din egalitatea identificatorilor locali ai predicției și adnotării.
+unde $E$ conține elemente tipizate, $R\subseteq E\times E$ relații orientate, $H\subseteq E\times E$ apartenențe copil--părinte și $D$ noduri de deployment, ierarhia lor și plasările containerelor. Câmpurile \texttt{parent\_id} codifică apartenența, nu interacțiuni runtime. Proiecțiile $\pi_v(M)$ și generatorul $\delta(M)$ produc vederea $v$, respectiv DSL. Derivarea comună reduce divergența reprezentărilor, dar o clasificare greșită din $M$ se propagă consecvent în toate proiecțiile.
 
-Pentru o pereche $(\hat{M},M^{*})$ comparăm elementele, relațiile și părinții printr-o potrivire deterministă definită înainte de testare. Metricile de bază sunt precizia, acoperirea și $F_1$:
+În trasabilitate, intrarea include deja catalogul $C=\{c_1,\ldots,c_k\}$. Pentru o propoziție $s_i$ recuperăm
 \begin{equation}
- P=\frac{TP}{TP+FP},\qquad R_c=\frac{TP}{TP+FN},\qquad F_1=\frac{2PR_c}{P+R_c}.
+\widehat L_i=\{c_j\in C:h_\theta(s_i,c_j,\operatorname{context}(s_i))=1\}.
 \end{equation}
-Regulile pentru mulțimi goale, ID-uri diferite și predicții invalide sunt stabilite în protocolul experimental (directorul \texttt{docs}).
+Aceasta nu reconstruiește relațiile dintre componente și nu descoperă liber catalogul. În App V5, îmbogățirea este o funcție deterministă $u(M,T)$ pentru declarații explicite de componente și infrastructură, nu un algoritm neural suplimentar.
 
-\subsection{Abstract grafic}
-\begin{figure}[htbp]
+Validarea impune referințe existente, identificatori unici, ierarhii C4 admise și absența ciclurilor. Pentru fidelitate folosim o asociere $a$ între elementele prezise și cele gold, independentă de ID-uri. Precizia, recall-ul și F1 sunt
+\begin{equation}
+P=\frac{TP}{TP+FP},\quad R_c=\frac{TP}{TP+FN},\quad F_1=\frac{2TP}{2TP+FP+FN}.
+\end{equation}
+Calculăm separat validitatea structurală și indicatorul de model complet exact. Un model valid poate omite aproape toate relațiile relevante; un scor ridicat pe mențiuni BIO nu implică un graf corect.
+
+\begin{figure}[H]
 \centering
-\input{figures/graphical_abstract}
-\caption{Fluxul propus: extragere arhitecturală, validare, generare C4 și evaluare față de adnotări revizuite manual.}
-\label{fig:graphical-abstract}
+\includegraphics[width=\linewidth]{lab5/figures/graphical-abstract.pdf}
+\caption{Abstract grafic. Albastru: operații învățate; ocru: procesare deterministă. Miniaturile sunt capturi reale, fără corectarea clasificării Stripe. Context/Container sunt proiecții, iar Component/Deployment folosesc îmbogățirea explicită. Exemplul nu este un benchmark de acuratețe.}
+\label{fig:abstract}
 \end{figure}
