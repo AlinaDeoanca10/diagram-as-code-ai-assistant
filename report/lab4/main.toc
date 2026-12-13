@@ -1,0 +1,29 @@
+\babel@toc {romanian}{}\relax 
+\contentsline {section}{\numberline {1}Introducere și obiective}{2}{section.1}%
+\contentsline {section}{\numberline {2}Problema îmbunătățirii algoritmului}{2}{section.2}%
+\contentsline {section}{\numberline {3}Rezultatele Laboratorului 3}{2}{section.3}%
+\contentsline {section}{\numberline {4}Datasetul ArDoCo și împărțirea pe proiecte}{3}{section.4}%
+\contentsline {section}{\numberline {5}Experiment A, reechilibrarea datelor}{3}{section.5}%
+\contentsline {section}{\numberline {6}Experiment B, creșterea capacității LoRA}{3}{section.6}%
+\contentsline {section}{\numberline {7}Hiperparametri și configurație experimentală}{4}{section.7}%
+\contentsline {section}{\numberline {8}Comparația rezultatelor de validare}{4}{section.8}%
+\contentsline {section}{\numberline {9}Rezultatele finale de test}{5}{section.9}%
+\contentsline {section}{\numberline {10}Analiza performanței}{6}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Exemple originale și schimbări de predicție}{7}{subsection.10.1}%
+\contentsline {paragraph}{bigbluebutton:54.}{7}{section*.2}%
+\contentsline {paragraph}{bigbluebutton:62.}{7}{section*.3}%
+\contentsline {paragraph}{bigbluebutton:6.}{7}{section*.4}%
+\contentsline {paragraph}{bigbluebutton:72.}{7}{section*.5}%
+\contentsline {paragraph}{bigbluebutton:79.}{7}{section*.6}%
+\contentsline {paragraph}{bigbluebutton:10.}{7}{section*.7}%
+\contentsline {section}{\numberline {11}Analiza dimensiunii, vitezei și memoriei}{7}{section.11}%
+\contentsline {section}{\numberline {12}Explicabilitate și analiza erorilor}{9}{section.12}%
+\contentsline {paragraph}{jabref:5.}{10}{section*.8}%
+\contentsline {paragraph}{jabref:7.}{10}{section*.9}%
+\contentsline {paragraph}{jabref:6.}{10}{section*.10}%
+\contentsline {paragraph}{jabref:3.}{10}{section*.11}%
+\contentsline {section}{\numberline {13}Criteriile de alegere a modelului pentru integrare}{11}{section.13}%
+\contentsline {section}{\numberline {14}Limitări și amenințări la validitate}{11}{section.14}%
+\contentsline {section}{\numberline {15}Proveniență, reproductibilitate și probleme tehnice}{11}{section.15}%
+\contentsline {section}{\numberline {16}Concluzii}{12}{section.16}%
+\contentsline {section}{\numberline {17}Bibliografie}{12}{section.17}%

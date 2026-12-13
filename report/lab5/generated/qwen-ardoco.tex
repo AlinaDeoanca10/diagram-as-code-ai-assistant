@@ -1,0 +1,17 @@
+\begingroup\fontsize{8.5}{10.5}\selectfont\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.10571428571428572\linewidth}>{\raggedright\arraybackslash}p{0.10571428571428572\linewidth}>{\raggedright\arraybackslash}p{0.10571428571428572\linewidth}>{\raggedright\arraybackslash}p{0.10571428571428572\linewidth}>{\raggedright\arraybackslash}p{0.10571428571428572\linewidth}>{\raggedright\arraybackslash}p{0.10571428571428572\linewidth}>{\raggedright\arraybackslash}p{0.10571428571428572\linewidth}@{}}
+\caption{Qwen: rezultate ArDoCo, înainte și după optimizare.}\label{tab:qwen-ardoco}\\
+\toprule Partiție & Metodă & TP/\allowbreak{}FP/\allowbreak{}FN & Precizie & Recall & F1 & Valide & Propoziții exacte \\\midrule\endfirsthead
+\multicolumn{8}{l}{\small Tabelul \ref{tab:qwen-ardoco} (continuare)}\\\toprule Partiție & Metodă & TP/\allowbreak{}FP/\allowbreak{}FN & Precizie & Recall & F1 & Valide & Propoziții exacte \\\midrule\endhead
+\bottomrule\endfoot
+validare & zero-shot & 10/\allowbreak{}4/\allowbreak{}8 & 0,714286 & 0,555556 & 0,625000 & 13/\allowbreak{}13 & 5/\allowbreak{}13 \\
+validare & one-shot & 12/\allowbreak{}3/\allowbreak{}6 & 0,800000 & 0,666667 & 0,727273 & 13/\allowbreak{}13 & 6/\allowbreak{}13 \\
+validare & QLoRA baseline & 13/\allowbreak{}0/\allowbreak{}5 & 1,000000 & 0,722222 & 0,838710 & 13/\allowbreak{}13 & 9/\allowbreak{}13 \\
+test & zero-shot & 31/\allowbreak{}68/\allowbreak{}31 & 0,313131 & 0,500000 & 0,385093 & 87/\allowbreak{}87 & 35/\allowbreak{}87 \\
+test & one-shot & 26/\allowbreak{}67/\allowbreak{}36 & 0,279570 & 0,419355 & 0,335484 & 86/\allowbreak{}87 & 28/\allowbreak{}87 \\
+test & QLoRA baseline & 25/\allowbreak{}5/\allowbreak{}37 & 0,833333 & 0,403226 & 0,543478 & 87/\allowbreak{}87 & 59/\allowbreak{}87 \\
+validare & A positive oversampling & 14/\allowbreak{}2/\allowbreak{}4 & 0,875000 & 0,777778 & 0,823529 & 13/\allowbreak{}13 & 8/\allowbreak{}13 \\
+validare & B rank16 & 15/\allowbreak{}1/\allowbreak{}3 & 0,937500 & 0,833333 & 0,882353 & 13/\allowbreak{}13 & 10/\allowbreak{}13 \\
+test & selected B rank16 & 28/\allowbreak{}4/\allowbreak{}34 & 0,875000 & 0,451613 & 0,595745 & 87/\allowbreak{}87 & 60/\allowbreak{}87 \\
+\end{longtable}\endgroup
+\evidence{E08, E16, E17}

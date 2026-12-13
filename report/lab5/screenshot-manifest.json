@@ -1,0 +1,22 @@
+[
+  {
+    "source": "report\\lab5\\screenshots\\Screenshot 2026-12-13 113605.png",
+    "output": "report\\lab5\\figures\\screenshots\\hotel-context.png",
+    "sha256": "e79197a6f83d5991a040d656ccb65420bd495958a2cb0063611d454a34f42f92"
+  },
+  {
+    "source": "report\\lab5\\screenshots\\Screenshot 2026-12-13 113618.png",
+    "output": "report\\lab5\\figures\\screenshots\\hotel-container.png",
+    "sha256": "6026cde4973c4bc7bc13c6b52d5b53a6f1407697f7c0916d214b88d925f40806"
+  },
+  {
+    "source": "report\\lab5\\screenshots\\Screenshot 2026-12-13 113628.png",
+    "output": "report\\lab5\\figures\\screenshots\\hotel-component.png",
+    "sha256": "e7b2b4df5e38f9919b4edd2c86cf4ada88ad793add4b87c6c7d91d783d3cf7f9"
+  },
+  {
+    "source": "report\\lab5\\screenshots\\Screenshot 2026-12-13 113638.png",
+    "output": "report\\lab5\\figures\\screenshots\\hotel-deployment.png",
+    "sha256": "59ab2c9523cd75007fa6952166ad2c6d463ffa8b14d686399c314e6199d1563a"
+  }
+]

@@ -1,0 +1,16 @@
+\begingroup\fontsize{8.5}{10.5}\selectfont\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.10571428571428572\linewidth}>{\raggedright\arraybackslash}p{0.10571428571428572\linewidth}>{\raggedright\arraybackslash}p{0.10571428571428572\linewidth}>{\raggedright\arraybackslash}p{0.10571428571428572\linewidth}>{\raggedright\arraybackslash}p{0.10571428571428572\linewidth}>{\raggedright\arraybackslash}p{0.10571428571428572\linewidth}>{\raggedright\arraybackslash}p{0.10571428571428572\linewidth}@{}}
+\caption{App V5: îmbogățire deterministă cu intrări oracle și DeBERTa.}\label{tab:v5}\\
+\toprule Intrare & Categorie & F1 înainte & TP/\allowbreak{}FP/\allowbreak{}FN după & Precizie după & Recall după & F1 după & IC salvat după \\\midrule\endfirsthead
+\multicolumn{8}{l}{\small Tabelul \ref{tab:v5} (continuare)}\\\toprule Intrare & Categorie & F1 înainte & TP/\allowbreak{}FP/\allowbreak{}FN după & Precizie după & Recall după & F1 după & IC salvat după \\\midrule\endhead
+\bottomrule\endfoot
+oracle & componente & 0 & 40/\allowbreak{}0/\allowbreak{}3 & 1,0000 & 0,9302 & 0,9639 & [0,8696; 1,0000] \\
+oracle & relații comp. & 0 & 27/\allowbreak{}1/\allowbreak{}5 & 0,9643 & 0,8438 & 0,9000 & [0,7647; 1,0000] \\
+oracle & noduri & 0 & 29/\allowbreak{}0/\allowbreak{}0 & 1,0000 & 1,0000 & 1,0000 & [1,0000; 1,0000] \\
+oracle & plasări & 0 & 31/\allowbreak{}0/\allowbreak{}0 & 1,0000 & 1,0000 & 1,0000 & [1,0000; 1,0000] \\
+DeBERTa & componente & 0 & 27/\allowbreak{}0/\allowbreak{}16 & 1,0000 & 0,6279 & 0,7714 & [0,5517; 0,9318] \\
+DeBERTa & relații comp. & 0 & 18/\allowbreak{}1/\allowbreak{}14 & 0,9474 & 0,5625 & 0,7059 & [0,4681; 0,8889] \\
+DeBERTa & noduri & 0 & 27/\allowbreak{}0/\allowbreak{}2 & 1,0000 & 0,9310 & 0,9643 & [0,8936; 1,0000] \\
+DeBERTa & plasări & 0 & 27/\allowbreak{}1/\allowbreak{}4 & 0,9643 & 0,8710 & 0,9153 & [0,7826; 1,0000] \\
+\end{longtable}\endgroup
+\evidence{E24, E25}

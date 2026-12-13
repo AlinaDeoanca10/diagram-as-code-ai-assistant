@@ -1,0 +1,26 @@
+\section{Seturi de date și preprocesare}
+\label{sec:date}
+\subsection{Corpusul inițial Lab. 3}
+Corpusul conține 24 de descrieri sintetice distincte în engleză, redactate pentru domenii precum rezervări, comerț, educație, sănătate, mesagerie și servicii financiare. Fiecare înregistrare are ID, dificultate, partiție și un model gold. Cele șase exemple dev au sprijinit prompting-ul; cele 18 test au fost folosite pentru evaluarea finală. Adnotările au fost pregătite asistat și revizuite de un singur membru, nu de doi evaluatori independenți (\ev{E03}).
+\resulttable{data-lab3}
+Regulile de adnotare cer un singur sistem principal, apartenență C4 explicită, sisteme externe operate independent și relații susținute de descriere. În absența informației, se preferă omisiunea în locul inventării. Gold-ul reflectă textul disponibil, nu arhitectura completă a unui produs real. Fișierul evaluat are amprenta SHA-256 indicată în registrul de proveniență și în manifestul rulării.
+
+\subsection{Small Data: corpus sintetic pentru fine-tuning}
+Small Data conține 150 de descrieri, împărțite 110/20/20. Preprocesarea păstrează schema comună și convenția relațiilor orientate după dependență: de exemplu un worker care consumă dintr-o coadă depinde de coadă. Datele sunt sintetice și agent-authored; autorizarea experimentală provizorie nu echivalează cu aprobarea semantică independentă. Toate exemplele rămân fără o a doua revizuire independentă completă (\ev{E04}).
+\resulttable{data-small}
+Cele 15 familii de arhitectură sunt prezente în mai multe partiții. Auditul include descrieri exacte și corpuri mascate pentru a detecta șabloane, dar o separare pe exemple nu garantează independența familiilor. Raportăm această amenințare, în special când CodeT5+ ajunge la scor perfect. Auditul istoric al suprapunerii are un domeniu limitat: unele arhive montate, nu toate sursele posibile sau corpusul de preantrenare. Fișierele train/validation/test sunt fixate prin hash-uri, nu reconstruite în timpul redactării.
+
+Pentru NER, mențiunile textuale sunt aliniate prin offseturi la etichete BIO. Pentru relații, sunt construite perechi orientate de elemente gold, excluzând autoperechile: 2782 train, 504 validare și 494 test (\ev{E11}). Acestea nu sunt observații independente suplimentare, ci transformări ale acelorași descrieri. Pe test există 160 mențiuni NER, dar 106 elemente unice în graf (\ev{E10}, \ev{E14}). Component și Deployment nu au exemple gold în acest corpus; simpla prezență a etichetei în vocabular nu oferă supervizare pentru ea.
+
+\subsection{Real Data: ArDoCo}
+ArDoCo este fixat la revizia \nolinkurl{e60ddb2676358048131178c925e86a5b33ec38f2} \citep{corpus}. Prelucrarea asociază propoziții SAD cu elemente din catalogul PCM/SAM, păstrează contextul și rezolvă identificatorii gold. Qwen generează aliasuri care sunt mapate la ID-uri; CodeT5 generează nume; DeBERTa clasifică perechi. Nu se folosește gold-ul ca răspuns în intrarea de inferență, dar catalogul componentelor este cunoscut prin definiția sarcinii.
+\resulttable{data-ardoco}
+Train reunește TEAMMATES și TeaStore, validarea este JabRef, iar testul BigBlueButton. Cele 241/13/87 propoziții se transformă în 2057/78/1044 perechi; numărul legăturilor pozitive este 84/18/62 (\ev{E09}, \ev{E12}). Separarea proiectelor evită amestecarea propozițiilor aceluiași document între partiții. Manifestul raportează zero duplicate exacte normalizate între partiții; aceasta nu este o verificare a independenței semantice sau a contaminării din preantrenare. MediaStore este exclus din cauza notei de proveniență a textului extras dintr-o carte. Notificările de licență și textele sunt păstrate.
+
+\subsection{Corpusul Component/Deployment}
+Acest corpus distinct conține descrieri și adnotări pentru componente, proprietari, relații, infrastructură și plasări. Nu antrenează un model neural. Documentația declară utilizarea exemplelor dev pentru reguli și evaluarea testului după fixarea lor (\ev{E26}). Un manifest sigilat separat, datat independent, nu este disponibil.
+\resulttable{data-v5}
+Autoratul comun al descrierilor și regulilor poate favoriza formulările recunoscute. Un scor oracle ridicat măsoară extragerea din text când sistemul și containerele sunt deja corecte, nu descoperirea lor de la zero. Capturile Hotel sunt o demonstrație separată, nu înlocuiesc acest corpus de test.
+
+\chart{dataset-distributions}{Distribuția partițiilor și dezechilibrul perechilor C4. Panoul stâng compară unități diferite, explicit etichetate; panoul drept folosește perechi derivate din aceleași descrieri. Surse E04, E09, E11.}{datasets}{1}
+\FloatBarrier

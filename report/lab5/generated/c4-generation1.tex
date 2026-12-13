@@ -1,0 +1,12 @@
+\begingroup\small\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\caption{Generarea C4 pe Small Data, test. Relații orientate.}\label{tab:c4-generation1}\\
+\toprule Metodă & R TP/\allowbreak{}FP/\allowbreak{}FN & F1 relații \\\midrule\endfirsthead
+\multicolumn{3}{l}{\small Tabelul \ref{tab:c4-generation1} (continuare)}\\\toprule Metodă & R TP/\allowbreak{}FP/\allowbreak{}FN & F1 relații \\\midrule\endhead
+\bottomrule\endfoot
+Qwen zero-shot & 2/\allowbreak{}0/\allowbreak{}70 & 0,054054 \\
+Qwen one-shot & 37/\allowbreak{}5/\allowbreak{}35 & 0,649123 \\
+Qwen QLoRA & 68/\allowbreak{}0/\allowbreak{}4 & 0,971429 \\
+CodeT5+ fine-tuned & 72/\allowbreak{}0/\allowbreak{}0 & 1,000000 \\
+\end{longtable}\endgroup
+\evidence{E05, E19}

@@ -1,11 +1,24 @@
-\section{Introducere}
-\subsection{Ideea de bază a proiectului}
-Proiectul \emph{Diagram-as-Code AI Assistant} urmărește transformarea descrierilor naturale ale sistemelor software într-un model arhitectural structurat din care se pot deriva vederi C4 (\emph{System Context} și \emph{Container}, în implementarea curentă). Modelul C4 oferă niveluri progresive de abstractizare, permițând comunicarea arhitecturii între părți interesate cu nevoi diferite \citep{c4model}. Codul Structurizr DSL este un artefact textual, reutilizabil și versionabil în Git \citep{structurizr}.
+\section{Introducere și motivație}
+\label{sec:introducere}
+Documentația arhitecturală trebuie să explice ce elemente alcătuiesc un sistem, cum interacționează și unde sunt executate \citep{richards}. Informația este dispersată în cerințe, descrieri, cod și configurații, iar diagramele desenate separat pot deveni inconsistente. Proiectul \emph{Diagram-as-Code AI Assistant} transformă o descriere textuală într-o reprezentare arhitecturală verificabilă, din care sunt derivate vizualizarea și codul diagramei. Scopul inițial este extragerea inteligentă a arhitecturii, nu simpla conversie a unui șablon într-o imagine.
 
-\subsection{Motivație: de ce sunt necesari algoritmi inteligenți}
-Documentarea manuală a arhitecturii consumă timp, iar descrierile pot fi incomplete, ambigue sau formulate la niveluri de detaliu diferite. Un parser bazat pe reguli ajută la demonstrarea fluxului tehnic, însă depinde de expresii recunoscute explicit. Algoritmii de procesare a limbajului natural, în special modelele lingvistice preantrenate, oferă posibilitatea de a extrage informații și din formulări indirecte \citep{jurafsky2026,schmid2025}.
+Modelul C4 organizează comunicarea prin nivelurile Context, Container, Component și Code \citep{c4model}. Deployment descrie amplasarea instanțelor pe infrastructură și completează aceste vederi; nu reprezintă nivelul Code. Aplicația finală oferă Context, Container, Component și Deployment, condiționat de informația extrasă. Nivelul Code și vederea Dynamic nu sunt implementate. Un container C4 este o unitate executabilă sau de stocare, nu neapărat un container Docker.
 
-Obiectivul științific nu este doar producerea unor imagini plauzibile, ci \emph{extragerea fidelă a elementelor și relațiilor justificabile în text}, construcția unei ierarhii valide și evitarea invenției arhitecturale. Studiile de sinteză asupra AI în arhitectură evidențiază necesitatea evaluării riguroase și a alinierii la nevoile practicienilor \citep{bucaioni2026}.
+\subsection{Necesitatea algoritmilor inteligenți}
+Aceeași relație poate fi exprimată prin verbe diferite, pronume sau construcții pasive. Numele unui serviciu poate apărea fragmentat, iar un furnizor de plăți trebuie diferențiat de un modul intern. Expresiile regulate sunt utile ca referință reproductibilă, însă nu rezolvă robust ambiguitatea lingvistică. Modelele Transformer utilizează reprezentări contextuale și transferul din preantrenare \citep{vaswani2017,jurafsky2026}. Această capacitate trebuie demonstrată experimental: nu presupunem că orice model preantrenat depășește automat o regulă lexicală. Rezultatele ArDoCo arată necesitatea acestei distincții.
 
-\subsection{Contribuții și delimitare}
-Contribuțiile Lab~3 sunt: (i) un set de 24 descrieri sintetice cu modele de referință revizuite intern de un membru al echipei; (ii) un algoritm de extragere bazat pe un LLM preantrenat, rulat local, cu ieșire structurată și validare C4; (iii) un protocol și o implementare reproductibilă a evaluării, independente de identificatorii generați; (iv) o comparație experimentală pe 18 exemple de test între algoritmul inteligent și baseline-ul ne-AI din Lab~2, completată de o ablație de prompt. Rezultatele sunt exploratorii, din cauza dimensiunii reduse a setului de date.
+Diagram-as-Code păstrează arhitectura într-un artefact textual versionabil. Structurizr DSL exprimă elementele, relațiile și vederile \citep{structurizr}. Soluția construiește mai întâi un \texttt{ArchitectureModel} comun și abia apoi generează vederile și DSL. Consistența derivării este o proprietate inginerească a fluxului; corectitudinea semantică a modelului rămâne o problemă separată de cercetare.
+
+\subsection{Evoluția pe laboratoare și contribuțiile echipei}
+Etapa inițială a stabilit problema, obiectivele C4 și reprezentarea unificată. Laboratorul 2 a realizat fundamentul FastAPI/React, parserul pe reguli, validarea și exportul. Laboratorul 3 a introdus corpusul adnotat și comparația determinist/zero-shot/one-shot. Experimentele ulterioare \emph{Small Data} și \emph{Real Data}, îmbunătățirile algoritmilor și App V4/V5 sunt documentate sub etichetele lor originale. Rapoartele membrilor folosesc uneori numerotări diferite; identificăm și sarcina și artefactul, fără a rescrie retrospectiv istoria.
+
+Mara Dorhoi a investigat Qwen, QLoRA și variantele de supraeșantionare/rang. Alina Deoanca a investigat entitățile, relațiile, trasabilitatea și integrarea hibridă DeBERTa. Sorana Bacila a investigat CodeT5+, optimizările, evaluarea pe seed-uri și ensemble-urile. Comparația finală este cea din 9 decembrie 2026 (\ev{E27}). Nu s-a identificat un raport separat original pentru Lab. 1; obiectivele sunt recuperate din documentația și codul ulterior, fără a inventa rezultate pentru acea etapă.
+
+\subsection{Întrebări de cercetare}
+\begin{enumerate}[label=RQ\arabic*.]
+\item Cât de fidel extrag regulile, prompting-ul și modelele ajustate elementele, relațiile și ierarhia unei arhitecturi?
+\item Ce performanțe și limite observăm, separat, pentru extragerea arhitecturii C4 pe date sintetice și pentru recuperarea trasabilității ArDoCo pe proiecte reale excluse din antrenare?
+\item Ce efect au echilibrarea datelor, rangul LoRA, pragurile, filtrarea lexicală și ensemble-urile asupra erorilor și costurilor?
+\item Ce parte a aplicației este învățată și ce parte este deterministă? Ce validează demonstrația reală?
+\end{enumerate}
+Contribuțiile sunt un prototip cu model arhitectural comun, experimente complementare pentru familii Transformer și o analiză care separă fidelitatea semantică de validitatea structurală. Raportăm inclusiv configurațiile nereușite. Dovezile sunt urmărite prin E01--E30, revizii Git și fișiere originale. Redactarea nu antrenează modele și nu repetă experimentele costisitoare.

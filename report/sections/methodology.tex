@@ -1,0 +1,24 @@
+\section{Metodologie experimentală}
+\label{sec:protocol}
+\subsection{Unități, comparabilitate și predicții invalide}
+Evaluarea C4 compară elemente după tip și nume normalizat, nu după ID. Relațiile se potrivesc prin capete asociate și direcție; apartenența se evaluează separat. În Lab. 3 și Small Data, potrivirea strictă are un set fix de aliasuri; potrivirea relaxată folosește similaritate lexicală și este doar exploratorie. Evaluatorul DeBERTa end-to-end folosește tip și nume cu normalizare NFKC/casefold/spații. Chiar pe aceleași descrieri, nu declarăm protocoalele perfect identice (\ev{E01}, \ev{E14}).
+
+F1 micro însumează TP/FP/FN înainte de calcul. F1 macro mediează exemplele și poate reacționa diferit la cazuri mici. Exact-model match cere recuperarea completă, nu doar o reprezentare validă. Predicțiile invalide rămân în numitor și au scoruri nule; nu sunt eliminate pentru a crește artificial media. Relațiile gold omise rămân FN. În rapoartele disponibile se disting JSON valid, model valid și răspuns exact.
+
+În ArDoCo, legătura este perechea propoziție--componentă. Acuratețea pe perechi este dominată de clasa negativă, de aceea prioritizăm precizia, recall-ul, F1 și matricea de confuzie. Exactitatea pe propoziție cere egalitatea mulțimilor. O listă JSON perfect validă, dar vidă, poate produce multe răspunsuri exacte pe propoziții nelegate fără a recupera suficiente legături.
+
+App V5 aplică normalizare case-insensitive, aliasuri cloud, Jaccard pe tokeni de cel puțin 0,5 și asociere greedy unu-la-unu. O componentă este perechea nume--container; o relație este perechea orientată a numelor; o plasare asociază container și nod. Nu se evaluează complet ierarhia infrastructurii, etichetele relațiilor, protocoalele sau calitatea layoutului (\ev{E25}). Scorurile nu sunt interschimbabile cu F1 strict de graf C4.
+
+\subsection{Selecție și controlul expunerii la test}
+Checkpointurile, pragurile și variantele sunt alese pe validare după criteriile documentate. Pentru Qwen C4 se maximizează media F1 elemente/relații; pentru trasabilitate, F1 legături. CodeT5 compară epoci și LR-uri, iar studiul ulterior agregă seed-urile și departajează după parametri/latență. Pentru App V4, regulile sunt analizate pe validare. Testele au însă istorie: BigBlueButton a fost inspectat în etapele anterioare, iar testul C4 fusese analizat la dezvoltarea V3. Alegerea finală înaintea ultimei evaluări nu anulează această expunere. Rezultatele de îmbunătățire sunt descriptive, nu confirmări pe un nou holdout independent.
+
+\subsection{Convergență, hardware și timp}
+Folosim doar istorii și măsurători salvate. Qwen înregistrează pierdere train/validation și checkpointuri; CodeT5 salvează istorii per candidat/seed. Pentru DeBERTa există tabele de evoluție în rapoarte, dar nu toate fișierele brute de training. Lipsa unui F1 pe train este marcată ca lipsă, nu înlocuită cu loss.
+
+Rularea Ollama Lab. 3 este pe laptop Windows, cu latențe care includ reîncercări și un outlier asociat modului sleep. QLoRA folosește Tesla T4 cu PyTorch/Transformers/PEFT/bitsandbytes în versiunile din manifest. DeBERTa are NER raportat pe CPU și Balanced pe T4; măsurarea hibridului ArDoCo este pe CPU. CodeT5 a fost antrenat pe T4, cu probe CPU separate. Nu raportăm un clasament hardware-independent din aceste medii eterogene. Testarea unitară și compilarea aplicației au alt scop decât măsurarea calității extragerii.
+
+\subsection{Incertitudine și explicabilitate}
+Reutilizăm bootstrapul pereche peste exemple/propoziții, cu 10000 resamplinguri și seed-ul salvat în fiecare experiment. Nu recalculăm intervale noi. O diferență medie bootstrap nu este în mod necesar diferența estimărilor punctuale. Intervalele care includ zero nu susțin o îmbunătățire clară. Resamplingul propozițiilor unui singur proiect nu cuantifică variația între proiecte.
+Fundamentul statistic este resamplingul cu înlocuire \citep{efron1993}; intervalele raportate rămân cele din artefacte.
+
+Qwen folosește mascarea unor expresii cu catalogul și vecinii fixați. DeBERTa folosește eliminarea câte unui cuvânt și probabilități ale clasei LINK. CodeT5 folosește LIME pe un scor de tip $\log p(c)-\log p(\texttt{none})$ \citep{lime}. Acestea măsoară sensibilitate locală și nu demonstrează mecanismul cauzal intern. Nu inventăm probabilități pentru generatoarele care salvează doar liste de ieșire.

@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-13",
+  "pdf_pages": 40,
+  "bibliography_entries": 32,
+  "cited_keys": 32,
+  "missing_citations": [],
+  "missing_references": [],
+  "missing_glyphs": false,
+  "overfull_boxes": [],
+  "underfull_box_warnings": 2,
+  "rendered_pages": 40,
+  "visual_review_all_pages": true,
+  "screenshot_copies_byte_identical": true,
+  "graphical_abstract_pixels": [
+    4566,
+    2955
+  ],
+  "graphical_abstract_dpi": [
+    599.9988,
+    599.9988
+  ],
+  "source_files_hash_verified": 99,
+  "head": "e02b119919de20fc92f90a6b51bade72d09877a7",
+  "lab4_stash": "695d148a3d23a9511b687429b196cf4ccbd0279a",
+  "application_files_changed": false,
+  "model_inference_rerun": false,
+  "training_rerun": false,
+  "main_pdf_sha256": "c85118d3af30b2771976e858ec88264f8c6909750d9a3ed90f7334e5e1ac2314",
+  "graphical_abstract_pdf_sha256": "4cfd77f1d8d5660b48d4d457267373ba0dc4003976138461dde46dcf22cf3ed0",
+  "sources_archive_sha256": "cdb2045b6d570249af44273b7d6b68a6fa8cced80acaa9955dae16d65cc22535",
+  "correction": "LAB.02.1",
+  "protected_documentary_artifacts_unchanged": 64,
+  "table7_kept_together_on_page": 15,
+  "convergence_figures_share_page": 17,
+  "demo_input_and_context_share_page": 25,
+  "professor_bibliography_entries": 5,
+  "professor_entry_unverified": "clementecandea2019unverified",
+  "professor_doi_discrepancy_record": "lab5/bibliography-doi-verification.json"
+}

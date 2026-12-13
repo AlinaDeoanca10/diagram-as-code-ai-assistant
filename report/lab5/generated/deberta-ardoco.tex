@@ -1,0 +1,16 @@
+\begingroup\fontsize{8.5}{10.5}\selectfont\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}>{\raggedright\arraybackslash}p{0.11333333333333334\linewidth}@{}}
+\caption{DeBERTa: variante lexicale și clasificatorul ArDoCo.}\label{tab:deberta-ardoco}\\
+\toprule Partiție & Metodă & TP/\allowbreak{}FP/\allowbreak{}FN/\allowbreak{}TN & Precizie & Recall & F1 & Acuratețe \\\midrule\endfirsthead
+\multicolumn{7}{l}{\small Tabelul \ref{tab:deberta-ardoco} (continuare)}\\\toprule Partiție & Metodă & TP/\allowbreak{}FP/\allowbreak{}FN/\allowbreak{}TN & Precizie & Recall & F1 & Acuratețe \\\midrule\endhead
+\bottomrule\endfoot
+validare & original & 18/\allowbreak{}2/\allowbreak{}0/\allowbreak{}58 & 0,90000 & 1,00000 & 0,94737 & 0,97436 \\
+validare & hybrid OR & 18/\allowbreak{}3/\allowbreak{}0/\allowbreak{}57 & 0,85714 & 1,00000 & 0,92308 & 0,96154 \\
+validare & hybrid guarded & 18/\allowbreak{}2/\allowbreak{}0/\allowbreak{}58 & 0,90000 & 1,00000 & 0,94737 & 0,97436 \\
+validare & hybrid filtered & 18/\allowbreak{}1/\allowbreak{}0/\allowbreak{}59 & 0,94737 & 1,00000 & 0,97297 & 0,98718 \\
+validare & name match only & 18/\allowbreak{}2/\allowbreak{}0/\allowbreak{}58 & 0,90000 & 1,00000 & 0,94737 & 0,97436 \\
+test & original & 35/\allowbreak{}5/\allowbreak{}27/\allowbreak{}977 & 0,87500 & 0,56452 & 0,68627 & 0,96935 \\
+test & hybrid filtered & 33/\allowbreak{}1/\allowbreak{}29/\allowbreak{}981 & 0,97059 & 0,53226 & 0,68750 & 0,97126 \\
+test & name match only & 34/\allowbreak{}1/\allowbreak{}28/\allowbreak{}981 & 0,97143 & 0,54839 & 0,70103 & 0,97222 \\
+\end{longtable}\endgroup
+\evidence{E12, E13}

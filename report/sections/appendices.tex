@@ -1,0 +1,30 @@
+\section{Rezultate suplimentare și selecția checkpointurilor}
+\label{sec:append-results}
+Tabelele următoare păstrează candidați și seed-uri, inclusiv rezultate mai slabe. Valori absente nu sunt înlocuite prin estimări. Valorile sunt rotunjite pentru citire; JSON-urile originale și hash-urile rămân autoritative.
+\resulttable{codet5-candidates}
+\resulttable{qwen-checkpoints}
+\resulttable{codet5-ardoco-candidates}
+\resulttable{codet5-seed-details}
+\input{lab5/generated/additional-evidence}
+
+\section{Reproducerea documentului și integritatea artefactelor}
+Raportul anterior Lab. 3 este păstrat în arhiva \path{lab5/history/report-before-lab5-e02b119.zip}, cu sursele originale recuperate din Git. Rapoartele istorice ale membrilor, experimentele, checkpointurile și stash-ul Lab. 4 sunt păstrate. Sursele grafice noi sunt vectoriale; capturile au copii identice, verificate prin SHA-256. Scriptul de documentare citește JSON-uri și Git prin operații read-only; nu importă cod de antrenare și nu rulează inferență.
+
+Din rădăcina repository-ului:
+\begin{lstlisting}[language={},caption={Regenerare exclusiv documentală}]
+python -B report/lab5/build_evidence.py
+powershell -File report/lab5/build_report.ps1
+\end{lstlisting}
+Scriptul de compilare acceptă căile explicite către Tectonic și Poppler. Alternativa TeX Live este \texttt{pdflatex main; bibtex main; pdflatex main; pdflatex main}, din directorul \path{report/}, după compilarea abstractului standalone. Nu se execută comenzile istorice care pornesc experimentele. \path{lab5/input-manifest.json} identifică fișierele citite, \path{lab5/screenshot-manifest.json} identifică imaginile, iar \path{lab5/verification.json} consemnează verificarea documentului final.
+\path{lab5/evidence-originals.zip} include copii exacte ale fișierelor de dovezi citite, fără ponderi de model, pentru consultarea tuturor valorilor și predicțiilor care nu încap în tabele. Conținutul original rămâne nealterat.
+
+\section{Completitudinea dovezilor față de cerințele MIRPR}
+\label{sec:completeness}
+Cerințele oficiale cer identificarea datelor, distribuțiilor, modelului, preantrenării, dimensiunilor valide, setup-ului de optimizare, convergenței, performanței pe partiții și exemplelor de predicții \citep{mirprchecklist}. Acestea sunt tratate în secțiunile~\ref{sec:date}--\ref{sec:experimente}. Separarea proiectelor și expunerea la test sunt discutate explicit. Datele de training/validation/test nu există pentru o regulă fără antrenare; pentru rețele, loss nu înlocuiește F1 de train. Numărătorile testelor funcționale sunt U-VERIFY, iar capturile sunt U-DEMO, fără a le prezenta drept benchmarkuri noi.
+
+Rămân indisponibile raportul original separat Lab. 1, toate istoriile brute DeBERTa, metrici task-level uniforme pe train, manifestul integral al preantrenării și o evaluare pe un nou holdout independent. Capturile furnizate ulterior auditului rezolvă lipsa imaginilor Hotel, dar nu furnizează răspunsul JSON/DSL sau timpii acelei rulări. Bibliografia inițială a profesorului a fost furnizată ulterior auditului și este integrată; discrepanța DOI pentru referința Clemente--Cândea și versiunea actualizată a manuscrisului Jurafsky--Martin sunt explicate în secțiunea~\ref{sec:related}. Sursele editoriale încă inaccesibile rămân marcate ca verificare parțială.
+
+\section{Registrul de proveniență E01--E30}
+\label{sec:sources}
+Sursele curente sunt interpretate la HEAD \nolinkurl{e02b119919de20fc92f90a6b51bade72d09877a7}; sursele istorice au linkuri către bloburi Git fixate. \texttt{git show revizie:cale} permite citirea offline. Identificatorii E din tabele corespund registrului de audit. Pentru surse locale neversionate, raportul Lab. 4 și arhiva lui din revizia Qwen oferă contrapartea istorică. Căile complete și hash-urile fișierelor sunt păstrate în manifest, fără a modifica originalele.
+\input{lab5/generated/sources}
