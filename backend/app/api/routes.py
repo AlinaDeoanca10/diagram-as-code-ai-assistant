@@ -4,25 +4,25 @@ from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import Response
 
 from app.models.api import (
+    ArchitectureSnapshot,
+    DslRequest,
     GenerateResponse,
     ParseRequest,
     ParseResponse,
     ParserMetadata,
 )
-from app.services.llm_parser import LLMArchitectureParser, OllamaParserError
+from app.services.architecture_engine import ArchitectureEngine
 from app.services.component_deployment import enrich_architecture, enrichment_warnings
 from app.services.deberta_parser import DebertaArchitectureParser, DebertaParserError
+from app.services.dsl_parser import DslError
+from app.services.llm_parser import LLMArchitectureParser, OllamaParserError
 from app.services.parser import RuleBasedArchitectureParser
-from app.services.structurizr import StructurizrDSLGenerator
-from app.services.validation import ArchitectureValidationError
-from app.services.views import C4ViewExtractor
 
 router = APIRouter(prefix="/api")
 parser = RuleBasedArchitectureParser()
 deberta_parser = DebertaArchitectureParser()
 llm_parser = LLMArchitectureParser()
-view_extractor = C4ViewExtractor()
-dsl_generator = StructurizrDSLGenerator()
+engine = ArchitectureEngine()
 
 
 @router.get("/health")
@@ -79,19 +79,17 @@ def _generate_architecture(
     try:
         # App V5: Component and Deployment information from explicit sentences.
         model, enrichment = enrich_architecture(result.model)
-        views = view_extractor.extract(model)
-        dsl = dsl_generator.generate(model)
-    except (ArchitectureValidationError, ValueError) as exc:
+        snapshot = engine.from_model(model)
+    except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    result.model = model
     warnings = list(result.warnings) + enrichment_warnings(enrichment)
-    if not any(element.type.value == "software_system" for element in result.model.elements):
+    if not any(element.type.value == "software_system" for element in model.elements):
         warnings.append("No main software system was recognized; C4 views are empty.")
     return GenerateResponse(
         mode=mode,
-        model=result.model,
-        views=views,
-        dsl=dsl,
+        model=snapshot.model,
+        views=snapshot.views,
+        dsl=snapshot.dsl,
         warnings=list(dict.fromkeys(warnings)),
         metadata=ParserMetadata.model_validate(metadata),
     )
@@ -103,6 +101,22 @@ def generate_architecture(
     parser_choice: Literal["rules", "llm", "deberta"] = Query("rules", alias="parser"),
 ) -> GenerateResponse:
     return _generate_architecture(payload, parser_choice)
+
+
+@router.post("/architecture/dsl", response_model=ArchitectureSnapshot)
+def apply_architecture_dsl(payload: DslRequest) -> ArchitectureSnapshot:
+    try:
+        return engine.from_dsl(payload.dsl)
+    except DslError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={"code": "invalid_dsl", "message": str(exc), "line": exc.line},
+        ) from exc
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={"code": "invalid_dsl", "message": str(exc)},
+        ) from exc
 
 
 @router.post("/architecture/generate/download")

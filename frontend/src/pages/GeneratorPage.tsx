@@ -19,8 +19,10 @@ export function GeneratorPage() {
   const [validationMessage, setValidationMessage] = useState<string | null>(null);
   const [activeView, setActiveView] = useState("context");
   const [selection, setSelection] = useState<DiagramSelection>(null);
-  const { status, result, error, generate, reset } = useArchitectureGenerator();
-  const loading = status === "loading";
+  const workspace = useArchitectureGenerator();
+  const { result, request, hasManualChanges, generate, reset } = workspace;
+  const loading = request === "generate";
+  const busy = request !== null;
 
   // Views come from the backend; known ones first, any extra ones after.
   const viewKeys = useMemo(() => {
@@ -34,9 +36,11 @@ export function GeneratorPage() {
   }, [viewKeys, activeView]);
 
   const handleGenerate = () => {
+    if (busy) return;
     const message = validateDescription(description);
     setValidationMessage(message);
     if (message) return;
+    if (hasManualChanges && !window.confirm("Generate a new architecture and replace your DSL edits?")) return;
     void generate(description);
   };
 
@@ -72,16 +76,19 @@ export function GeneratorPage() {
           setValidationMessage(null);
         }}
         onClear={() => {
+          if (hasManualChanges && !window.confirm("Clear the architecture and discard your DSL edits?")) return;
           setDescription("");
           setValidationMessage(null);
           reset();
         }}
         onGenerate={handleGenerate}
         loading={loading}
+        busy={busy}
+        hasResult={result !== null}
         validationMessage={validationMessage}
       />
 
-      {error && <ErrorAlert error={error} onDismiss={reset} />}
+      {workspace.generationError && <ErrorAlert error={workspace.generationError} onDismiss={workspace.dismissGenerationError} />}
       {result && <WarningList warnings={result.warnings} />}
 
       <section className="card diagram-card" aria-labelledby="diagram-title" aria-busy={loading}>
@@ -120,15 +127,21 @@ export function GeneratorPage() {
                 <strong>Generate Diagrams</strong>.
               </EmptyState>
             )}
+            {result && viewKeys.length === 0 && (
+              <EmptyState title="No C4 views">
+                Add a view definition to the DSL and apply it to display a diagram.
+              </EmptyState>
+            )}
             {result && currentView && currentView.nodes.length === 0 && (
               <EmptyState title="Nothing to show in this view">
-                The parser did not recognize enough architectural elements. Check the warnings
-                above and name the system, its users and its technologies explicitly.
+                {workspace.manuallyApplied
+                  ? "Check the model and view scope in the DSL editor."
+                  : "The parser needs more architectural elements. Check the warnings and name the system, its users and its technologies explicitly."}
               </EmptyState>
             )}
             {result && currentView && currentView.nodes.length > 0 && (
               <DiagramCanvas
-                key={`${activeView}:${result.model.project_name}:${result.dsl.length}`}
+                key={`${activeView}:${workspace.revision}`}
                 view={currentView}
                 model={result.model}
                 onSelect={setSelection}
@@ -140,11 +153,23 @@ export function GeneratorPage() {
       </section>
 
       {result ? (
-        <DslPanel dsl={result.dsl} projectName={result.model.project_name} />
+        <DslPanel
+          draft={workspace.draft}
+          projectName={result.model.project_name}
+          changed={workspace.draftChanged}
+          manuallyApplied={workspace.manuallyApplied}
+          busy={busy}
+          applying={request === "apply"}
+          error={workspace.dslError}
+          storageFailed={workspace.storageFailed}
+          onChange={workspace.editDraft}
+          onApply={() => void workspace.applyDraft()}
+          onRevert={() => workspace.editDraft(result.dsl)}
+        />
       ) : (
         <section className="card dsl-card dsl-card--empty" aria-labelledby="dsl-empty-title">
           <h2 id="dsl-empty-title">Structurizr DSL</h2>
-          <p className="field-hint">The generated DSL will appear here, ready to copy or download.</p>
+          <p className="field-hint">Generate an architecture to edit, copy or download its DSL.</p>
         </section>
       )}
 

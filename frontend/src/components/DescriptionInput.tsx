@@ -7,6 +7,8 @@ interface DescriptionInputProps {
   onGenerate: () => void;
   onClear: () => void;
   loading: boolean;
+  busy: boolean;
+  hasResult: boolean;
   validationMessage: string | null;
 }
 
@@ -17,6 +19,8 @@ export function DescriptionInput({
   onGenerate,
   onClear,
   loading,
+  busy,
+  hasResult,
   validationMessage,
 }: DescriptionInputProps) {
   const tooLong = value.length > MAX_DESCRIPTION_LENGTH;
@@ -61,13 +65,13 @@ export function DescriptionInput({
         </p>
       )}
       <div className="button-row">
-        <button type="button" className="button button--secondary" onClick={onLoadExample} disabled={loading}>
+        <button type="button" className="button button--secondary" onClick={onLoadExample} disabled={busy}>
           Load Example
         </button>
-        <button type="button" className="button button--ghost" onClick={onClear} disabled={loading || !value}>
+        <button type="button" className="button button--ghost" onClick={onClear} disabled={busy || (!value && !hasResult)}>
           Clear
         </button>
-        <button type="submit" className="button button--primary" disabled={loading}>
+        <button type="submit" className="button button--primary" disabled={busy}>
           {loading ? (
             <>
               <span className="spinner" aria-hidden="true" /> Generating…

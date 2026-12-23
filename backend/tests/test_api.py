@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+import pytest
 
 from app.main import app
 from app.api import routes
@@ -41,6 +42,53 @@ def test_generate_api_returns_model_views_and_dsl():
     assert 'workspace "Hotel Booking System"' in body["dsl"]
     assert body["metadata"]["parser"] == "rules"
     assert body["mode"] == "rules_demo"
+
+
+def test_dsl_edit_projects_the_same_corrections_into_all_four_views():
+    response = client.post("/api/architecture/generate", json={"description": (
+        EXAMPLE + " The backend contains a Reservation Controller and a Payment Client. "
+        "The Payment Client calls Stripe. The backend runs on AWS EC2 and the database runs on Amazon RDS."
+    )})
+    assert response.status_code == 200
+    draft = "// Manual review\n" + (
+        response.json()["dsl"]
+        .replace('softwareSystem "Stripe"', 'softwareSystem "Payment Provider"')
+        .replace('container "Spring Boot Backend"', 'container "Booking API"')
+        .replace('"Stores or retrieves data"', '"Writes bookings"')
+        .replace('deploymentNode "EC2"', 'deploymentNode "Booking Host"')
+    )
+    response = client.post("/api/architecture/dsl", json={"dsl": draft})
+    assert response.status_code == 200, response.json()
+    edited = response.json()
+    assert edited["dsl"] == draft
+    views = edited["views"]
+    assert set(views) == {"context", "container", "component:e_backend", "deployment"}
+    for key in ("context", "container", "component:e_backend"):
+        stripe = next(node for node in views[key]["nodes"] if node["id"] == "e_stripe")
+        assert stripe["name"] == "Payment Provider" and stripe["type"] == "external_system"
+    for key in ("container", "deployment"):
+        api = next(node for node in views[key]["nodes"] if node["id"] == "e_backend")
+        assert api["name"] == "Booking API"
+        assert any(edge["description"] == "Writes bookings" for edge in views[key]["edges"])
+    assert views["component:e_backend"]["groups"][0]["name"] == "Booking API"
+    host = next(group for group in views["deployment"]["groups"] if group["id"] == api["group_id"])
+    assert host["name"] == "Booking Host" and host["parent_id"]
+
+
+@pytest.mark.parametrize(("statement", "diagnostic"), [
+    ('user = person "Missing quote', "unterminated quoted string"),
+    ('user -> missing "Uses"', "Unknown element 'missing'"),
+    ('api = container "API"', "inside a software_system block"),
+])
+def test_invalid_dsl_returns_a_diagnostic_without_a_snapshot(statement, diagnostic):
+    dsl = f'workspace "Example" {{\n    model {{\n        user = person "User"\n        {statement}\n    }}\n}}\n'
+    response = client.post("/api/architecture/dsl", json={"dsl": dsl})
+    assert response.status_code == 422
+    body = response.json()
+    assert set(body) == {"detail"}
+    assert body["detail"]["code"] == "invalid_dsl"
+    assert body["detail"]["line"] == 4
+    assert diagnostic in body["detail"]["message"]
 
 
 def test_generate_api_can_select_llm_parser(monkeypatch, tmp_path):

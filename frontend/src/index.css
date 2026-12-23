@@ -871,25 +871,11 @@ a {
 }
 
 .dsl-window__bar {
-  display: flex;
-  align-items: center;
-  gap: 7px;
   padding: 10px 14px;
   background: #221a52;
 }
 
-.dsl-window__bar span {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--external);
-}
-
-.dsl-window__bar span:nth-child(2) { background: var(--sun); }
-.dsl-window__bar span:nth-child(3) { background: var(--container); }
-
 .dsl-window__bar em {
-  margin-left: 10px;
   font-style: normal;
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -897,34 +883,26 @@ a {
 }
 
 .dsl-code {
+  display: block;
+  width: 100%;
+  min-height: 12rem;
+  resize: vertical;
   margin: 0;
-  max-height: 440px;
-  overflow: auto;
-  padding: 16px 0;
+  border: 0;
+  padding: 16px;
+  background: transparent;
   color: #e6e1ff;
+  font-family: var(--font-mono);
   font-size: 0.86rem;
   line-height: 1.7;
 }
 
-.dsl-line {
-  display: block;
-  padding-right: 18px;
-  white-space: pre;
+.dsl-code:focus-visible {
+  outline: 2px solid #a79fe0;
+  outline-offset: -2px;
 }
 
-.dsl-line__number {
-  display: inline-block;
-  width: 3.4em;
-  padding-right: 1.2em;
-  text-align: right;
-  color: #5a5191;
-  user-select: none;
-}
-
-.tok-kw { color: #c79bff; font-weight: 500; }
-.tok-str { color: #7ef0e6; }
-.tok-id { color: #ffd166; }
-.tok-op { color: #ff8f84; }
+.dsl-actions { margin-top: 16px; }
 
 .dsl-card--empty h2 {
   margin-bottom: 4px;

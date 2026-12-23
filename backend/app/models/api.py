@@ -37,10 +37,17 @@ class ParserMetadata(BaseModel):
     schema_version: str | None = None
 
 
-class GenerateResponse(BaseModel):
-    mode: Literal["rules_demo", "llm", "deberta"]
+class ArchitectureSnapshot(BaseModel):
     model: ArchitectureModel
     views: dict[str, ArchitectureView]
     dsl: str
+
+
+class DslRequest(BaseModel):
+    dsl: str = Field(max_length=250_000)
+
+
+class GenerateResponse(ArchitectureSnapshot):
+    mode: Literal["rules_demo", "llm", "deberta"]
     warnings: list[str] = Field(default_factory=list)
     metadata: ParserMetadata

@@ -1,5 +1,6 @@
 import {
   MAX_DESCRIPTION_LENGTH,
+  type ArchitectureSnapshot,
   type GenerateRequest,
   type GenerateResponse,
 } from "../types/architecture";
@@ -61,8 +62,9 @@ export function extractErrorDetails(body: unknown): string[] {
     return detail.split("; ").filter(Boolean);
   }
   if (detail && typeof detail === "object" && "message" in detail) {
-    const message = (detail as { message?: unknown }).message;
-    return typeof message === "string" ? [message] : [];
+    const { message, line } = detail as { message?: unknown; line?: unknown };
+    if (typeof message !== "string") return [];
+    return [typeof line === "number" ? `Line ${line} — ${message}` : message];
   }
   if (Array.isArray(detail)) {
     return detail.map((item: PydanticErrorItem) => {
@@ -74,17 +76,20 @@ export function extractErrorDetails(body: unknown): string[] {
   return [];
 }
 
-function isGenerateResponse(value: unknown): value is GenerateResponse {
+function isArchitectureSnapshot(value: unknown): value is ArchitectureSnapshot {
   if (!value || typeof value !== "object") return false;
-  const body = value as Partial<GenerateResponse>;
+  const body = value as Partial<ArchitectureSnapshot>;
   return (
     typeof body.dsl === "string" &&
-    Array.isArray(body.warnings) &&
     !!body.model &&
     Array.isArray(body.model.elements) &&
     !!body.views &&
     typeof body.views === "object"
   );
+}
+
+export function isGenerateResponse(value: unknown): value is GenerateResponse {
+  return isArchitectureSnapshot(value) && "warnings" in value && Array.isArray(value.warnings);
 }
 
 async function readJson(response: Response): Promise<unknown> {
@@ -95,23 +100,24 @@ async function readJson(response: Response): Promise<unknown> {
   }
 }
 
-/** Calls POST /api/architecture/generate and returns the backend response unchanged. */
-export async function generateArchitecture(
-  description: string,
-  options: { signal?: AbortSignal; baseUrl?: string; fetchImpl?: typeof fetch } = {},
-): Promise<GenerateResponse> {
-  const clientError = validateDescription(description);
-  if (clientError) {
-    throw new ApiError("validation", clientError);
-  }
+interface RequestOptions {
+  signal?: AbortSignal;
+  baseUrl?: string;
+  fetchImpl?: typeof fetch;
+}
 
+async function postArchitecture(
+  path: string,
+  payload: GenerateRequest | { dsl: string },
+  rejectionMessage: string,
+  options: RequestOptions,
+) {
   const baseUrl = options.baseUrl ?? API_BASE_URL;
   const fetchImpl = options.fetchImpl ?? fetch;
-  const payload: GenerateRequest = { description };
 
   let response: Response;
   try {
-    response = await fetchImpl(`${baseUrl}/api/architecture/generate?parser=deberta`, {
+    response = await fetchImpl(`${baseUrl}/api/architecture/${path}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -133,7 +139,7 @@ export async function generateArchitecture(
     const details = extractErrorDetails(body);
     throw new ApiError(
       "validation",
-      "The backend rejected this description.",
+      rejectionMessage,
       details,
       response.status,
     );
@@ -146,13 +152,31 @@ export async function generateArchitecture(
       response.status,
     );
   }
-  if (!isGenerateResponse(body)) {
-    throw new ApiError(
-      "invalid_response",
-      "The backend response did not match the expected format.",
-      [],
-      response.status,
-    );
-  }
+  return { body, status: response.status };
+}
+
+function invalidResponse(status: number) {
+  return new ApiError("invalid_response", "The backend response did not match the expected format.", [], status);
+}
+
+/** Calls POST /api/architecture/generate and returns the backend response unchanged. */
+export async function generateArchitecture(
+  description: string,
+  options: RequestOptions = {},
+): Promise<GenerateResponse> {
+  const clientError = validateDescription(description);
+  if (clientError) throw new ApiError("validation", clientError);
+  const { body, status } = await postArchitecture(
+    "generate?parser=deberta", { description }, "The backend rejected this description.", options,
+  );
+  if (!isGenerateResponse(body)) throw invalidResponse(status);
+  return body;
+}
+
+export async function applyArchitectureDsl(dsl: string, options: RequestOptions = {}): Promise<ArchitectureSnapshot> {
+  const { body, status } = await postArchitecture(
+    "dsl", { dsl }, "The backend rejected this DSL draft.", options,
+  );
+  if (!isArchitectureSnapshot(body) || body.dsl !== dsl) throw invalidResponse(status);
   return body;
 }

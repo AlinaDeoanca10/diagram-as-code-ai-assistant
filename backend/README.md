@@ -40,6 +40,7 @@ Interactive API documentation: http://127.0.0.1:8000/docs
 - `POST /api/architecture/generate?parser=llm` runs Ollama inference.
 - `POST /api/architecture/generate/download?parser=llm` returns an
   `architecture.dsl` attachment; `parser=rules` is also supported.
+- `POST /api/architecture/dsl` validates an edited DSL workspace and returns its model and C4 views.
 
 The generation request body is unchanged:
 
@@ -71,6 +72,31 @@ Records contain error/configuration metadata, not the user description or raw
 model output. The original LLM response remains available on the parser result
 or parsing exception for in-process analysis; CLI runs print it on success or
 failure.
+
+### Editable Structurizr DSL
+
+Send the full editor text as `{ "dsl": "workspace …" }` to `POST /api/architecture/dsl`.
+The endpoint returns an architecture snapshot with `model`, `views` and the exact submitted `dsl`.
+The backend runs syntax and architecture validation before projecting any views. The request uses
+the DSL directly and requires no inference service. On an error, HTTP 422 includes `detail.code`
+(`invalid_dsl`), `detail.message` and a one-based `detail.line` when available. Keep the current
+snapshot until a valid response arrives. The endpoint is stateless and can also serve a VS Code client.
+
+The editor accepts the self-contained DSL emitted by the app. Use flat, explicit identifiers for
+people, systems, containers and components. Declare elements before referencing them in
+model-level relationships or container instances. A top-level `softwareSystem` with `tags "External"`
+represents an external system. Deployment supports one environment and one placement per container.
+DSL element identifiers are the model IDs in an applied snapshot.
+
+Declare the Context, Container, Component and Deployment views you want to display in the `views`
+block. Each definition uses `include *` and can specify `autoLayout` for Structurizr exports.
+The web preview uses the app's C4 projections and layout. The editor reports unsupported constructs
+such as custom view filters, workspace extensions and includes as validation errors.
+
+Once you edit the DSL, the web editor keeps both the last valid architecture and the draft across
+reloads in that tab. **Apply DSL** replaces the snapshot on success. **Revert draft** restores the last valid DSL.
+**Generate Diagrams** and **Clear** ask before replacing or discarding manual work. Download the DSL
+to keep a copy outside the tab.
 
 ## LLM configuration
 

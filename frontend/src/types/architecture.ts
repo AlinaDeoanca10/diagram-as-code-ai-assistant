@@ -98,14 +98,18 @@ export interface GenerateRequest {
   description: string;
 }
 
-/** Response of POST /api/architecture/generate (backend `GenerateResponse`). */
-export interface GenerateResponse {
-  /** Active parser mode returned by the backend. */
-  mode: "rules_demo" | "llm" | "deberta";
+/** Valid model, views and source from either architecture endpoint. */
+export interface ArchitectureSnapshot {
   model: ArchitectureModel;
   /** Keyed by view name: "context", "container", "component:<container id>", "deployment". */
   views: Record<string, ArchitectureView>;
   dsl: string;
+}
+
+/** Response of POST /api/architecture/generate (backend `GenerateResponse`). */
+export interface GenerateResponse extends ArchitectureSnapshot {
+  /** Active parser mode returned by the backend. */
+  mode: "rules_demo" | "llm" | "deberta";
   warnings: string[];
 }
 
