@@ -11,6 +11,7 @@ from app.models.api import (
     ParseResponse,
     ParserMetadata,
 )
+from app.models.diagram_edit import DiagramEditRequest
 from app.services.architecture_engine import ArchitectureEngine
 from app.services.component_deployment import enrich_architecture, enrichment_warnings
 from app.services.deberta_parser import DebertaArchitectureParser, DebertaParserError
@@ -90,6 +91,7 @@ def _generate_architecture(
         model=snapshot.model,
         views=snapshot.views,
         dsl=snapshot.dsl,
+        dsl_identifiers=snapshot.dsl_identifiers,
         warnings=list(dict.fromkeys(warnings)),
         metadata=ParserMetadata.model_validate(metadata),
     )
@@ -116,6 +118,22 @@ def apply_architecture_dsl(payload: DslRequest) -> ArchitectureSnapshot:
         raise HTTPException(
             status_code=422,
             detail={"code": "invalid_dsl", "message": str(exc)},
+        ) from exc
+
+
+@router.post("/architecture/dsl/edit", response_model=ArchitectureSnapshot)
+def edit_architecture_dsl(payload: DiagramEditRequest) -> ArchitectureSnapshot:
+    try:
+        return engine.edit_dsl(payload.dsl, payload.edit)
+    except DslError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={"code": "invalid_dsl", "message": str(exc), "line": exc.line},
+        ) from exc
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={"code": "invalid_edit", "message": str(exc)},
         ) from exc
 
 

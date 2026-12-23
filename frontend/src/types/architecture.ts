@@ -68,6 +68,7 @@ export interface ViewEdge {
   destination_id: string;
   description: string;
   technology: string | null;
+  relationships?: ArchitectureRelationship[];
 }
 
 /** `view_type` is a Literal on the backend. */
@@ -104,6 +105,7 @@ export interface ArchitectureSnapshot {
   /** Keyed by view name: "context", "container", "component:<container id>", "deployment". */
   views: Record<string, ArchitectureView>;
   dsl: string;
+  dsl_identifiers?: Record<string, string>;
 }
 
 /** Response of POST /api/architecture/generate (backend `GenerateResponse`). */
@@ -114,4 +116,18 @@ export interface GenerateResponse extends ArchitectureSnapshot {
 }
 
 /** Backend `ParseRequest.description` has max_length=20000. */
-export const MAX_DESCRIPTION_LENGTH = 20000;
+export const MAX_DESCRIPTION_LENGTH = 20000;
+export type DiagramEdit =
+  | ({ kind: "save_element" } & Omit<ArchitectureElement, "id"> & { id: string | null })
+  | ({ kind: "save_deployment" } & Omit<DeploymentNode, "id"> & { id: string | null })
+  | { kind: "remove_element" | "remove_deployment"; id: string }
+  | { kind: "save_relationship"; relationship: ArchitectureRelationship; previous?: ArchitectureRelationship }
+  | { kind: "remove_relationship"; relationship: ArchitectureRelationship };
+
+export interface DiagramPosition {
+  x: number;
+  y: number;
+}
+
+export type DiagramPositions = Record<string, DiagramPosition>;
+export type WorkspaceLayouts = Record<string, DiagramPositions>;

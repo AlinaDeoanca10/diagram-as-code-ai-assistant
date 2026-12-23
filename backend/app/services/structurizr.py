@@ -1,6 +1,6 @@
 import re
 
-from app.models.architecture import ArchitectureElement, ArchitectureModel, ElementType
+from app.models.architecture import ArchitectureElement, ArchitectureModel, DeploymentNode, ElementType
 from app.services.validation import ArchitectureModelValidator
 from app.services.views import C4ViewExtractor
 
@@ -13,7 +13,7 @@ class StructurizrDSLGenerator:
 
     def generate(self, model: ArchitectureModel) -> str:
         self.validator.validate_or_raise(model)
-        identifiers = self._identifiers(model.elements)
+        identifiers = self.identifiers(model)
         children: dict[str | None, list[ArchitectureElement]] = {}
         for element in model.elements:
             children.setdefault(element.parent_id, []).append(element)
@@ -98,23 +98,7 @@ class StructurizrDSLGenerator:
         depth: int,
     ) -> None:
         indent = "    " * depth
-        identifier = identifiers[element.id]
-        name = f'"{cls._escape(element.name)}"'
-        description = f'"{cls._escape(element.description)}"'
-        if element.type == ElementType.PERSON:
-            declaration = f"{identifier} = person {name} {description}"
-        elif element.type in (ElementType.SOFTWARE_SYSTEM, ElementType.EXTERNAL_SYSTEM):
-            declaration = f"{identifier} = softwareSystem {name} {description}"
-        elif element.type == ElementType.CONTAINER:
-            declaration = f"{identifier} = container {name} {description}"
-        elif element.type == ElementType.COMPONENT:
-            declaration = f"{identifier} = component {name} {description}"
-        else:
-            raise ValueError(f"Unsupported architectural element type: {element.type!r}")
-
-        technology = f' "{cls._escape(element.technology)}"' if element.technology else ""
-        if technology and element.type in (ElementType.CONTAINER, ElementType.COMPONENT):
-            declaration += technology
+        declaration = cls.element_declaration(element, identifiers[element.id])
         element_children = children.get(element.id, [])
         needs_body = bool(element_children) or element.type == ElementType.EXTERNAL_SYSTEM
         if needs_body:
@@ -126,6 +110,20 @@ class StructurizrDSLGenerator:
             lines.append(f"{indent}}}")
         else:
             lines.append(f"{indent}{declaration}")
+
+    @classmethod
+    def element_declaration(cls, element: ArchitectureElement, identifier: str) -> str:
+        keyword = "softwareSystem" if element.type in (
+            ElementType.SOFTWARE_SYSTEM, ElementType.EXTERNAL_SYSTEM,
+        ) else element.type.value
+        declaration = f"{identifier} = {keyword} {cls.quote(element.name)} {cls.quote(element.description)}"
+        if element.technology and element.type in (ElementType.CONTAINER, ElementType.COMPONENT):
+            declaration += f" {cls.quote(element.technology)}"
+        return declaration
+
+    @classmethod
+    def quote(cls, value: str) -> str:
+        return f'"{cls._escape(value)}"'
 
     @classmethod
     def _emit_deployment(
@@ -143,7 +141,7 @@ class StructurizrDSLGenerator:
                 continue
             technology = cls._escape(node.technology or "")
             lines.append(
-                f'{indent}deploymentNode "{cls._escape(node.name)}" '
+                f'{indent}{identifiers[node.id]} = deploymentNode "{cls._escape(node.name)}" '
                 f'"{cls._escape(node.description)}" "{technology}" {{'
             )
             cls._emit_deployment(lines, model, identifiers, node.id, depth + 1)
@@ -166,14 +164,15 @@ class StructurizrDSLGenerator:
         )
 
     @staticmethod
-    def _identifiers(elements: list[ArchitectureElement]) -> dict[str, str]:
+    def identifiers(model: ArchitectureModel) -> dict[str, str]:
         identifiers: dict[str, str] = {}
         used: set[str] = set()
-        for element in elements:
+        for element in [*model.elements, *model.deployment_nodes]:
             base = re.sub(r"[^A-Za-z0-9_]", "_", element.id)
             if not base or not re.match(r"[A-Za-z_]", base):
                 base = f"id_{base}"
-            base = f"e_{base}"
+            prefix = "d" if isinstance(element, DeploymentNode) else "e"
+            base = f"{prefix}_{base}"
             identifier = base
             suffix = 2
             while identifier in used:

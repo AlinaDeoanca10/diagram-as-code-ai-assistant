@@ -2,6 +2,7 @@
 
 import re
 from dataclasses import dataclass, field
+from urllib.parse import quote
 
 from app.models.architecture import (
     ArchitectureElement,
@@ -23,6 +24,7 @@ class Statement:
     line: int
     tokens: list[str]
     body: list["Statement"] | None = None
+    end_line: int = 0
 
     @property
     def keyword(self) -> str:
@@ -80,7 +82,7 @@ def _statements(source: str) -> list[Statement]:
         if tokens == ["}"]:
             if not stack:
                 raise DslError(line, "Unexpected closing brace.")
-            stack.pop()
+            stack.pop().end_line = line
             continue
         body = [] if tokens[-1] == "{" else None
         if body is not None:
@@ -88,7 +90,7 @@ def _statements(source: str) -> list[Statement]:
         if not tokens or any(token in ("{", "}") for token in tokens):
             raise DslError(line, "Place an opening brace after a declaration and a closing brace on its own line.")
 
-        statement = Statement(line, tokens, body)
+        statement = Statement(line, tokens, body, line)
         siblings = stack[-1].body if stack else root
         assert siblings is not None
         siblings.append(statement)
@@ -121,6 +123,14 @@ class StructurizrDslParser:
     names: set[tuple[str, str | None, str]] = field(default_factory=set, init=False)
     placements: set[str] = field(default_factory=set, init=False)
     environment: str | None = field(default=None, init=False)
+    workspace_block: Statement = field(init=False)
+    model_block: Statement = field(init=False)
+    views_block: Statement | None = field(default=None, init=False)
+    environment_block: Statement | None = field(default=None, init=False)
+    element_statements: dict[str, Statement] = field(default_factory=dict, init=False)
+    relationship_statements: dict[tuple[str, str, str], Statement] = field(default_factory=dict, init=False)
+    deployment_statements: dict[str, Statement] = field(default_factory=dict, init=False)
+    view_statements: dict[str, Statement] = field(default_factory=dict, init=False)
 
     def parse(self, source: str) -> DslWorkspace:
         statements = _statements(source)
@@ -129,6 +139,7 @@ class StructurizrDslParser:
         if len(statements) != 1:
             raise DslError(statements[1].line, "Expected one workspace.")
         workspace = statements[0]
+        self.workspace_block = workspace
         workspace.check(1, 3, block=True)
         if workspace.tokens[1:2] == ["extends"]:
             raise DslError(workspace.line, "Workspace extensions are outside the editor's supported DSL.")
@@ -139,6 +150,7 @@ class StructurizrDslParser:
         if not sections or sections[0].keyword != "model":
             raise DslError(workspace.line, "Expected a model block inside the workspace.")
         model_block, *rest = sections
+        self.model_block = model_block
         model_block.check(1, 1, block=True)
         for statement in model_block.body or []:
             if statement.tokens[1:2] == ["->"]:
@@ -160,6 +172,7 @@ class StructurizrDslParser:
         views = rest[0]
         if views.keyword != "views" or len(rest) > 1:
             raise DslError(views.line if views.keyword != "views" else rest[1].line, "Expected a single views block after the model.")
+        self.views_block = views
         return self._read_views(views, model)
 
     @staticmethod
@@ -190,7 +203,7 @@ class StructurizrDslParser:
         identifier, _, kind = tokens[:3]
         if not _IDENTIFIER.fullmatch(identifier):
             raise DslError(statement.line, f"Invalid element identifier '{identifier}'.")
-        if identifier in self.elements:
+        if identifier in self.elements or identifier in self.deployment_statements:
             raise DslError(statement.line, f"Duplicate element identifier '{identifier}'.")
         kind = kind.lower()
         statement.check(4, 6 if kind in ("container", "component") else 5)
@@ -223,6 +236,7 @@ class StructurizrDslParser:
             technology=technology or None, parent_id=parent_id,
         )
         self.elements[identifier] = element
+        self.element_statements[identifier] = statement
         for child in children:
             self._read_element(child, element)
 
@@ -246,25 +260,37 @@ class StructurizrDslParser:
             source_id=source, destination_id=destination, description=description,
             technology=technology or None,
         )
+        self.relationship_statements[key] = statement
 
     def _read_environment(self, statement: Statement) -> None:
         statement.check(2, 2, block=True)
         if self.environment is not None:
             raise DslError(statement.line, "The architecture model supports one deployment environment.")
         self.environment, = self._values(statement, 1, "")
+        self.environment_block = statement
         if not self.environment.strip():
             raise DslError(statement.line, "Deployment environment name cannot be blank.")
         for child in statement.body or []:
             self._read_node(child, None)
 
     def _read_node(self, statement: Statement, parent_id: str | None) -> None:
-        if statement.keyword != "deploymentnode":
+        tokens = statement.tokens
+        named = len(tokens) >= 3 and tokens[1] == "="
+        offset = 2 if named else 0
+        if len(tokens) <= offset or tokens[offset].lower() != "deploymentnode":
             raise DslError(statement.line, "Expected a deploymentNode declaration.")
-        statement.check(2, 4)
-        name, description, technology = self._values(statement, 1, "", "", "")
+        statement.check(2 + offset, 4 + offset)
+        name, description, technology = self._values(statement, 1 + offset, "", "", "")
         self._unique_name(statement, "deploymentNode", parent_id, name)
+        if named and not _IDENTIFIER.fullmatch(tokens[0]):
+            raise DslError(statement.line, f"Invalid deployment identifier '{tokens[0]}'.")
+        # Older DSL uses anonymous nodes. Their paths stay stable when siblings are inserted or removed.
+        identifier = tokens[0] if named else f"deployment:{parent_id or ''}/{quote(name.casefold(), safe='')}"
+        if identifier in self.elements or identifier in self.deployment_statements:
+            raise DslError(statement.line, f"Duplicate element identifier '{identifier}'.")
+        self.deployment_statements[identifier] = statement
         node = DeploymentNode(
-            id=f"deployment:{len(self.nodes) + 1}", name=name, description=description,
+            id=identifier, name=name, description=description,
             technology=technology or None, parent_id=parent_id,
         )
         self.nodes.append(node)
@@ -316,6 +342,7 @@ class StructurizrDslParser:
             if key in keys:
                 raise DslError(view.line, f"Only one '{kind}' view is supported for this scope.")
             keys.add(key)
+            self.view_statements[key] = view
             explicit_key, _ = self._values(view, args, "", "")
             if len(view.tokens) > args:
                 if not _VIEW_KEY.fullmatch(explicit_key):

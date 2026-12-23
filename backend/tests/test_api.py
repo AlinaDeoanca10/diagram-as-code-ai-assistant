@@ -91,6 +91,63 @@ def test_invalid_dsl_returns_a_diagnostic_without_a_snapshot(statement, diagnost
     assert diagnostic in body["detail"]["message"]
 
 
+def test_visual_edits_preserve_authored_dsl_and_regenerate_affected_views():
+    source = '''// Keep this note
+workspace "Hotel" {
+    model {
+        hotel = softwareSystem "Hotel" {
+            api = container "Booking API"
+        }
+        stripe = softwareSystem "Stripe" {
+            tags "External,Payments"
+        }
+        deploymentEnvironment "Staging" {
+            deploymentNode "Old Host" {
+                containerInstance api
+            }
+        }
+    }
+    views {
+        systemContext hotel "Overview" {
+            include *
+            autoLayout tb
+        }
+    }
+}
+'''
+
+    def apply_edit(dsl, **edit):
+        response = client.post("/api/architecture/dsl/edit", json={"dsl": dsl, "edit": edit})
+        assert response.status_code == 200, response.json()
+        return response.json()
+
+    component = apply_edit(source, kind="save_element", type="component", name="Payment Client", parent_id="api")
+    identifier = next(element["id"] for element in component["model"]["elements"] if element["name"] == "Payment Client")
+    link = {"source_id": identifier, "destination_id": "stripe", "description": "Requests payment", "technology": "HTTPS"}
+    linked = apply_edit(component["dsl"], kind="save_relationship", relationship=link)
+    deployed = apply_edit(linked["dsl"], kind="save_deployment", name="New Host", technology="VM", container_ids=["api"])
+
+    assert deployed["dsl"].startswith("// Keep this note\n")
+    assert 'tags "External,Payments"' in deployed["dsl"] and 'autoLayout tb' in deployed["dsl"]
+    assert 'deploymentEnvironment "Staging"' in deployed["dsl"]
+    assert deployed["dsl"].count("containerInstance api") == 1
+    projected = deployed["views"]["context"]["edges"][0]
+    assert projected["source_id"] == "hotel" and projected["relationships"] == [link]
+    assert deployed["views"]["component:api"]["edges"][0]["source_id"] == identifier
+    deployment = deployed["views"]["deployment"]
+    assert deployment["nodes"][0]["group_id"] == next(group["id"] for group in deployment["groups"] if group["name"] == "New Host")
+    assert '"New Host"' in deployed["dsl"]
+
+    invalid = client.post("/api/architecture/dsl/edit", json={"dsl": deployed["dsl"], "edit": {
+        "kind": "save_relationship", "relationship": link,
+    }})
+    assert invalid.status_code == 422 and set(invalid.json()) == {"detail"}
+
+    removed = apply_edit(deployed["dsl"], kind="remove_element", id="api")
+    assert 'containerInstance api' not in removed["dsl"]
+    assert "component:api" not in removed["views"] and removed["model"]["relationships"] == []
+
+
 def test_generate_api_can_select_llm_parser(monkeypatch, tmp_path):
     from tests.test_llm_parser import StubOllamaClient, extraction_json
 

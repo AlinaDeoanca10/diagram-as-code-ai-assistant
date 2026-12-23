@@ -78,11 +78,13 @@ class C4ViewExtractor:
         views = {
             "context": ArchitectureView(
                 view_type="context",
+                scope_id=main_system.id,
                 nodes=[self._node(element) for element in context_nodes],
                 edges=context_edges,
             ),
             "container": ArchitectureView(
                 view_type="container",
+                scope_id=main_system.id,
                 nodes=[self._node(element) for element in container_nodes],
                 edges=container_edges,
             ),
@@ -193,7 +195,8 @@ class C4ViewExtractor:
             for node in model.deployment_nodes if node.id in used_groups
         ]
         return ArchitectureView(
-            view_type="deployment", title="Deployment", nodes=nodes, edges=edges, groups=groups,
+            view_type="deployment", title="Deployment", scope_id=main_system_id,
+            nodes=nodes, edges=edges, groups=groups,
         )
 
     @staticmethod
@@ -294,6 +297,7 @@ class C4ViewExtractor:
                     destination_id=destination,
                     description="; ".join(descriptions),
                     technology=", ".join(technologies) or None,
+                    relationships=relations,
                 )
             )
         return edges

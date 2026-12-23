@@ -7,6 +7,7 @@ interface DslPanelProps {
   draft: string;
   projectName?: string;
   changed: boolean;
+  needsIdSync: boolean;
   manuallyApplied: boolean;
   busy: boolean;
   applying: boolean;
@@ -18,7 +19,7 @@ interface DslPanelProps {
 }
 
 export function DslPanel({
-  draft, projectName, changed, manuallyApplied, busy, applying, error, storageFailed,
+  draft, projectName, changed, needsIdSync, manuallyApplied, busy, applying, error, storageFailed,
   onChange, onApply, onRevert,
 }: DslPanelProps) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
@@ -75,7 +76,7 @@ export function DslPanel({
         />
       </div>
       <div className="button-row dsl-actions">
-        <button type="button" className="button button--primary" disabled={busy || !changed} onClick={onApply}>
+        <button type="button" className="button button--primary" disabled={busy || (!changed && !needsIdSync)} onClick={onApply}>
           {applying ? "Validating…" : "Apply DSL"}
         </button>
         <button type="button" className="button button--ghost" disabled={busy || !changed} onClick={onRevert}>
@@ -91,7 +92,7 @@ export function DslPanel({
           {error.details.length > 0 && <ul>{error.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>}
         </div>
       )}
-      {storageFailed && <p className="field-error" role="status">Browser storage is unavailable. Download the DSL to keep a copy.</p>}
+      {storageFailed && <p className="field-error" role="status">Browser storage is unavailable. Export the workspace to keep a copy.</p>}
     </section>
   );
 }

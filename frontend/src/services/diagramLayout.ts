@@ -4,6 +4,7 @@ import { MarkerType, type Edge, type Node } from "@xyflow/react";
 import type {
   ArchitectureModel,
   ArchitectureView,
+  DiagramPositions,
   ViewEdge,
   ViewGroup,
   ViewNode,
@@ -31,6 +32,7 @@ export interface C4NodeData extends Record<string, unknown> {
 
 export interface BoundaryNodeData extends Record<string, unknown> {
   label: string;
+  empty?: boolean;
   /** Visual style; omitted for the software-system boundary of the Container view. */
   variant?: "container" | "deployment";
 }
@@ -55,6 +57,7 @@ export function edgeLabel(edge: ViewEdge): string {
 export function layoutView(
   view: ArchitectureView,
   model?: ArchitectureModel,
+  positions: DiagramPositions = {},
 ): { nodes: C4FlowNode[]; edges: C4FlowEdge[] } {
   const groups = view.groups ?? [];
   const graph = new dagre.graphlib.Graph({ compound: groups.length > 0 });
@@ -67,7 +70,7 @@ export function layoutView(
   }
   // Groups become dagre clusters so their members are laid out next to each other.
   const groupIds = new Set(groups.map((group) => group.id));
-  for (const group of groups) graph.setNode(`group:${group.id}`, {});
+  for (const group of groups) graph.setNode(`group:${group.id}`, { width: NODE_WIDTH, height: NODE_HEIGHT });
   for (const group of groups) {
     if (group.parent_id && groupIds.has(group.parent_id)) {
       graph.setParent(`group:${group.id}`, `group:${group.parent_id}`);
@@ -103,10 +106,19 @@ export function layoutView(
   if (view.view_type === "container" && model) {
     positionExternalNodesOutsideSystem(model, elementNodes);
   }
+  for (const node of elementNodes) {
+    if (Object.prototype.hasOwnProperty.call(positions, node.id)) node.position = positions[node.id];
+  }
+
+  const groupPositions = Object.fromEntries(groups.map((group) => {
+    const node = graph.node(`group:${group.id}`);
+    const id = `boundary:${group.id}`;
+    return [id, positions[id] ?? { x: node.x - NODE_WIDTH / 2, y: node.y - NODE_HEIGHT / 2 }];
+  }));
 
   const boundaries =
     groups.length > 0
-      ? buildGroupBoundaries(groups, view.nodes, elementNodes)
+      ? buildGroupBoundaries(groups, view.nodes, elementNodes, groupPositions)
       : view.view_type === "container" && model
         ? buildBoundaries(view, model, elementNodes)
         : [];
@@ -216,9 +228,9 @@ function buildBoundaries(
       width: maxX - minX,
       height: maxY - minY,
       style: { width: maxX - minX, height: maxY - minY },
-      selectable: false,
+      selectable: true,
       draggable: false,
-      focusable: false,
+      focusable: true,
       zIndex: 0,
     };
   });
@@ -239,6 +251,7 @@ function buildGroupBoundaries(
   groups: ViewGroup[],
   viewNodes: ViewNode[],
   elementNodes: C4FlowNode[],
+  groupPositions: DiagramPositions,
 ): C4FlowNode[] {
   type Box = { minX: number; minY: number; maxX: number; maxY: number };
   const positions = new Map(elementNodes.map((node) => [node.id, node.position]));
@@ -265,9 +278,10 @@ function buildGroupBoundaries(
         if (childBox) parts.push(childBox);
       }
     }
+    const anchor = groupPositions[`boundary:${group.id}`];
     const result =
       parts.length === 0
-        ? null
+        ? { minX: anchor.x, minY: anchor.y, maxX: anchor.x + NODE_WIDTH, maxY: anchor.y + NODE_HEIGHT }
         : {
             minX: Math.min(...parts.map((p) => p.minX)) - BOUNDARY_PADDING,
             minY: Math.min(...parts.map((p) => p.minY)) - BOUNDARY_PADDING - BOUNDARY_LABEL_SPACE,
@@ -295,6 +309,8 @@ function buildGroupBoundaries(
     if (!bounds) return [];
     const width = bounds.maxX - bounds.minX;
     const height = bounds.maxY - bounds.minY;
+    const empty = !viewNodes.some((node) => node.group_id === group.id) &&
+      !groups.some((child) => child.parent_id === group.id);
     return [
       {
         id: `boundary:${group.id}`,
@@ -302,14 +318,16 @@ function buildGroupBoundaries(
         position: { x: bounds.minX, y: bounds.minY },
         data: {
           label: groupLabel(group),
+          ...(empty ? { empty } : {}),
           variant: group.kind === "container" ? ("container" as const) : ("deployment" as const),
         },
         width,
         height,
         style: { width, height },
-        selectable: false,
-        draggable: false,
-        focusable: false,
+        selectable: true,
+        draggable: group.kind === "deployment_node",
+        dragHandle: ".c4-boundary__label",
+        focusable: true,
         // Outer boundaries behind inner ones, all behind the element boxes.
         zIndex: -10 + depthOf(group),
       },

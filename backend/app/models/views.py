@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.models.architecture import ElementType
+from app.models.architecture import ArchitectureRelationship, ElementType
 
 
 class ViewNode(BaseModel):
@@ -23,6 +23,7 @@ class ViewEdge(BaseModel):
     destination_id: str
     description: str
     technology: str | None = None
+    relationships: list[ArchitectureRelationship] = Field(default_factory=list)
 
 
 class ViewGroup(BaseModel):

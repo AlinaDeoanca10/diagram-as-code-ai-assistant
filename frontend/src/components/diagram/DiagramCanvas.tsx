@@ -3,47 +3,97 @@ import {
   BackgroundVariant,
   Controls,
   ReactFlow,
+  type NodeChange,
   type NodeTypes,
+  useNodesState,
 } from "@xyflow/react";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import "@xyflow/react/dist/style.css";
 
-import { layoutView, type C4EdgeData } from "../../services/diagramLayout";
-import type { ArchitectureModel, ArchitectureView, ViewNode } from "../../types/architecture";
+import { layoutView, type C4EdgeData, type C4FlowNode } from "../../services/diagramLayout";
+import type { ArchitectureElement, ArchitectureModel, ArchitectureView, DeploymentNode, DiagramPosition, DiagramPositions } from "../../types/architecture";
 import { BoundaryNode, C4Node } from "./C4Node";
 
 export type DiagramSelection =
-  | { kind: "node"; element: ViewNode; parentName?: string }
+  | { kind: "node"; element: ArchitectureElement; parentName?: string }
+  | { kind: "deployment"; node: DeploymentNode }
   | ({ kind: "edge" } & C4EdgeData)
   | null;
 
 interface DiagramCanvasProps {
   view: ArchitectureView;
   model: ArchitectureModel;
+  positions: DiagramPositions;
+  editable: boolean;
   onSelect: (selection: DiagramSelection) => void;
+  onMove: (positions: DiagramPositions) => void;
+  onConnect: (source: string, destination: string) => void;
 }
 
 // Defined outside the component so React Flow does not re-create node types on every render.
 const nodeTypes: NodeTypes = { c4: C4Node, boundary: BoundaryNode };
 
 /** Interactive rendering of one backend-provided C4 view (zoom, pan, select, drag). */
-export function DiagramCanvas({ view, model, onSelect }: DiagramCanvasProps) {
-  const { nodes, edges } = useMemo(() => layoutView(view, model), [view, model]);
+export function DiagramCanvas({ view, model, positions, editable, onSelect, onMove, onConnect }: DiagramCanvasProps) {
+  const layout = useMemo(() => layoutView(view, model, positions), [view, model, positions]);
+  const [nodes, setNodes, applyNodeChanges] = useNodesState(layout.nodes);
   const elementsById = useMemo(
     () => new Map(model.elements.map((element) => [element.id, element])),
     [model],
   );
+  useEffect(() => {
+    setNodes((previous) => {
+      const selected = new Set(previous.filter((node) => node.selected).map((node) => node.id));
+      return layout.nodes.map((node) => ({
+        ...node, selected: selected.has(node.id), draggable: editable && node.draggable !== false,
+      }));
+    });
+  }, [layout.nodes, editable, setNodes]);
+
+  function moveNodes(changes: NodeChange<C4FlowNode>[]) {
+    applyNodeChanges(changes);
+    if (!editable) return;
+    const finished = new Map(changes.flatMap((change) =>
+      change.type === "position" && change.dragging === false && change.position ? [[change.id, change.position]] : [],
+    ));
+    if (!finished.size) return;
+    const parentByGroup = new Map((view.groups ?? []).map((group) => [group.id, group.parent_id]));
+    const original = new Map(layout.nodes.map((node) => [node.id, node.position]));
+    const moved = new Map<string, DiagramPosition>();
+    for (const node of layout.nodes) {
+      if (node.type === "boundary" && !node.data.empty) continue;
+      let next = finished.get(node.id);
+      let group = node.type === "c4" ? node.data.element.group_id : parentByGroup.get(node.id.slice("boundary:".length));
+      while (!next && group) {
+        const key = `boundary:${group}`;
+        const previous = original.get(key);
+        const current = finished.get(key);
+        if (previous && current) {
+          next = { x: node.position.x + current.x - previous.x, y: node.position.y + current.y - previous.y };
+        }
+        group = parentByGroup.get(group);
+      }
+      if (next && (next.x !== node.position.x || next.y !== node.position.y)) moved.set(node.id, next);
+    }
+    if (moved.size) onMove(Object.fromEntries(moved));
+  }
 
   return (
     <ReactFlow
-      defaultNodes={nodes}
-      defaultEdges={edges}
+      nodes={nodes}
+      edges={layout.edges}
       nodeTypes={nodeTypes}
       fitView
       fitViewOptions={{ padding: 0.2 }}
       minZoom={0.2}
       maxZoom={2}
-      nodesConnectable={false}
+      nodesDraggable={editable}
+      nodesConnectable={editable}
+      deleteKeyCode={null}
+      onNodesChange={moveNodes}
+      onConnect={({ source, target }) => {
+        if (editable && source !== target) onConnect(source, target);
+      }}
       edgesFocusable
       proOptions={{ hideAttribution: false }}
       defaultEdgeOptions={{
@@ -52,9 +102,15 @@ export function DiagramCanvas({ view, model, onSelect }: DiagramCanvasProps) {
         labelStyle: { fontSize: 12, fontWeight: 500 },
       }}
       onNodeClick={(_, node) => {
-        if (node.type !== "c4") return;
-        const element = node.data.element as ViewNode;
-        const parentId = elementsById.get(element.id)?.parent_id;
+        const id = node.type === "boundary" ? node.id.slice("boundary:".length) : node.id;
+        const deploymentNode = model.deployment_nodes?.find((item) => item.id === id);
+        if (deploymentNode) {
+          onSelect({ kind: "deployment", node: deploymentNode });
+          return;
+        }
+        const element = elementsById.get(id);
+        if (!element) return;
+        const parentId = element.parent_id;
         onSelect({
           kind: "node",
           element,

@@ -41,6 +41,8 @@ class ArchitectureSnapshot(BaseModel):
     model: ArchitectureModel
     views: dict[str, ArchitectureView]
     dsl: str
+    # Generated models keep their existing IDs. Parsed DSL already uses DSL IDs.
+    dsl_identifiers: dict[str, str] = Field(default_factory=dict)
 
 
 class DslRequest(BaseModel):

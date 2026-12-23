@@ -1,6 +1,7 @@
 import {
   MAX_DESCRIPTION_LENGTH,
   type ArchitectureSnapshot,
+  type DiagramEdit,
   type GenerateRequest,
   type GenerateResponse,
 } from "../types/architecture";
@@ -108,7 +109,7 @@ interface RequestOptions {
 
 async function postArchitecture(
   path: string,
-  payload: GenerateRequest | { dsl: string },
+  payload: GenerateRequest | { dsl: string; edit?: DiagramEdit },
   rejectionMessage: string,
   options: RequestOptions,
 ) {
@@ -178,5 +179,13 @@ export async function applyArchitectureDsl(dsl: string, options: RequestOptions 
     "dsl", { dsl }, "The backend rejected this DSL draft.", options,
   );
   if (!isArchitectureSnapshot(body) || body.dsl !== dsl) throw invalidResponse(status);
+  return body;
+}
+
+export async function editArchitectureDsl(dsl: string, edit: DiagramEdit, options: RequestOptions = {}): Promise<ArchitectureSnapshot> {
+  const { body, status } = await postArchitecture(
+    "dsl/edit", { dsl, edit }, "The backend rejected this diagram edit.", options,
+  );
+  if (!isArchitectureSnapshot(body)) throw invalidResponse(status);
   return body;
 }

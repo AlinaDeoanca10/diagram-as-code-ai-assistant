@@ -11,7 +11,11 @@ export function dslFileName(projectName: string | undefined): string {
 
 /** Downloads the DSL text exactly as returned by the backend. */
 export function downloadDsl(dsl: string, fileName: string): void {
-  const blob = new Blob([dsl], { type: "text/plain;charset=utf-8" });
+  downloadText(dsl, fileName, "text/plain;charset=utf-8");
+}
+
+export function downloadText(text: string, fileName: string, mediaType: string): void {
+  const blob = new Blob([text], { type: mediaType });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;

@@ -1,6 +1,6 @@
 import type { ApiError } from "../services/apiClient";
 
-export function ErrorAlert({ error, onDismiss }: { error: ApiError; onDismiss?: () => void }) {
+export function ErrorAlert({ error, onDismiss, heading }: { error: ApiError; onDismiss?: () => void; heading?: string }) {
   const title =
     error.kind === "network"
       ? "Backend unavailable"
@@ -11,7 +11,7 @@ export function ErrorAlert({ error, onDismiss }: { error: ApiError; onDismiss?: 
   return (
     <div className="alert alert--error" role="alert">
       <div className="alert__body">
-        <strong>{title}</strong>
+        <strong>{heading ?? title}</strong>
         <p>{error.message}</p>
         {error.details.length > 0 && (
           <ul>
