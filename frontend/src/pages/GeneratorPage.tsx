@@ -13,9 +13,11 @@ import { ViewSwitcher } from "../components/ViewSwitcher";
 import { WorkspaceControls } from "../components/WorkspaceControls";
 import { HOTEL_BOOKING_EXAMPLE } from "../data/examples";
 import { useArchitectureGenerator } from "../hooks/useArchitectureGenerator";
+import { useDiagramView } from "../hooks/useDiagramView";
 import { validateDescription } from "../services/apiClient";
 import { orderViewKeys, viewInfo as describeView } from "../services/c4Labels";
 import { diagramPositions, dslViewKey, type WorkspaceFile } from "../services/workspaceFiles";
+import { VirtualViewProxy } from "../services/virtualViewProxy";
 
 export function GeneratorPage() {
   const [description, setDescription] = useState("");
@@ -24,6 +26,7 @@ export function GeneratorPage() {
   const [selection, setSelection] = useState<DiagramSelection>(null);
   const [form, setForm] = useState<EditForm | null>(null);
   const [confirmation, setConfirmation] = useState<{ message: string; label: string; run: () => void } | null>(null);
+  const [viewProxy] = useState(() => new VirtualViewProxy());
   const workspace = useArchitectureGenerator();
   const { result, request, hasManualChanges, generate, reset, layouts } = workspace;
   const loading = request === "generate";
@@ -31,17 +34,17 @@ export function GeneratorPage() {
   const locked = busy || form !== null || confirmation !== null;
   const editable = !locked && !workspace.draftChanged && !workspace.needsIdSync;
 
-  // Views come from the backend; known ones first, any extra ones after.
-  const viewKeys = useMemo(() => {
-    if (!result) return [];
-    return orderViewKeys(Object.keys(result.views));
-  }, [result]);
+  const catalogue = useMemo(() => result?.view_revision ? result.view_catalog ?? {} : result?.views ?? {}, [result]);
+  const viewKeys = useMemo(() => orderViewKeys(Object.keys(catalogue)), [catalogue]);
 
   const activeView = viewKeys.find((key) => result && dslViewKey(result, key) === preferredView) ?? viewKeys[0] ?? "context";
-  const currentView = result?.views[activeView];
-  const viewInfo = describeView(activeView, currentView);
-  const positions = useMemo(() => result && result.views[activeView]
-    ? diagramPositions(result, activeView, layouts) : {}, [result, activeView, layouts]);
+  const descriptor = catalogue[activeView];
+  const active = useDiagramView(viewProxy, result, viewKeys.length ? activeView : undefined);
+  const currentView = active.view;
+  const viewInfo = descriptor && describeView(activeView, descriptor);
+  const positions = useMemo(() => result && currentView
+    ? diagramPositions(result, activeView, layouts, currentView) : {}, [result, activeView, layouts, currentView]);
+  const lookupView = (key: string) => key === activeView ? currentView : result ? viewProxy.peek(result, key) : undefined;
 
   useEffect(() => setSelection(null), [result, activeView]);
 
@@ -72,10 +75,10 @@ export function GeneratorPage() {
   }
 
   function addElement() {
-    const type = currentView?.view_type === "component" ? "component"
-      : currentView?.view_type === "container" ? "container" : "person";
+    const type = descriptor?.view_type === "component" ? "component"
+      : descriptor?.view_type === "container" ? "container" : "person";
     openForm({ kind: "save_element", id: null, type, name: "", description: "", technology: null,
-      parent_id: type === "person" ? null : currentView?.scope_id ?? null });
+      parent_id: type === "person" ? null : descriptor?.scope_id ?? null });
   }
 
   function addRelationship(source = "", destination = "") {
@@ -126,7 +129,7 @@ export function GeneratorPage() {
         validationMessage={validationMessage}
       />
 
-      <WorkspaceControls workspace={workspace.workspaceFile} snapshot={result} busy={locked} onOpen={openWorkspace} />
+      <WorkspaceControls workspace={workspace.workspaceFile} snapshot={result} busy={locked} lookupView={lookupView} onOpen={openWorkspace} />
       {confirmation && (
         <div className="alert alert--warning" role="group" aria-label="Confirm workspace change">
           <div className="alert__body">
@@ -145,7 +148,7 @@ export function GeneratorPage() {
       {workspace.errors.import && <ErrorAlert error={workspace.errors.import} heading="Workspace could not be opened" onDismiss={() => workspace.dismissError("import")} />}
       {result && <WarningList warnings={result.warnings} />}
 
-      <section className="card diagram-card" aria-labelledby="diagram-title" aria-busy={loading}>
+      <section className="card diagram-card" aria-labelledby="diagram-title" aria-busy={loading || active.loading}>
         <div className="card__header card__header--wrap">
           <div>
             <h2 id="diagram-title">
@@ -157,7 +160,8 @@ export function GeneratorPage() {
           {result && viewKeys.length > 0 && (
             <ViewSwitcher
               viewKeys={viewKeys}
-              views={result.views}
+              catalogue={catalogue}
+              lookupView={lookupView}
               active={activeView}
               onChange={(key) => {
                 setPreferredView(dslViewKey(result, key));
@@ -195,6 +199,18 @@ export function GeneratorPage() {
                 <span>Generating architecture model…</span>
               </div>
             )}
+            {!loading && active.loading && (
+              <div className="loading-overlay" role="status">
+                <span className="spinner spinner--large" aria-hidden="true" />
+                <span>Loading {viewInfo?.title ?? "C4"} view…</span>
+              </div>
+            )}
+            {active.error && (
+              <EmptyState title="View could not be loaded">
+                <span role="alert">{active.error.details[0] ?? active.error.message}</span>{" "}
+                <button type="button" className="button button--secondary" onClick={active.retry}>Retry view</button>
+              </EmptyState>
+            )}
             {!result && !loading && (
               <EmptyState title="No diagram yet">
                 Enter a description (or click <strong>Load Example</strong>) and press{" "}
@@ -228,7 +244,7 @@ export function GeneratorPage() {
           </div>
           {result && (form ? (
             <aside className="inspector" aria-label="Diagram editing">
-              <DiagramEditForm initial={form} model={result.model} deploymentScope={result.views.deployment?.scope_id}
+              <DiagramEditForm initial={form} model={result.model} deploymentScope={catalogue.deployment?.scope_id}
                 busy={busy} onSave={async (edit) => {
                   if (await workspace.editDiagram(edit)) setForm(null);
                 }} onCancel={() => { setForm(null); workspace.dismissError("diagram"); }} />

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import hotelResponse from "../test/hotelGenerateResponse.json";
 import type { GenerateResponse } from "../types/architecture";
-import { edgeLabel, layoutView } from "./diagramLayout";
+import { edgeLabel, layoutView, resolveDiagramLayout } from "./diagramLayout";
 import { dslFileName } from "./dslExport";
 import { captureWorkspaceLayout, diagramPositions, readWorkspaceFile } from "./workspaceFiles";
 
@@ -71,14 +71,16 @@ describe("layoutView", () => {
   it("round-trips dragged and automatic positions under the DSL identifiers", () => {
     const snapshot = { ...response, dsl_identifiers: { frontend: "e_frontend" } };
     const position = { x: -180, y: 210 };
-    const file = captureWorkspaceLayout({ version: 1, dsl: response.dsl, draft: response.dsl + "// draft",
-      layouts: { container: { e_frontend: position } } }, snapshot);
+    const layouts = { container: { e_frontend: position } };
+    resolveDiagramLayout(snapshot.views.container, snapshot.model, diagramPositions(snapshot, "container", layouts));
+    const file = captureWorkspaceLayout({ version: 1, dsl: response.dsl, draft: response.dsl + "// draft", layouts }, snapshot);
     const imported = readWorkspaceFile(JSON.stringify(file));
 
     expect(imported.dsl).toBe(response.dsl);
     expect(imported.draft).toContain("// draft");
     expect(imported.layouts.container.e_frontend).toEqual(position);
     expect(Object.keys(imported.layouts.container)).toHaveLength(response.views.container.nodes.length);
+    expect(imported.layouts.context).toBeUndefined();
     const positions = diagramPositions(snapshot, "container", imported.layouts);
     const { nodes } = layoutView(snapshot.views.container, snapshot.model, positions);
     expect(nodes.find((node) => node.id === "frontend")?.position).toEqual(position);

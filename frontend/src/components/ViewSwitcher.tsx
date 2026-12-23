@@ -1,20 +1,22 @@
 import { viewInfo, viewTitle } from "../services/c4Labels";
-import type { ArchitectureView } from "../types/architecture";
+import type { ArchitectureView, ViewDescriptor } from "../types/architecture";
 
 interface ViewSwitcherProps {
   viewKeys: string[];
-  views: Record<string, ArchitectureView>;
+  catalogue: Record<string, ViewDescriptor | ArchitectureView>;
+  lookupView: (key: string) => ArchitectureView | undefined;
   active: string;
   onChange: (viewKey: string) => void;
 }
 
 /** Tabs for the C4 views returned by the backend. */
-export function ViewSwitcher({ viewKeys, views, active, onChange }: ViewSwitcherProps) {
+export function ViewSwitcher({ viewKeys, catalogue, lookupView, active, onChange }: ViewSwitcherProps) {
   return (
     <div className="view-switcher" role="tablist" aria-label="C4 view">
       {viewKeys.map((key) => {
-        const view = views[key];
-        const subtitle = viewInfo(key, view)?.subtitle;
+        const view = lookupView(key);
+        const descriptor = catalogue[key];
+        const subtitle = viewInfo(key, descriptor)?.subtitle;
         return (
           <button
             key={key}
@@ -27,10 +29,10 @@ export function ViewSwitcher({ viewKeys, views, active, onChange }: ViewSwitcher
             className={`view-tab${active === key ? " view-tab--active" : ""}`}
             onClick={() => onChange(key)}
           >
-            {viewTitle(key, view)} view
-            <span className="view-tab__count">
+            {viewTitle(key, descriptor)} view
+            {view && <span className="view-tab__count">
               {view.nodes.length} el · {view.edges.length} rel
-            </span>
+            </span>}
           </button>
         );
       })}

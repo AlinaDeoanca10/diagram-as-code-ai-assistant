@@ -46,6 +46,22 @@ export interface C4EdgeData extends Record<string, unknown> {
 export type C4FlowNode = Node<C4NodeData, "c4"> | Node<BoundaryNodeData, "boundary">;
 export type C4FlowEdge = Edge<C4EdgeData>;
 
+const layoutCache = new WeakMap<ArchitectureView, { positions: string; layout: ReturnType<typeof layoutView> }>();
+
+export function peekDiagramLayout(view: ArchitectureView, positions: DiagramPositions) {
+  const cached = layoutCache.get(view);
+  return cached?.positions === JSON.stringify(positions) ? cached.layout : undefined;
+}
+
+/** Use the cached geometry for this immutable view and set of manual positions. */
+export function resolveDiagramLayout(view: ArchitectureView, model: ArchitectureModel, positions: DiagramPositions) {
+  const previous = peekDiagramLayout(view, positions);
+  if (previous) return previous;
+  const layout = layoutView(view, model, positions);
+  layoutCache.set(view, { positions: JSON.stringify(positions), layout });
+  return layout;
+}
+
 export function edgeId(edge: ViewEdge): string {
   return `${edge.source_id}->${edge.destination_id}`;
 }

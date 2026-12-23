@@ -5,6 +5,23 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.models.architecture import ArchitectureRelationship, ElementType
 
 
+ViewType = Literal["context", "container", "component", "deployment"]
+
+
+class ViewPlan(BaseModel):
+    keys: list[str]
+    main_system_id: str | None = None
+    deployment_system_id: str | None = None
+    declared: bool = False
+
+
+class ViewDescriptor(BaseModel):
+    view_type: ViewType
+    title: str | None = None
+    scope_id: str | None = None
+    version: str
+
+
 class ViewNode(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -42,9 +59,16 @@ class ViewGroup(BaseModel):
 class ArchitectureView(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    view_type: Literal["context", "container", "component", "deployment"]
+    view_type: ViewType
     nodes: list[ViewNode]
     edges: list[ViewEdge]
     title: str | None = None
     scope_id: str | None = None
     groups: list[ViewGroup] = Field(default_factory=list)
+
+
+class ViewEnvelope(BaseModel):
+    revision: str
+    key: str
+    version: str
+    view: ArchitectureView

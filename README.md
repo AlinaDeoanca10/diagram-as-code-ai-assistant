@@ -313,6 +313,8 @@ The rule-based parser identifies architectural concepts such as:
 
 The application then builds a shared architecture model and derives the supported C4 views.
 
+The web app loads each C4 view on demand and caches its projection and layout. See the [Virtual Proxy design and benchmark](docs/virtual-proxy.md) for the API, cache behavior, and measured trade-offs.
+
 ### Edit the Hotel Booking System DSL
 
 Generate diagrams from the [Hotel Booking demonstration description](docs/lab5/implementation-audit.md#verified-demonstration-scenario), then edit the **Structurizr DSL** panel. The sample below uses readable identifiers to illustrate the reported Stripe misclassification. When editing generated DSL, match elements by name and reuse their declared identifiers, such as `e_backend` for the API if that is what the generator produced.

@@ -19,14 +19,42 @@ class C4ViewExtractor:
 
     def extract(self, model: ArchitectureModel) -> dict[str, ArchitectureView]:
         self.validator.validate_or_raise(model)
-        elements = {element.id: element for element in model.elements}
         main_system = self.select_main_system(model)
-        if main_system is None:
-            return {
-                "context": ArchitectureView(view_type="context", nodes=[], edges=[]),
-                "container": ArchitectureView(view_type="container", nodes=[], edges=[]),
-            }
+        scope_id = main_system.id if main_system else None
+        return {key: view for key in self.view_keys(model, scope_id)
+                if (view := self.project(model, key, scope_id)) is not None}
 
+    @staticmethod
+    def view_keys(model: ArchitectureModel, scope_id: str | None) -> list[str]:
+        keys = ["context", "container"]
+        if scope_id is not None:
+            owners = {element.parent_id for element in model.elements if element.type == ElementType.COMPONENT}
+            keys.extend(f"component:{element.id}" for element in model.elements if element.id in owners)
+            if any(node.container_ids for node in model.deployment_nodes):
+                keys.append("deployment")
+        return keys
+
+    def project(self, model: ArchitectureModel, key: str, scope_id: str | None) -> ArchitectureView | None:
+        """Project one view from an already validated architecture."""
+        kind, _, container_id = key.partition(":")
+        if scope_id is None:
+            if kind in ("context", "container"):
+                return ArchitectureView(view_type=kind, nodes=[], edges=[])
+            return None
+        elements = {element.id: element for element in model.elements}
+        if kind == "context":
+            return self._context_view(model, elements, scope_id)
+        if kind == "container":
+            return self._container_view(model, elements, scope_id)
+        if kind == "component":
+            return self._component_view(model, elements, elements[container_id], scope_id)
+        if kind == "deployment":
+            return self._deployment_view(model, elements, scope_id)
+        raise ValueError(f"Unknown C4 view '{key}'.")
+
+    def _context_view(
+        self, model: ArchitectureModel, elements: dict[str, ArchitectureElement], scope_id: str,
+    ) -> ArchitectureView:
         context_nodes = [
             element
             for element in model.elements
@@ -42,63 +70,49 @@ class C4ViewExtractor:
             lambda element: self._context_endpoint(element, elements),
             {element.id for element in context_nodes},
         )
+        return ArchitectureView(
+            view_type="context", scope_id=scope_id,
+            nodes=[self._node(element) for element in context_nodes], edges=context_edges,
+        )
 
+    def _container_view(
+        self, model: ArchitectureModel, elements: dict[str, ArchitectureElement], scope_id: str,
+    ) -> ArchitectureView:
         container_nodes = [
             element
             for element in model.elements
             if element.type in (ElementType.PERSON, ElementType.EXTERNAL_SYSTEM)
             or (
                 element.type == ElementType.SOFTWARE_SYSTEM
-                and element.id != main_system.id
+                and element.id != scope_id
             )
             or (
                 element.type == ElementType.CONTAINER
-                and element.parent_id == main_system.id
+                and element.parent_id == scope_id
             )
         ]
         def container_endpoint(element: ArchitectureElement) -> str | None:
-            return self._container_endpoint(element, elements, main_system.id)
+            return self._container_endpoint(element, elements, scope_id)
 
         container_node_ids = {element.id for element in container_nodes}
         for relationship in model.relationships:
             for endpoint_id in (relationship.source_id, relationship.destination_id):
                 endpoint = elements[endpoint_id]
                 projected_id = container_endpoint(endpoint)
-                if projected_id == main_system.id:
-                    container_node_ids.add(main_system.id)
+                if projected_id == scope_id:
+                    container_node_ids.add(scope_id)
         container_edges = self._project_relationships(
             model.relationships,
             elements,
             container_endpoint,
             container_node_ids,
         )
-        if main_system.id in container_node_ids:
-            container_nodes.append(main_system)
-
-        views = {
-            "context": ArchitectureView(
-                view_type="context",
-                scope_id=main_system.id,
-                nodes=[self._node(element) for element in context_nodes],
-                edges=context_edges,
-            ),
-            "container": ArchitectureView(
-                view_type="container",
-                scope_id=main_system.id,
-                nodes=[self._node(element) for element in container_nodes],
-                edges=container_edges,
-            ),
-        }
-        for container in model.elements:
-            if container.type != ElementType.CONTAINER:
-                continue
-            component_view = self._component_view(model, elements, container, main_system.id)
-            if component_view is not None:
-                views[f"component:{container.id}"] = component_view
-        deployment_view = self._deployment_view(model, elements, main_system.id)
-        if deployment_view is not None:
-            views["deployment"] = deployment_view
-        return views
+        if scope_id in container_node_ids:
+            container_nodes.append(elements[scope_id])
+        return ArchitectureView(
+            view_type="container", scope_id=scope_id,
+            nodes=[self._node(element) for element in container_nodes], edges=container_edges,
+        )
 
     def _component_view(
         self,

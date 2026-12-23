@@ -2,16 +2,17 @@ import { useRef, useState } from "react";
 
 import { downloadText, dslFileName } from "../services/dslExport";
 import { captureWorkspaceLayout, readWorkspaceFile, SAVED_WORKSPACE_KEY, type WorkspaceFile } from "../services/workspaceFiles";
-import type { ArchitectureSnapshot } from "../types/architecture";
+import type { ArchitectureSnapshot, ArchitectureView } from "../types/architecture";
 
 interface WorkspaceControlsProps {
   workspace: WorkspaceFile | null;
   snapshot: ArchitectureSnapshot | null;
   busy: boolean;
+  lookupView: (key: string) => ArchitectureView | undefined;
   onOpen: (read: () => WorkspaceFile | Promise<WorkspaceFile>) => void;
 }
 
-export function WorkspaceControls({ workspace, snapshot, busy, onOpen }: WorkspaceControlsProps) {
+export function WorkspaceControls({ workspace, snapshot, busy, lookupView, onOpen }: WorkspaceControlsProps) {
   const fileInput = useRef<HTMLInputElement>(null);
   const [notice, setNotice] = useState("");
   const [hasSaved, setHasSaved] = useState(() => {
@@ -22,7 +23,7 @@ export function WorkspaceControls({ workspace, snapshot, busy, onOpen }: Workspa
   function save() {
     if (!workspace || !snapshot) return;
     try {
-      localStorage.setItem(SAVED_WORKSPACE_KEY, JSON.stringify(captureWorkspaceLayout(workspace, snapshot)));
+      localStorage.setItem(SAVED_WORKSPACE_KEY, JSON.stringify(captureWorkspaceLayout(workspace, snapshot, lookupView)));
       setHasSaved(true);
       setNotice("Workspace saved in this browser.");
     } catch {
@@ -43,7 +44,7 @@ export function WorkspaceControls({ workspace, snapshot, busy, onOpen }: Workspa
           <button type="button" className="button button--secondary" disabled={busy || !workspace} onClick={() => {
             if (!workspace || !snapshot) return;
             const fileName = dslFileName(snapshot.model.project_name).replace(/\.dsl$/, ".workspace.json");
-            downloadText(JSON.stringify(captureWorkspaceLayout(workspace, snapshot), null, 2), fileName, "application/json;charset=utf-8");
+            downloadText(JSON.stringify(captureWorkspaceLayout(workspace, snapshot, lookupView), null, 2), fileName, "application/json;charset=utf-8");
           }}>Export workspace</button>
           <button type="button" className="button button--secondary" disabled={busy} onClick={() => fileInput.current?.click()}>
             Import workspace

@@ -4,6 +4,7 @@ import {
   type DiagramEdit,
   type GenerateRequest,
   type GenerateResponse,
+  type ViewEnvelope,
 } from "../types/architecture";
 
 const DEFAULT_API_BASE_URL = "http://localhost:8000";
@@ -19,13 +20,15 @@ export class ApiError extends Error {
   readonly kind: ApiErrorKind;
   readonly status?: number;
   readonly details: string[];
+  readonly code?: string;
 
-  constructor(kind: ApiErrorKind, message: string, details: string[] = [], status?: number) {
+  constructor(kind: ApiErrorKind, message: string, details: string[] = [], status?: number, code?: string) {
     super(message);
     this.name = "ApiError";
     this.kind = kind;
     this.status = status;
     this.details = details;
+    this.code = code;
   }
 }
 
@@ -105,11 +108,12 @@ interface RequestOptions {
   signal?: AbortSignal;
   baseUrl?: string;
   fetchImpl?: typeof fetch;
+  lazyViews?: boolean;
 }
 
-async function postArchitecture(
+async function requestArchitecture(
   path: string,
-  payload: GenerateRequest | { dsl: string; edit?: DiagramEdit },
+  payload: object | undefined,
   rejectionMessage: string,
   options: RequestOptions,
 ) {
@@ -118,7 +122,10 @@ async function postArchitecture(
 
   let response: Response;
   try {
-    response = await fetchImpl(`${baseUrl}/api/architecture/${path}`, {
+    response = await fetchImpl(`${baseUrl}/api/architecture/${path}`, payload === undefined ? {
+      signal: options.signal,
+      cache: "no-store",
+    } : {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -146,14 +153,20 @@ async function postArchitecture(
     );
   }
   if (!response.ok) {
+    const detail = (body as { detail?: { code?: string } } | undefined)?.detail;
     throw new ApiError(
       "server",
       `The backend returned an error (HTTP ${response.status}).`,
       extractErrorDetails(body),
       response.status,
+      detail?.code,
     );
   }
   return { body, status: response.status };
+}
+
+function lazyQuery(options: RequestOptions, separator = "?"): string {
+  return options.lazyViews ? `${separator}views=lazy` : "";
 }
 
 function invalidResponse(status: number) {
@@ -167,25 +180,50 @@ export async function generateArchitecture(
 ): Promise<GenerateResponse> {
   const clientError = validateDescription(description);
   if (clientError) throw new ApiError("validation", clientError);
-  const { body, status } = await postArchitecture(
-    "generate?parser=deberta", { description }, "The backend rejected this description.", options,
+  const payload: GenerateRequest = { description };
+  const { body, status } = await requestArchitecture(
+    `generate?parser=deberta${lazyQuery(options, "&")}`, payload, "The backend rejected this description.", options,
   );
   if (!isGenerateResponse(body)) throw invalidResponse(status);
   return body;
 }
 
 export async function applyArchitectureDsl(dsl: string, options: RequestOptions = {}): Promise<ArchitectureSnapshot> {
-  const { body, status } = await postArchitecture(
-    "dsl", { dsl }, "The backend rejected this DSL draft.", options,
+  const { body, status } = await requestArchitecture(
+    `dsl${lazyQuery(options)}`, { dsl }, "The backend rejected this DSL draft.", options,
   );
   if (!isArchitectureSnapshot(body) || body.dsl !== dsl) throw invalidResponse(status);
   return body;
 }
 
 export async function editArchitectureDsl(dsl: string, edit: DiagramEdit, options: RequestOptions = {}): Promise<ArchitectureSnapshot> {
-  const { body, status } = await postArchitecture(
-    "dsl/edit", { dsl, edit }, "The backend rejected this diagram edit.", options,
+  const { body, status } = await requestArchitecture(
+    `dsl/edit${lazyQuery(options)}`, { dsl, edit }, "The backend rejected this diagram edit.", options,
   );
   if (!isArchitectureSnapshot(body)) throw invalidResponse(status);
   return body;
+}
+
+export async function fetchArchitectureView(
+  snapshot: ArchitectureSnapshot, key: string, options: RequestOptions = {},
+): Promise<ViewEnvelope> {
+  const revision = snapshot.view_revision;
+  const descriptor = snapshot.view_catalog?.[key];
+  if (!revision || !descriptor) throw new ApiError("validation", "This view is unavailable in the workspace.");
+  const path = `views/${encodeURIComponent(revision)}?key=${encodeURIComponent(key)}`;
+  const message = "The backend could not load this view.";
+  let response;
+  try {
+    response = await requestArchitecture(path, undefined, message, options);
+  } catch (error) {
+    if (!(error instanceof ApiError) || error.code !== "view_revision_expired" || !snapshot.view_plan) throw error;
+    response = await requestArchitecture(path, { model: snapshot.model, view_plan: snapshot.view_plan }, message, options);
+  }
+  const envelope = response.body as Partial<ViewEnvelope> | undefined;
+  if (envelope?.revision !== revision || envelope.key !== key || envelope.version !== descriptor.version ||
+      envelope.view?.view_type !== descriptor.view_type || !Array.isArray(envelope.view.nodes) ||
+      !Array.isArray(envelope.view.edges)) {
+    throw invalidResponse(response.status);
+  }
+  return envelope as ViewEnvelope;
 }

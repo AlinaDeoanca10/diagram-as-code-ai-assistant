@@ -1,7 +1,7 @@
 import type {
-  ArchitectureRelationship, ArchitectureSnapshot, DiagramEdit, DiagramPositions, WorkspaceLayouts,
+  ArchitectureRelationship, ArchitectureSnapshot, ArchitectureView, DiagramEdit, DiagramPositions, WorkspaceLayouts,
 } from "../types/architecture";
-import { layoutView } from "./diagramLayout";
+import { peekDiagramLayout } from "./diagramLayout";
 
 export interface WorkspaceFile {
   version: 1;
@@ -67,9 +67,8 @@ export function dslLayoutId(snapshot: ArchitectureSnapshot, key: string): string
   return key.startsWith("boundary:") ? `boundary:${dslId(snapshot, key.slice("boundary:".length))}` : dslId(snapshot, key);
 }
 
-export function diagramPositions(snapshot: ArchitectureSnapshot, key: string, layouts: WorkspaceLayouts): DiagramPositions {
+export function diagramPositions(snapshot: ArchitectureSnapshot, key: string, layouts: WorkspaceLayouts, view = snapshot.views[key]): DiagramPositions {
   const positions = layouts[dslViewKey(snapshot, key)] ?? {};
-  const view = snapshot.views[key];
   const ids = [...view.nodes.map((node) => node.id), ...(view.groups ?? []).map((group) => `boundary:${group.id}`)];
   return Object.fromEntries(ids.flatMap((id) => {
     const layoutId = dslLayoutId(snapshot, id);
@@ -77,16 +76,22 @@ export function diagramPositions(snapshot: ArchitectureSnapshot, key: string, la
   }));
 }
 
-export function captureWorkspaceLayout(file: WorkspaceFile, snapshot: ArchitectureSnapshot): WorkspaceFile {
-  const layouts = Object.fromEntries(Object.entries(snapshot.views).map(([key, view]) => {
-    const positions = diagramPositions(snapshot, key, file.layouts);
-    const { nodes } = layoutView(view, snapshot.model, positions);
-    const saved = Object.fromEntries(nodes.flatMap((node) =>
+export function captureWorkspaceLayout(
+  file: WorkspaceFile, snapshot: ArchitectureSnapshot, lookup: (key: string) => ArchitectureView | undefined = (key) => snapshot.views[key],
+): WorkspaceFile {
+  const keys = snapshot.view_revision ? Object.keys(snapshot.view_catalog ?? {}) : Object.keys(snapshot.views);
+  const layouts = Object.fromEntries(keys.flatMap((key) => {
+    const view = lookup(key);
+    if (!view) return [];
+    const positions = diagramPositions(snapshot, key, file.layouts, view);
+    const layout = peekDiagramLayout(view, positions);
+    if (!layout) return [];
+    const saved = Object.fromEntries(layout.nodes.flatMap((node) =>
       node.type === "c4" || node.data.empty ? [[dslLayoutId(snapshot, node.id), node.position]] : [],
     ));
-    return [dslViewKey(snapshot, key), saved];
+    return [[dslViewKey(snapshot, key), saved]];
   }));
-  return { ...file, layouts };
+  return { ...file, layouts: { ...file.layouts, ...layouts } };
 }
 
 export function editWithDslIds(snapshot: ArchitectureSnapshot, edit: DiagramEdit): DiagramEdit {

@@ -1,4 +1,6 @@
-import type { ArchitectureView, ElementType, ViewType } from "../types/architecture";
+import type { ElementType, ViewDescriptor, ViewType } from "../types/architecture";
+
+type ViewLabel = Pick<ViewDescriptor, "title" | "view_type">;
 
 /** Human-readable C4 role for each backend element type. */
 export const ELEMENT_TYPE_LABELS: Record<ElementType, string> = {
@@ -38,14 +40,14 @@ export function orderViewKeys(keys: string[]): string[] {
   return [...known.filter((key) => keys.includes(key)), ...keys.filter((key) => !known.includes(key))];
 }
 
-function viewType(viewKey: string, view?: ArchitectureView): ViewType | undefined {
+function viewType(viewKey: string, view?: ViewLabel): ViewType | undefined {
   if (view) return view.view_type;
   const base = viewKey.split(":")[0];
   return base in VIEW_LABELS ? (base as ViewType) : undefined;
 }
 
 /** Tab title, e.g. "System Context" or "Component: Library API". */
-export function viewTitle(viewKey: string, view?: ArchitectureView): string {
+export function viewTitle(viewKey: string, view?: ViewLabel): string {
   if (view?.title) return view.title;
   const type = viewType(viewKey, view);
   return type ? VIEW_LABELS[type].title : viewKey;
@@ -54,7 +56,7 @@ export function viewTitle(viewKey: string, view?: ArchitectureView): string {
 /** Title and subtitle shown above the diagram. */
 export function viewInfo(
   viewKey: string,
-  view?: ArchitectureView,
+  view?: ViewLabel,
 ): { title: string; subtitle: string } | undefined {
   const type = viewType(viewKey, view);
   if (!type) return undefined;

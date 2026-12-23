@@ -3,7 +3,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, field_validator
 
 from app.models.architecture import ArchitectureModel
-from app.models.views import ArchitectureView
+from app.models.views import ArchitectureView, ViewDescriptor, ViewPlan
 
 
 class ParseRequest(BaseModel):
@@ -43,6 +43,14 @@ class ArchitectureSnapshot(BaseModel):
     dsl: str
     # Generated models keep their existing IDs. Parsed DSL already uses DSL IDs.
     dsl_identifiers: dict[str, str] = Field(default_factory=dict)
+    view_revision: str | None = None
+    view_plan: ViewPlan | None = None
+    view_catalog: dict[str, ViewDescriptor] = Field(default_factory=dict)
+
+
+class ViewRecoveryRequest(BaseModel):
+    model: ArchitectureModel
+    view_plan: ViewPlan
 
 
 class DslRequest(BaseModel):

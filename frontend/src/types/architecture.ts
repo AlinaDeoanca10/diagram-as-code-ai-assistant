@@ -94,6 +94,27 @@ export interface ArchitectureView {
   groups?: ViewGroup[];
 }
 
+export interface ViewDescriptor {
+  view_type: ViewType;
+  title?: string | null;
+  scope_id?: string | null;
+  version: string;
+}
+
+export interface ViewPlan {
+  keys: string[];
+  main_system_id: string | null;
+  deployment_system_id: string | null;
+  declared: boolean;
+}
+
+export interface ViewEnvelope {
+  revision: string;
+  key: string;
+  version: string;
+  view: ArchitectureView;
+}
+
 /** Body of POST /api/architecture/generate (backend `ParseRequest`). */
 export interface GenerateRequest {
   description: string;
@@ -106,6 +127,9 @@ export interface ArchitectureSnapshot {
   views: Record<string, ArchitectureView>;
   dsl: string;
   dsl_identifiers?: Record<string, string>;
+  view_revision?: string | null;
+  view_plan?: ViewPlan | null;
+  view_catalog?: Record<string, ViewDescriptor>;
 }
 
 /** Response of POST /api/architecture/generate (backend `GenerateResponse`). */

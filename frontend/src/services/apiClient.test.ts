@@ -2,7 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 
 import hotelResponse from "../test/hotelGenerateResponse.json";
 import { HOTEL_BOOKING_EXAMPLE } from "../data/examples";
-import { ApiError, extractErrorDetails, generateArchitecture, validateDescription } from "./apiClient";
+import { ApiError, extractErrorDetails, fetchArchitectureView, generateArchitecture, validateDescription } from "./apiClient";
+import { VirtualViewProxy } from "./virtualViewProxy";
+import type { ArchitectureSnapshot, ViewEnvelope } from "../types/architecture";
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -98,5 +100,49 @@ describe("generateArchitecture", () => {
     await expect(generateArchitecture("Something", { fetchImpl })).rejects.toMatchObject({
       kind: "invalid_response",
     });
+  });
+});
+
+describe("VirtualViewProxy", () => {
+  const example = hotelResponse as ArchitectureSnapshot;
+  const snapshot = (revision: string, version: string): ArchitectureSnapshot => ({
+    ...example, views: {}, view_revision: revision,
+    view_plan: { keys: ["context"], main_system_id: "system", deployment_system_id: null, declared: false },
+    view_catalog: { context: { view_type: "context", version } },
+  });
+
+  it("joins duplicate requests and keeps late completions on their original version", async () => {
+    const old = snapshot("old", "one");
+    const updated = snapshot("updated", "two");
+    const resubmitted = snapshot("other-revision", "two");
+    const view = example.views.context;
+    const newView = { ...view, title: "Updated Context" };
+    const resolve = new Map<string, (response: ViewEnvelope) => void>();
+    const load = vi.fn((source: ArchitectureSnapshot) => new Promise<ViewEnvelope>((finish) => {
+      resolve.set(source.view_revision!, finish);
+    }));
+    const proxy = new VirtualViewProxy(load);
+    const pending = proxy.get(old, "context");
+    expect(proxy.get(old, "context")).toBe(pending);
+    const newer = proxy.get(updated, "context");
+    resolve.get("updated")?.({ revision: "updated", key: "context", version: "two", view: newView });
+    await newer;
+    resolve.get("old")?.({ revision: "old", key: "context", version: "one", view });
+    await pending;
+    expect(proxy.peek(updated, "context")).toBe(newView);
+    expect(await proxy.get(resubmitted, "context")).toBe(newView);
+    expect(load).toHaveBeenCalledTimes(2);
+  });
+
+  it("restores an expired revision from the already generated model", async () => {
+    const source = snapshot("revision", "version");
+    const envelope = { revision: "revision", version: "version", key: "context", view: example.views.context };
+    const fetchImpl = vi.fn()
+      .mockResolvedValueOnce(jsonResponse({ detail: { code: "view_revision_expired" } }, 404))
+      .mockResolvedValueOnce(jsonResponse(envelope));
+    const result = await fetchArchitectureView(source, "context", { baseUrl: "http://api.test", fetchImpl });
+    expect(result).toEqual(envelope);
+    expect(fetchImpl).toHaveBeenNthCalledWith(2, "http://api.test/api/architecture/views/revision?key=context",
+      expect.objectContaining({ method: "POST", body: JSON.stringify({ model: source.model, view_plan: source.view_plan }) }));
   });
 });

@@ -107,7 +107,7 @@ export function useArchitectureGenerator() {
 
   function generate(description: string) {
     return run("generate", async (signal) => {
-      const result = await generateArchitecture(description, { signal });
+      const result = await generateArchitecture(description, { signal, lazyViews: true });
       return { result, draft: result.dsl, manuallyApplied: false, layouts: {} };
     });
   }
@@ -115,7 +115,7 @@ export function useArchitectureGenerator() {
   function applyDraft() {
     if (!workspace || (!draftChanged && !needsIdSync)) return;
     return run("apply", async (signal) => {
-      const result = await applyArchitectureDsl(workspace.draft, { signal });
+      const result = await applyArchitectureDsl(workspace.draft, { signal, lazyViews: true });
       return { ...workspace, result: { ...workspace.result, ...result, warnings: [] },
         draft: result.dsl, manuallyApplied: true };
     });
@@ -124,7 +124,7 @@ export function useArchitectureGenerator() {
   function editDiagram(edit: DiagramEdit) {
     if (!workspace || draftChanged || needsIdSync) return Promise.resolve(false);
     return run("diagram", async (signal) => {
-      const result = await editArchitectureDsl(workspace.result.dsl, editWithDslIds(workspace.result, edit), { signal });
+      const result = await editArchitectureDsl(workspace.result.dsl, editWithDslIds(workspace.result, edit), { signal, lazyViews: true });
       return { ...workspace, result: { ...workspace.result, ...result, warnings: [] },
         draft: result.dsl, manuallyApplied: true };
     });
@@ -133,7 +133,7 @@ export function useArchitectureGenerator() {
   function importWorkspace(read: () => WorkspaceFile | Promise<WorkspaceFile>) {
     return run("import", async (signal) => {
       const file = await read();
-      const result = await applyArchitectureDsl(file.dsl, { signal });
+      const result = await applyArchitectureDsl(file.dsl, { signal, lazyViews: true });
       return { result: { ...result, warnings: [] }, draft: file.draft, manuallyApplied: true, layouts: file.layouts };
     });
   }

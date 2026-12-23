@@ -7,6 +7,7 @@ from app.services.llm_parser import (
     LLMArchitectureParser,
     OllamaUnavailableError,
 )
+from app.services.view_proxy import ViewProxy
 from tests.test_parser import EXAMPLE
 
 client = TestClient(app)
@@ -146,6 +147,50 @@ workspace "Hotel" {
     removed = apply_edit(deployed["dsl"], kind="remove_element", id="api")
     assert 'containerInstance api' not in removed["dsl"]
     assert "component:api" not in removed["views"] and removed["model"]["relationships"] == []
+
+
+def test_lazy_views_project_on_request_and_reuse_unaffected_versions(monkeypatch):
+    engine = routes.engine
+    projected = []
+    project = engine.views.project
+
+    def track(model, key, scope_id):
+        projected.append(key)
+        return project(model, key, scope_id)
+
+    monkeypatch.setattr(engine.views, "project", track)
+    monkeypatch.setattr(engine, "view_proxy", ViewProxy(engine.views, revision_limit=1))
+    generated = client.post("/api/architecture/generate?views=lazy", json={"description": (
+        EXAMPLE + " The backend contains a Reservation Controller. The backend runs on AWS EC2."
+    )}).json()
+    assert generated["views"] == {} and projected == []
+    assert set(generated["view_catalog"]) == {"context", "container", "component:backend", "deployment"}
+
+    def endpoint(snapshot):
+        return f"/api/architecture/views/{snapshot['view_revision']}"
+
+    original = client.post("/api/architecture/dsl?views=lazy", json={"dsl": generated["dsl"]}).json()
+    assert projected == []
+    context = client.get(endpoint(original), params={"key": "context"}).json()
+    deployment = client.get(endpoint(original), params={"key": "deployment"}).json()
+    assert projected == ["context", "deployment"]
+
+    modified = generated["dsl"].replace('deploymentNode "EC2"', 'deploymentNode "Booking Host"')
+    edited = client.post("/api/architecture/dsl?views=lazy", json={"dsl": modified}).json()
+    assert edited["view_catalog"]["context"]["version"] == context["version"]
+    assert edited["view_catalog"]["deployment"]["version"] != deployment["version"]
+    assert client.get(endpoint(edited), params={"key": "context"}).json()["view"] == context["view"]
+    updated = client.get(endpoint(edited), params={"key": "deployment"}).json()
+    assert "Booking Host" in {group["name"] for group in updated["view"]["groups"]}
+    assert projected == ["context", "deployment", "deployment"]
+
+    expired = client.get(endpoint(original), params={"key": "deployment"})
+    assert expired.status_code == 404 and expired.json()["detail"]["code"] == "view_revision_expired"
+    restored = client.post(endpoint(original), params={"key": "deployment"}, json={
+        "model": original["model"], "view_plan": original["view_plan"],
+    })
+    assert restored.json() == deployment
+    assert projected == ["context", "deployment", "deployment"]
 
 
 def test_generate_api_can_select_llm_parser(monkeypatch, tmp_path):

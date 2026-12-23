@@ -10,7 +10,7 @@ import {
 import { useEffect, useMemo } from "react";
 import "@xyflow/react/dist/style.css";
 
-import { layoutView, type C4EdgeData, type C4FlowNode } from "../../services/diagramLayout";
+import { resolveDiagramLayout, type C4EdgeData, type C4FlowNode } from "../../services/diagramLayout";
 import type { ArchitectureElement, ArchitectureModel, ArchitectureView, DeploymentNode, DiagramPosition, DiagramPositions } from "../../types/architecture";
 import { BoundaryNode, C4Node } from "./C4Node";
 
@@ -35,7 +35,7 @@ const nodeTypes: NodeTypes = { c4: C4Node, boundary: BoundaryNode };
 
 /** Interactive rendering of one backend-provided C4 view (zoom, pan, select, drag). */
 export function DiagramCanvas({ view, model, positions, editable, onSelect, onMove, onConnect }: DiagramCanvasProps) {
-  const layout = useMemo(() => layoutView(view, model, positions), [view, model, positions]);
+  const layout = useMemo(() => resolveDiagramLayout(view, model, positions), [view, model, positions]);
   const [nodes, setNodes, applyNodeChanges] = useNodesState(layout.nodes);
   const elementsById = useMemo(
     () => new Map(model.elements.map((element) => [element.id, element])),

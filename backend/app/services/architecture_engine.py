@@ -1,23 +1,13 @@
 from app.models.api import ArchitectureSnapshot
-from app.models.architecture import ArchitectureElement, ArchitectureModel, ElementType
+from app.models.architecture import ArchitectureModel, ElementType
 from app.models.diagram_edit import DiagramEdit
-from app.models.views import ArchitectureView, ViewGroup
+from app.models.views import ViewPlan
 from app.services.dsl_edit import DslEditor
 from app.services.dsl_parser import StructurizrDslParser
 from app.services.structurizr import StructurizrDSLGenerator
 from app.services.validation import ArchitectureModelValidator
+from app.services.view_proxy import ViewProxy, ViewSource
 from app.services.views import C4ViewExtractor
-
-
-class _ScopedViewExtractor(C4ViewExtractor):
-    """Use the DSL's explicit system scope for the existing C4 projections."""
-
-    def __init__(self, scope: ArchitectureElement, validator: ArchitectureModelValidator):
-        super().__init__(validator)
-        self.scope = scope
-
-    def select_main_system(self, model: ArchitectureModel) -> ArchitectureElement:
-        return self.scope
 
 
 class ArchitectureEngine:
@@ -27,60 +17,44 @@ class ArchitectureEngine:
         self.validator = ArchitectureModelValidator()
         self.views = C4ViewExtractor(self.validator)
         self.dsl = StructurizrDSLGenerator(self.validator)
+        self.view_proxy = ViewProxy(self.views)
 
-    def from_model(self, model: ArchitectureModel) -> ArchitectureSnapshot:
-        return ArchitectureSnapshot(
-            model=model, views=self.views.extract(model), dsl=self.dsl.generate(model),
-            dsl_identifiers=self.dsl.identifiers(model),
-        )
+    def from_model(self, model: ArchitectureModel, *, lazy: bool = False) -> ArchitectureSnapshot:
+        dsl = self.dsl.generate(model)
+        scope = self.views.select_main_system(model)
+        scope_id = scope.id if scope else None
+        plan = ViewPlan(keys=self.views.view_keys(model, scope_id), main_system_id=scope_id)
+        return self._snapshot(ViewSource(model, plan), dsl, lazy, self.dsl.identifiers(model))
 
-    def edit_dsl(self, source: str, edit: DiagramEdit) -> ArchitectureSnapshot:
-        return self.from_dsl(DslEditor(source).apply(edit))
+    def edit_dsl(self, source: str, edit: DiagramEdit, *, lazy: bool = False) -> ArchitectureSnapshot:
+        return self.from_dsl(DslEditor(source).apply(edit), lazy=lazy)
 
-    def from_dsl(self, source: str) -> ArchitectureSnapshot:
+    def from_dsl(self, source: str, *, lazy: bool = False) -> ArchitectureSnapshot:
         workspace = StructurizrDslParser().parse(source)
         model = workspace.model
         self.validator.validate_or_raise(model)
-        views = {}
-        if workspace.view_keys:
-            extractor = self.views
-            scope = workspace.main_system or next(
-                (element for element in model.elements if element.type == ElementType.SOFTWARE_SYSTEM), None,
+        scope = workspace.main_system or next(
+            (element for element in model.elements if element.type == ElementType.SOFTWARE_SYSTEM), None,
+        )
+        order = ["context", "container", *(f"component:{element.id}" for element in model.elements
+                                           if element.type == ElementType.CONTAINER), "deployment"]
+        plan = ViewPlan(
+            keys=[key for key in order if key in workspace.view_keys],
+            main_system_id=scope.id if scope else None, deployment_system_id=workspace.deployment_system_id,
+            declared=True,
+        )
+        return self._snapshot(ViewSource(model, plan), source, lazy)
+
+    def _snapshot(
+        self, source: ViewSource, dsl: str, lazy: bool, identifiers: dict[str, str] | None = None,
+    ) -> ArchitectureSnapshot:
+        if lazy:
+            revision, catalogue = self.view_proxy.register(source)
+            return ArchitectureSnapshot(
+                model=source.model, dsl=dsl, dsl_identifiers=identifiers or {}, views={},
+                view_revision=revision, view_plan=source.plan, view_catalog=catalogue,
             )
-            if scope is not None:
-                extractor = _ScopedViewExtractor(scope, self.validator)
-            view_model = model
-            if workspace.deployment_system_id is not None:
-                in_scope = {
-                    element.id for element in model.elements
-                    if element.parent_id == workspace.deployment_system_id
-                }
-                nodes = [
-                    node.model_copy(update={"container_ids": [
-                        container_id for container_id in node.container_ids if container_id in in_scope
-                    ]})
-                    for node in model.deployment_nodes
-                ]
-                view_model = model.model_copy(update={"deployment_nodes": nodes})
-            views = extractor.extract(view_model)
-        for element in model.elements:
-            key = f"component:{element.id}"
-            if key in workspace.view_keys and key not in views:
-                views[key] = ArchitectureView(
-                    view_type="component", title=f"Component: {element.name}", scope_id=element.id,
-                    nodes=[], edges=[],
-                )
-        if "deployment" in workspace.view_keys:
-            deployment = views.get("deployment") or ArchitectureView(
-                view_type="deployment", title="Deployment", nodes=[], edges=[],
-            )
-            views["deployment"] = deployment.model_copy(update={"scope_id": workspace.deployment_system_id, "groups": [
-                ViewGroup(id=node.id, name=node.name, kind="deployment_node", technology=node.technology,
-                          parent_id=node.parent_id)
-                for node in model.deployment_nodes
-            ]})
         return ArchitectureSnapshot(
-            model=model,
-            views={key: view for key, view in views.items() if key in workspace.view_keys},
-            dsl=source,
+            model=source.model, dsl=dsl, dsl_identifiers=identifiers or {},
+            views={key: source.render(self.views, key) for key in source.plan.keys},
         )
