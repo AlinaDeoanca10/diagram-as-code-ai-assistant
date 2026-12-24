@@ -90,7 +90,7 @@ Open [the web editor](http://localhost:5173). The default backend is `http://loc
 
 ### VS Code extension
 
-1. In desktop VS Code 1.105 or later, choose **Extensions → Install from VSIX…** and select `extension/diagram-as-code-ai-assistant-0.2.2.vsix`.
+1. In desktop VS Code 1.105 or later, choose **Extensions → Install from VSIX…** and select `extension/diagram-as-code-ai-assistant-0.3.0.vsix`.
 2. After upgrading, run **Developer: Reload Window** so the host and webview use the installed release. From the Command Palette, run **Diagram-as-Code: Open Architecture Editor**.
 3. Keep the FastAPI backend running. Adjust `diagramAsCode.backendUrl` in VS Code User Settings if needed. The default is `http://127.0.0.1:8000`.
 4. Choose **From Description**, **From Selection**, or **From Repository**. To refresh a saved source architecture after an extractor upgrade, generate from the source again. Saved DSL and manual corrections remain available until you confirm replacement.
@@ -103,3 +103,4 @@ For packaging and troubleshooting, see the [VS Code extension guide](extension/R
 - [Archived Lab 2 and Lab 3 README](docs/history/lab-2-3-readme.md), [Lab 2 report](docs/lab2-report.md), and [Lab 3 evaluation protocol](docs/lab3-evaluation-protocol.md) document earlier milestones.
 - [Experimental evidence and results](docs/lab5/experimental-evidence.md) and [repository extraction evaluation](docs/repository-extraction-evaluation.md) describe the research and reference checks separately from the current product guide.
 - [v0.2.2 repository verification](docs/verification/v0.2.2/README.md) compares the packaged release on four repositories and links to the generated DSL.
+- [Multi-language AST analysis](docs/ast-analysis.md) describes the local parsing layer, supported constructs, fallback, and v0.3.0 comparison with the preserved static baseline.

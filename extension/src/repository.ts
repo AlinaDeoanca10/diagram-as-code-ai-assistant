@@ -4,7 +4,8 @@ import { isAbsolute, matchesGlob, relative, resolve, sep } from "node:path";
 import ignore, { type Ignore } from "ignore";
 import * as vscode from "vscode";
 
-import { analyzeFiles, sourceKind, sourcePriority, type SourceFile } from "./analyze";
+import { analyzeFiles, isRuntimeSource, sourceKind, sourcePriority, type SourceFile } from "./analyze";
+import type { AstRegistry } from "./ast/registry";
 import { isJvmSourceTree } from "./technologies";
 import type { SourceLocation } from "../../frontend/src/services/editorHost";
 
@@ -134,7 +135,7 @@ async function checkPath(folder: RepositoryRoot, path: string) {
   return containedFile(root, path);
 }
 
-export async function analyzeRepository(folder: RepositoryRoot, token: vscode.CancellationToken, signal?: AbortSignal) {
+export async function scanRepository(folder: RepositoryRoot, token: vscode.CancellationToken, signal?: AbortSignal) {
   requireTrusted();
   const root = await checkedRoot(folder);
   const settings = excludes(folder);
@@ -210,9 +211,23 @@ export async function analyzeRepository(folder: RepositoryRoot, token: vscode.Ca
   if (!files.some(({ path }) => sourceKind(path) !== "documentation")) {
     throw new Error("No eligible source, build manifest, or infrastructure files were found.");
   }
-  const result = analyzeFiles(files, folder.name, rootKey(folder));
-  if (limited) result.warnings.push("Some files were skipped because the repository exceeded scan limits.");
-  if (skipped) result.warnings.push(`Skipped ${skipped} unreadable, binary, or unsafe file(s) or directories.`);
+  const warnings = [];
+  if (limited) warnings.push("Some files were skipped because the repository exceeded scan limits.");
+  if (skipped) warnings.push(`Skipped ${skipped} unreadable, binary, or unsafe file(s) or directories.`);
+  return { files, warnings };
+}
+
+export async function analyzeRepository(folder: RepositoryRoot, token: vscode.CancellationToken, signal?: AbortSignal, registry?: AstRegistry) {
+  const scanned = await scanRepository(folder, token, signal);
+  if (!scanned) return undefined;
+  const parsed = await registry?.inspectFiles(scanned.files.filter(isRuntimeSource), () => {
+    requireTrusted();
+    return !(token.isCancellationRequested || signal?.aborted);
+  });
+  if (token.isCancellationRequested || signal?.aborted) return undefined;
+  requireTrusted();
+  const result = analyzeFiles(scanned.files, folder.name, rootKey(folder), parsed);
+  result.warnings.push(...scanned.warnings);
   return result;
 }
 
@@ -251,12 +266,13 @@ export async function captureSelection(editor: vscode.TextEditor, roots: Reposit
   const text = document.getText(selection);
   if (!text.trim() || text.includes("\0")) throw new Error("Select nonempty source text.");
   if (Buffer.byteLength(text) > MAX_FILE_BYTES) throw new Error("Select less than 192 KiB of source text.");
-  return { uri: document.uri, text, firstLine: selection.start.line + 1, lastLine: selection.end.line + Number(selection.end.character > 0) };
+  return { uri: document.uri, text, firstLine: selection.start.line + 1, firstColumn: selection.start.character + 1,
+    lastLine: selection.end.line + Number(selection.end.character > 0) };
 }
 
 export type CapturedSelection = Awaited<ReturnType<typeof captureSelection>>;
 
-export async function analyzeSourceFile(uri: vscode.Uri, roots: RepositoryRoot[], selection?: CapturedSelection) {
+export async function analyzeSourceFile(uri: vscode.Uri, roots: RepositoryRoot[], selection?: CapturedSelection, registry?: AstRegistry) {
   requireTrusted();
   const { folder, path } = sourceFolder(uri, roots);
   const { target, size } = await checkPath(folder, path);
@@ -268,7 +284,10 @@ export async function analyzeSourceFile(uri: vscode.Uri, roots: RepositoryRoot[]
   catch { throw new Error("The source file must contain UTF-8 text."); }
   requireTrusted();
   if (!text.trim() || text.includes("\0")) throw new Error("The source file must contain nonempty text.");
-  return analyzeFiles([{ path, text, firstLine: selection?.firstLine }], folder.name, rootKey(folder));
+  const files = [{ path, text, firstLine: selection?.firstLine, firstColumn: selection?.firstColumn }];
+  const parsed = await registry?.inspectFiles(files.filter(isRuntimeSource));
+  requireTrusted();
+  return analyzeFiles(files, folder.name, rootKey(folder), parsed);
 }
 
 export async function revealSource(location: SourceLocation, roots: RepositoryRoot[]) {

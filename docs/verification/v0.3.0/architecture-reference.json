@@ -1,0 +1,51 @@
+{
+  "diagram-as-code": {
+    "folderName": "diagram-as-code-ai-assistant-clean",
+    "spot": ["extension/src/extension.ts", "import:vscode", "function:activate", "export:activate"],
+    "elements": ["diagram-as-code-frontend", "diagram-as-code-ai-assistant", "backend"],
+    "relationships": ["diagram-as-code-frontend>backend", "diagram-as-code-frontend>diagram-as-code-ai-assistant", "diagram-as-code-ai-assistant>backend"]
+  },
+  "fitcore": {
+    "folderName": "FitCore",
+    "spot": ["backend/src/main/java/com/fitcore/FitCoreApplication.java", "namespace:com.fitcore", "class:FitCoreApplication", "annotation:SpringBootApplication", "call:SpringApplication.run"],
+    "elements": ["frontend", "backend", "stripe"],
+    "relationships": ["frontend>backend", "backend>frontend", "frontend>stripe", "backend>stripe"]
+  },
+  "flask-redis": {
+    "spot": ["app.py", "function:hello", "annotation:app.route"],
+    "elements": ["web", "redis"],
+    "relationships": ["web>redis"]
+  },
+  "react-java-mysql": {
+    "spot": ["backend/src/main/java/com/company/project/Application.java", "namespace:com.company.project", "class:Application", "annotation:SpringBootApplication", "call:SpringApplication.run"],
+    "elements": ["frontend", "backend", "db"],
+    "relationships": ["frontend>backend", "backend>db"]
+  },
+  "aspnet-mssql": {
+    "spot": ["app/aspnetapp/Program.cs", "import:Microsoft.AspNetCore", "class:Program", "method:Main"],
+    "elements": ["web", "db"],
+    "relationships": []
+  },
+  "nginx-golang-mysql": {
+    "spot": ["backend/main.go", "namespace:main", "function:main"],
+    "elements": ["proxy", "backend", "db"],
+    "relationships": ["proxy>backend", "backend>db"]
+  },
+  "react-rust-postgres": {
+    "spot": ["backend/src/main.rs", "import:actix_web::HttpServer", "module:postgres", "function:main"],
+    "elements": ["frontend", "backend", "db"],
+    "relationships": ["frontend>backend", "backend>db"]
+  },
+  "spring-petclinic": {
+    "scope": ["src/main/", "pom.xml", "build.gradle", "settings.gradle"],
+    "spot": ["src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java", "namespace:org.springframework.samples.petclinic", "class:PetClinicApplication", "annotation:SpringBootApplication"],
+    "elements": ["spring-petclinic"],
+    "relationships": []
+  },
+  "online-boutique": {
+    "scope": ["src/", "release/kubernetes-manifests.yaml"],
+    "spot": ["src/frontend/main.go", "namespace:main", "function:main"],
+    "elements": ["frontend", "checkoutservice", "cartservice", "redis-cart", "productcatalogservice", "shippingservice", "currencyservice", "emailservice", "paymentservice", "recommendationservice", "adservice"],
+    "relationships": ["frontend>productcatalogservice", "frontend>currencyservice", "frontend>cartservice", "frontend>recommendationservice", "frontend>shippingservice", "frontend>checkoutservice", "frontend>adservice", "checkoutservice>productcatalogservice", "checkoutservice>shippingservice", "checkoutservice>paymentservice", "checkoutservice>emailservice", "checkoutservice>currencyservice", "checkoutservice>cartservice", "recommendationservice>productcatalogservice", "cartservice>redis-cart"]
+  }
+}

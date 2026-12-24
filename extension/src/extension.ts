@@ -1,10 +1,11 @@
 import { randomBytes } from "node:crypto";
 import { realpath, stat } from "node:fs/promises";
-import { basename } from "node:path";
+import { basename, join } from "node:path";
 import * as vscode from "vscode";
 
 import type { SelectedAnalysis, SourceLocation, SourceMode, SourceTarget } from "../../frontend/src/services/editorHost";
 import { ANALYZE_SOURCE_ACTION } from "../../frontend/src/services/sourceProtocol";
+import { AstRegistry } from "./ast/registry";
 import { analyzeRepository, analyzeSourceFile, approvedSourceRoot, captureSelection, describeSourceFile, requireTrusted, revealSource,
   type CapturedSelection, type RepositoryRoot } from "./repository";
 
@@ -107,6 +108,7 @@ async function exportFile(value: unknown) {
 }
 
 export function activate(context: vscode.ExtensionContext) {
+  const registry = new AstRegistry(join(context.extensionPath, "dist", "ast"));
   let editor: { panel: vscode.WebviewPanel; present: (result: SelectedAnalysis, input: SourceInput) => void } | undefined;
   let lastWorkspaceFolder: vscode.WorkspaceFolder | undefined;
   let lastSelection = Promise.resolve<CapturedSelection | undefined>(undefined);
@@ -195,10 +197,10 @@ export function activate(context: vscode.ExtensionContext) {
     const analysis = input.kind === "repository"
       ? await vscode.window.withProgress({
         location: vscode.ProgressLocation.Notification, title: "Analyzing repository architecture", cancellable: true,
-      }, (_progress, token) => analyzeRepository(activeRepository(input.folder), token, signal))
+      }, (_progress, token) => analyzeRepository(activeRepository(input.folder), token, signal, registry))
       : input.kind === "selection"
-        ? await analyzeSourceFile(input.selection.uri, allowableRoots(), input.selection)
-        : await analyzeSourceFile(input.uri, allowableRoots());
+        ? await analyzeSourceFile(input.selection.uri, allowableRoots(), input.selection, registry)
+        : await analyzeSourceFile(input.uri, allowableRoots(), undefined, registry);
     requireTrusted();
     return analysis && !signal?.aborted ? { analysis, target } : null;
   }

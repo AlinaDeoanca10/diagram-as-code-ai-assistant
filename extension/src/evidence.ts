@@ -4,6 +4,7 @@ export interface SourceFile {
   path: string;
   text: string;
   firstLine?: number;
+  firstColumn?: number;
 }
 
 export interface Evidence {

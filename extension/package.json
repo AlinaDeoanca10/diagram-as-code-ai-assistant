@@ -3,7 +3,7 @@
   "displayName": "Diagram-as-Code Assistant",
   "description": "Extract and edit evidence-backed C4 diagrams from repositories with the shared FastAPI architecture engine.",
   "publisher": "mirpr",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "type": "module",
   "private": true,
   "engines": { "vscode": "^1.105.0" },
@@ -50,6 +50,7 @@
   },
   "scripts": {
     "build": "tsc --noEmit && node build.mjs",
+    "pretest": "node ast-assets.mjs",
     "test": "node --test test/*.test.mjs",
     "vscode:prepublish": "npm run build"
   },
@@ -57,6 +58,7 @@
     "@lezer/python": "^1.1.19",
     "@types/node": "^22.0.0",
     "@types/vscode": "1.105.0",
+    "@vscode/tree-sitter-wasm": "0.3.1",
     "esbuild": "^0.27.0",
     "ignore": "^7.0.0",
     "smol-toml": "^1.0.0",
