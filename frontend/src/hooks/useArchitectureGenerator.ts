@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 
 import {
-  ApiError, applyArchitectureDsl, editArchitectureDsl, generateArchitecture, isGenerateResponse,
+  ApiError, applyArchitectureDsl, editArchitectureDsl, generateArchitecture, isGenerateResponse, loadArchitectureModel,
 } from "../services/apiClient";
-import { dslLayoutId, dslViewKey, editWithDslIds, readLayouts, type WorkspaceFile } from "../services/workspaceFiles";
+import { editorHost, type SourceAnalysis, type SourceLocation } from "../services/editorHost";
+import { SOURCE_ANALYZER } from "../services/sourceProtocol";
+import { dslId, dslLayoutId, dslViewKey, editWithDslIds, readLayouts, readSources, relationshipSourceKey, type WorkspaceFile } from "../services/workspaceFiles";
 import type {
   ArchitectureSnapshot, DiagramEdit, DiagramPositions, GenerateResponse, WorkspaceLayouts,
 } from "../types/architecture";
 
 type WorkspaceResult = ArchitectureSnapshot & {
-  mode?: GenerateResponse["mode"];
+  mode?: GenerateResponse["mode"] | "source";
   warnings: string[];
+  sourceExtractor?: typeof SOURCE_ANALYZER;
 };
 
 interface Workspace {
@@ -18,6 +21,7 @@ interface Workspace {
   draft: string;
   manuallyApplied: boolean;
   layouts: WorkspaceLayouts;
+  sources?: Record<string, SourceLocation>;
 }
 
 interface History {
@@ -26,16 +30,16 @@ interface History {
   future: Workspace[];
 }
 
-type Request = "generate" | "apply" | "diagram" | "import";
+type Request = "generate" | "apply" | "diagram" | "import" | "analysis";
 const STORAGE_KEY = "architecture-dsl-workspace-v1";
 const HISTORY_LIMIT = 40;
 
 function restoreWorkspace(): Workspace | null {
   try {
-    const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "null") as Partial<Workspace> | null;
+    const saved = (editorHost ? editorHost.getSession() : JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "null")) as Partial<Workspace> | null;
     if (saved && isGenerateResponse(saved.result) && typeof saved.draft === "string" && typeof saved.manuallyApplied === "boolean") {
       return { result: saved.result, draft: saved.draft, manuallyApplied: saved.manuallyApplied,
-        layouts: readLayouts(saved.layouts ?? {}) };
+        layouts: readLayouts(saved.layouts ?? {}), sources: readSources(saved.sources) };
     }
   } catch {
     // The editor can still run when browser storage is unavailable or unreadable.
@@ -58,7 +62,8 @@ export function useArchitectureGenerator() {
   useEffect(() => () => controllerRef.current?.abort(), []);
   useEffect(() => {
     try {
-      if (hasManualChanges) sessionStorage.setItem(STORAGE_KEY, JSON.stringify(workspace));
+      if (editorHost) editorHost.setSession(workspace);
+      else if (hasManualChanges) sessionStorage.setItem(STORAGE_KEY, JSON.stringify(workspace));
       else sessionStorage.removeItem(STORAGE_KEY);
       setStorageFailed(false);
     } catch {
@@ -87,7 +92,7 @@ export function useArchitectureGenerator() {
     try {
       const next = await action(controller.signal);
       if (controller.signal.aborted) return false;
-      commit(next, kind === "generate" || kind === "import");
+      commit(next, kind === "generate" || kind === "import" || kind === "analysis");
       setErrors({});
       return true;
     } catch (error) {
@@ -134,7 +139,26 @@ export function useArchitectureGenerator() {
     return run("import", async (signal) => {
       const file = await read();
       const result = await applyArchitectureDsl(file.dsl, { signal, lazyViews: true });
-      return { result: { ...result, warnings: [] }, draft: file.draft, manuallyApplied: true, layouts: file.layouts };
+      return { result: { ...result, mode: file.sources ? "source" : undefined, source_semantics: file.sourceSemantics, sourceExtractor: file.sourceExtractor,
+        warnings: file.sourceSemantics?.warning ? [file.sourceSemantics.warning] : [] },
+        draft: file.draft, manuallyApplied: true, layouts: file.layouts, sources: file.sources };
+    });
+  }
+
+  function applyAnalysis(analysis: SourceAnalysis) {
+    return run("analysis", async (signal) => {
+      if (analysis.extractor !== SOURCE_ANALYZER) {
+        throw new Error("The source result came from an earlier extractor. Run Developer: Reload Window and generate again.");
+      }
+      const result = await loadArchitectureModel(analysis.model, { signal, lazyViews: true });
+      const sources = Object.fromEntries([
+        ...Object.entries(analysis.sources).map(([id, source]) => [dslId(result, id), source] as const),
+        ...(analysis.relationshipSources ?? []).map(({ relationship, source }) => [relationshipSourceKey(result, relationship), source] as const),
+      ]);
+      const warning = result.source_semantics?.warning;
+      return { result: { ...result, mode: "source", sourceExtractor: analysis.extractor,
+        warnings: warning ? [...analysis.warnings, warning] : analysis.warnings }, draft: result.dsl,
+        manuallyApplied: true, layouts: {}, sources };
     });
   }
 
@@ -181,13 +205,15 @@ export function useArchitectureGenerator() {
     result: workspace?.result ?? null,
     draft: workspace?.draft ?? "",
     layouts: workspace?.layouts ?? {},
+    sources: workspace?.sources,
     workspaceFile: workspace && { version: 1 as const, dsl: workspace.result.dsl,
-      draft: workspace.draft, layouts: workspace.layouts },
+      draft: workspace.draft, layouts: workspace.layouts, sources: workspace.sources,
+      sourceSemantics: workspace.result.source_semantics, sourceExtractor: workspace.result.sourceExtractor },
     manuallyApplied: workspace?.manuallyApplied ?? false,
     draftChanged, needsIdSync, hasManualChanges, storageFailed,
     canUndo: history.past.length > 0 && !draftChanged,
     canRedo: history.future.length > 0 && !draftChanged,
-    request, errors, generate, applyDraft, editDiagram, importWorkspace, editDraft, moveNodes, undo, redo, reset,
+    request, errors, generate, applyDraft, editDiagram, importWorkspace, applyAnalysis, editDraft, moveNodes, undo, redo, reset,
     dismissError,
   };
 }

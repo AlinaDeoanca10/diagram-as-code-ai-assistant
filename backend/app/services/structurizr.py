@@ -14,6 +14,7 @@ class StructurizrDSLGenerator:
     def generate(self, model: ArchitectureModel) -> str:
         self.validator.validate_or_raise(model)
         identifiers = self.identifiers(model)
+        environment = self._escape(model.deployment_environment or "Unspecified")
         children: dict[str | None, list[ArchitectureElement]] = {}
         for element in model.elements:
             children.setdefault(element.parent_id, []).append(element)
@@ -38,8 +39,8 @@ class StructurizrDSLGenerator:
             lines.append(
                 f'        {source} -> {destination} "{description}"{technology}'
             )
-        if any(node.container_ids for node in model.deployment_nodes):
-            lines.append('        deploymentEnvironment "Production" {')
+        if model.deployment_nodes:
+            lines.append(f'        deploymentEnvironment "{environment}" {{')
             self._emit_deployment(lines, model, identifiers, parent_id=None, depth=3)
             lines.append("        }")
         lines.extend(["    }"])
@@ -78,7 +79,7 @@ class StructurizrDSLGenerator:
             if any(node.container_ids for node in model.deployment_nodes):
                 lines.extend(
                     [
-                        f'        deployment {system_identifier} "Production" "Deployment" {{',
+                        f'        deployment {system_identifier} "{environment}" "Deployment" {{',
                         "            include *",
                         "            autolayout lr",
                         "        }",
@@ -137,7 +138,7 @@ class StructurizrDSLGenerator:
         """Nested deploymentNode blocks with one containerInstance per deployed container."""
         indent = "    " * depth
         for node in model.deployment_nodes:
-            if node.parent_id != parent_id or not cls._deploys_anything(model, node.id):
+            if node.parent_id != parent_id:
                 continue
             technology = cls._escape(node.technology or "")
             lines.append(
@@ -148,20 +149,6 @@ class StructurizrDSLGenerator:
             for container_id in node.container_ids:
                 lines.append(f"{indent}    containerInstance {identifiers[container_id]}")
             lines.append(f"{indent}}}")
-
-    @staticmethod
-    def _deploys_anything(model: ArchitectureModel, node_id: str) -> bool:
-        children = {node_id}
-        changed = True
-        while changed:
-            changed = False
-            for node in model.deployment_nodes:
-                if node.parent_id in children and node.id not in children:
-                    children.add(node.id)
-                    changed = True
-        return any(
-            node.container_ids for node in model.deployment_nodes if node.id in children
-        )
 
     @staticmethod
     def identifiers(model: ArchitectureModel) -> dict[str, str]:

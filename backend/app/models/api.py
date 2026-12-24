@@ -48,13 +48,30 @@ class ArchitectureSnapshot(BaseModel):
     view_catalog: dict[str, ViewDescriptor] = Field(default_factory=dict)
 
 
+class SourceSemantics(BaseModel):
+    method: Literal["static", "hybrid", "fallback"]
+    elements_interpreted: int = 0
+    elements_matched: int = 0
+    relationships_interpreted: int = 0
+    relationships_matched: int = 0
+    descriptions_enriched: int = 0
+    warning: str | None = None
+
+
+class SourceModelResponse(ArchitectureSnapshot):
+    source_semantics: SourceSemantics
+
+
 class ViewRecoveryRequest(BaseModel):
     model: ArchitectureModel
     view_plan: ViewPlan
 
 
+MAX_DSL_LENGTH = 250_000
+
+
 class DslRequest(BaseModel):
-    dsl: str = Field(max_length=250_000)
+    dsl: str = Field(max_length=MAX_DSL_LENGTH)
 
 
 class GenerateResponse(ArchitectureSnapshot):

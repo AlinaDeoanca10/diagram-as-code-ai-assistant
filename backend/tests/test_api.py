@@ -19,6 +19,51 @@ def test_health():
     assert response.json() == {"status": "ok"}
 
 
+def test_repository_semantics_only_summarizes_supported_facts(monkeypatch):
+    from app.services import source_semantics
+    from app.services.deberta_parser import DebertaUnavailableError
+
+    model = {
+        "project_name": "Booking System", "description": "Source-backed architecture.",
+        "elements": [
+            {"id": "system", "name": "Booking System", "type": "software_system"},
+            {"id": "api", "name": "Booking API", "type": "container", "parent_id": "system"},
+            {"id": "db", "name": "Reservations DB", "type": "container", "parent_id": "system"},
+        ],
+        "relationships": [
+            {"source_id": "api", "destination_id": "db", "description": "Connects to database", "technology": "PostgreSQL"},
+        ],
+    }
+
+    def fake_interpret(_checkpoint, elements, pairs):
+        assert [element.id for element in elements] == ["system", "api", "db"]
+        assert [pair.sentence for pair in pairs] == ["Booking API connects to Reservations DB."]
+        return {"api", "unsupported"}, {0, 100}
+
+    monkeypatch.setattr(source_semantics, "_interpret", fake_interpret)
+    baseline = client.post("/api/architecture/model?views=lazy", json=model).json()
+    response = client.post("/api/architecture/model?views=lazy&semantics=hybrid", json=model)
+    assert response.status_code == 200
+    hybrid = response.json()
+    assert hybrid["source_semantics"]["method"] == "hybrid"
+    assert hybrid["source_semantics"]["elements_matched"] == 1
+    assert hybrid["source_semantics"]["relationships_matched"] == 1
+    assert hybrid["model"]["relationships"] == baseline["model"]["relationships"]
+    assert hybrid["dsl_identifiers"] == baseline["dsl_identifiers"]
+    assert "Booking API connects to Reservations DB." in hybrid["dsl"]
+    assert "unsupported" not in hybrid["dsl"]
+    assert hybrid["views"] == baseline["views"] == {}
+    assert client.post("/api/architecture/dsl", json={"dsl": hybrid["dsl"]}).status_code == 200
+
+    def missing_checkpoint(*_args):
+        raise DebertaUnavailableError("Test checkpoint missing")
+
+    monkeypatch.setattr(source_semantics, "_interpret", missing_checkpoint)
+    unavailable = client.post("/api/architecture/model?views=lazy&semantics=hybrid", json=model).json()
+    assert unavailable["source_semantics"]["method"] == "fallback"
+    assert unavailable["dsl"] == baseline["dsl"]
+
+
 def test_parse_api_contract():
     response = client.post("/api/architecture/parse", json={"description": EXAMPLE})
     assert response.status_code == 200

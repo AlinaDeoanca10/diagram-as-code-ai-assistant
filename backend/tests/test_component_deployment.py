@@ -11,6 +11,7 @@ from app.models.architecture import (
     ElementType,
 )
 from app.services.component_deployment import enrich_architecture
+from app.services.dsl_parser import StructurizrDslParser
 from app.services.structurizr import StructurizrDSLGenerator
 from app.services.views import C4ViewExtractor
 
@@ -120,7 +121,17 @@ def test_views_and_dsl_include_component_and_deployment():
     dsl = StructurizrDSLGenerator().generate(enriched)
     assert 'component e_c0 "Components_c0"' in dsl
     assert 'deploymentNode "Azure"' in dsl and "containerInstance e_c0" in dsl
-    assert 'deployment e_system "Production" "Deployment"' in dsl
+    assert 'deployment e_system "Unspecified" "Deployment"' in dsl
+    enriched.deployment_environment = "Development"
+    enriched.deployment_nodes.append(DeploymentNode(id="volume", name="Persistent volume",
+                                                    parent_id=enriched.deployment_nodes[0].id))
+    declared_dsl = StructurizrDSLGenerator().generate(enriched)
+    assert 'deployment e_system "Development" "Deployment"' in declared_dsl
+    parsed = StructurizrDslParser().parse(declared_dsl).model
+    assert parsed.deployment_environment == "Development"
+    assert [g.name for g in C4ViewExtractor().extract(parsed)["deployment"].groups] == [
+        "Azure", "Kubernetes cluster", "Persistent volume",
+    ]
 
 
 def test_model_rejects_deployment_of_non_container():

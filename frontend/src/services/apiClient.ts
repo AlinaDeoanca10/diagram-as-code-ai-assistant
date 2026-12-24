@@ -1,16 +1,18 @@
 import {
   MAX_DESCRIPTION_LENGTH,
+  type ArchitectureModel,
   type ArchitectureSnapshot,
   type DiagramEdit,
   type GenerateRequest,
   type GenerateResponse,
   type ViewEnvelope,
 } from "../types/architecture";
+import { editorHost } from "./editorHost";
 
 const DEFAULT_API_BASE_URL = "http://localhost:8000";
 
 export const API_BASE_URL: string = (
-  import.meta.env?.VITE_API_BASE_URL ?? DEFAULT_API_BASE_URL
+  editorHost ? DEFAULT_API_BASE_URL : import.meta.env?.VITE_API_BASE_URL ?? DEFAULT_API_BASE_URL
 ).replace(/\/+$/, "");
 
 export type ApiErrorKind = "validation" | "network" | "server" | "invalid_response";
@@ -118,7 +120,7 @@ async function requestArchitecture(
   options: RequestOptions,
 ) {
   const baseUrl = options.baseUrl ?? API_BASE_URL;
-  const fetchImpl = options.fetchImpl ?? fetch;
+  const fetchImpl = options.fetchImpl ?? editorHost?.fetch ?? fetch;
 
   let response: Response;
   try {
@@ -137,7 +139,8 @@ async function requestArchitecture(
     }
     throw new ApiError(
       "network",
-      `Could not reach the backend at ${baseUrl}. Make sure it is running (uvicorn app.main:app --reload --port 8000).`,
+      editorHost && error instanceof Error ? error.message
+        : `Could not reach the backend at ${baseUrl}. Make sure it is running (uvicorn app.main:app --reload --port 8000).`,
     );
   }
 
@@ -193,6 +196,14 @@ export async function applyArchitectureDsl(dsl: string, options: RequestOptions 
     `dsl${lazyQuery(options)}`, { dsl }, "The backend rejected this DSL draft.", options,
   );
   if (!isArchitectureSnapshot(body) || body.dsl !== dsl) throw invalidResponse(status);
+  return body;
+}
+
+export async function loadArchitectureModel(model: ArchitectureModel, options: RequestOptions = {}): Promise<ArchitectureSnapshot> {
+  const { body, status } = await requestArchitecture(
+    `model${lazyQuery(options)}`, model, "The backend rejected the extracted architecture.", options,
+  );
+  if (!isArchitectureSnapshot(body)) throw invalidResponse(status);
   return body;
 }
 

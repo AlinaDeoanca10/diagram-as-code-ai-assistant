@@ -1,13 +1,18 @@
 import type {
-  ArchitectureRelationship, ArchitectureSnapshot, ArchitectureView, DiagramEdit, DiagramPositions, WorkspaceLayouts,
+  ArchitectureRelationship, ArchitectureSnapshot, ArchitectureView, DiagramEdit, DiagramPositions, SourceSemantics, WorkspaceLayouts,
 } from "../types/architecture";
 import { peekDiagramLayout } from "./diagramLayout";
+import type { SourceLocation } from "./editorHost";
+import { SOURCE_ANALYZER } from "./sourceProtocol";
 
 export interface WorkspaceFile {
   version: 1;
   dsl: string;
   draft: string;
   layouts: WorkspaceLayouts;
+  sources?: Record<string, SourceLocation>;
+  sourceSemantics?: SourceSemantics;
+  sourceExtractor?: typeof SOURCE_ANALYZER;
 }
 
 export const SAVED_WORKSPACE_KEY = "architecture-workspace-saved-v1";
@@ -51,12 +56,49 @@ export function readWorkspaceFile(text: string, name = "workspace.json"): Worksp
   return {
     version: 1, dsl: value.dsl, draft: value.draft ?? value.dsl,
     layouts: readLayouts(value.layouts ?? {}),
+    sources: readSources(value.sources),
+    sourceSemantics: readSourceSemantics(value.sourceSemantics),
+    sourceExtractor: value.sourceExtractor === SOURCE_ANALYZER ? SOURCE_ANALYZER : undefined,
   };
+}
+
+function readSourceSemantics(value: unknown): SourceSemantics | undefined {
+  if (!isRecord(value) || (value.method !== "static" && value.method !== "hybrid" && value.method !== "fallback")) return undefined;
+  const count = (key: string) => {
+    const number = value[key];
+    return typeof number === "number" && Number.isSafeInteger(number) && number >= 0 ? number : 0;
+  };
+  return {
+    method: value.method,
+    elements_interpreted: count("elements_interpreted"),
+    elements_matched: count("elements_matched"),
+    relationships_interpreted: count("relationships_interpreted"),
+    relationships_matched: count("relationships_matched"),
+    descriptions_enriched: count("descriptions_enriched"),
+    warning: typeof value.warning === "string" ? value.warning.slice(0, 300) : undefined,
+  };
+}
+
+export function readSources(value: unknown): Record<string, SourceLocation> | undefined {
+  if (!isRecord(value)) return undefined;
+  return Object.fromEntries(Object.entries(value).flatMap(([id, source]) => {
+    if (!isRecord(source) || typeof source.root !== "string" || typeof source.path !== "string" ||
+      typeof source.line !== "number" || !Number.isSafeInteger(source.line) || source.line < 1) return [];
+    const status = source.status === "detected" || source.status === "inferred" || source.status === "documented" ? source.status : undefined;
+    const confidence = source.confidence === "high" || source.confidence === "medium" ? source.confidence : undefined;
+    const reason = typeof source.reason === "string" ? source.reason.slice(0, 300) : undefined;
+    return [[id, { root: source.root, path: source.path, line: source.line, status, confidence, reason }]];
+  }));
 }
 
 export function dslId(snapshot: ArchitectureSnapshot, id: string): string {
   const aliases = snapshot.dsl_identifiers;
   return aliases && Object.prototype.hasOwnProperty.call(aliases, id) ? aliases[id] : id;
+}
+
+export function relationshipSourceKey(snapshot: ArchitectureSnapshot, relationship: ArchitectureRelationship): string {
+  return JSON.stringify([dslId(snapshot, relationship.source_id), dslId(snapshot, relationship.destination_id),
+    relationship.description, relationship.technology]);
 }
 
 export function dslViewKey(snapshot: ArchitectureSnapshot, key: string): string {

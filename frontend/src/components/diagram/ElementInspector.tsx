@@ -1,30 +1,45 @@
 import { ELEMENT_TYPE_LABELS } from "../../services/c4Labels";
-import type { ArchitectureModel, DiagramEdit, ElementType } from "../../types/architecture";
+import type { ArchitectureModel, ArchitectureRelationship, DiagramEdit } from "../../types/architecture";
+import type { SourceLocation } from "../../services/editorHost";
 import type { DiagramSelection } from "./DiagramCanvas";
 import type { EditForm } from "./DiagramEditForm";
 
-const LEGEND: ElementType[] = [
-  "person",
-  "software_system",
-  "container",
-  "component",
-  "external_system",
-];
+import { DiagramLegend } from "./DiagramLegend";
 
 interface ElementInspectorProps {
   selection: DiagramSelection;
   model: ArchitectureModel;
   editable: boolean;
+  source?: SourceLocation;
+  relationshipSource?: (relationship: ArchitectureRelationship) => SourceLocation | undefined;
+  onOpenSource?: (location: SourceLocation) => void;
+  sourceError?: string;
+  showLegend?: boolean;
   onEdit: (form: EditForm) => void;
   onRemove: (edit: DiagramEdit, message: string) => void;
 }
 
 /** Inspect the selected item and edit the model declarations behind it. */
-export function ElementInspector({ selection, model, editable, onEdit, onRemove }: ElementInspectorProps) {
+export function ElementInspector({ selection, model, editable, onEdit, onRemove, source, relationshipSource, onOpenSource, sourceError, showLegend = true }: ElementInspectorProps) {
   const nameById = new Map(model.elements.map((element) => [element.id, element.name]));
   const relationships = selection?.kind === "edge" ? (selection.relationship.relationships ??
     model.relationships.filter((edge) => edge.source_id === selection.relationship.source_id &&
       edge.destination_id === selection.relationship.destination_id)) : [];
+
+  function showEvidence(location?: SourceLocation) {
+    if (!location || !onOpenSource) return null;
+    return (
+      <>
+        {location.status && <p className="field-hint">
+          <strong>{location.status === "detected" ? "Detected" : location.status === "documented" ? "Documentation-derived" : "Inferred"}
+            {location.confidence && ` · ${location.confidence} confidence`}</strong>
+          {location.reason && <> · {location.reason}</>}
+        </p>}
+        <button type="button" className="button button--secondary" title={`${location.path}:${location.line}`}
+          onClick={() => onOpenSource(location)}>Open source</button>
+      </>
+    );
+  }
 
   return (
     <aside className="inspector" aria-label="Selection details">
@@ -119,6 +134,7 @@ export function ElementInspector({ selection, model, editable, onEdit, onRemove 
                       kind: "remove_relationship", relationship,
                     }, `Remove the relationship “${relationship.description}”?`)}>Remove</button>
                   </div>
+                  {showEvidence(relationshipSource?.(relationship))}
                 </li>
               ))}
             </ul>
@@ -126,25 +142,10 @@ export function ElementInspector({ selection, model, editable, onEdit, onRemove 
         </>
       )}
 
-      <div className="legend">
-        <h4>Legend</h4>
-        <ul>
-          {LEGEND.map((type) => (
-            <li key={type}>
-              <span className={`legend__swatch legend__swatch--${type}`} aria-hidden="true" />
-              {ELEMENT_TYPE_LABELS[type]}
-            </li>
-          ))}
-          <li>
-            <span className="legend__swatch legend__swatch--boundary" aria-hidden="true" />
-            System / container boundary
-          </li>
-          <li>
-            <span className="legend__swatch legend__swatch--deployment" aria-hidden="true" />
-            Deployment node
-          </li>
-        </ul>
-      </div>
+      {showEvidence(source)}
+      {onOpenSource && sourceError && <p className="field-error" role="alert">{sourceError}</p>}
+
+      {showLegend && <DiagramLegend />}
     </aside>
   );
 }

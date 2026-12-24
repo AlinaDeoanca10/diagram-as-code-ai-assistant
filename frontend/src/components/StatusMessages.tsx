@@ -30,13 +30,13 @@ export function ErrorAlert({ error, onDismiss, heading }: { error: ApiError; onD
   );
 }
 
-export function WarningList({ warnings }: { warnings: string[] }) {
+export function WarningList({ warnings, source = "the parser" }: { warnings: string[]; source?: string }) {
   if (warnings.length === 0) return null;
   return (
     <div className="alert alert--warning" role="status">
       <div className="alert__body">
         <strong>
-          {warnings.length === 1 ? "1 warning from the parser" : `${warnings.length} warnings from the parser`}
+          {warnings.length === 1 ? `1 warning from ${source}` : `${warnings.length} warnings from ${source}`}
         </strong>
         <ul>
           {warnings.map((warning) => (

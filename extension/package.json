@@ -1,0 +1,66 @@
+{
+  "name": "diagram-as-code-ai-assistant",
+  "displayName": "Diagram-as-Code Assistant",
+  "description": "Extract and edit evidence-backed C4 diagrams from repositories with the shared FastAPI architecture engine.",
+  "publisher": "mirpr",
+  "version": "0.2.2",
+  "type": "module",
+  "private": true,
+  "engines": { "vscode": "^1.105.0" },
+  "categories": ["Visualization", "Other"],
+  "repository": { "type": "git", "url": "https://github.com/LauraDiosan-CS/diagram-as-code-ai-assistant.git" },
+  "main": "./dist/extension.cjs",
+  "extensionKind": ["workspace"],
+  "activationEvents": ["onWebviewPanel:diagramAsCode.editor"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Repository analysis, selected source analysis, and source navigation require a trusted workspace."
+    }
+  },
+  "contributes": {
+    "commands": [
+      { "command": "diagramAsCode.open", "title": "Diagram-as-Code: Open Architecture Editor" },
+      { "command": "diagramAsCode.analyzeSelection", "title": "Diagram-as-Code: Analyze Selected Source", "enablement": "isWorkspaceTrusted" },
+      { "command": "diagramAsCode.analyzeRepository", "title": "Diagram-as-Code: Analyze Repository", "enablement": "isWorkspaceTrusted" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "diagramAsCode.analyzeSelection", "when": "isWorkspaceTrusted && editorHasSelection && resourceScheme == file", "group": "navigation@90" }
+      ]
+    },
+    "configuration": {
+      "title": "Diagram-as-Code Assistant",
+      "properties": {
+        "diagramAsCode.backendUrl": {
+          "type": "string",
+          "scope": "machine",
+          "default": "http://127.0.0.1:8000",
+          "description": "Base URL of the shared FastAPI service. Use HTTP for loopback or HTTPS for a remote service."
+        },
+        "diagramAsCode.sourceSemantics": {
+          "type": "string",
+          "scope": "machine",
+          "enum": ["hybrid", "static"],
+          "default": "hybrid",
+          "description": "Use the existing DeBERTa checkpoints to summarize source-backed facts, or use static evidence alone."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@lezer/python": "^1.1.19",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "1.105.0",
+    "esbuild": "^0.27.0",
+    "ignore": "^7.0.0",
+    "smol-toml": "^1.0.0",
+    "typescript": "^5.6.3",
+    "yaml": "^2.8.0"
+  }
+}

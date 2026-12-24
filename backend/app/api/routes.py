@@ -7,12 +7,16 @@ from app.models.api import (
     ArchitectureSnapshot,
     DslRequest,
     GenerateResponse,
+    MAX_DSL_LENGTH,
     ParseRequest,
     ParseResponse,
     ParserMetadata,
+    SourceModelResponse,
+    SourceSemantics,
     ViewRecoveryRequest,
 )
 from app.models.diagram_edit import DiagramEditRequest
+from app.models.architecture import ArchitectureModel
 from app.models.views import ViewEnvelope
 from app.services.architecture_engine import ArchitectureEngine
 from app.services.component_deployment import enrich_architecture, enrichment_warnings
@@ -20,6 +24,7 @@ from app.services.deberta_parser import DebertaArchitectureParser, DebertaParser
 from app.services.dsl_parser import DslError
 from app.services.llm_parser import LLMArchitectureParser, OllamaParserError
 from app.services.parser import RuleBasedArchitectureParser
+from app.services.source_semantics import enrich_source_model
 from app.services.view_proxy import UnknownView, ViewRevisionExpired, ViewRevisionMismatch, ViewSource
 
 router = APIRouter(prefix="/api")
@@ -126,6 +131,29 @@ def apply_architecture_dsl(payload: DslRequest, views: Literal["eager", "lazy"] 
             status_code=422,
             detail={"code": "invalid_dsl", "message": str(exc)},
         ) from exc
+
+
+@router.post("/architecture/model", response_model=SourceModelResponse)
+def load_architecture_model(
+    payload: ArchitectureModel, views: Literal["eager", "lazy"] = "eager",
+    semantics: Literal["static", "hybrid"] = "static",
+) -> SourceModelResponse:
+    """Validate source facts and optionally run a constrained checkpoint pass."""
+    try:
+        original = payload
+        status = SourceSemantics(method="static")
+        if semantics == "hybrid":
+            engine.validator.validate_or_raise(payload)
+            payload, status = enrich_source_model(payload, deberta_parser.model_root)
+        snapshot = engine.from_model(payload, lazy=views == "lazy")
+        if status.method == "hybrid" and len(snapshot.dsl) > MAX_DSL_LENGTH:
+            snapshot = engine.from_model(original, lazy=views == "lazy")
+            status = SourceSemantics(method="fallback", warning="The semantic summary exceeds the DSL limit. Static evidence was retained.")
+        if len(snapshot.dsl) > MAX_DSL_LENGTH:
+            raise ValueError("The source model exceeds the DSL editor size limit. Analyze a smaller selection.")
+        return SourceModelResponse(**snapshot.model_dump(), source_semantics=status)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
 @router.post("/architecture/dsl/edit", response_model=ArchitectureSnapshot)

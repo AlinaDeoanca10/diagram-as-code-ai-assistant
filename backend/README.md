@@ -41,6 +41,7 @@ Interactive API documentation: http://127.0.0.1:8000/docs
 - `POST /api/architecture/generate/download?parser=llm` returns an
   `architecture.dsl` attachment; `parser=rules` is also supported.
 - `POST /api/architecture/dsl` validates an edited DSL workspace and returns its model and C4 views.
+- `POST /api/architecture/model?views=lazy&semantics=hybrid` validates a source-derived model and uses the existing DeBERTa checkpoints to interpret bounded evidence summaries. The response includes `source_semantics` with the applied method, match counts, and any fallback warning. The default `semantics=static` skips inference. Both modes preserve the submitted graph.
 
 The generation request body is unchanged:
 

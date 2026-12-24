@@ -184,13 +184,6 @@ class C4ViewExtractor:
                 placement.setdefault(container_id, node.id)
         if not placement:
             return None
-        used_groups: set[str] = set()
-        by_id = {node.id: node for node in model.deployment_nodes}
-        for node_id in placement.values():
-            current = by_id.get(node_id)
-            while current is not None and current.id not in used_groups:
-                used_groups.add(current.id)
-                current = by_id.get(current.parent_id) if current.parent_id else None
         nodes = [
             self._node(elements[container_id]).model_copy(update={"group_id": node_id})
             for container_id, node_id in placement.items()
@@ -206,7 +199,7 @@ class C4ViewExtractor:
                 id=node.id, name=node.name, kind="deployment_node",
                 technology=node.technology, parent_id=node.parent_id,
             )
-            for node in model.deployment_nodes if node.id in used_groups
+            for node in model.deployment_nodes
         ]
         return ArchitectureView(
             view_type="deployment", title="Deployment", scope_id=main_system_id,

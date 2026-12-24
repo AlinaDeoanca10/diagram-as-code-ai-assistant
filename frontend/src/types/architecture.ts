@@ -51,6 +51,7 @@ export interface ArchitectureModel {
   relationships: ArchitectureRelationship[];
   /** Added in App V5; older responses may omit it. */
   deployment_nodes?: DeploymentNode[];
+  deployment_environment?: string | null;
 }
 
 export interface ViewNode {
@@ -120,6 +121,16 @@ export interface GenerateRequest {
   description: string;
 }
 
+export interface SourceSemantics {
+  method: "static" | "hybrid" | "fallback";
+  elements_interpreted: number;
+  elements_matched: number;
+  relationships_interpreted: number;
+  relationships_matched: number;
+  descriptions_enriched: number;
+  warning?: string | null;
+}
+
 /** Valid model, views and source from either architecture endpoint. */
 export interface ArchitectureSnapshot {
   model: ArchitectureModel;
@@ -130,6 +141,7 @@ export interface ArchitectureSnapshot {
   view_revision?: string | null;
   view_plan?: ViewPlan | null;
   view_catalog?: Record<string, ViewDescriptor>;
+  source_semantics?: SourceSemantics;
 }
 
 /** Response of POST /api/architecture/generate (backend `GenerateResponse`). */

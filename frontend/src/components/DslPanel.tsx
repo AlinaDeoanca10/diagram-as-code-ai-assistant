@@ -23,6 +23,7 @@ export function DslPanel({
   onChange, onApply, onRevert,
 }: DslPanelProps) {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const [exportError, setExportError] = useState<string>();
   const fileName = dslFileName(projectName);
 
   useEffect(() => {
@@ -55,7 +56,11 @@ export function DslPanel({
           >
             {copyState === "copied" ? "Copied ✓" : copyState === "failed" ? "Copy failed" : "Copy"}
           </button>
-          <button type="button" className="button button--secondary" onClick={() => downloadDsl(draft, fileName)}>
+          <button type="button" className="button button--secondary" onClick={async () => {
+            setExportError(undefined);
+            try { await downloadDsl(draft, fileName); }
+            catch (error) { setExportError(error instanceof Error ? error.message : "Could not export the DSL."); }
+          }}>
             Download .dsl
           </button>
         </div>
@@ -93,6 +98,7 @@ export function DslPanel({
         </div>
       )}
       {storageFailed && <p className="field-error" role="status">Browser storage is unavailable. Export the workspace to keep a copy.</p>}
+      {exportError && <p className="field-error" role="alert">{exportError}</p>}
     </section>
   );
 }

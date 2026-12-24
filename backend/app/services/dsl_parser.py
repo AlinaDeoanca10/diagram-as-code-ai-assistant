@@ -166,6 +166,7 @@ class StructurizrDslParser:
             elements=list(self.elements.values()),
             relationships=list(self.relationships.values()),
             deployment_nodes=self.nodes,
+            deployment_environment=self.environment,
         )
         if not rest:
             return DslWorkspace(model, set())

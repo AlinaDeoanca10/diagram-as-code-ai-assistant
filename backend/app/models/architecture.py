@@ -52,6 +52,7 @@ class ArchitectureModel(BaseModel):
     elements: list[ArchitectureElement] = Field(default_factory=list)
     relationships: list[ArchitectureRelationship] = Field(default_factory=list)
     deployment_nodes: list[DeploymentNode] = Field(default_factory=list)
+    deployment_environment: str | None = Field(default=None, min_length=1, max_length=100)
 
     @model_validator(mode="after")
     def validate_references(self):

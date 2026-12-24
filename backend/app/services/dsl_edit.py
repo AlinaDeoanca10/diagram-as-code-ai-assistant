@@ -132,7 +132,7 @@ class DslEditor:
 
         quote = StructurizrDSLGenerator.quote
         header = f"deploymentNode {quote(edit.name)} {quote(edit.description)} {quote(edit.technology or '')}"
-        environment = self.parser.environment or "Production"
+        environment = self.parser.environment or "Unspecified"
         if edit.id is not None:
             current = next(node for node in self.parser.nodes if node.id == edit.id)
             if edit.parent_id != current.parent_id:

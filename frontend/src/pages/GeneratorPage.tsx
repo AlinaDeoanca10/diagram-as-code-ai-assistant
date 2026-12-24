@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { DemoModeBanner } from "../components/DemoModeBanner";
-import { DescriptionInput } from "../components/DescriptionInput";
+import { DescriptionInput, type DescriptionSource } from "../components/DescriptionInput";
 import { DiagramCanvas, type DiagramSelection } from "../components/diagram/DiagramCanvas";
 import { DiagramEditForm, type EditForm } from "../components/diagram/DiagramEditForm";
 import { ElementInspector } from "../components/diagram/ElementInspector";
 import { DslPanel } from "../components/DslPanel";
+import { EditorShell, type EditorSection } from "../components/editor/EditorShell";
 import { EmptyState } from "../components/EmptyState";
 import { HeroDiagram } from "../components/HeroDiagram";
 import { ErrorAlert, WarningList } from "../components/StatusMessages";
@@ -14,12 +15,21 @@ import { WorkspaceControls } from "../components/WorkspaceControls";
 import { HOTEL_BOOKING_EXAMPLE } from "../data/examples";
 import { useArchitectureGenerator } from "../hooks/useArchitectureGenerator";
 import { useDiagramView } from "../hooks/useDiagramView";
-import { validateDescription } from "../services/apiClient";
-import { orderViewKeys, viewInfo as describeView } from "../services/c4Labels";
-import { diagramPositions, dslViewKey, type WorkspaceFile } from "../services/workspaceFiles";
+import { ApiError, validateDescription } from "../services/apiClient";
+import { orderViewKeys, VIEW_LABELS, viewInfo as describeView } from "../services/c4Labels";
+import { editorHost, type SelectedAnalysis, type SourceLocation, type SourceMode, type SourceTarget } from "../services/editorHost";
+import { ANALYZE_SOURCE_ACTION, SOURCE_ANALYZER } from "../services/sourceProtocol";
+import { diagramPositions, dslId, dslViewKey, relationshipSourceKey, type WorkspaceFile } from "../services/workspaceFiles";
 import { VirtualViewProxy } from "../services/virtualViewProxy";
 
 export function GeneratorPage() {
+  const host = editorHost;
+  const [section, setSection] = useState<EditorSection>("description");
+  const [descriptionSource, setDescriptionSource] = useState<DescriptionSource>("description");
+  const [sourceActivity, setSourceActivity] = useState<"prepare" | "scan">();
+  const [sourceTargets, setSourceTargets] = useState<Partial<Record<SourceMode, SourceTarget>>>({});
+  const [completedSource, setCompletedSource] = useState<SourceTarget>();
+  const [editorError, setEditorError] = useState<{ heading: string; message: string }>();
   const [description, setDescription] = useState("");
   const [validationMessage, setValidationMessage] = useState<string | null>(null);
   const [preferredView, setPreferredView] = useState("context");
@@ -27,51 +37,133 @@ export function GeneratorPage() {
   const [form, setForm] = useState<EditForm | null>(null);
   const [confirmation, setConfirmation] = useState<{ message: string; label: string; run: () => void } | null>(null);
   const [viewProxy] = useState(() => new VirtualViewProxy());
+  const [incoming, setIncoming] = useState<SelectedAnalysis | null>(null);
+  const [sourceError, setSourceError] = useState<string>();
   const workspace = useArchitectureGenerator();
   const { result, request, hasManualChanges, generate, reset, layouts } = workspace;
-  const loading = request === "generate";
+  const loading = sourceActivity === "scan" || request === "generate" || request === "analysis";
   const busy = request !== null;
-  const locked = busy || form !== null || confirmation !== null;
+  const locked = busy || !!sourceActivity || form !== null || confirmation !== null;
   const editable = !locked && !workspace.draftChanged && !workspace.needsIdSync;
 
   const catalogue = useMemo(() => result?.view_revision ? result.view_catalog ?? {} : result?.views ?? {}, [result]);
   const viewKeys = useMemo(() => orderViewKeys(Object.keys(catalogue)), [catalogue]);
+  const sectionKeys = host ? viewKeys.filter((key) => catalogue[key].view_type === section) : viewKeys;
+  const showSwitcher = sectionKeys.length > (host ? 1 : 0);
 
-  const activeView = viewKeys.find((key) => result && dslViewKey(result, key) === preferredView) ?? viewKeys[0] ?? "context";
-  const descriptor = catalogue[activeView];
-  const active = useDiagramView(viewProxy, result, viewKeys.length ? activeView : undefined);
+  const activeView = sectionKeys.find((key) => result && dslViewKey(result, key) === preferredView) ?? sectionKeys[0] ?? "context";
+  const descriptor = sectionKeys.length ? catalogue[activeView] : undefined;
+  const active = useDiagramView(viewProxy, result, descriptor ? activeView : undefined);
   const currentView = active.view;
   const viewInfo = descriptor && describeView(activeView, descriptor);
   const positions = useMemo(() => result && currentView
     ? diagramPositions(result, activeView, layouts, currentView) : {}, [result, activeView, layouts, currentView]);
-  const lookupView = (key: string) => key === activeView ? currentView : result ? viewProxy.peek(result, key) : undefined;
+  const lookupView = (key: string) => (key === activeView ? currentView : undefined) ?? (result ? viewProxy.peek(result, key) : undefined);
+  const selectedId = selection?.kind === "node" ? selection.element.id : selection?.kind === "deployment" ? selection.node.id : undefined;
+  const source = result && selectedId ? workspace.sources?.[dslId(result, selectedId)] : undefined;
 
-  useEffect(() => setSelection(null), [result, activeView]);
+  useEffect(() => { setSelection(null); setSourceError(undefined); }, [result, activeView, section]);
+  useEffect(() => editorHost?.subscribeAnalysis(setIncoming), []);
+  useEffect(() => {
+    if (!incoming || locked) return;
+    setIncoming(null);
+    const mode = incoming.target.kind === "repository" ? "repository" : "selection";
+    setDescriptionSource(mode);
+    setSourceTargets((targets) => ({ ...targets, [mode]: incoming.target }));
+    replaceWorkspace("Replace the current workspace with this source analysis?", "Open analysis", () => {
+      void applySourceAnalysis(incoming);
+    });
+  }, [incoming, locked, hasManualChanges]);
 
   function replaceWorkspace(message: string, label: string, run: () => void) {
     if (hasManualChanges) setConfirmation({ message, label, run });
     else run();
   }
 
-  const handleGenerate = () => {
+  function showContext(opened: boolean) {
+    if (opened && host) setSection("context");
+  }
+
+  async function prepareSource(mode: SourceMode, choice?: "capture" | "pick" | "workspace") {
+    if (!host) return;
+    setSourceActivity("prepare");
+    setEditorError(undefined);
+    workspace.dismissError("analysis");
+    try {
+      const target = await host.request<SourceTarget | null>("prepare-source", { mode, choice });
+      if (target) setSourceTargets((targets) => ({ ...targets, [mode]: target }));
+    } catch (error) {
+      setEditorError({
+        heading: "Source could not be selected",
+        message: error instanceof Error ? error.message : "Choose a supported source in a trusted workspace.",
+      });
+    } finally { setSourceActivity(undefined); }
+  }
+
+  async function applySourceAnalysis(result: SelectedAnalysis) {
+    setCompletedSource(undefined);
+    setEditorError(undefined);
+    if (await workspace.applyAnalysis(result.analysis)) {
+      setCompletedSource(result.target);
+      showContext(true);
+    }
+  }
+
+  async function generateFromSource(mode: SourceMode) {
+    if (!host) return;
+    setSourceActivity("scan");
+    setCompletedSource(undefined);
+    workspace.dismissError("generate");
+    workspace.dismissError("analysis");
+    try {
+      const result = await host.request<SelectedAnalysis | null>(ANALYZE_SOURCE_ACTION, mode);
+      if (result) await applySourceAnalysis(result);
+    } catch (error) {
+      setEditorError({
+        heading: "Source analysis failed",
+        message: error instanceof Error && error.message === "Unsupported editor action."
+          ? "The VS Code extension host is using an earlier extractor. Run Developer: Reload Window and try again."
+          : error instanceof Error ? error.message : "Could not read the selected source.",
+      });
+    } finally { setSourceActivity(undefined); }
+  }
+
+  function handleGenerate() {
     if (locked) return;
+    setEditorError(undefined);
+    if (host && descriptionSource !== "description") {
+      if (!sourceTargets[descriptionSource]) return;
+      replaceWorkspace("Generate diagrams from this source and replace the current edits and positions?", "Generate and replace", () => {
+        void generateFromSource(descriptionSource);
+      });
+      return;
+    }
     const message = validateDescription(description);
     setValidationMessage(message);
     if (message) return;
     replaceWorkspace("Generate a new architecture and replace your edits and diagram positions?", "Generate and replace", () => {
-      void generate(description);
+      setCompletedSource(undefined);
+      void generate(description).then(showContext);
     });
-  };
+  }
 
   function openWorkspace(read: () => WorkspaceFile | Promise<WorkspaceFile>) {
     replaceWorkspace("Open another workspace and replace the current edits and diagram positions?", "Open and replace", () => {
-      void workspace.importWorkspace(read);
+      void workspace.importWorkspace(read).then((opened) => {
+        if (opened) setCompletedSource(undefined);
+        showContext(opened);
+      });
     });
   }
 
   function openForm(edit: EditForm) {
     workspace.dismissError("diagram");
     setForm(edit);
+  }
+
+  async function openSource(location: SourceLocation) {
+    try { await host?.request("open-source", location); setSourceError(undefined); }
+    catch (error) { setSourceError(error instanceof Error ? error.message : "Unable to open the source."); }
   }
 
   function addElement() {
@@ -87,24 +179,7 @@ export function GeneratorPage() {
     } });
   }
 
-  return (
-    <div className="page">
-      <header className="hero">
-        <div className="hero__copy">
-          <h1>
-            Diagram-as-Code
-            <span className="hero__title-line">Assistant</span>
-          </h1>
-          <p className="hero__lead">
-            Describe a software architecture in plain English and get C4 System Context, Container,
-            Component and Deployment diagrams, plus the matching Structurizr DSL, all derived from
-            one shared model.
-          </p>
-          <DemoModeBanner mode={result?.mode} />
-        </div>
-        <HeroDiagram />
-      </header>
-
+  const descriptionInput = (
       <DescriptionInput
         value={description}
         onChange={(value) => {
@@ -119,6 +194,7 @@ export function GeneratorPage() {
           replaceWorkspace("Clear this architecture and discard its edits and diagram positions?", "Clear workspace", () => {
             setDescription("");
             setValidationMessage(null);
+            setCompletedSource(undefined);
             reset();
           });
         }}
@@ -127,9 +203,35 @@ export function GeneratorPage() {
         busy={locked}
         hasResult={result !== null}
         validationMessage={validationMessage}
+        editor={host ? {
+          source: descriptionSource,
+          onSourceChange: (source) => {
+            setDescriptionSource(source);
+            setValidationMessage(null);
+            setEditorError(undefined);
+            workspace.dismissError("generate");
+            workspace.dismissError("analysis");
+            if (source !== "description") void prepareSource(source);
+          },
+          badge: <DemoModeBanner compact mode={descriptionSource !== "description" ? "source_pending"
+            : result?.mode === "source" ? undefined : result?.mode} />,
+          target: descriptionSource === "description" ? undefined : sourceTargets[descriptionSource],
+          onCapture: () => void prepareSource("selection", "capture"),
+          onUseWorkspace: () => void prepareSource("repository", "workspace"),
+          onPick: () => {
+            if (descriptionSource !== "description") void prepareSource(descriptionSource, "pick");
+          },
+          activity: request === "analysis" ? "Building C4 diagrams…" : sourceActivity === "prepare" ? "Preparing source…"
+            : sourceActivity === "scan" ? descriptionSource === "repository" ? "Scanning repository…" : "Reading source…" : undefined,
+        } : undefined}
       />
+  );
+  const workspaceActions = (
+    <WorkspaceControls workspace={workspace.workspaceFile} snapshot={result} busy={locked} sidebar={!!host} lookupView={lookupView} onOpen={openWorkspace} />
+  );
 
-      <WorkspaceControls workspace={workspace.workspaceFile} snapshot={result} busy={locked} lookupView={lookupView} onOpen={openWorkspace} />
+  const notices = (
+    <>
       {confirmation && (
         <div className="alert alert--warning" role="group" aria-label="Confirm workspace change">
           <div className="alert__body">
@@ -145,21 +247,37 @@ export function GeneratorPage() {
         </div>
       )}
       {workspace.errors.generate && <ErrorAlert error={workspace.errors.generate} onDismiss={() => workspace.dismissError("generate")} />}
+      {workspace.errors.analysis && <ErrorAlert error={workspace.errors.analysis} heading="Source analysis could not be opened" onDismiss={() => workspace.dismissError("analysis")} />}
       {workspace.errors.import && <ErrorAlert error={workspace.errors.import} heading="Workspace could not be opened" onDismiss={() => workspace.dismissError("import")} />}
-      {result && <WarningList warnings={result.warnings} />}
+      {editorError && <ErrorAlert error={new ApiError("server", editorError.message)}
+        heading={editorError.heading} onDismiss={() => setEditorError(undefined)} />}
+      {completedSource && result?.mode === "source" && section !== "description" && (
+        <p className="editor-source-success" role="status">Source analysis complete for <code>{completedSource.path}</code>.</p>
+      )}
+      {result && <WarningList warnings={result.warnings} source={result.mode === "source" ? "source analysis" : undefined} />}
+    </>
+  );
 
+  const diagrams = (
+    <>
       <section className="card diagram-card" aria-labelledby="diagram-title" aria-busy={loading || active.loading}>
         <div className="card__header card__header--wrap">
           <div>
             <h2 id="diagram-title">
-              {result ? result.model.project_name : "Diagrams"}
-              {viewInfo && result ? <span className="title-suffix"> · {viewInfo.title} view</span> : null}
+              {host && section !== "description" ? viewInfo?.title ?? VIEW_LABELS[section].title : result ? result.model.project_name : "Diagrams"}
+              {viewInfo && result && !host ? <span className="title-suffix"> · {viewInfo.title} view</span> : null}
             </h2>
+            {host && result && <p className="editor-project-name">{result.model.project_name}</p>}
+            {host && section === "deployment" && result?.model.deployment_environment && (
+              <p className="card__subtitle">Environment · {result.model.deployment_environment}</p>
+            )}
             {viewInfo && result && <p className="card__subtitle">{viewInfo.subtitle}</p>}
           </div>
-          {result && viewKeys.length > 0 && (
+          {host && result?.mode === "source" && <DemoModeBanner compact mode={result.sourceExtractor !== SOURCE_ANALYZER ? "source_saved"
+            : result.source_semantics?.method === "hybrid" ? "source_hybrid" : "source"} />}
+          {result && showSwitcher && (
             <ViewSwitcher
-              viewKeys={viewKeys}
+              viewKeys={sectionKeys}
               catalogue={catalogue}
               lookupView={lookupView}
               active={activeView}
@@ -191,7 +309,8 @@ export function GeneratorPage() {
         )}
         {workspace.errors.diagram && <ErrorAlert error={workspace.errors.diagram} heading="Diagram edit could not be applied" onDismiss={() => workspace.dismissError("diagram")} />}
 
-        <div className="diagram-layout" id="diagram-panel" role="tabpanel" aria-labelledby={`tab-${activeView.replace(/[^A-Za-z0-9_-]/g, "-")}`}>
+        <div className="diagram-layout" id="diagram-panel" role={host && !showSwitcher ? "region" : "tabpanel"}
+          aria-labelledby={host && !showSwitcher ? "diagram-title" : `tab-${activeView.replace(/[^A-Za-z0-9_-]/g, "-")}`}>
           <div className="diagram-canvas">
             {loading && (
               <div className="loading-overlay">
@@ -213,13 +332,15 @@ export function GeneratorPage() {
             )}
             {!result && !loading && (
               <EmptyState title="No diagram yet">
-                Enter a description (or click <strong>Load Example</strong>) and press{" "}
-                <strong>Generate Diagrams</strong>.
+                {host ? <>Generate a workspace from <strong>Description</strong> or use <strong>Open Architecture</strong>.</>
+                  : <>Enter a description (or click <strong>Load Example</strong>) and press <strong>Generate Diagrams</strong>.</>}
               </EmptyState>
             )}
-            {result && viewKeys.length === 0 && (
-              <EmptyState title="No C4 views">
-                Add a view definition to the DSL and apply it to display a diagram.
+            {result && sectionKeys.length === 0 && (
+              <EmptyState title={host && section !== "description" ? `No ${VIEW_LABELS[section].title} view` : "No C4 views"}>
+                {host && section === "deployment" && result.mode === "source"
+                  ? "The scan found no declared runtime placements. You can add deployment nodes and placements in the DSL."
+                  : "Add a view definition to the DSL and apply it to display a diagram."}
               </EmptyState>
             )}
             {result && currentView && currentView.nodes.length === 0 && !currentView.groups?.length && (
@@ -250,7 +371,11 @@ export function GeneratorPage() {
                 }} onCancel={() => { setForm(null); workspace.dismissError("diagram"); }} />
             </aside>
           ) : (
-            <ElementInspector selection={selection} model={result.model} editable={editable}
+            <ElementInspector selection={selection} model={result.model} editable={editable} showLegend={!host}
+              source={source}
+              relationshipSource={host ? (relationship) => workspace.sources?.[relationshipSourceKey(result, relationship)] : undefined}
+              onOpenSource={host ? openSource : undefined}
+              sourceError={sourceError}
               onEdit={openForm} onRemove={(edit, message) => setConfirmation({
                 message, label: "Confirm removal", run: () => { void workspace.editDiagram(edit); },
               })} />
@@ -279,7 +404,44 @@ export function GeneratorPage() {
           <p className="field-hint">Generate or import an architecture to edit its DSL.</p>
         </section>
       )}
+    </>
+  );
 
+  if (host) return (
+    <EditorShell active={section} navigationLocked={form !== null} onNavigate={setSection}
+      onSettings={() => {
+        setEditorError(undefined);
+        void host.request("open-settings").catch((error: unknown) => {
+          setEditorError({ heading: "Settings could not be opened", message: error instanceof Error ? error.message : "Open VS Code Settings to configure the backend." });
+        });
+      }} workspaceActions={workspaceActions}>
+      {section === "description" && descriptionInput}
+      {notices}
+      {section !== "description" && diagrams}
+    </EditorShell>
+  );
+
+  return (
+    <div className="page">
+      <header className="hero">
+        <div className="hero__copy">
+          <h1>
+            Diagram-as-Code
+            <span className="hero__title-line">Assistant</span>
+          </h1>
+          <p className="hero__lead">
+            Describe a software architecture in plain English and get C4 System Context, Container,
+            Component and Deployment diagrams, plus the matching Structurizr DSL, all derived from
+            one shared model.
+          </p>
+          <DemoModeBanner mode={result?.mode} />
+        </div>
+        <HeroDiagram />
+      </header>
+      {descriptionInput}
+      {workspaceActions}
+      {notices}
+      {diagrams}
       <footer className="page-footer">
         C4 System Context, Container, Component and Deployment views are derived from one validated
         architecture model.
