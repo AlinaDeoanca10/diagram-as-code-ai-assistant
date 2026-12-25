@@ -11,6 +11,7 @@ export interface WorkspaceFile {
   draft: string;
   layouts: WorkspaceLayouts;
   sources?: Record<string, SourceLocation>;
+  supportingSources?: Record<string, SourceLocation[]>;
   sourceSemantics?: SourceSemantics;
   sourceExtractor?: typeof SOURCE_ANALYZER;
 }
@@ -57,6 +58,7 @@ export function readWorkspaceFile(text: string, name = "workspace.json"): Worksp
     version: 1, dsl: value.dsl, draft: value.draft ?? value.dsl,
     layouts: readLayouts(value.layouts ?? {}),
     sources: readSources(value.sources),
+    supportingSources: readSupportingSources(value.supportingSources),
     sourceSemantics: readSourceSemantics(value.sourceSemantics),
     sourceExtractor: value.sourceExtractor === SOURCE_ANALYZER ? SOURCE_ANALYZER : undefined,
   };
@@ -87,8 +89,19 @@ export function readSources(value: unknown): Record<string, SourceLocation> | un
     const status = source.status === "detected" || source.status === "inferred" || source.status === "documented" ? source.status : undefined;
     const confidence = source.confidence === "high" || source.confidence === "medium" ? source.confidence : undefined;
     const reason = typeof source.reason === "string" ? source.reason.slice(0, 300) : undefined;
-    return [[id, { root: source.root, path: source.path, line: source.line, status, confidence, reason }]];
+    const kind = typeof source.kind === "string" ? source.kind.slice(0, 40) : undefined;
+    const provenance = source.provenance === "ast" || source.provenance === "static" || source.provenance === "configuration"
+      ? source.provenance : undefined;
+    const column = typeof source.column === "number" && Number.isSafeInteger(source.column) && source.column > 0 ? source.column : undefined;
+    return [[id, { root: source.root, path: source.path, line: source.line, status, confidence, reason, kind, provenance, column }]];
   }));
+}
+
+export function readSupportingSources(value: unknown): Record<string, SourceLocation[]> | undefined {
+  if (!isRecord(value)) return undefined;
+  return Object.fromEntries(Object.entries(value).flatMap(([key, candidates]) =>
+    Array.isArray(candidates) ? [[key, Object.values(readSources({ ...candidates }) ?? {})]] : [],
+  ));
 }
 
 export function dslId(snapshot: ArchitectureSnapshot, id: string): string {

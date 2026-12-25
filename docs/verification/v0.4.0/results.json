@@ -1,0 +1,2215 @@
+{
+  "baseline": "v0.2.2 static path",
+  "node": "v24.21.0",
+  "os": "win32",
+  "structural": {
+    "static": {
+      "tp": 9,
+      "fp": [
+        "flow.rs:import:crate::work::"
+      ],
+      "fn": [
+        "Flow.java:import:lib.Work",
+        "Flow.java:class:Flow",
+        "Flow.java:constructor:Flow",
+        "Flow.java:method:run",
+        "Flow.java:extends:Parent",
+        "Flow.java:implements:Work",
+        "Flow.java:injection:Work",
+        "Flow.java:annotation:Service",
+        "Flow.java:annotation:Inject",
+        "Flow.java:call:worker.go",
+        "flow.py:class:Flow",
+        "flow.py:constructor:__init__",
+        "flow.py:method:run",
+        "flow.py:extends:Base",
+        "flow.py:constructor-parameter:Job",
+        "flow.py:annotation:service",
+        "flow.py:call:self.dep.go",
+        "flow.js:function:boot",
+        "flow.js:export:boot",
+        "flow.js:call:start",
+        "flow.ts:import:./types",
+        "flow.ts:interface:Work",
+        "flow.ts:export:Work",
+        "flow.ts:extends:Base",
+        "flow.ts:class:Flow",
+        "flow.ts:implements:Work",
+        "flow.ts:constructor:constructor",
+        "flow.ts:injection:Work",
+        "flow.ts:annotation:Service",
+        "flow.ts:annotation:Inject",
+        "flow.ts:call:Service",
+        "flow.ts:call:Inject",
+        "Flow.cs:namespace:Demo",
+        "Flow.cs:class:Flow",
+        "Flow.cs:constructor:Flow",
+        "Flow.cs:method:Run",
+        "Flow.cs:base:Parent",
+        "Flow.cs:base:Work",
+        "Flow.cs:injection:Work",
+        "Flow.cs:constructor-parameter:Work",
+        "Flow.cs:annotation:ApiController",
+        "Flow.cs:annotation:Inject",
+        "Flow.cs:call:dep.Go",
+        "flow.cpp:class:Flow",
+        "flow.cpp:constructor:Flow",
+        "flow.cpp:method:run",
+        "flow.cpp:base:Parent",
+        "flow.cpp:constructor-parameter:Work",
+        "flow.cpp:call:dep->go",
+        "flow.go:import:core/api",
+        "flow.go:interface:Port",
+        "flow.go:class:Flow",
+        "flow.go:method:Run",
+        "flow.go:call:api.Go",
+        "flow.rs:import:crate::work::Worker",
+        "flow.rs:import:crate::work::execute",
+        "flow.rs:module:api",
+        "flow.rs:class:Flow",
+        "flow.rs:export:Flow",
+        "flow.rs:implements:Worker",
+        "flow.rs:method:go",
+        "flow.rs:call:run",
+        "flow.rs:call:self.route",
+        "Flow.kt:class:Flow",
+        "Flow.kt:annotation:Service",
+        "Flow.kt:annotation:Inject",
+        "Flow.kt:constructor:Flow",
+        "Flow.kt:injection:Work",
+        "Flow.kt:base:Parent",
+        "Flow.kt:base:Port",
+        "Flow.kt:method:run",
+        "Flow.kt:call:dep.go"
+      ],
+      "precision": 0.9,
+      "recall": 0.1111111111111111,
+      "f1": 0.1978021978021978
+    },
+    "ast": {
+      "tp": 81,
+      "fp": [],
+      "fn": [],
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  },
+  "repositories": [
+    {
+      "id": "diagram-as-code",
+      "revision": "133544f66f18eb130e94e6e75bc97ccb325b8ffb",
+      "workingTree": "M README.md\n M backend/app/models/views.py\n M backend/app/services/views.py\n M backend/tests/test_api.py\n M extension/README.md\n M extension/benchmarks/ast-benchmark-worker.mjs\n M extension/benchmarks/ast-benchmark.mjs\n M extension/package-lock.json\n M extension/package.json\n M extension/src/analyze.ts\n M extension/src/ast/structure.ts\n M extension/src/extension.ts\n M extension/src/repository.ts\n M extension/test/ast-fixtures.mjs\n M frontend/src/components/diagram/DiagramCanvas.tsx\n M frontend/src/components/diagram/ElementInspector.tsx\n M frontend/src/hooks/useArchitectureGenerator.ts\n M frontend/src/pages/GeneratorPage.tsx\n M frontend/src/services/diagramLayout.ts\n M frontend/src/services/editorHost.ts\n M frontend/src/services/workspaceFiles.ts\n M frontend/src/types/architecture.ts\n?? data/ardoco/\n?? docs/dependency-graph.md\n?? docs/verification/v0.4.0/\n?? extension/src/dependencyGraph.ts\n?? extension/test/dependencyGraph.test.mjs\n?? finetuning/.local-deps/\n?? finetuning/outputs/\n?? finetuning/results/\n?? \"presentation/Screen Recording 2026-12-13 151138.mp4\"",
+      "modes": {
+        "static": {
+          "files": 91,
+          "sourceFiles": 86,
+          "chargeableColdMs": 263,
+          "medianMs": 257,
+          "scanMs": 207,
+          "peakRssKiB": 77624,
+          "inputSha256": "d4695422094a83e8530f313e7ffbf2433b512c8a19978233e61020c089295363",
+          "spotCheck": {
+            "path": "extension/src/extension.ts",
+            "found": [
+              "import:vscode"
+            ],
+            "missed": [
+              "function:activate",
+              "export:activate"
+            ]
+          },
+          "unparsed": {},
+          "graphCounts": {
+            "nodes": {
+              "module": 86,
+              "runtime": 3
+            },
+            "edges": {
+              "imports": 136,
+              "contains": 70,
+              "communication": 3
+            },
+            "references": {
+              "unresolved": 143
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 137,
+            "detectedReferences": 280
+          },
+          "relationshipsBeforeProjection": 17,
+          "structuralEdges": 13,
+          "structuralSupportingEvidence": 13,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": [],
+          "sourceScore": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        },
+        "ast": {
+          "files": 91,
+          "sourceFiles": 86,
+          "chargeableColdMs": 840,
+          "medianMs": 649,
+          "scanMs": 199,
+          "peakRssKiB": 154804,
+          "inputSha256": "d4695422094a83e8530f313e7ffbf2433b512c8a19978233e61020c089295363",
+          "spotCheck": {
+            "path": "extension/src/extension.ts",
+            "found": [
+              "import:vscode",
+              "function:activate",
+              "export:activate"
+            ],
+            "missed": []
+          },
+          "coverage": {
+            "unsupported:unsupported": 13,
+            "python:parsed": 28,
+            "tsx:parsed": 18,
+            "javascript:parsed": 2,
+            "typescript:parsed": 25
+          },
+          "unparsed": {
+            ".aux:unsupported": 2,
+            ".bbl:unsupported": 2,
+            ".blg:unsupported": 2,
+            ".lof:unsupported": 1,
+            ".lot:unsupported": 1,
+            ".out:unsupported": 2,
+            ".tex:unsupported": 1,
+            ".toc:unsupported": 2
+          },
+          "graphCounts": {
+            "nodes": {
+              "module": 86,
+              "function": 294,
+              "class": 72,
+              "method": 103,
+              "interface": 55,
+              "constructor": 14,
+              "runtime": 3
+            },
+            "edges": {
+              "contains": 608,
+              "exports": 132,
+              "imports": 203,
+              "communication": 3
+            },
+            "references": {
+              "unresolved": 143
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 335,
+            "detectedReferences": 478
+          },
+          "relationshipsBeforeProjection": 17,
+          "structuralEdges": 13,
+          "structuralSupportingEvidence": 13,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": [],
+          "sourceScore": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        },
+        "unified": {
+          "files": 91,
+          "sourceFiles": 86,
+          "chargeableColdMs": 862,
+          "medianMs": 705,
+          "scanMs": 180,
+          "peakRssKiB": 179456,
+          "inputSha256": "d4695422094a83e8530f313e7ffbf2433b512c8a19978233e61020c089295363",
+          "spotCheck": {
+            "path": "extension/src/extension.ts",
+            "found": [
+              "import:vscode"
+            ],
+            "missed": [
+              "function:activate",
+              "export:activate"
+            ]
+          },
+          "coverage": {
+            "unsupported:unsupported": 13,
+            "python:parsed": 28,
+            "tsx:parsed": 18,
+            "javascript:parsed": 2,
+            "typescript:parsed": 25
+          },
+          "unparsed": {
+            ".aux:unsupported": 2,
+            ".bbl:unsupported": 2,
+            ".blg:unsupported": 2,
+            ".lof:unsupported": 1,
+            ".lot:unsupported": 1,
+            ".out:unsupported": 2,
+            ".tex:unsupported": 1,
+            ".toc:unsupported": 2
+          },
+          "graphSha256": "22749c2b4b5a501bd25d6e28fb6af26188a7aa600d8c2a996301756f78962500",
+          "graphCounts": {
+            "nodes": {
+              "module": 86,
+              "function": 294,
+              "class": 72,
+              "method": 103,
+              "interface": 55,
+              "constructor": 14,
+              "external": 4,
+              "runtime": 3
+            },
+            "edges": {
+              "contains": 608,
+              "exports": 133,
+              "imports": 340,
+              "type-reference": 50,
+              "inherits": 14,
+              "calls": 6,
+              "communication": 3
+            },
+            "references": {
+              "unresolved": 5474
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 573,
+            "detectedReferences": 6047
+          },
+          "relationshipsBeforeProjection": 17,
+          "structuralEdges": 13,
+          "structuralSupportingEvidence": 65,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": [],
+          "sourceScore": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "fitcore",
+      "revision": "17da6a142b9755baa430aa4a9d4ef243831bb2d5",
+      "workingTree": "?? cerinte/",
+      "modes": {
+        "static": {
+          "files": 155,
+          "sourceFiles": 145,
+          "chargeableColdMs": 102,
+          "medianMs": 56,
+          "scanMs": 233,
+          "peakRssKiB": 77300,
+          "inputSha256": "5271d5b817d74fe1eb2c8d1c96c9b56372793bf52f56e1d86146fa6e6050b698",
+          "spotCheck": {
+            "path": "backend/src/main/java/com/fitcore/FitCoreApplication.java",
+            "found": [
+              "namespace:com.fitcore"
+            ],
+            "missed": [
+              "class:FitCoreApplication",
+              "annotation:SpringBootApplication",
+              "call:SpringApplication.run"
+            ]
+          },
+          "unparsed": {},
+          "graphCounts": {
+            "nodes": {
+              "module": 145,
+              "package": 13,
+              "runtime": 2,
+              "external": 1
+            },
+            "edges": {
+              "imports": 302,
+              "contains": 156,
+              "communication": 4,
+              "startup": 1
+            },
+            "references": {
+              "ambiguous": 9,
+              "unresolved": 612
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 302,
+            "detectedReferences": 923
+          },
+          "relationshipsBeforeProjection": 33,
+          "structuralEdges": 23,
+          "structuralSupportingEvidence": 23,
+          "warnings": [
+            "Evidence left unlinked: ambiguous local imports (4)."
+          ],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 4,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": [],
+          "sourceScore": {
+            "tp": 2,
+            "fp": [],
+            "fn": [
+              "[\"backend/src/main/java/com/fitcore/controller/AdminController.java\",\"constructor\",\"backend/src/main/java/com/fitcore/service/AdminService.java\"]",
+              "[\"backend/src/main/java/com/fitcore/controller/ColaborareController.java\",\"injects\",\"backend/src/main/java/com/fitcore/service/ColaborareService.java\"]"
+            ],
+            "precision": 1,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          }
+        },
+        "ast": {
+          "files": 155,
+          "sourceFiles": 145,
+          "chargeableColdMs": 476,
+          "medianMs": 318,
+          "scanMs": 290,
+          "peakRssKiB": 115112,
+          "inputSha256": "5271d5b817d74fe1eb2c8d1c96c9b56372793bf52f56e1d86146fa6e6050b698",
+          "spotCheck": {
+            "path": "backend/src/main/java/com/fitcore/FitCoreApplication.java",
+            "found": [
+              "namespace:com.fitcore",
+              "class:FitCoreApplication",
+              "annotation:SpringBootApplication",
+              "call:SpringApplication.run"
+            ],
+            "missed": []
+          },
+          "coverage": {
+            "javascript:parsed": 46,
+            "java:parsed": 99
+          },
+          "unparsed": {},
+          "graphCounts": {
+            "nodes": {
+              "method": 350,
+              "function": 72,
+              "module": 145,
+              "class": 120,
+              "constructor": 32,
+              "interface": 12,
+              "package": 13,
+              "runtime": 2,
+              "external": 1
+            },
+            "edges": {
+              "contains": 742,
+              "imports": 302,
+              "inherits": 15,
+              "constructor": 32,
+              "exports": 50,
+              "communication": 4,
+              "injects": 31,
+              "startup": 1
+            },
+            "references": {
+              "ambiguous": 9,
+              "unresolved": 612
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 430,
+            "detectedReferences": 1051
+          },
+          "relationshipsBeforeProjection": 43,
+          "structuralEdges": 33,
+          "structuralSupportingEvidence": 33,
+          "warnings": [
+            "Evidence left unlinked: ambiguous local imports (4)."
+          ],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 4,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": [
+            {
+              "description": "Declares a constructor dependency",
+              "technology": "Source type"
+            },
+            {
+              "description": "Declares a constructor dependency",
+              "technology": "Source type"
+            },
+            {
+              "description": "Declares a constructor dependency",
+              "technology": "Source type"
+            },
+            {
+              "description": "Declares an injected dependency",
+              "technology": "Source type"
+            },
+            {
+              "description": "Declares a constructor dependency",
+              "technology": "Source type"
+            },
+            {
+              "description": "Declares a constructor dependency",
+              "technology": "Source type"
+            },
+            {
+              "description": "Declares a constructor dependency",
+              "technology": "Source type"
+            },
+            {
+              "description": "Declares a constructor dependency",
+              "technology": "Source type"
+            },
+            {
+              "description": "Declares an injected dependency",
+              "technology": "Source type"
+            },
+            {
+              "description": "Declares an injected dependency",
+              "technology": "Source type"
+            }
+          ],
+          "sourceScore": {
+            "tp": 4,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        },
+        "unified": {
+          "files": 155,
+          "sourceFiles": 145,
+          "chargeableColdMs": 512,
+          "medianMs": 526,
+          "scanMs": 263,
+          "peakRssKiB": 164476,
+          "inputSha256": "5271d5b817d74fe1eb2c8d1c96c9b56372793bf52f56e1d86146fa6e6050b698",
+          "spotCheck": {
+            "path": "backend/src/main/java/com/fitcore/FitCoreApplication.java",
+            "found": [
+              "namespace:com.fitcore"
+            ],
+            "missed": [
+              "class:FitCoreApplication",
+              "annotation:SpringBootApplication",
+              "call:SpringApplication.run"
+            ]
+          },
+          "coverage": {
+            "javascript:parsed": 46,
+            "java:parsed": 99
+          },
+          "unparsed": {},
+          "graphSha256": "ce89940c4fd4c27aa0d4edacfbad8080d91fbd12cc21aced04702c450a94dc3d",
+          "graphCounts": {
+            "nodes": {
+              "method": 350,
+              "function": 72,
+              "module": 145,
+              "class": 120,
+              "constructor": 32,
+              "interface": 12,
+              "package": 13,
+              "runtime": 2,
+              "external": 1
+            },
+            "edges": {
+              "contains": 742,
+              "imports": 302,
+              "type-reference": 102,
+              "inherits": 15,
+              "constructor": 32,
+              "exports": 50,
+              "communication": 4,
+              "injects": 31,
+              "startup": 1
+            },
+            "references": {
+              "unresolved": 5290,
+              "ambiguous": 9
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 533,
+            "detectedReferences": 5832
+          },
+          "relationshipsBeforeProjection": 33,
+          "structuralEdges": 23,
+          "structuralSupportingEvidence": 217,
+          "warnings": [
+            "Evidence left unlinked: ambiguous local imports (9)."
+          ],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 4,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": [],
+          "sourceScore": {
+            "tp": 4,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "flask-redis",
+      "modes": {
+        "static": {
+          "files": 5,
+          "sourceFiles": 1,
+          "chargeableColdMs": 30,
+          "medianMs": 5,
+          "scanMs": 32,
+          "peakRssKiB": 59644,
+          "inputSha256": "a609152ee8f25513d8ffc6942257a1215fcf20bdec8fa41fa89c9b430d288963",
+          "spotCheck": {
+            "path": "app.py",
+            "found": [],
+            "missed": [
+              "function:hello",
+              "annotation:app.route"
+            ]
+          },
+          "unparsed": {},
+          "graphCounts": {
+            "nodes": {
+              "runtime": 2,
+              "module": 1
+            },
+            "edges": {
+              "communication": 1,
+              "startup": 1,
+              "contains": 1
+            },
+            "references": {
+              "unresolved": 2
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 0,
+            "detectedReferences": 2
+          },
+          "relationshipsBeforeProjection": 2,
+          "structuralEdges": 0,
+          "structuralSupportingEvidence": 0,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 1,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        },
+        "ast": {
+          "files": 5,
+          "sourceFiles": 1,
+          "chargeableColdMs": 64,
+          "medianMs": 7,
+          "scanMs": 35,
+          "peakRssKiB": 67036,
+          "inputSha256": "a609152ee8f25513d8ffc6942257a1215fcf20bdec8fa41fa89c9b430d288963",
+          "spotCheck": {
+            "path": "app.py",
+            "found": [
+              "function:hello",
+              "annotation:app.route"
+            ],
+            "missed": []
+          },
+          "coverage": {
+            "python:parsed": 1
+          },
+          "unparsed": {},
+          "graphCounts": {
+            "nodes": {
+              "function": 1,
+              "runtime": 2,
+              "module": 1
+            },
+            "edges": {
+              "contains": 2,
+              "communication": 1,
+              "startup": 1
+            },
+            "references": {
+              "unresolved": 2
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 0,
+            "detectedReferences": 2
+          },
+          "relationshipsBeforeProjection": 2,
+          "structuralEdges": 0,
+          "structuralSupportingEvidence": 0,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 1,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        },
+        "unified": {
+          "files": 5,
+          "sourceFiles": 1,
+          "chargeableColdMs": 70,
+          "medianMs": 8,
+          "scanMs": 33,
+          "peakRssKiB": 69044,
+          "inputSha256": "a609152ee8f25513d8ffc6942257a1215fcf20bdec8fa41fa89c9b430d288963",
+          "spotCheck": {
+            "path": "app.py",
+            "found": [],
+            "missed": [
+              "function:hello",
+              "annotation:app.route"
+            ]
+          },
+          "coverage": {
+            "python:parsed": 1
+          },
+          "unparsed": {},
+          "graphSha256": "db7d5dd83ba657c05f036720386ef1dae29594123a3a504df8c9a4addbd2f9d3",
+          "graphCounts": {
+            "nodes": {
+              "function": 1,
+              "runtime": 2,
+              "module": 1
+            },
+            "edges": {
+              "contains": 2,
+              "communication": 1,
+              "startup": 1
+            },
+            "references": {
+              "unresolved": 9
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 0,
+            "detectedReferences": 9
+          },
+          "relationshipsBeforeProjection": 2,
+          "structuralEdges": 0,
+          "structuralSupportingEvidence": 0,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 1,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        }
+      }
+    },
+    {
+      "id": "react-java-mysql",
+      "modes": {
+        "static": {
+          "files": 18,
+          "sourceFiles": 11,
+          "chargeableColdMs": 48,
+          "medianMs": 8,
+          "scanMs": 77,
+          "peakRssKiB": 59088,
+          "inputSha256": "e12e182fb76418e9e33707bccf7cc91389c8db7ab5e2d3158d1cedc62256bbc9",
+          "spotCheck": {
+            "path": "backend/src/main/java/com/company/project/Application.java",
+            "found": [
+              "namespace:com.company.project"
+            ],
+            "missed": [
+              "class:Application",
+              "annotation:SpringBootApplication",
+              "call:SpringApplication.run"
+            ]
+          },
+          "unparsed": {},
+          "graphCounts": {
+            "nodes": {
+              "package": 5,
+              "module": 11,
+              "runtime": 3
+            },
+            "edges": {
+              "contains": 15,
+              "communication": 2,
+              "startup": 2,
+              "imports": 5
+            },
+            "references": {
+              "unresolved": 31
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 5,
+            "detectedReferences": 36
+          },
+          "relationshipsBeforeProjection": 8,
+          "structuralEdges": 4,
+          "structuralSupportingEvidence": 4,
+          "warnings": [
+            "Evidence left unlinked: connection variables without a unique binding (1)."
+          ],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": [],
+          "sourceScore": {
+            "tp": 1,
+            "fp": [],
+            "fn": [
+              "[\"backend/src/main/java/com/company/project/controllers/HomeController.java\",\"injects\",\"backend/src/main/java/com/company/project/repository/GreetingRepository.java\"]"
+            ],
+            "precision": 1,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          }
+        },
+        "ast": {
+          "files": 18,
+          "sourceFiles": 11,
+          "chargeableColdMs": 137,
+          "medianMs": 18,
+          "scanMs": 73,
+          "peakRssKiB": 98268,
+          "inputSha256": "e12e182fb76418e9e33707bccf7cc91389c8db7ab5e2d3158d1cedc62256bbc9",
+          "spotCheck": {
+            "path": "backend/src/main/java/com/company/project/Application.java",
+            "found": [
+              "namespace:com.company.project",
+              "class:Application",
+              "annotation:SpringBootApplication",
+              "call:SpringApplication.run"
+            ],
+            "missed": []
+          },
+          "coverage": {
+            "tsx:parsed": 2,
+            "typescript:parsed": 2,
+            "unsupported:unsupported": 1,
+            "javascript:parsed": 1,
+            "java:parsed": 5
+          },
+          "unparsed": {
+            ".factories:unsupported": 1
+          },
+          "graphCounts": {
+            "nodes": {
+              "method": 9,
+              "package": 5,
+              "constructor": 3,
+              "function": 5,
+              "module": 11,
+              "class": 4,
+              "runtime": 3,
+              "interface": 1
+            },
+            "edges": {
+              "contains": 37,
+              "communication": 2,
+              "startup": 2,
+              "exports": 2,
+              "imports": 5,
+              "injects": 1
+            },
+            "references": {
+              "unresolved": 31
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 8,
+            "detectedReferences": 39
+          },
+          "relationshipsBeforeProjection": 9,
+          "structuralEdges": 5,
+          "structuralSupportingEvidence": 5,
+          "warnings": [
+            "Evidence left unlinked: connection variables without a unique binding (1)."
+          ],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": [
+            {
+              "description": "Declares an injected dependency",
+              "technology": "Source type"
+            }
+          ],
+          "sourceScore": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        },
+        "unified": {
+          "files": 18,
+          "sourceFiles": 11,
+          "chargeableColdMs": 165,
+          "medianMs": 27,
+          "scanMs": 84,
+          "peakRssKiB": 93136,
+          "inputSha256": "e12e182fb76418e9e33707bccf7cc91389c8db7ab5e2d3158d1cedc62256bbc9",
+          "spotCheck": {
+            "path": "backend/src/main/java/com/company/project/Application.java",
+            "found": [
+              "namespace:com.company.project"
+            ],
+            "missed": [
+              "class:Application",
+              "annotation:SpringBootApplication",
+              "call:SpringApplication.run"
+            ]
+          },
+          "coverage": {
+            "tsx:parsed": 2,
+            "typescript:parsed": 2,
+            "unsupported:unsupported": 1,
+            "javascript:parsed": 1,
+            "java:parsed": 5
+          },
+          "unparsed": {
+            ".factories:unsupported": 1
+          },
+          "graphSha256": "0ce3a596ce7499dd6a932137f27a6212c0a229c14436abf103880381c4b0b2d5",
+          "graphCounts": {
+            "nodes": {
+              "method": 9,
+              "package": 5,
+              "constructor": 3,
+              "function": 5,
+              "module": 11,
+              "class": 4,
+              "runtime": 3,
+              "external": 3,
+              "interface": 1
+            },
+            "edges": {
+              "contains": 37,
+              "communication": 2,
+              "startup": 2,
+              "exports": 2,
+              "imports": 9,
+              "injects": 1
+            },
+            "references": {
+              "unresolved": 105
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 12,
+            "detectedReferences": 117
+          },
+          "relationshipsBeforeProjection": 8,
+          "structuralEdges": 4,
+          "structuralSupportingEvidence": 5,
+          "warnings": [
+            "Evidence left unlinked: connection variables without a unique binding (1)."
+          ],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": [],
+          "sourceScore": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "aspnet-mssql",
+      "modes": {
+        "static": {
+          "files": 22,
+          "sourceFiles": 16,
+          "chargeableColdMs": 33,
+          "medianMs": 6,
+          "scanMs": 99,
+          "peakRssKiB": 59728,
+          "inputSha256": "d33f10e206d5ae170873b330840f229215ebb66d2d8b6d06fd71bcf2c89f3c13",
+          "spotCheck": {
+            "path": "app/aspnetapp/Program.cs",
+            "found": [
+              "import:Microsoft.AspNetCore"
+            ],
+            "missed": [
+              "class:Program",
+              "method:Main"
+            ]
+          },
+          "unparsed": {},
+          "graphCounts": {
+            "nodes": {
+              "module": 16,
+              "namespace": 3,
+              "runtime": 2
+            },
+            "edges": {
+              "contains": 8,
+              "imports": 2
+            },
+            "references": {
+              "unresolved": 20
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 2,
+            "detectedReferences": 22
+          },
+          "relationshipsBeforeProjection": 1,
+          "structuralEdges": 1,
+          "structuralSupportingEvidence": 1,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": [],
+            "fn": [],
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "sourceDependencies": []
+        },
+        "ast": {
+          "files": 22,
+          "sourceFiles": 16,
+          "chargeableColdMs": 123,
+          "medianMs": 12,
+          "scanMs": 90,
+          "peakRssKiB": 218004,
+          "inputSha256": "d33f10e206d5ae170873b330840f229215ebb66d2d8b6d06fd71bcf2c89f3c13",
+          "spotCheck": {
+            "path": "app/aspnetapp/Program.cs",
+            "found": [
+              "import:Microsoft.AspNetCore",
+              "class:Program",
+              "method:Main"
+            ],
+            "missed": []
+          },
+          "coverage": {
+            "c-sharp:parsed": 4,
+            "unsupported:unsupported": 11,
+            "javascript:parsed": 1
+          },
+          "unparsed": {
+            ".cshtml:unsupported": 10,
+            ".sln:unsupported": 1
+          },
+          "graphCounts": {
+            "nodes": {
+              "module": 16,
+              "method": 9,
+              "namespace": 3,
+              "runtime": 2,
+              "constructor": 1,
+              "class": 4
+            },
+            "edges": {
+              "contains": 22,
+              "imports": 2
+            },
+            "references": {
+              "unresolved": 20
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 2,
+            "detectedReferences": 22
+          },
+          "relationshipsBeforeProjection": 1,
+          "structuralEdges": 1,
+          "structuralSupportingEvidence": 1,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": [],
+            "fn": [],
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "sourceDependencies": []
+        },
+        "unified": {
+          "files": 22,
+          "sourceFiles": 16,
+          "chargeableColdMs": 138,
+          "medianMs": 14,
+          "scanMs": 97,
+          "peakRssKiB": 226300,
+          "inputSha256": "d33f10e206d5ae170873b330840f229215ebb66d2d8b6d06fd71bcf2c89f3c13",
+          "spotCheck": {
+            "path": "app/aspnetapp/Program.cs",
+            "found": [
+              "import:Microsoft.AspNetCore"
+            ],
+            "missed": [
+              "class:Program",
+              "method:Main"
+            ]
+          },
+          "coverage": {
+            "c-sharp:parsed": 4,
+            "unsupported:unsupported": 11,
+            "javascript:parsed": 1
+          },
+          "unparsed": {
+            ".cshtml:unsupported": 10,
+            ".sln:unsupported": 1
+          },
+          "graphSha256": "622398689b491419a0ce6f77fd1256a5a562fbdbdfcea9044cb5f25858f00d64",
+          "graphCounts": {
+            "nodes": {
+              "module": 16,
+              "method": 9,
+              "namespace": 3,
+              "runtime": 2,
+              "constructor": 1,
+              "class": 4
+            },
+            "edges": {
+              "contains": 22,
+              "imports": 2
+            },
+            "references": {
+              "unresolved": 50
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 2,
+            "detectedReferences": 52
+          },
+          "relationshipsBeforeProjection": 1,
+          "structuralEdges": 1,
+          "structuralSupportingEvidence": 1,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": [],
+            "fn": [],
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "sourceDependencies": []
+        }
+      }
+    },
+    {
+      "id": "nginx-golang-mysql",
+      "modes": {
+        "static": {
+          "files": 6,
+          "sourceFiles": 1,
+          "chargeableColdMs": 30,
+          "medianMs": 4,
+          "scanMs": 35,
+          "peakRssKiB": 54864,
+          "inputSha256": "7fc9d5a648176fa2a18a36b49e056de0deb04e0ae07cbfe60e2ea76509afc3ca",
+          "spotCheck": {
+            "path": "backend/main.go",
+            "found": [
+              "namespace:main"
+            ],
+            "missed": [
+              "function:main"
+            ]
+          },
+          "unparsed": {},
+          "graphCounts": {
+            "nodes": {
+              "runtime": 3,
+              "module": 1,
+              "package": 1
+            },
+            "edges": {
+              "communication": 2,
+              "startup": 2,
+              "contains": 2
+            },
+            "references": {
+              "unresolved": 12
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 0,
+            "detectedReferences": 12
+          },
+          "relationshipsBeforeProjection": 4,
+          "structuralEdges": 0,
+          "structuralSupportingEvidence": 0,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        },
+        "ast": {
+          "files": 6,
+          "sourceFiles": 1,
+          "chargeableColdMs": 73,
+          "medianMs": 8,
+          "scanMs": 32,
+          "peakRssKiB": 68400,
+          "inputSha256": "7fc9d5a648176fa2a18a36b49e056de0deb04e0ae07cbfe60e2ea76509afc3ca",
+          "spotCheck": {
+            "path": "backend/main.go",
+            "found": [
+              "namespace:main",
+              "function:main"
+            ],
+            "missed": []
+          },
+          "coverage": {
+            "go:parsed": 1
+          },
+          "unparsed": {},
+          "graphCounts": {
+            "nodes": {
+              "runtime": 3,
+              "function": 4,
+              "module": 1,
+              "package": 1
+            },
+            "edges": {
+              "communication": 2,
+              "startup": 2,
+              "contains": 6
+            },
+            "references": {
+              "unresolved": 11
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 0,
+            "detectedReferences": 11
+          },
+          "relationshipsBeforeProjection": 4,
+          "structuralEdges": 0,
+          "structuralSupportingEvidence": 0,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        },
+        "unified": {
+          "files": 6,
+          "sourceFiles": 1,
+          "chargeableColdMs": 80,
+          "medianMs": 9,
+          "scanMs": 37,
+          "peakRssKiB": 68036,
+          "inputSha256": "7fc9d5a648176fa2a18a36b49e056de0deb04e0ae07cbfe60e2ea76509afc3ca",
+          "spotCheck": {
+            "path": "backend/main.go",
+            "found": [
+              "namespace:main"
+            ],
+            "missed": [
+              "function:main"
+            ]
+          },
+          "coverage": {
+            "go:parsed": 1
+          },
+          "unparsed": {},
+          "graphSha256": "1cf5dfa71d1bdfc10d699cb51c6ee97dd97fb3d9beb4258837656465c30a9f36",
+          "graphCounts": {
+            "nodes": {
+              "runtime": 3,
+              "function": 4,
+              "module": 1,
+              "package": 1
+            },
+            "edges": {
+              "communication": 2,
+              "startup": 2,
+              "contains": 6
+            },
+            "references": {
+              "unresolved": 45
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 0,
+            "detectedReferences": 45
+          },
+          "relationshipsBeforeProjection": 4,
+          "structuralEdges": 0,
+          "structuralSupportingEvidence": 0,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        }
+      }
+    },
+    {
+      "id": "react-rust-postgres",
+      "modes": {
+        "static": {
+          "files": 14,
+          "sourceFiles": 8,
+          "chargeableColdMs": 31,
+          "medianMs": 6,
+          "scanMs": 51,
+          "peakRssKiB": 57176,
+          "inputSha256": "38cf102727739628001dc07c843efd056184262ea72903c242c3221c471485a7",
+          "spotCheck": {
+            "path": "backend/src/main.rs",
+            "found": [],
+            "missed": [
+              "import:actix_web::HttpServer",
+              "module:postgres",
+              "function:main"
+            ]
+          },
+          "unparsed": {},
+          "graphCounts": {
+            "nodes": {
+              "module": 8,
+              "runtime": 3
+            },
+            "edges": {
+              "contains": 8,
+              "communication": 2,
+              "startup": 1,
+              "imports": 2
+            },
+            "references": {
+              "unresolved": 14
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 2,
+            "detectedReferences": 16
+          },
+          "relationshipsBeforeProjection": 4,
+          "structuralEdges": 1,
+          "structuralSupportingEvidence": 1,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        },
+        "ast": {
+          "files": 14,
+          "sourceFiles": 8,
+          "chargeableColdMs": 95,
+          "medianMs": 15,
+          "scanMs": 50,
+          "peakRssKiB": 91068,
+          "inputSha256": "38cf102727739628001dc07c843efd056184262ea72903c242c3221c471485a7",
+          "spotCheck": {
+            "path": "backend/src/main.rs",
+            "found": [
+              "import:actix_web::HttpServer",
+              "module:postgres",
+              "function:main"
+            ],
+            "missed": []
+          },
+          "coverage": {
+            "rust:parsed": 3,
+            "javascript:parsed": 5
+          },
+          "unparsed": {},
+          "graphCounts": {
+            "nodes": {
+              "class": 1,
+              "module": 10,
+              "method": 2,
+              "function": 11,
+              "runtime": 3
+            },
+            "edges": {
+              "contains": 24,
+              "communication": 2,
+              "startup": 1,
+              "exports": 6,
+              "imports": 2
+            },
+            "references": {
+              "unresolved": 28
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 8,
+            "detectedReferences": 36
+          },
+          "relationshipsBeforeProjection": 4,
+          "structuralEdges": 1,
+          "structuralSupportingEvidence": 1,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        },
+        "unified": {
+          "files": 14,
+          "sourceFiles": 8,
+          "chargeableColdMs": 123,
+          "medianMs": 22,
+          "scanMs": 70,
+          "peakRssKiB": 90460,
+          "inputSha256": "38cf102727739628001dc07c843efd056184262ea72903c242c3221c471485a7",
+          "spotCheck": {
+            "path": "backend/src/main.rs",
+            "found": [],
+            "missed": [
+              "import:actix_web::HttpServer",
+              "module:postgres",
+              "function:main"
+            ]
+          },
+          "coverage": {
+            "rust:parsed": 3,
+            "javascript:parsed": 5
+          },
+          "unparsed": {},
+          "graphSha256": "16346c3472de9382d466564f56bcf21c41899c292b7b636f0fe164ce1878ca40",
+          "graphCounts": {
+            "nodes": {
+              "class": 1,
+              "module": 10,
+              "method": 2,
+              "function": 11,
+              "runtime": 3,
+              "external": 3
+            },
+            "edges": {
+              "contains": 24,
+              "communication": 2,
+              "startup": 1,
+              "imports": 6,
+              "exports": 6
+            },
+            "references": {
+              "unresolved": 122
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 12,
+            "detectedReferences": 134
+          },
+          "relationshipsBeforeProjection": 4,
+          "structuralEdges": 1,
+          "structuralSupportingEvidence": 1,
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        }
+      }
+    },
+    {
+      "id": "spring-petclinic",
+      "modes": {
+        "static": {
+          "files": 36,
+          "sourceFiles": 30,
+          "chargeableColdMs": 30,
+          "medianMs": 13,
+          "scanMs": 158,
+          "peakRssKiB": 62320,
+          "inputSha256": "3f939f2c46391f11720758919d887af1ed1ab5a82050a43d17c312d228db201c",
+          "spotCheck": {
+            "path": "src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java",
+            "found": [
+              "namespace:org.springframework.samples.petclinic"
+            ],
+            "missed": [
+              "class:PetClinicApplication",
+              "annotation:SpringBootApplication"
+            ]
+          },
+          "unparsed": {},
+          "graphCounts": {
+            "nodes": {
+              "module": 30,
+              "package": 5,
+              "runtime": 1
+            },
+            "edges": {
+              "imports": 10,
+              "contains": 35
+            },
+            "references": {
+              "unresolved": 179
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 10,
+            "detectedReferences": 189
+          },
+          "relationshipsBeforeProjection": 0,
+          "structuralEdges": 0,
+          "structuralSupportingEvidence": 0,
+          "warnings": [
+            "Skipped 2 unreadable, binary, or unsafe file(s) or directories.",
+            "Evidence left unlinked: connection variables without a unique binding (2)."
+          ],
+          "dslValid": true,
+          "elements": {
+            "tp": 1,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": [],
+            "fn": [],
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "sourceDependencies": [],
+          "sourceScore": {
+            "tp": 0,
+            "fp": [],
+            "fn": [
+              "[\"src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java\",\"constructor\",\"src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java\"]"
+            ],
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          }
+        },
+        "ast": {
+          "files": 36,
+          "sourceFiles": 30,
+          "chargeableColdMs": 125,
+          "medianMs": 49,
+          "scanMs": 169,
+          "peakRssKiB": 74204,
+          "inputSha256": "3f939f2c46391f11720758919d887af1ed1ab5a82050a43d17c312d228db201c",
+          "spotCheck": {
+            "path": "src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java",
+            "found": [
+              "namespace:org.springframework.samples.petclinic",
+              "class:PetClinicApplication",
+              "annotation:SpringBootApplication"
+            ],
+            "missed": []
+          },
+          "coverage": {
+            "java:parsed": 30
+          },
+          "unparsed": {},
+          "graphCounts": {
+            "nodes": {
+              "method": 84,
+              "class": 22,
+              "module": 30,
+              "constructor": 6,
+              "package": 5,
+              "runtime": 1,
+              "interface": 3
+            },
+            "edges": {
+              "contains": 150,
+              "imports": 10,
+              "constructor": 6,
+              "inherits": 8
+            },
+            "references": {
+              "unresolved": 179
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 24,
+            "detectedReferences": 203
+          },
+          "relationshipsBeforeProjection": 1,
+          "structuralEdges": 1,
+          "structuralSupportingEvidence": 1,
+          "warnings": [
+            "Skipped 2 unreadable, binary, or unsafe file(s) or directories.",
+            "Evidence left unlinked: connection variables without a unique binding (2)."
+          ],
+          "dslValid": true,
+          "elements": {
+            "tp": 1,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": [],
+            "fn": [],
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "sourceDependencies": [
+            {
+              "description": "Declares a constructor dependency",
+              "technology": "Source type"
+            }
+          ],
+          "sourceScore": {
+            "tp": 1,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        },
+        "unified": {
+          "files": 36,
+          "sourceFiles": 30,
+          "chargeableColdMs": 155,
+          "medianMs": 66,
+          "scanMs": 156,
+          "peakRssKiB": 80704,
+          "inputSha256": "3f939f2c46391f11720758919d887af1ed1ab5a82050a43d17c312d228db201c",
+          "spotCheck": {
+            "path": "src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java",
+            "found": [
+              "namespace:org.springframework.samples.petclinic"
+            ],
+            "missed": [
+              "class:PetClinicApplication",
+              "annotation:SpringBootApplication"
+            ]
+          },
+          "coverage": {
+            "java:parsed": 30
+          },
+          "unparsed": {},
+          "graphSha256": "0e2c06e8b0be0166ecf2e8f943ae687e52e514ea96b1adccd5bfad4a1ccf135e",
+          "graphCounts": {
+            "nodes": {
+              "method": 84,
+              "class": 22,
+              "module": 30,
+              "constructor": 6,
+              "package": 5,
+              "runtime": 1,
+              "interface": 3
+            },
+            "edges": {
+              "contains": 150,
+              "type-reference": 25,
+              "imports": 10,
+              "constructor": 6,
+              "inherits": 8
+            },
+            "references": {
+              "unresolved": 533
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 49,
+            "detectedReferences": 582
+          },
+          "relationshipsBeforeProjection": 1,
+          "structuralEdges": 1,
+          "structuralSupportingEvidence": 5,
+          "warnings": [
+            "Skipped 2 unreadable, binary, or unsafe file(s) or directories.",
+            "Evidence left unlinked: connection variables without a unique binding (2)."
+          ],
+          "dslValid": true,
+          "elements": {
+            "tp": 1,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": [],
+            "fn": [],
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "sourceDependencies": [],
+          "sourceScore": {
+            "tp": 1,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "online-boutique",
+      "modes": {
+        "static": {
+          "files": 86,
+          "sourceFiles": 60,
+          "chargeableColdMs": 122,
+          "medianMs": 93,
+          "scanMs": 355,
+          "peakRssKiB": 78952,
+          "inputSha256": "a047b31c45ce47d715650a728c0edef26196d3539c106dc1c840cbf2341342ab",
+          "spotCheck": {
+            "path": "src/frontend/main.go",
+            "found": [
+              "namespace:main"
+            ],
+            "missed": [
+              "function:main"
+            ]
+          },
+          "unparsed": {},
+          "graphCounts": {
+            "nodes": {
+              "package": 8,
+              "module": 60,
+              "runtime": 12,
+              "namespace": 3
+            },
+            "edges": {
+              "contains": 50,
+              "communication": 15,
+              "imports": 12
+            },
+            "references": {
+              "unresolved": 321,
+              "ambiguous": 4
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 12,
+            "detectedReferences": 337
+          },
+          "relationshipsBeforeProjection": 17,
+          "structuralEdges": 2,
+          "structuralSupportingEvidence": 2,
+          "warnings": [
+            "Skipped 1 unreadable, binary, or unsafe file(s) or directories.",
+            "Evidence left unlinked: ambiguous local imports (3).",
+            "Evidence left unlinked: connection targets without a unique runtime (1)."
+          ],
+          "dslValid": true,
+          "elements": {
+            "tp": 11,
+            "fp": [
+              "shoppingassistantservice"
+            ],
+            "fn": [],
+            "precision": 0.9166666666666666,
+            "recall": 1,
+            "f1": 0.9565217391304348
+          },
+          "relationships": {
+            "tp": 15,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        },
+        "ast": {
+          "files": 86,
+          "sourceFiles": 60,
+          "chargeableColdMs": 412,
+          "medianMs": 210,
+          "scanMs": 395,
+          "peakRssKiB": 170440,
+          "inputSha256": "a047b31c45ce47d715650a728c0edef26196d3539c106dc1c840cbf2341342ab",
+          "spotCheck": {
+            "path": "src/frontend/main.go",
+            "found": [
+              "namespace:main",
+              "function:main"
+            ],
+            "missed": []
+          },
+          "coverage": {
+            "go:parsed": 16,
+            "javascript:parsed": 6,
+            "c-sharp:parsed": 8,
+            "unsupported:unsupported": 21,
+            "python:parsed": 7,
+            "java:parsed": 2
+          },
+          "unparsed": {
+            ".sh:unsupported": 9,
+            ".bat:unsupported": 1,
+            ".sln:unsupported": 1,
+            ".sum:unsupported": 4,
+            ".in:unsupported": 3,
+            ".proto:unsupported": 3
+          },
+          "graphCounts": {
+            "nodes": {
+              "function": 94,
+              "package": 8,
+              "module": 60,
+              "method": 112,
+              "class": 41,
+              "runtime": 12,
+              "constructor": 14,
+              "namespace": 3,
+              "interface": 2
+            },
+            "edges": {
+              "contains": 313,
+              "communication": 15,
+              "imports": 12,
+              "type-reference": 3
+            },
+            "references": {
+              "unresolved": 306,
+              "ambiguous": 4
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 15,
+            "detectedReferences": 325
+          },
+          "relationshipsBeforeProjection": 17,
+          "structuralEdges": 2,
+          "structuralSupportingEvidence": 2,
+          "warnings": [
+            "Skipped 1 unreadable, binary, or unsafe file(s) or directories.",
+            "Evidence left unlinked: ambiguous local imports (3).",
+            "Evidence left unlinked: connection targets without a unique runtime (1)."
+          ],
+          "dslValid": true,
+          "elements": {
+            "tp": 11,
+            "fp": [
+              "shoppingassistantservice"
+            ],
+            "fn": [],
+            "precision": 0.9166666666666666,
+            "recall": 1,
+            "f1": 0.9565217391304348
+          },
+          "relationships": {
+            "tp": 15,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        },
+        "unified": {
+          "files": 86,
+          "sourceFiles": 60,
+          "chargeableColdMs": 454,
+          "medianMs": 237,
+          "scanMs": 437,
+          "peakRssKiB": 169392,
+          "inputSha256": "a047b31c45ce47d715650a728c0edef26196d3539c106dc1c840cbf2341342ab",
+          "spotCheck": {
+            "path": "src/frontend/main.go",
+            "found": [
+              "namespace:main"
+            ],
+            "missed": [
+              "function:main"
+            ]
+          },
+          "coverage": {
+            "go:parsed": 16,
+            "javascript:parsed": 6,
+            "c-sharp:parsed": 8,
+            "unsupported:unsupported": 21,
+            "python:parsed": 7,
+            "java:parsed": 2
+          },
+          "unparsed": {
+            ".sh:unsupported": 9,
+            ".bat:unsupported": 1,
+            ".sln:unsupported": 1,
+            ".sum:unsupported": 4,
+            ".in:unsupported": 3,
+            ".proto:unsupported": 3
+          },
+          "graphSha256": "00c296b78aa9c3de3dd75f4831a9eb9a07bdf42871505995c619c336dd2c1fef",
+          "graphCounts": {
+            "nodes": {
+              "function": 94,
+              "external": 12,
+              "package": 8,
+              "module": 60,
+              "method": 112,
+              "class": 41,
+              "runtime": 12,
+              "constructor": 14,
+              "namespace": 3,
+              "interface": 2
+            },
+            "edges": {
+              "contains": 313,
+              "imports": 35,
+              "inherits": 5,
+              "communication": 15,
+              "type-reference": 6,
+              "calls": 1
+            },
+            "references": {
+              "unresolved": 2150,
+              "ambiguous": 4
+            }
+          },
+          "resolution": {
+            "resolvedEvidence": 47,
+            "detectedReferences": 2201
+          },
+          "relationshipsBeforeProjection": 16,
+          "structuralEdges": 1,
+          "structuralSupportingEvidence": 1,
+          "warnings": [
+            "Skipped 1 unreadable, binary, or unsafe file(s) or directories.",
+            "Evidence left unlinked: ambiguous local imports (4).",
+            "Evidence left unlinked: connection targets without a unique runtime (1)."
+          ],
+          "dslValid": true,
+          "elements": {
+            "tp": 11,
+            "fp": [
+              "shoppingassistantservice"
+            ],
+            "fn": [],
+            "precision": 0.9166666666666666,
+            "recall": 1,
+            "f1": 0.9565217391304348
+          },
+          "relationships": {
+            "tp": 15,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        }
+      }
+    }
+  ]
+}

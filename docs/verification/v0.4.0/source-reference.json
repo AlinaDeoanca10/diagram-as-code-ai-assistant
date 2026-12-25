@@ -1,0 +1,26 @@
+{
+  "diagram-as-code": [
+    ["backend/app/main.py", "imports", "backend/app/api/routes.py", true],
+    ["backend/app/main.py", "imports", "backend/app/core/config.py", true],
+    ["frontend/src/main.tsx", "imports", "frontend/src/App.tsx", true],
+    ["frontend/src/App.tsx", "imports", "frontend/src/main.tsx", false],
+    ["backend/app/main.py", "calls", "backend/app/api/routes.py", false]
+  ],
+  "fitcore": [
+    ["backend/src/main/java/com/fitcore/controller/AdminController.java", "imports", "backend/src/main/java/com/fitcore/service/AdminService.java", true],
+    ["backend/src/main/java/com/fitcore/controller/AdminController.java", "constructor", "backend/src/main/java/com/fitcore/service/AdminService.java", true],
+    ["backend/src/main/java/com/fitcore/controller/AdminController.java", "injects", "backend/src/main/java/com/fitcore/service/AdminService.java", false],
+    ["backend/src/main/java/com/fitcore/controller/ColaborareController.java", "imports", "backend/src/main/java/com/fitcore/service/ColaborareService.java", true],
+    ["backend/src/main/java/com/fitcore/controller/ColaborareController.java", "injects", "backend/src/main/java/com/fitcore/service/ColaborareService.java", true],
+    ["backend/src/main/java/com/fitcore/controller/ColaborareController.java", "constructor", "backend/src/main/java/com/fitcore/service/ColaborareService.java", false]
+  ],
+  "react-java-mysql": [
+    ["backend/src/main/java/com/company/project/controllers/HomeController.java", "imports", "backend/src/main/java/com/company/project/repository/GreetingRepository.java", true],
+    ["backend/src/main/java/com/company/project/controllers/HomeController.java", "injects", "backend/src/main/java/com/company/project/repository/GreetingRepository.java", true],
+    ["backend/src/main/java/com/company/project/controllers/HomeController.java", "constructor", "backend/src/main/java/com/company/project/repository/GreetingRepository.java", false]
+  ],
+  "spring-petclinic": [
+    ["src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java", "constructor", "src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java", true],
+    ["src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java", "injects", "src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java", false]
+  ]
+}

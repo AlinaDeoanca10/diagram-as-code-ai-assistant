@@ -1,16 +1,18 @@
 import {
   Background,
   BackgroundVariant,
+  BaseEdge,
   Controls,
   ReactFlow,
   type NodeChange,
   type NodeTypes,
+  type EdgeProps,
   useNodesState,
 } from "@xyflow/react";
 import { useEffect, useMemo } from "react";
 import "@xyflow/react/dist/style.css";
 
-import { resolveDiagramLayout, type C4EdgeData, type C4FlowNode } from "../../services/diagramLayout";
+import { resolveDiagramLayout, type C4EdgeData, type C4FlowEdge, type C4FlowNode } from "../../services/diagramLayout";
 import type { ArchitectureElement, ArchitectureModel, ArchitectureView, DeploymentNode, DiagramPosition, DiagramPositions } from "../../types/architecture";
 import { BoundaryNode, C4Node } from "./C4Node";
 
@@ -32,6 +34,18 @@ interface DiagramCanvasProps {
 
 // Defined outside the component so React Flow does not re-create node types on every render.
 const nodeTypes: NodeTypes = { c4: C4Node, boundary: BoundaryNode };
+
+function ChannelEdge({ id, data, sourceX, sourceY, targetX, targetY, markerEnd, label, style }: EdgeProps<C4FlowEdge>) {
+  const length = Math.hypot(targetX - sourceX, targetY - sourceY) || 1;
+  const bend = data?.bend ?? 0;
+  const x = (sourceX + targetX) / 2 - (targetY - sourceY) / length * bend;
+  const y = (sourceY + targetY) / 2 + (targetX - sourceX) / length * bend;
+  return <BaseEdge id={id} path={`M ${sourceX},${sourceY} Q ${x},${y} ${targetX},${targetY}`}
+    label={label} labelX={(sourceX + 2 * x + targetX) / 4} labelY={(sourceY + 2 * y + targetY) / 4}
+    markerEnd={markerEnd} style={style} />;
+}
+
+const edgeTypes = { channel: ChannelEdge };
 
 /** Interactive rendering of one backend-provided C4 view (zoom, pan, select, drag). */
 export function DiagramCanvas({ view, model, positions, editable, onSelect, onMove, onConnect }: DiagramCanvasProps) {
@@ -82,7 +96,8 @@ export function DiagramCanvas({ view, model, positions, editable, onSelect, onMo
     <ReactFlow
       nodes={nodes}
       edges={layout.edges}
-      nodeTypes={nodeTypes}
+        nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
       fitView
       fitViewOptions={{ padding: 0.2 }}
       minZoom={0.2}

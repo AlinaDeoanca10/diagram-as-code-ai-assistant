@@ -26,7 +26,7 @@ export function structuralKeys(result, implicitModule, importName) {
     ...imports.map((binding) => `import:${importName({ ...binding, typeOnly: false }, result.grammar)}`),
     ...exports.map(({ name }) => `export:${name}`),
     ...calls.filter(({ target }) => target).map(({ target }) => `call:${target}`),
-    ...types.map(({ kind, target }) => `${kind}:${target}`),
+    ...types.filter(({ kind }) => kind !== "reference").map(({ kind, target }) => `${kind}:${target}`),
     ...annotations.map(({ name }) => `annotation:${name}`),
   ]);
 }

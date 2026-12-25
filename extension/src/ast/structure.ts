@@ -7,14 +7,14 @@ type DeclarationKind = "module" | "namespace" | "class" | "interface" | "functio
 export type Span = { startLine: number; startColumn: number; endLine: number; endColumn: number };
 type Located = { span: Span };
 type Declaration = Located & {
-  kind: DeclarationKind; name: string; scope?: string; scopeKind?: DeclarationKind; namespace?: string; exported?: boolean;
+  kind: DeclarationKind; name: string; scope?: string; scopeKind?: DeclarationKind; namespace?: string; exported?: boolean; private?: boolean;
 };
 export type Import = Located & { module: string; symbol?: string; local?: string; typeOnly?: boolean; reexport?: boolean };
-export type TypeUse = Located & { kind: "extends" | "implements" | "base" | "constructor-parameter" | "injection"; owner: string; target: string };
+export type TypeUse = Located & { kind: "extends" | "implements" | "base" | "constructor-parameter" | "injection" | "reference"; owner: string; target: string };
 export interface StructuralEvidence {
   declarations: Declaration[];
   imports: Import[];
-  exports: (Located & { name: string })[];
+  exports: (Located & { name: string; local?: string })[];
   calls: (Located & { target?: string; scope?: string; constructor: boolean; moduleScope?: boolean })[];
   types: TypeUse[];
   annotations: (Located & { name: string })[];
@@ -192,14 +192,18 @@ export function structuralEvidence(file: SourceFile, root: Node, grammar: Gramma
       }
       const isExport = node.parent?.type === "export_statement" || children(node).some((child) => child.type === "visibility_modifier" && child.text === "pub");
       active = { kind, name: declared, scope: owner?.name, scopeKind: owner?.kind,
-        namespace: scopedNamespace, span: span(node), exported: isExport || undefined };
+        namespace: scopedNamespace, span: span(node), exported: isExport || undefined,
+        private: kind === "method" && children(node).some((child) =>
+          /^(?:modifiers|modifier|accessibility_modifier)$/.test(child.type) && /\bprivate\b/.test(child.text)) || undefined };
       output.declarations.push(active);
       if (isExport) output.exports.push({ name: /^export\s+default\b/.test(node.parent?.text.slice(0, 40) ?? "") ? "default" : declared, span: span(node) });
     }
     for (const binding of importBindings(node, grammar)) output.imports.push({ ...binding, span: span(node) });
     if (type === "export_specifier") {
       const exported = name(field(node, "alias", "name"));
-      if (exported) output.exports.push({ name: exported, span: span(node) });
+      if (exported && !node.parent?.parent?.childForFieldName("source")) {
+        output.exports.push({ name: exported, local: name(field(node, "name")), span: span(node) });
+      }
     }
     if (ANNOTATIONS.has(type) || type === "attribute" && grammar === "c-sharp") {
       const annotation = annotationName(node);
@@ -225,11 +229,12 @@ export function structuralEvidence(file: SourceFile, root: Node, grammar: Gramma
       if (target && (active.kind === "constructor" || injected)) output.types.push({
         kind: injected ? "injection" : "constructor-parameter", owner: active.name, target, span: span(node),
       });
+      else if (target) output.types.push({ kind: "reference", owner: active.name, target, span: span(node) });
     }
-    if (active && type === "field_declaration" && injectionMarker(node)) {
+    if (active && type === "field_declaration") {
       const variable = children(node).find((child) => child.type === "variable_declaration");
       const target = name(field(variable ?? node, "type"));
-      if (target) output.types.push({ kind: "injection", owner: active.name, target, span: span(node) });
+      if (target) output.types.push({ kind: injectionMarker(node) ? "injection" : "reference", owner: active.name, target, span: span(node) });
     }
     if (active && HERITAGE[type]) {
       const candidates = children(node).flatMap((child) => child.type === "type_list" ? children(child) : [child]);

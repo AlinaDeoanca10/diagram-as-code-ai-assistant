@@ -1,0 +1,2018 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "id": "10dfc3c9071a3eeafb9c2475",
+      "kind": "method",
+      "name": "getActiveColaborare",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+        "line": 68,
+        "column": 5,
+        "endLine": 71,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "12ec7f4b24ae37351004e186",
+      "kind": "method",
+      "name": "getDashboardStats",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+        "line": 117,
+        "column": 5,
+        "endLine": 126,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "142e772469c742822ad04444",
+      "kind": "method",
+      "name": "ownedForMutation",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+        "line": 106,
+        "column": 5,
+        "endLine": 110,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "180af3a2cb85aae2a9f70666",
+      "kind": "method",
+      "name": "getPendingRequests",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+        "line": 77,
+        "column": 5,
+        "endLine": 88,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "28cf69c129810e99cdf69550",
+      "kind": "runtime",
+      "name": "backend",
+      "provenance": "configuration",
+      "confidence": "high",
+      "runtime": "28cf69c129810e99cdf69550"
+    },
+    {
+      "id": "2c883290b558d0e9e6cc9979",
+      "kind": "class",
+      "name": "ColaborareService",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+        "line": 24,
+        "column": 1,
+        "endLine": 129,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "2ca4870c163de44356bbc293",
+      "kind": "method",
+      "name": "getPendingRequestsCount",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+        "line": 125,
+        "column": 5,
+        "endLine": 128,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "2f1401d1412ba136597d4329",
+      "kind": "method",
+      "name": "getActiv",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+        "line": 57,
+        "column": 5,
+        "endLine": 69,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "313ca9a42a5749100531fd5f",
+      "kind": "class",
+      "name": "AdminController",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+        "line": 13,
+        "column": 1,
+        "endLine": 24,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "317d4d37e09de0fbf81a0663",
+      "kind": "method",
+      "name": "syncAntrenoriTable",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+        "line": 32,
+        "column": 5,
+        "endLine": 37,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "33bd2d13de587e35ababd7af",
+      "kind": "method",
+      "name": "users",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+        "line": 18,
+        "column": 5,
+        "endLine": 20,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "356e918e3855526648594d9a",
+      "kind": "method",
+      "name": "rejectRequest",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+        "line": 110,
+        "column": 5,
+        "endLine": 115,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "3737628a997184d3e30082a6",
+      "kind": "method",
+      "name": "getClassesToday",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+        "line": 144,
+        "column": 5,
+        "endLine": 156,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "4387db385551ffabdaf23e62",
+      "kind": "runtime",
+      "name": "frontend",
+      "provenance": "configuration",
+      "confidence": "high",
+      "runtime": "4387db385551ffabdaf23e62"
+    },
+    {
+      "id": "7154c0b94d04ba740919eca8",
+      "kind": "method",
+      "name": "solicitaColaborare",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+        "line": 51,
+        "column": 5,
+        "endLine": 55,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "717b3290bde933425561eea6",
+      "kind": "module",
+      "name": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+        "line": 1
+      },
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "724b9df3a44feed416f16493",
+      "kind": "method",
+      "name": "getPendingAndAcceptedTrainerIds",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+        "line": 112,
+        "column": 5,
+        "endLine": 119,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "78622878f9e34e1b95d8e2aa",
+      "kind": "module",
+      "name": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+        "line": 1
+      },
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "7b9d69a0ba83db570c9a3046",
+      "kind": "method",
+      "name": "users",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/AdminService.java",
+        "line": 36,
+        "column": 5,
+        "endLine": 62,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "835205a761a5ac2f605d18b3",
+      "kind": "method",
+      "name": "getAllAntrenori",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+        "line": 40,
+        "column": 5,
+        "endLine": 43,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "8543b1fbfff0da0be219730f",
+      "kind": "method",
+      "name": "requestTrainer",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+        "line": 45,
+        "column": 5,
+        "endLine": 66,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "8a60a6b206dc995bbc3704b2",
+      "kind": "method",
+      "name": "dashboard",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/AdminService.java",
+        "line": 64,
+        "column": 5,
+        "endLine": 97,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "9167c277a94d814905dfb467",
+      "kind": "external",
+      "name": "Stripe",
+      "provenance": "static",
+      "confidence": "high"
+    },
+    {
+      "id": "97961f6f98d321161075c5de",
+      "kind": "module",
+      "name": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+        "line": 1
+      },
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "99f4f17af289db96b3c02a84",
+      "kind": "method",
+      "name": "getAntrenori",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+        "line": 39,
+        "column": 5,
+        "endLine": 49,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "9a165e12ca1fedfc2542a425",
+      "kind": "constructor",
+      "name": "AdminService",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/AdminService.java",
+        "line": 30,
+        "column": 5,
+        "endLine": 34,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "9af4bdff00c1824616b77c50",
+      "kind": "class",
+      "name": "AdminService",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/AdminService.java",
+        "line": 20,
+        "column": 1,
+        "endLine": 100,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "9f4dec3228e5d3eff1f5c6d8",
+      "kind": "constructor",
+      "name": "AdminController",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+        "line": 17,
+        "column": 5,
+        "endLine": 17,
+        "endColumn": 77
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "a32dfe9045d6dd1573b206c1",
+      "kind": "method",
+      "name": "dashboard",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+        "line": 21,
+        "column": 5,
+        "endLine": 23,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "a81103e703aa0c29e07a954a",
+      "kind": "method",
+      "name": "getPendingTrainerIds",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+        "line": 71,
+        "column": 5,
+        "endLine": 75,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "b2c674fd956bb4e1e94ab176",
+      "kind": "class",
+      "name": "ColaborareController",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+        "line": 19,
+        "column": 1,
+        "endLine": 157,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "b2d43072d63ae91901e4e6cc",
+      "kind": "module",
+      "name": "backend/src/main/java/com/fitcore/service/AdminService.java",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/AdminService.java",
+        "line": 1
+      },
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "baf68c6d170a4f8b427934a6",
+      "kind": "method",
+      "name": "acceptRequest",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+        "line": 103,
+        "column": 5,
+        "endLine": 108,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "c42e6ea172b723e4e4c213ac",
+      "kind": "method",
+      "name": "getActiveClients",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+        "line": 78,
+        "column": 5,
+        "endLine": 81,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "c697e415b1d35ab45571a4ed",
+      "kind": "method",
+      "name": "rejectRequest",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+        "line": 98,
+        "column": 5,
+        "endLine": 104,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "cbdee9fc4f52fcdc44ec3c9a",
+      "kind": "method",
+      "name": "getPendingRequests",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+        "line": 73,
+        "column": 5,
+        "endLine": 76,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "cd1b01915039ecb8e8a84b79",
+      "kind": "method",
+      "name": "getActiveClientsCount",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+        "line": 120,
+        "column": 5,
+        "endLine": 123,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "cefec463c90be66e22768aec",
+      "kind": "method",
+      "name": "getUpcomingClasses",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+        "line": 128,
+        "column": 5,
+        "endLine": 142,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "d34a234e9a66bc0fc1ef7749",
+      "kind": "method",
+      "name": "getActiveClients",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+        "line": 90,
+        "column": 5,
+        "endLine": 101,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "e19a1e2ab7a8124ef7134ef7",
+      "kind": "class",
+      "name": "TrainerCounts",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/AdminService.java",
+        "line": 99,
+        "column": 5,
+        "endLine": 99,
+        "endColumn": 77
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "f79a8a4ead1fdefd1f1dab9b",
+      "kind": "method",
+      "name": "acceptRequest",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+        "line": 83,
+        "column": 5,
+        "endLine": 96,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "id": "f96bded41b22ec922e8a7de5",
+      "from": "28cf69c129810e99cdf69550",
+      "to": "4387db385551ffabdaf23e62",
+      "kind": "communication",
+      "mechanism": "SSE",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AbonamentController.java",
+            "line": 29
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "Spring HTTP route declaration"
+        },
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/SynchronizationController.java",
+            "line": 23
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "Spring HTTP route declaration"
+        },
+        {
+          "location": {
+            "path": "frontend/src/hooks/useResourceEvents.js",
+            "line": 13
+          },
+          "provenance": "static",
+          "resolution": "inferred",
+          "reason": "EventSource subscription matches a declared SSE endpoint"
+        }
+      ]
+    },
+    {
+      "id": "7715adf4ad4d01c7ec0f9a8a",
+      "from": "28cf69c129810e99cdf69550",
+      "to": "9167c277a94d814905dfb467",
+      "kind": "communication",
+      "mechanism": "HTTPS",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/stripe/StripeOfferClient.java",
+            "line": 51
+          },
+          "provenance": "static",
+          "resolution": "inferred",
+          "reason": "Stripe SDK operation through a typed client; default provider endpoint"
+        },
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/stripe/StripePaidPeriod.java",
+            "line": 22
+          },
+          "provenance": "static",
+          "resolution": "inferred",
+          "reason": "Stripe SDK operation through a typed client; default provider endpoint"
+        }
+      ]
+    },
+    {
+      "id": "83221562ef7c27ea48a21949",
+      "from": "2c883290b558d0e9e6cc9979",
+      "to": "10dfc3c9071a3eeafb9c2475",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+            "line": 68,
+            "column": 5,
+            "endLine": 71,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "02b7d5a9e8fb043f28246b4e",
+      "from": "2c883290b558d0e9e6cc9979",
+      "to": "142e772469c742822ad04444",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+            "line": 106,
+            "column": 5,
+            "endLine": 110,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "5ce2cfae2a95dfdc0ebba560",
+      "from": "2c883290b558d0e9e6cc9979",
+      "to": "2ca4870c163de44356bbc293",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+            "line": 125,
+            "column": 5,
+            "endLine": 128,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "cdce907596c5a81c18bd6764",
+      "from": "2c883290b558d0e9e6cc9979",
+      "to": "724b9df3a44feed416f16493",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+            "line": 112,
+            "column": 5,
+            "endLine": 119,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "1e9e82fd0b8e210a021c97b0",
+      "from": "2c883290b558d0e9e6cc9979",
+      "to": "835205a761a5ac2f605d18b3",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+            "line": 40,
+            "column": 5,
+            "endLine": 43,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "aa0544c8b8ba3fff9c9aef50",
+      "from": "2c883290b558d0e9e6cc9979",
+      "to": "8543b1fbfff0da0be219730f",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+            "line": 45,
+            "column": 5,
+            "endLine": 66,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "ec74cee1c6d4d8764e28c81a",
+      "from": "2c883290b558d0e9e6cc9979",
+      "to": "c42e6ea172b723e4e4c213ac",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+            "line": 78,
+            "column": 5,
+            "endLine": 81,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "24bf209e5b74f51045194237",
+      "from": "2c883290b558d0e9e6cc9979",
+      "to": "c697e415b1d35ab45571a4ed",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+            "line": 98,
+            "column": 5,
+            "endLine": 104,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "6607fbe6c0d77db0775c4a5b",
+      "from": "2c883290b558d0e9e6cc9979",
+      "to": "cbdee9fc4f52fcdc44ec3c9a",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+            "line": 73,
+            "column": 5,
+            "endLine": 76,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "e291a9a617cd1b36b7c08cd8",
+      "from": "2c883290b558d0e9e6cc9979",
+      "to": "cd1b01915039ecb8e8a84b79",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+            "line": 120,
+            "column": 5,
+            "endLine": 123,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "1a39b5604fc932e419a794c6",
+      "from": "2c883290b558d0e9e6cc9979",
+      "to": "f79a8a4ead1fdefd1f1dab9b",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+            "line": 83,
+            "column": 5,
+            "endLine": 96,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "88ebfa9c3519c4b7cccced2e",
+      "from": "313ca9a42a5749100531fd5f",
+      "to": "33bd2d13de587e35ababd7af",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+            "line": 18,
+            "column": 5,
+            "endLine": 20,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "8cf772104c0802b11da40bef",
+      "from": "313ca9a42a5749100531fd5f",
+      "to": "9af4bdff00c1824616b77c50",
+      "kind": "type-reference",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+            "line": 16,
+            "column": 5,
+            "endLine": 16,
+            "endColumn": 40
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed type reference linked to a unique local declaration"
+        }
+      ]
+    },
+    {
+      "id": "e112a9a90e577e0c78a80f63",
+      "from": "313ca9a42a5749100531fd5f",
+      "to": "9f4dec3228e5d3eff1f5c6d8",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+            "line": 17,
+            "column": 5,
+            "endLine": 17,
+            "endColumn": 77
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "44b47a7352a12975fc075435",
+      "from": "313ca9a42a5749100531fd5f",
+      "to": "a32dfe9045d6dd1573b206c1",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+            "line": 21,
+            "column": 5,
+            "endLine": 23,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "bac6f904988d727146a16658",
+      "from": "4387db385551ffabdaf23e62",
+      "to": "28cf69c129810e99cdf69550",
+      "kind": "communication",
+      "mechanism": "HTTP",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AbonamentController.java",
+            "line": 27
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "Spring HTTP route declaration"
+        },
+        {
+          "location": {
+            "path": "compose.yaml",
+            "line": 48
+          },
+          "provenance": "configuration",
+          "resolution": "detected",
+          "reason": "Declared connection setting"
+        },
+        {
+          "location": {
+            "path": "frontend/api.js",
+            "line": 4
+          },
+          "provenance": "static",
+          "resolution": "inferred",
+          "reason": "HTTP client declares a relative API base"
+        }
+      ]
+    },
+    {
+      "id": "c7214a1a470c9ed258915373",
+      "from": "4387db385551ffabdaf23e62",
+      "to": "28cf69c129810e99cdf69550",
+      "kind": "startup",
+      "mechanism": "Startup order",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "compose.yaml",
+            "line": 43
+          },
+          "provenance": "configuration",
+          "resolution": "detected",
+          "reason": "Service declared by Docker Compose"
+        }
+      ]
+    },
+    {
+      "id": "3e66a7e54b7eafba03f64180",
+      "from": "4387db385551ffabdaf23e62",
+      "to": "9167c277a94d814905dfb467",
+      "kind": "communication",
+      "mechanism": "HTTPS",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/utils/checkout.js",
+            "line": 3
+          },
+          "provenance": "static",
+          "resolution": "inferred",
+          "reason": "Browser navigation restricted to the Stripe Checkout host"
+        }
+      ]
+    },
+    {
+      "id": "d7a1cab9a5dcdcd6763af8ae",
+      "from": "717b3290bde933425561eea6",
+      "to": "2c883290b558d0e9e6cc9979",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+            "line": 24,
+            "column": 1,
+            "endLine": 129,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "01bc6cacfede4198298c5a6a",
+      "from": "78622878f9e34e1b95d8e2aa",
+      "to": "313ca9a42a5749100531fd5f",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+            "line": 13,
+            "column": 1,
+            "endLine": 24,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "5f09e592f9b36745446fb007",
+      "from": "78622878f9e34e1b95d8e2aa",
+      "to": "b2d43072d63ae91901e4e6cc",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+            "line": 5,
+            "column": 1,
+            "endLine": 5,
+            "endColumn": 41
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "ec2bb31a3f294e989745378f",
+      "from": "97961f6f98d321161075c5de",
+      "to": "717b3290bde933425561eea6",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 13,
+            "column": 1,
+            "endLine": 13,
+            "endColumn": 46
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "9959cef12e1000050b871157",
+      "from": "97961f6f98d321161075c5de",
+      "to": "b2c674fd956bb4e1e94ab176",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 19,
+            "column": 1,
+            "endLine": 157,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "227338bdc7ff2b848a7ca1a2",
+      "from": "9af4bdff00c1824616b77c50",
+      "to": "7b9d69a0ba83db570c9a3046",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/AdminService.java",
+            "line": 36,
+            "column": 5,
+            "endLine": 62,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "7a92fb1e36466c0e73a1ce8d",
+      "from": "9af4bdff00c1824616b77c50",
+      "to": "8a60a6b206dc995bbc3704b2",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/AdminService.java",
+            "line": 64,
+            "column": 5,
+            "endLine": 97,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "64c821f5f11ecee277e3205c",
+      "from": "9af4bdff00c1824616b77c50",
+      "to": "9a165e12ca1fedfc2542a425",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/AdminService.java",
+            "line": 30,
+            "column": 5,
+            "endLine": 34,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "50cb3609d862596d2c6a6b05",
+      "from": "9af4bdff00c1824616b77c50",
+      "to": "e19a1e2ab7a8124ef7134ef7",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/AdminService.java",
+            "line": 99,
+            "column": 5,
+            "endLine": 99,
+            "endColumn": 77
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "c9849fa7fdaa521dd1a65c3b",
+      "from": "9f4dec3228e5d3eff1f5c6d8",
+      "to": "9af4bdff00c1824616b77c50",
+      "kind": "constructor",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+            "line": 17,
+            "column": 28,
+            "endLine": 17,
+            "endColumn": 48
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed type reference linked to a unique local declaration"
+        }
+      ]
+    },
+    {
+      "id": "53b368fa037b6dc478983d86",
+      "from": "b2c674fd956bb4e1e94ab176",
+      "to": "12ec7f4b24ae37351004e186",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 117,
+            "column": 5,
+            "endLine": 126,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "456fb05d379cd26934761e7c",
+      "from": "b2c674fd956bb4e1e94ab176",
+      "to": "180af3a2cb85aae2a9f70666",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 77,
+            "column": 5,
+            "endLine": 88,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "48553d5c7e69cc37073c8249",
+      "from": "b2c674fd956bb4e1e94ab176",
+      "to": "2c883290b558d0e9e6cc9979",
+      "kind": "injects",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 23,
+            "column": 5,
+            "endLine": 24,
+            "endColumn": 49
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed type reference linked to a unique local declaration"
+        }
+      ]
+    },
+    {
+      "id": "f79c0c3ce7353b6a8ea3a4d0",
+      "from": "b2c674fd956bb4e1e94ab176",
+      "to": "2f1401d1412ba136597d4329",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 57,
+            "column": 5,
+            "endLine": 69,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "6b749122c6f015723802daf4",
+      "from": "b2c674fd956bb4e1e94ab176",
+      "to": "317d4d37e09de0fbf81a0663",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 32,
+            "column": 5,
+            "endLine": 37,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "32d019761dc59394d0bd8cac",
+      "from": "b2c674fd956bb4e1e94ab176",
+      "to": "356e918e3855526648594d9a",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 110,
+            "column": 5,
+            "endLine": 115,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "ce081091f81d508abbad3440",
+      "from": "b2c674fd956bb4e1e94ab176",
+      "to": "3737628a997184d3e30082a6",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 144,
+            "column": 5,
+            "endLine": 156,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "1b576b365c90ce351499143e",
+      "from": "b2c674fd956bb4e1e94ab176",
+      "to": "7154c0b94d04ba740919eca8",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 51,
+            "column": 5,
+            "endLine": 55,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "27b7328c7c85bcc4074947fc",
+      "from": "b2c674fd956bb4e1e94ab176",
+      "to": "99f4f17af289db96b3c02a84",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 39,
+            "column": 5,
+            "endLine": 49,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "0eceb48913034c563848c434",
+      "from": "b2c674fd956bb4e1e94ab176",
+      "to": "a81103e703aa0c29e07a954a",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 71,
+            "column": 5,
+            "endLine": 75,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "a7f06e30ac9eebcd7354ee58",
+      "from": "b2c674fd956bb4e1e94ab176",
+      "to": "baf68c6d170a4f8b427934a6",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 103,
+            "column": 5,
+            "endLine": 108,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "b99de5aede13d2443a5df3fe",
+      "from": "b2c674fd956bb4e1e94ab176",
+      "to": "cefec463c90be66e22768aec",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 128,
+            "column": 5,
+            "endLine": 142,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "25e8f4b8fc108a25b1a7a904",
+      "from": "b2c674fd956bb4e1e94ab176",
+      "to": "d34a234e9a66bc0fc1ef7749",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+            "line": 90,
+            "column": 5,
+            "endLine": 101,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "da7fe64add6ac52979adf354",
+      "from": "b2d43072d63ae91901e4e6cc",
+      "to": "9af4bdff00c1824616b77c50",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/AdminService.java",
+            "line": 20,
+            "column": 1,
+            "endLine": 100,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "33cca354f159c3fdc302d216",
+      "from": "10dfc3c9071a3eeafb9c2475",
+      "kind": "calls",
+      "name": "access.requireOwn",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+          "line": 69,
+          "column": 9,
+          "endLine": 69,
+          "endColumn": 46
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "582475bdaa48e370a1b85908",
+      "from": "10dfc3c9071a3eeafb9c2475",
+      "kind": "calls",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+          "line": 70,
+          "column": 16,
+          "endLine": 70,
+          "endColumn": 107
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "7f7c1ec0a4973c55b579c3fe",
+      "from": "10dfc3c9071a3eeafb9c2475",
+      "kind": "type-reference",
+      "name": "Long",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+          "line": 68,
+          "column": 53,
+          "endLine": 68,
+          "endColumn": 66
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "638f04e783a94d9f7cb1a9a9",
+      "from": "12ec7f4b24ae37351004e186",
+      "kind": "calls",
+      "name": "ResponseEntity.ok",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+          "line": 125,
+          "column": 16,
+          "endLine": 125,
+          "endColumn": 40
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "89be063130b101bd14b128cb",
+      "from": "12ec7f4b24ae37351004e186",
+      "kind": "calls",
+      "name": "clasaGroupService.countClassesByTrainer",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+          "line": 122,
+          "column": 37,
+          "endLine": 122,
+          "endColumn": 87
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "99070497d869993a5551a4db",
+      "from": "12ec7f4b24ae37351004e186",
+      "kind": "calls",
+      "name": "clasaGroupService.getUpcomingClassesByTrainer",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+          "line": 123,
+          "column": 38,
+          "endLine": 123,
+          "endColumn": 94
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "330e9af42c7d8cdc2380f7af",
+      "from": "12ec7f4b24ae37351004e186",
+      "kind": "calls",
+      "name": "colaborareService.getActiveClientsCount",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+          "line": 120,
+          "column": 36,
+          "endLine": 120,
+          "endColumn": 86
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "f116b50f5c16302e7b1d8e0a",
+      "from": "12ec7f4b24ae37351004e186",
+      "kind": "calls",
+      "name": "colaborareService.getPendingRequestsCount",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+          "line": 121,
+          "column": 38,
+          "endLine": 121,
+          "endColumn": 90
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "ec035b91b87e1495239a860d",
+      "from": "12ec7f4b24ae37351004e186",
+      "kind": "calls",
+      "name": "stats.put",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+          "line": 120,
+          "column": 9,
+          "endLine": 120,
+          "endColumn": 87
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "7dd56825aecc285e2cd6332b",
+      "from": "12ec7f4b24ae37351004e186",
+      "kind": "calls",
+      "name": "stats.put",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+          "line": 121,
+          "column": 9,
+          "endLine": 121,
+          "endColumn": 91
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "8fa494ed6771ca39c2c61094",
+      "from": "12ec7f4b24ae37351004e186",
+      "kind": "calls",
+      "name": "stats.put",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+          "line": 122,
+          "column": 9,
+          "endLine": 122,
+          "endColumn": 88
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "4cccd7f88035ab5c3f3d4fd3",
+      "from": "12ec7f4b24ae37351004e186",
+      "kind": "calls",
+      "name": "stats.put",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+          "line": 123,
+          "column": 9,
+          "endLine": 123,
+          "endColumn": 102
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "42332859cd8a33395ee06092",
+      "from": "12ec7f4b24ae37351004e186",
+      "kind": "calls",
+      "name": "stats.put",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+          "line": 124,
+          "column": 9,
+          "endLine": 124,
+          "endColumn": 35
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "19572f1eeb9fdfa721537223",
+      "from": "12ec7f4b24ae37351004e186",
+      "kind": "calls",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+          "line": 119,
+          "column": 37,
+          "endLine": 119,
+          "endColumn": 52
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "6d855154949b7126a405a58d",
+      "from": "12ec7f4b24ae37351004e186",
+      "kind": "calls",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+          "line": 123,
+          "column": 38,
+          "endLine": 123,
+          "endColumn": 101
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "9e5d94855da4b33537ed5b7e",
+      "from": "12ec7f4b24ae37351004e186",
+      "kind": "type-reference",
+      "name": "Long",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+          "line": 118,
+          "column": 66,
+          "endLine": 118,
+          "endColumn": 94
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "03ff9779f5c42302535a8e6a",
+      "from": "142e772469c742822ad04444",
+      "kind": "calls",
+      "name": "ResourceAccess.denied",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+          "line": 108,
+          "column": 80,
+          "endLine": 108,
+          "endColumn": 103
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "883b84070fc3e092e197885e",
+      "from": "142e772469c742822ad04444",
+      "kind": "calls",
+      "name": "access.requireRole",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+          "line": 107,
+          "column": 24,
+          "endLine": 107,
+          "endColumn": 54
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "ad62565178dbca7ee23b01d0",
+      "from": "142e772469c742822ad04444",
+      "kind": "calls",
+      "name": "colaborareRepository.findById",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+          "line": 109,
+          "column": 16,
+          "endLine": 109,
+          "endColumn": 49
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "f7fb1437bb6ad776b05c5532",
+      "from": "142e772469c742822ad04444",
+      "kind": "calls",
+      "name": "colaborareRepository.lockOwnedForMutation",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+          "line": 108,
+          "column": 13,
+          "endLine": 108,
+          "endColumn": 67
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    }
+  ],
+  "parserCoverage": {
+    "java:parsed": 99,
+    "javascript:parsed": 46
+  },
+  "runtimeMembership": {
+    "backend/src/main/java/com/fitcore/controller/AdminController.java": "28cf69c129810e99cdf69550",
+    "backend/src/main/java/com/fitcore/controller/ColaborareController.java": "28cf69c129810e99cdf69550",
+    "backend/src/main/java/com/fitcore/service/AdminService.java": "28cf69c129810e99cdf69550",
+    "backend/src/main/java/com/fitcore/service/ColaborareService.java": "28cf69c129810e99cdf69550"
+  }
+}

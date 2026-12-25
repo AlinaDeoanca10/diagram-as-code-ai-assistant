@@ -40,6 +40,7 @@ class ViewEdge(BaseModel):
     destination_id: str
     description: str
     technology: str | None = None
+    channel: str | None = None
     relationships: list[ArchitectureRelationship] = Field(default_factory=list)
 
 

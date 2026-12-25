@@ -1,0 +1,1536 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "id": "14214c02c72f01c7dc790cf8",
+      "kind": "module",
+      "name": "backend/app/api/routes.py",
+      "location": {
+        "path": "backend/app/api/routes.py",
+        "line": 1
+      },
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "17ee704371aa4477600b064e",
+      "kind": "function",
+      "name": "restore_architecture_view",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/api/routes.py",
+        "line": 186,
+        "column": 1,
+        "endLine": 194,
+        "endColumn": 48
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "19f6dcc00139e0e5e3370480",
+      "kind": "class",
+      "name": "Settings",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/core/config.py",
+        "line": 32,
+        "column": 1,
+        "endLine": 73,
+        "endColumn": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "19fff644bd032cdbd8b55615",
+      "kind": "function",
+      "name": "App",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/App.tsx",
+        "line": 3,
+        "column": 16,
+        "endLine": 5,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "21d3792174af612a6d7bb35b",
+      "kind": "function",
+      "name": "_read_float",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/core/config.py",
+        "line": 10,
+        "column": 1,
+        "endLine": 14,
+        "endColumn": 17
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "2f31366f614f893d2a674a05",
+      "kind": "function",
+      "name": "_read_positive_int",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/core/config.py",
+        "line": 17,
+        "column": 1,
+        "endLine": 21,
+        "endColumn": 17
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "3181bd258464e52b72b19b35",
+      "kind": "function",
+      "name": "generate_architecture",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/api/routes.py",
+        "line": 112,
+        "column": 1,
+        "endLine": 117,
+        "endColumn": 80
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "31d5ef619b9c3574ae1aba2c",
+      "kind": "module",
+      "name": "backend/app/core/config.py",
+      "location": {
+        "path": "backend/app/core/config.py",
+        "line": 1
+      },
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "32aa9864ec244edd04078bf6",
+      "kind": "function",
+      "name": "get_architecture_view",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/api/routes.py",
+        "line": 176,
+        "column": 1,
+        "endLine": 182,
+        "endColumn": 108
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "332b9e2531837f0d8a7c41e9",
+      "kind": "function",
+      "name": "apply_architecture_dsl",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/api/routes.py",
+        "line": 121,
+        "column": 1,
+        "endLine": 133,
+        "endColumn": 19
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "36a861441d8d900fc913d591",
+      "kind": "module",
+      "name": "backend/app/main.py",
+      "location": {
+        "path": "backend/app/main.py",
+        "line": 1
+      },
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "42c38032ce62e979e95d9802",
+      "kind": "function",
+      "name": "health",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/api/routes.py",
+        "line": 38,
+        "column": 1,
+        "endLine": 39,
+        "endColumn": 28
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "43823c136f3fa8acf8517cd3",
+      "kind": "external",
+      "name": "react-dom",
+      "provenance": "configuration",
+      "confidence": "high"
+    },
+    {
+      "id": "46b4850dbdf8489ab42abf87",
+      "kind": "function",
+      "name": "parse_architecture",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/api/routes.py",
+        "line": 43,
+        "column": 1,
+        "endLine": 45,
+        "endColumn": 71
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "46bb5d556592ab34f63a898d",
+      "kind": "external",
+      "name": "@xyflow/react",
+      "provenance": "configuration",
+      "confidence": "high"
+    },
+    {
+      "id": "4a8a62119119a4aa09ff6f50",
+      "kind": "function",
+      "name": "edit_architecture_dsl",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/api/routes.py",
+        "line": 160,
+        "column": 1,
+        "endLine": 172,
+        "endColumn": 19
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "54a5f2b93b71ca04bd092ac6",
+      "kind": "function",
+      "name": "_read_nonnegative_int",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/core/config.py",
+        "line": 24,
+        "column": 1,
+        "endLine": 28,
+        "endColumn": 17
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "56bc82c72b8754274a972a6f",
+      "kind": "module",
+      "name": "frontend/src/main.tsx",
+      "location": {
+        "path": "frontend/src/main.tsx",
+        "line": 1
+      },
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "7069e782fe1b73250881dbc6",
+      "kind": "runtime",
+      "name": "diagram-as-code-frontend",
+      "provenance": "static",
+      "confidence": "high",
+      "runtime": "7069e782fe1b73250881dbc6"
+    },
+    {
+      "id": "751a9da99ea14ee4ec7fe923",
+      "kind": "function",
+      "name": "_generate_architecture",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/api/routes.py",
+        "line": 55,
+        "column": 1,
+        "endLine": 108,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "87990be48386e52acbc816c1",
+      "kind": "function",
+      "name": "load_architecture_model",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/api/routes.py",
+        "line": 137,
+        "column": 1,
+        "endLine": 156,
+        "endColumn": 71
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "9e00078becd785ed8097356f",
+      "kind": "function",
+      "name": "_rules_metadata",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/api/routes.py",
+        "line": 48,
+        "column": 1,
+        "endLine": 52,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "9e1cfc7dd9907f2c4d7f126a",
+      "kind": "external",
+      "name": "react",
+      "provenance": "configuration",
+      "confidence": "high"
+    },
+    {
+      "id": "ab7a1bc8bad6b44d375047f2",
+      "kind": "runtime",
+      "name": "backend",
+      "provenance": "static",
+      "confidence": "high",
+      "runtime": "ab7a1bc8bad6b44d375047f2"
+    },
+    {
+      "id": "ad90d1c829b21f5aa379124a",
+      "kind": "external",
+      "name": "@dagrejs/dagre",
+      "provenance": "configuration",
+      "confidence": "high"
+    },
+    {
+      "id": "c3be9476d4ad3498f0c70f7f",
+      "kind": "method",
+      "name": "from_environment",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/core/config.py",
+        "line": 43,
+        "column": 5,
+        "endLine": 73,
+        "endColumn": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "c455ebc583bdaea946005788",
+      "kind": "runtime",
+      "name": "diagram-as-code-ai-assistant",
+      "provenance": "static",
+      "confidence": "high",
+      "runtime": "c455ebc583bdaea946005788"
+    },
+    {
+      "id": "c61772945d28b0b9cb76d601",
+      "kind": "function",
+      "name": "download_architecture_dsl",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/api/routes.py",
+        "line": 198,
+        "column": 1,
+        "endLine": 213,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "d25dd0b4fcf41c8282257f28",
+      "kind": "module",
+      "name": "frontend/src/App.tsx",
+      "location": {
+        "path": "frontend/src/App.tsx",
+        "line": 1
+      },
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "d93ffef76b4b834ae0f8c68c",
+      "kind": "function",
+      "name": "create_app",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/main.py",
+        "line": 8,
+        "column": 1,
+        "endLine": 17,
+        "endColumn": 15
+      },
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "id": "3627a95efcedb8eb120371ad",
+      "from": "14214c02c72f01c7dc790cf8",
+      "to": "17ee704371aa4477600b064e",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 186,
+            "column": 1,
+            "endLine": 194,
+            "endColumn": 48
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "2d80a70368238e6b8f42b064",
+      "from": "14214c02c72f01c7dc790cf8",
+      "to": "3181bd258464e52b72b19b35",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 112,
+            "column": 1,
+            "endLine": 117,
+            "endColumn": 80
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "b392422a8138bf964369799b",
+      "from": "14214c02c72f01c7dc790cf8",
+      "to": "32aa9864ec244edd04078bf6",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 176,
+            "column": 1,
+            "endLine": 182,
+            "endColumn": 108
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "400e4f2b65df71abc18976b2",
+      "from": "14214c02c72f01c7dc790cf8",
+      "to": "332b9e2531837f0d8a7c41e9",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 121,
+            "column": 1,
+            "endLine": 133,
+            "endColumn": 19
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "d03431cd1c2bcd52c9566bd5",
+      "from": "14214c02c72f01c7dc790cf8",
+      "to": "42c38032ce62e979e95d9802",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 38,
+            "column": 1,
+            "endLine": 39,
+            "endColumn": 28
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "99205827ff224c48e8cfce0f",
+      "from": "14214c02c72f01c7dc790cf8",
+      "to": "46b4850dbdf8489ab42abf87",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 43,
+            "column": 1,
+            "endLine": 45,
+            "endColumn": 71
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "8e6aee8d975078fc9dc0f6d2",
+      "from": "14214c02c72f01c7dc790cf8",
+      "to": "4a8a62119119a4aa09ff6f50",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 160,
+            "column": 1,
+            "endLine": 172,
+            "endColumn": 19
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "3501a43b782127411625cb94",
+      "from": "14214c02c72f01c7dc790cf8",
+      "to": "751a9da99ea14ee4ec7fe923",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 55,
+            "column": 1,
+            "endLine": 108,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "cb6c1f8e3b8a3022a5179448",
+      "from": "14214c02c72f01c7dc790cf8",
+      "to": "87990be48386e52acbc816c1",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 137,
+            "column": 1,
+            "endLine": 156,
+            "endColumn": 71
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "a35418a8ce265df1b95c8b7e",
+      "from": "14214c02c72f01c7dc790cf8",
+      "to": "9e00078becd785ed8097356f",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 48,
+            "column": 1,
+            "endLine": 52,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "877ce9dbc2469017c65c6393",
+      "from": "14214c02c72f01c7dc790cf8",
+      "to": "c61772945d28b0b9cb76d601",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 198,
+            "column": 1,
+            "endLine": 213,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "ac74b8188059f24fc1e985a3",
+      "from": "19f6dcc00139e0e5e3370480",
+      "to": "c3be9476d4ad3498f0c70f7f",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/core/config.py",
+            "line": 43,
+            "column": 5,
+            "endLine": 73,
+            "endColumn": 10
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "ed133baf00e675a339daba27",
+      "from": "31d5ef619b9c3574ae1aba2c",
+      "to": "19f6dcc00139e0e5e3370480",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/core/config.py",
+            "line": 32,
+            "column": 1,
+            "endLine": 73,
+            "endColumn": 10
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "85d20186998e5f130fac4fe9",
+      "from": "31d5ef619b9c3574ae1aba2c",
+      "to": "21d3792174af612a6d7bb35b",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/core/config.py",
+            "line": 10,
+            "column": 1,
+            "endLine": 14,
+            "endColumn": 17
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "f9de9768949c8abfd62c50f0",
+      "from": "31d5ef619b9c3574ae1aba2c",
+      "to": "2f31366f614f893d2a674a05",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/core/config.py",
+            "line": 17,
+            "column": 1,
+            "endLine": 21,
+            "endColumn": 17
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "94c72b00d359af77e495e655",
+      "from": "31d5ef619b9c3574ae1aba2c",
+      "to": "54a5f2b93b71ca04bd092ac6",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/core/config.py",
+            "line": 24,
+            "column": 1,
+            "endLine": 28,
+            "endColumn": 17
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "658a9739f5b9fa9894d6d90b",
+      "from": "36a861441d8d900fc913d591",
+      "to": "14214c02c72f01c7dc790cf8",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/main.py",
+            "line": 4,
+            "column": 1,
+            "endLine": 4,
+            "endColumn": 34
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "40ede7f044bf1a5afbaefda1",
+      "from": "36a861441d8d900fc913d591",
+      "to": "31d5ef619b9c3574ae1aba2c",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/main.py",
+            "line": 5,
+            "column": 1,
+            "endLine": 5,
+            "endColumn": 37
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "b6d7e6b05f466e4a0a0f739c",
+      "from": "36a861441d8d900fc913d591",
+      "to": "d93ffef76b4b834ae0f8c68c",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/main.py",
+            "line": 8,
+            "column": 1,
+            "endLine": 17,
+            "endColumn": 15
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "77ada59394f39c37bd81ad24",
+      "from": "56bc82c72b8754274a972a6f",
+      "to": "43823c136f3fa8acf8517cd3",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/main.tsx",
+            "line": 2,
+            "column": 1,
+            "endLine": 2,
+            "endColumn": 47
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "43e7396531a5cd376fe50943",
+      "from": "56bc82c72b8754274a972a6f",
+      "to": "9e1cfc7dd9907f2c4d7f126a",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/main.tsx",
+            "line": 1,
+            "column": 1,
+            "endLine": 1,
+            "endColumn": 36
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "087d835421b4ad06d160696a",
+      "from": "56bc82c72b8754274a972a6f",
+      "to": "d25dd0b4fcf41c8282257f28",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/main.tsx",
+            "line": 4,
+            "column": 1,
+            "endLine": 4,
+            "endColumn": 25
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "abfcf6cc2f63971a39fbd826",
+      "from": "7069e782fe1b73250881dbc6",
+      "to": "56bc82c72b8754274a972a6f",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/main.tsx",
+            "line": 1
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Source module belongs to this boundary"
+        }
+      ]
+    },
+    {
+      "id": "949b7929f2327cb653f0e81b",
+      "from": "7069e782fe1b73250881dbc6",
+      "to": "ab7a1bc8bad6b44d375047f2",
+      "kind": "communication",
+      "mechanism": "HTTP",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 42
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "HTTP route declaration"
+        },
+        {
+          "location": {
+            "path": "frontend/src/services/apiClient.ts",
+            "line": 127
+          },
+          "provenance": "static",
+          "resolution": "inferred",
+          "reason": "HTTP request path uses a declared local default origin"
+        }
+      ]
+    },
+    {
+      "id": "5caab1fbb232d6c0aa68db87",
+      "from": "7069e782fe1b73250881dbc6",
+      "to": "c455ebc583bdaea946005788",
+      "kind": "communication",
+      "mechanism": "VS Code messaging",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/extension.ts",
+            "line": 313
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "VS Code webview message discriminator"
+        },
+        {
+          "location": {
+            "path": "frontend/src/services/editorHost.ts",
+            "line": 70
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "VS Code webview message declaration"
+        },
+        {
+          "location": {
+            "path": "frontend/src/services/editorHost.ts",
+            "line": 78
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "VS Code webview message declaration"
+        },
+        {
+          "location": {
+            "path": "frontend/src/services/editorHost.ts",
+            "line": 88
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "VS Code webview message declaration"
+        }
+      ]
+    },
+    {
+      "id": "d521e48c1e1f4b8bfeaa0c42",
+      "from": "7069e782fe1b73250881dbc6",
+      "to": "d25dd0b4fcf41c8282257f28",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/App.tsx",
+            "line": 1
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Source module belongs to this boundary"
+        }
+      ]
+    },
+    {
+      "id": "cca8f140d7a6f73f2c83a122",
+      "from": "ab7a1bc8bad6b44d375047f2",
+      "to": "14214c02c72f01c7dc790cf8",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 1
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Source module belongs to this boundary"
+        }
+      ]
+    },
+    {
+      "id": "eae718edd4cf34db9a55af77",
+      "from": "ab7a1bc8bad6b44d375047f2",
+      "to": "31d5ef619b9c3574ae1aba2c",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/core/config.py",
+            "line": 1
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Source module belongs to this boundary"
+        }
+      ]
+    },
+    {
+      "id": "12138c256f02ac0c69a99b7a",
+      "from": "ab7a1bc8bad6b44d375047f2",
+      "to": "36a861441d8d900fc913d591",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/main.py",
+            "line": 1
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Source module belongs to this boundary"
+        }
+      ]
+    },
+    {
+      "id": "138ca62b2cd8baa903b80079",
+      "from": "c455ebc583bdaea946005788",
+      "to": "ab7a1bc8bad6b44d375047f2",
+      "kind": "communication",
+      "mechanism": "HTTP",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 42
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "HTTP route declaration"
+        },
+        {
+          "location": {
+            "path": "extension/src/extension.ts",
+            "line": 48
+          },
+          "provenance": "static",
+          "resolution": "inferred",
+          "reason": "HTTP forwarding of a validated route prefix"
+        }
+      ]
+    },
+    {
+      "id": "970c7b9e56acb52a1bb26872",
+      "from": "d25dd0b4fcf41c8282257f28",
+      "to": "19fff644bd032cdbd8b55615",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/App.tsx",
+            "line": 3,
+            "column": 16,
+            "endLine": 5,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "10aeab95c71cf27cb0ca12a7",
+      "from": "d25dd0b4fcf41c8282257f28",
+      "to": "19fff644bd032cdbd8b55615",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/App.tsx",
+            "line": 3,
+            "column": 16,
+            "endLine": 5,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "1efbf7039fee94af27269e4b",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "calls",
+      "name": "APIRouter",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 30,
+          "column": 10,
+          "endLine": 30,
+          "endColumn": 34
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "93e49adb3e7cf748e60f853c",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "calls",
+      "name": "ArchitectureEngine",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 34,
+          "column": 10,
+          "endLine": 34,
+          "endColumn": 30
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "38ba62a34fc3ee70d80532ae",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "calls",
+      "name": "DebertaArchitectureParser",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 32,
+          "column": 18,
+          "endLine": 32,
+          "endColumn": 45
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "a329e5069f9000e173a74d2e",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "calls",
+      "name": "LLMArchitectureParser",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 33,
+          "column": 14,
+          "endLine": 33,
+          "endColumn": 37
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "d99929b5e2e339c92a4d0475",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "calls",
+      "name": "RuleBasedArchitectureParser",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 31,
+          "column": 10,
+          "endLine": 31,
+          "endColumn": 39
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "289ef0815488a4c301428918",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "calls",
+      "name": "router.get",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 175,
+          "column": 2,
+          "endLine": 175,
+          "endColumn": 75
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "fe3ce228ecaacada230deac4",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "calls",
+      "name": "router.get",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 37,
+          "column": 2,
+          "endLine": 37,
+          "endColumn": 23
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "127bc0fb28a3a4cb4a6fca03",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "calls",
+      "name": "router.post",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 111,
+          "column": 2,
+          "endLine": 111,
+          "endColumn": 72
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "091945ecd632bfb148d6f1e6",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "calls",
+      "name": "router.post",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 120,
+          "column": 2,
+          "endLine": 120,
+          "endColumn": 71
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "0df1ed5c149198eb6dd0fe1a",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "calls",
+      "name": "router.post",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 136,
+          "column": 2,
+          "endLine": 136,
+          "endColumn": 72
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "e823b23ec1e507859594181c",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "calls",
+      "name": "router.post",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 159,
+          "column": 2,
+          "endLine": 159,
+          "endColumn": 76
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "9dece10d7bebdcd996fac253",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "calls",
+      "name": "router.post",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 185,
+          "column": 2,
+          "endLine": 185,
+          "endColumn": 76
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "abf0bdf99af6536705d92c42",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "calls",
+      "name": "router.post",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 197,
+          "column": 2,
+          "endLine": 197,
+          "endColumn": 48
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "164ec6f3a90ce7bc8f921c2d",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "calls",
+      "name": "router.post",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 42,
+          "column": 2,
+          "endLine": 42,
+          "endColumn": 66
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "1cb00c676ef2adcedeb506ec",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "imports",
+      "name": "fastapi.APIRouter",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 3,
+          "column": 1,
+          "endLine": 3,
+          "endColumn": 52
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "b136e42f36f5d0a519e5c83c",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "imports",
+      "name": "fastapi.HTTPException",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 3,
+          "column": 1,
+          "endLine": 3,
+          "endColumn": 52
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "e08c7fb472012e96721ea323",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "imports",
+      "name": "fastapi.Query",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 3,
+          "column": 1,
+          "endLine": 3,
+          "endColumn": 52
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "1b561729e983c542b93a5df2",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "imports",
+      "name": "fastapi.responses.Response",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 4,
+          "column": 1,
+          "endLine": 4,
+          "endColumn": 39
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "c5380e190168bae1d5a1fca7",
+      "from": "14214c02c72f01c7dc790cf8",
+      "kind": "imports",
+      "name": "typing.Literal",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 1,
+          "column": 1,
+          "endLine": 1,
+          "endColumn": 27
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "154ba17ab608cf31d104e814",
+      "from": "17ee704371aa4477600b064e",
+      "kind": "calls",
+      "name": "HTTPException",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/api/routes.py",
+          "line": 191,
+          "column": 15,
+          "endLine": 191,
+          "endColumn": 62
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    }
+  ],
+  "parserCoverage": {
+    "javascript:parsed": 2,
+    "python:parsed": 28,
+    "tsx:parsed": 18,
+    "typescript:parsed": 25,
+    "unknown:unsupported": 13
+  },
+  "runtimeMembership": {
+    "backend/app/api/routes.py": "ab7a1bc8bad6b44d375047f2",
+    "backend/app/core/config.py": "ab7a1bc8bad6b44d375047f2",
+    "backend/app/main.py": "ab7a1bc8bad6b44d375047f2",
+    "frontend/src/App.tsx": "7069e782fe1b73250881dbc6",
+    "frontend/src/main.tsx": "7069e782fe1b73250881dbc6"
+  }
+}

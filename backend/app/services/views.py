@@ -278,7 +278,7 @@ class C4ViewExtractor:
         project_endpoint: Callable[[ArchitectureElement], str | None],
         allowed_node_ids: set[str],
     ) -> list[ViewEdge]:
-        grouped: dict[tuple[str, str], list[ArchitectureRelationship]] = defaultdict(list)
+        grouped: dict[tuple[str, str, str | None, str], list[ArchitectureRelationship]] = defaultdict(list)
         for relationship in relationships:
             source = project_endpoint(elements[relationship.source_id])
             destination = project_endpoint(elements[relationship.destination_id])
@@ -290,20 +290,17 @@ class C4ViewExtractor:
                 or destination not in allowed_node_ids
             ):
                 continue
-            grouped[(source, destination)].append(relationship)
+            grouped[(source, destination, relationship.technology, relationship.description)].append(relationship)
 
         edges = []
-        for (source, destination), relations in grouped.items():
-            descriptions = list(dict.fromkeys(rel.description for rel in relations))
-            technologies = list(
-                dict.fromkeys(rel.technology for rel in relations if rel.technology)
-            )
+        for (source, destination, technology, description), relations in grouped.items():
             edges.append(
                 ViewEdge(
                     source_id=source,
                     destination_id=destination,
-                    description="; ".join(descriptions),
-                    technology=", ".join(technologies) or None,
+                    description=description,
+                    technology=technology,
+                    channel=f"{technology or ''}:{description}",
                     relationships=relations,
                 )
             )

@@ -6,6 +6,7 @@ import * as vscode from "vscode";
 
 import { analyzeFiles, isRuntimeSource, sourceKind, sourcePriority, type SourceFile } from "./analyze";
 import type { AstRegistry } from "./ast/registry";
+import { DependencyGraph } from "./dependencyGraph";
 import { isJvmSourceTree } from "./technologies";
 import type { SourceLocation } from "../../frontend/src/services/editorHost";
 
@@ -226,9 +227,10 @@ export async function analyzeRepository(folder: RepositoryRoot, token: vscode.Ca
   });
   if (token.isCancellationRequested || signal?.aborted) return undefined;
   requireTrusted();
-  const result = analyzeFiles(scanned.files, folder.name, rootKey(folder), parsed);
+  const graph = registry && new DependencyGraph();
+  const result = analyzeFiles(scanned.files, folder.name, rootKey(folder), parsed, graph);
   result.warnings.push(...scanned.warnings);
-  return result;
+  return { ...result, graph: graph?.finish() };
 }
 
 export function approvedSourceRoot(uri: vscode.Uri, roots: RepositoryRoot[]) {
@@ -287,7 +289,9 @@ export async function analyzeSourceFile(uri: vscode.Uri, roots: RepositoryRoot[]
   const files = [{ path, text, firstLine: selection?.firstLine, firstColumn: selection?.firstColumn }];
   const parsed = await registry?.inspectFiles(files.filter(isRuntimeSource));
   requireTrusted();
-  return analyzeFiles(files, folder.name, rootKey(folder), parsed);
+  const graph = registry && new DependencyGraph();
+  const result = analyzeFiles(files, folder.name, rootKey(folder), parsed, graph);
+  return { ...result, graph: graph?.finish() };
 }
 
 export async function revealSource(location: SourceLocation, roots: RepositoryRoot[]) {
@@ -299,7 +303,11 @@ export async function revealSource(location: SourceLocation, roots: RepositoryRo
   const { target } = await checkPath(folder, location.path);
   const document = await vscode.workspace.openTextDocument(vscode.Uri.file(target));
   const line = Math.min(location.line - 1, document.lineCount - 1);
+  const range = document.lineAt(line).range;
+  const column = location.column;
+  const position = typeof column === "number" && Number.isSafeInteger(column) && column > 0
+    ? new vscode.Position(line, Math.min(column - 1, range.end.character)) : undefined;
   await vscode.window.showTextDocument(document, { viewColumn: vscode.ViewColumn.Beside,
-    selection: document.lineAt(line).range, preview: true });
+    selection: position ? new vscode.Range(position, position) : range, preview: true });
 }
 

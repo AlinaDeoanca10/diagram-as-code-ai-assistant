@@ -11,7 +11,7 @@ interface ElementInspectorProps {
   model: ArchitectureModel;
   editable: boolean;
   source?: SourceLocation;
-  relationshipSource?: (relationship: ArchitectureRelationship) => SourceLocation | undefined;
+  relationshipSource?: (relationship: ArchitectureRelationship) => SourceLocation[];
   onOpenSource?: (location: SourceLocation) => void;
   sourceError?: string;
   showLegend?: boolean;
@@ -33,6 +33,8 @@ export function ElementInspector({ selection, model, editable, onEdit, onRemove,
         {location.status && <p className="field-hint">
           <strong>{location.status === "detected" ? "Detected" : location.status === "documented" ? "Documentation-derived" : "Inferred"}
             {location.confidence && ` · ${location.confidence} confidence`}</strong>
+          {location.kind && <> · {location.kind}</>}
+          {location.provenance && <> · {location.provenance.toUpperCase()}</>}
           {location.reason && <> · {location.reason}</>}
         </p>}
         <button type="button" className="button button--secondary" title={`${location.path}:${location.line}`}
@@ -123,7 +125,7 @@ export function ElementInspector({ selection, model, editable, onEdit, onRemove,
           {relationships.length > 0 && (
             <ul className="inspector__relationships" aria-label="Model relationships">
               {relationships.map((relationship) => (
-                <li key={JSON.stringify([relationship.source_id, relationship.destination_id, relationship.description])}>
+                <li key={JSON.stringify([relationship.source_id, relationship.destination_id, relationship.description, relationship.technology])}>
                   <strong>{nameById.get(relationship.source_id)} → {nameById.get(relationship.destination_id)}</strong>
                   <span>{relationship.description}</span>
                   <div className="button-row button-row--compact">
@@ -134,7 +136,12 @@ export function ElementInspector({ selection, model, editable, onEdit, onRemove,
                       kind: "remove_relationship", relationship,
                     }, `Remove the relationship “${relationship.description}”?`)}>Remove</button>
                   </div>
-                  {showEvidence(relationshipSource?.(relationship))}
+                  {(relationshipSource?.(relationship) ?? []).map((location) => (
+                    <div key={JSON.stringify(location)}>
+                      <code>{location.path}:{location.line}{location.column ? `:${location.column}` : ""}</code>
+                      {showEvidence(location)}
+                    </div>
+                  ))}
                 </li>
               ))}
             </ul>

@@ -5,7 +5,8 @@ import {
 } from "../services/apiClient";
 import { editorHost, type SourceAnalysis, type SourceLocation } from "../services/editorHost";
 import { SOURCE_ANALYZER } from "../services/sourceProtocol";
-import { dslId, dslLayoutId, dslViewKey, editWithDslIds, readLayouts, readSources, relationshipSourceKey, type WorkspaceFile } from "../services/workspaceFiles";
+import { dslId, dslLayoutId, dslViewKey, editWithDslIds, readLayouts, readSources, readSupportingSources,
+  relationshipSourceKey, type WorkspaceFile } from "../services/workspaceFiles";
 import type {
   ArchitectureSnapshot, DiagramEdit, DiagramPositions, GenerateResponse, WorkspaceLayouts,
 } from "../types/architecture";
@@ -22,6 +23,7 @@ interface Workspace {
   manuallyApplied: boolean;
   layouts: WorkspaceLayouts;
   sources?: Record<string, SourceLocation>;
+  supportingSources?: Record<string, SourceLocation[]>;
 }
 
 interface History {
@@ -39,7 +41,7 @@ function restoreWorkspace(): Workspace | null {
     const saved = (editorHost ? editorHost.getSession() : JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "null")) as Partial<Workspace> | null;
     if (saved && isGenerateResponse(saved.result) && typeof saved.draft === "string" && typeof saved.manuallyApplied === "boolean") {
       return { result: saved.result, draft: saved.draft, manuallyApplied: saved.manuallyApplied,
-        layouts: readLayouts(saved.layouts ?? {}), sources: readSources(saved.sources) };
+        layouts: readLayouts(saved.layouts ?? {}), sources: readSources(saved.sources), supportingSources: readSupportingSources(saved.supportingSources) };
     }
   } catch {
     // The editor can still run when browser storage is unavailable or unreadable.
@@ -141,7 +143,7 @@ export function useArchitectureGenerator() {
       const result = await applyArchitectureDsl(file.dsl, { signal, lazyViews: true });
       return { result: { ...result, mode: file.sources ? "source" : undefined, source_semantics: file.sourceSemantics, sourceExtractor: file.sourceExtractor,
         warnings: file.sourceSemantics?.warning ? [file.sourceSemantics.warning] : [] },
-        draft: file.draft, manuallyApplied: true, layouts: file.layouts, sources: file.sources };
+        draft: file.draft, manuallyApplied: true, layouts: file.layouts, sources: file.sources, supportingSources: file.supportingSources };
     });
   }
 
@@ -153,12 +155,16 @@ export function useArchitectureGenerator() {
       const result = await loadArchitectureModel(analysis.model, { signal, lazyViews: true });
       const sources = Object.fromEntries([
         ...Object.entries(analysis.sources).map(([id, source]) => [dslId(result, id), source] as const),
-        ...(analysis.relationshipSources ?? []).map(({ relationship, source }) => [relationshipSourceKey(result, relationship), source] as const),
       ]);
+      const supporting: Record<string, SourceLocation[]> = {};
+      for (const { relationship, source } of analysis.relationshipSources ?? []) {
+        const key = relationshipSourceKey(result, relationship);
+        (supporting[key] ??= []).push(source);
+      }
       const warning = result.source_semantics?.warning;
       return { result: { ...result, mode: "source", sourceExtractor: analysis.extractor,
         warnings: warning ? [...analysis.warnings, warning] : analysis.warnings }, draft: result.dsl,
-        manuallyApplied: true, layouts: {}, sources };
+        manuallyApplied: true, layouts: {}, sources, supportingSources: supporting };
     });
   }
 
@@ -206,8 +212,9 @@ export function useArchitectureGenerator() {
     draft: workspace?.draft ?? "",
     layouts: workspace?.layouts ?? {},
     sources: workspace?.sources,
+    supportingSources: workspace?.supportingSources,
     workspaceFile: workspace && { version: 1 as const, dsl: workspace.result.dsl,
-      draft: workspace.draft, layouts: workspace.layouts, sources: workspace.sources,
+      draft: workspace.draft, layouts: workspace.layouts, sources: workspace.sources, supportingSources: workspace.supportingSources,
       sourceSemantics: workspace.result.source_semantics, sourceExtractor: workspace.result.sourceExtractor },
     manuallyApplied: workspace?.manuallyApplied ?? false,
     draftChanged, needsIdSync, hasManualChanges, storageFailed,

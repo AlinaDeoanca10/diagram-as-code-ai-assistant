@@ -373,7 +373,11 @@ export function GeneratorPage() {
           ) : (
             <ElementInspector selection={selection} model={result.model} editable={editable} showLegend={!host}
               source={source}
-              relationshipSource={host ? (relationship) => workspace.sources?.[relationshipSourceKey(result, relationship)] : undefined}
+              relationshipSource={host ? (relationship) => {
+                const key = relationshipSourceKey(result, relationship);
+                const legacy = workspace.sources?.[key];
+                return workspace.supportingSources?.[key] ?? (legacy ? [legacy] : []);
+              } : undefined}
               onOpenSource={host ? openSource : undefined}
               sourceError={sourceError}
               onEdit={openForm} onRemove={(edit, message) => setConfirmation({

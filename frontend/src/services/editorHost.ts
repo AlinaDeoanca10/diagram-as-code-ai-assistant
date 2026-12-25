@@ -8,6 +8,9 @@ export interface SourceLocation {
   status?: "detected" | "inferred" | "documented";
   confidence?: "high" | "medium";
   reason?: string;
+  kind?: string;
+  provenance?: "ast" | "static" | "configuration";
+  column?: number;
 }
 
 export interface SourceAnalysis {

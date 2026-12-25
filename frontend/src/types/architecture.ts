@@ -69,6 +69,7 @@ export interface ViewEdge {
   destination_id: string;
   description: string;
   technology: string | null;
+  channel?: string | null;
   relationships?: ArchitectureRelationship[];
 }
 

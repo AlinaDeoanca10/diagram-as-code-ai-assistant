@@ -6,6 +6,7 @@ import * as vscode from "vscode";
 import type { SelectedAnalysis, SourceLocation, SourceMode, SourceTarget } from "../../frontend/src/services/editorHost";
 import { ANALYZE_SOURCE_ACTION } from "../../frontend/src/services/sourceProtocol";
 import { AstRegistry } from "./ast/registry";
+import type { SourceDependencyGraph } from "./dependencyGraph";
 import { analyzeRepository, analyzeSourceFile, approvedSourceRoot, captureSelection, describeSourceFile, requireTrusted, revealSource,
   type CapturedSelection, type RepositoryRoot } from "./repository";
 
@@ -112,6 +113,7 @@ export function activate(context: vscode.ExtensionContext) {
   let editor: { panel: vscode.WebviewPanel; present: (result: SelectedAnalysis, input: SourceInput) => void } | undefined;
   let lastWorkspaceFolder: vscode.WorkspaceFolder | undefined;
   let lastSelection = Promise.resolve<CapturedSelection | undefined>(undefined);
+  let latestGraph: { graph: SourceDependencyGraph; root: RepositoryRoot } | undefined;
   const pickedRoots = new Map<string, { root: RepositoryRoot; external: boolean }>();
   const assets = vscode.Uri.joinPath(context.extensionUri, "dist", "webview");
 
@@ -202,7 +204,37 @@ export function activate(context: vscode.ExtensionContext) {
         ? await analyzeSourceFile(input.selection.uri, allowableRoots(), input.selection, registry)
         : await analyzeSourceFile(input.uri, allowableRoots(), undefined, registry);
     requireTrusted();
-    return analysis && !signal?.aborted ? { analysis, target } : null;
+    if (!analysis || signal?.aborted) return null;
+    const { graph, ...result } = analysis;
+    const root = input.kind === "repository" ? activeRepository(input.folder) :
+      approvedSourceRoot(input.kind === "file" ? input.uri : input.selection.uri, allowableRoots());
+    if (graph && root) latestGraph = { graph, root };
+    return { analysis: result, target };
+  }
+
+  async function showGraph(exportFile: boolean) {
+    try {
+      requireTrusted();
+      if (!latestGraph) throw new Error("Generate an architecture from a repository or source selection first.");
+      const { graph, root } = latestGraph;
+      activeRepository(root);
+      const text = JSON.stringify(graph, null, 2) + "\n";
+      if (exportFile) {
+        const file = await vscode.window.showSaveDialog({
+          defaultUri: vscode.Uri.joinPath(root.uri, "source-dependency-graph.json"), filters: { JSON: ["json"] },
+        });
+        if (!file) return;
+        requireTrusted();
+        activeRepository(root);
+        await vscode.workspace.fs.writeFile(file, Buffer.from(text));
+      } else {
+        const document = await vscode.workspace.openTextDocument({ language: "json", content: text });
+        requireTrusted();
+        await vscode.window.showTextDocument(document, { viewColumn: vscode.ViewColumn.Beside, preview: true });
+      }
+    } catch (error) {
+      void vscode.window.showErrorMessage(error instanceof Error ? error.message : "Could not open the source dependency graph.");
+    }
   }
 
   function attach(panel: vscode.WebviewPanel) {
@@ -341,6 +373,8 @@ export function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand("diagramAsCode.open", () => { openEditor(); }),
     vscode.commands.registerCommand("diagramAsCode.analyzeSelection", () => showAnalysis("selection")),
     vscode.commands.registerCommand("diagramAsCode.analyzeRepository", () => showAnalysis("repository")),
+    vscode.commands.registerCommand("diagramAsCode.inspectDependencyGraph", () => showGraph(false)),
+    vscode.commands.registerCommand("diagramAsCode.exportDependencyGraph", () => showGraph(true)),
     vscode.window.registerWebviewPanelSerializer(VIEW_TYPE, { async deserializeWebviewPanel(panel) { attach(panel); } }),
   );
 }

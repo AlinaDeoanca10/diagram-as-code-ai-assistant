@@ -41,6 +41,7 @@ export interface C4EdgeData extends Record<string, unknown> {
   relationship: ViewEdge;
   sourceName: string;
   destinationName: string;
+  bend?: number;
 }
 
 export type C4FlowNode = Node<C4NodeData, "c4"> | Node<BoundaryNodeData, "boundary">;
@@ -63,7 +64,7 @@ export function resolveDiagramLayout(view: ArchitectureView, model: Architecture
 }
 
 export function edgeId(edge: ViewEdge): string {
-  return `${edge.source_id}->${edge.destination_id}`;
+  return edge.channel ? JSON.stringify([edge.source_id, edge.destination_id, edge.channel]) : `${edge.source_id}->${edge.destination_id}`;
 }
 
 export function edgeLabel(edge: ViewEdge): string {
@@ -140,15 +141,32 @@ export function layoutView(
         : [];
 
   const nameById = new Map(view.nodes.map((node) => [node.id, node.name]));
+  const pairKey = (edge: ViewEdge) => JSON.stringify([edge.source_id, edge.destination_id].sort());
+  const parallel = new Map<string, ViewEdge[]>();
+  for (const edge of drawableEdges) {
+    const key = pairKey(edge);
+    const siblings = parallel.get(key) ?? [];
+    siblings.push(edge);
+    parallel.set(key, siblings);
+  }
+  const bends = new Map<ViewEdge, number>();
+  for (const siblings of parallel.values()) {
+    if (siblings.length < 2) continue;
+    for (const [index, edge] of siblings.entries()) {
+      const direction = edge.source_id < edge.destination_id ? 1 : -1;
+      bends.set(edge, (index - (siblings.length - 1) / 2) * direction * 55);
+    }
+  }
   const edges: C4FlowEdge[] = drawableEdges.map((relationship) => ({
     id: edgeId(relationship),
     source: relationship.source_id,
     target: relationship.destination_id,
-    type: "default",
+    type: bends.has(relationship) ? "channel" : "default",
     label: edgeLabel(relationship),
     markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18 },
     data: {
       relationship,
+      bend: bends.get(relationship),
       sourceName: nameById.get(relationship.source_id) ?? relationship.source_id,
       destinationName: nameById.get(relationship.destination_id) ?? relationship.destination_id,
     },

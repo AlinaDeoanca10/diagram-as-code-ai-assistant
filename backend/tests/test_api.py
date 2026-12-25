@@ -194,6 +194,30 @@ workspace "Hotel" {
     assert "component:api" not in removed["views"] and removed["model"]["relationships"] == []
 
 
+def test_parallel_relationship_channels_survive_projection_and_dsl_round_trip():
+    model = {
+        "project_name": "Example",
+        "description": "",
+        "elements": [
+            {"id": "system", "name": "Example", "type": "software_system"},
+            {"id": "a", "name": "API", "type": "container", "parent_id": "system"},
+            {"id": "b", "name": "Client", "type": "container", "parent_id": "system"},
+        ],
+        "relationships": [
+            {"source_id": "a", "destination_id": "b", "description": "Streams events", "technology": "SSE"},
+            {"source_id": "a", "destination_id": "b", "description": "Calls status endpoint", "technology": "HTTP"},
+            {"source_id": "a", "destination_id": "b", "description": "Author's note"},
+        ],
+    }
+    generated = client.post("/api/architecture/model", json=model).json()
+    parsed = client.post("/api/architecture/dsl", json={"dsl": generated["dsl"]}).json()
+    edges = parsed["views"]["container"]["edges"]
+    assert len({edge["channel"] for edge in edges}) == 3
+    assert {edge["technology"] for edge in edges} == {"HTTP", "SSE", None}
+    assert sorted(edge["description"] for edge in edges) == ["Author's note", "Calls status endpoint", "Streams events"]
+    assert all(len(edge["relationships"]) == 1 for edge in edges)
+
+
 def test_lazy_views_project_on_request_and_reuse_unaffected_versions(monkeypatch):
     engine = routes.engine
     projected = []
