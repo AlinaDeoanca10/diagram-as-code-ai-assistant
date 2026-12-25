@@ -1,0 +1,3444 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "id": "004e117028fa1676129ddf2a",
+      "kind": "function",
+      "name": "location",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 46,
+        "column": 1,
+        "endLine": 48,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "0258ef9ae28ec97c9887ba4b",
+      "kind": "function",
+      "name": "connect",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/componentClustering.ts",
+        "line": 91,
+        "column": 5,
+        "endLine": 93,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "02f53ea3cc1f8c3913b6b378",
+      "kind": "method",
+      "name": "packageTarget",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 133,
+        "column": 3,
+        "endLine": 139,
+        "endColumn": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "05cfb010d65a136f62f3cc4d",
+      "kind": "method",
+      "name": "_container_view",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 78,
+        "column": 5,
+        "endLine": 115,
+        "endColumn": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "06a1fec2839c09dd788606eb",
+      "kind": "function",
+      "name": "shiftOutside",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 211,
+        "column": 3,
+        "endLine": 223,
+        "endColumn": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "0f0b024988ad8e1c3206855d",
+      "kind": "method",
+      "name": "astReferences",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 163,
+        "column": 3,
+        "endLine": 200,
+        "endColumn": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "161212b1514adb1a26fad883",
+      "kind": "function",
+      "name": "buildBoundaries",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 230,
+        "column": 1,
+        "endLine": 271,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "1c8c55a15e0e6f5cc33dbcb3",
+      "kind": "function",
+      "name": "agglomerative",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/componentClustering.ts",
+        "line": 140,
+        "column": 1,
+        "endLine": 163,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "1df275736a27d8dd3cb0f7cf",
+      "kind": "method",
+      "name": "extract",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 20,
+        "column": 5,
+        "endLine": 25,
+        "endColumn": 77
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "20c052c051066d9f9478ed09",
+      "kind": "function",
+      "name": "buildGroupBoundaries",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 284,
+        "column": 1,
+        "endLine": 370,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "213d926f7fd40ee92b72a305",
+      "kind": "method",
+      "name": "project",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 37,
+        "column": 5,
+        "endLine": 53,
+        "endColumn": 54
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "218d3590c1ccba8092f4bd37",
+      "kind": "function",
+      "name": "recoverComponents",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/componentRecovery.ts",
+        "line": 16,
+        "column": 8,
+        "endLine": 43,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "23b8326b72076ce183df9098",
+      "kind": "function",
+      "name": "projectDependencies",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/componentClustering.ts",
+        "line": 33,
+        "column": 8,
+        "endLine": 72,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "2516224c86a4ea580c5ebf1e",
+      "kind": "class",
+      "name": "DependencyGraph",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 67,
+        "column": 8,
+        "endLine": 237,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "28046347b7a4c49d78c6d872",
+      "kind": "function",
+      "name": "peekDiagramLayout",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 52,
+        "column": 8,
+        "endLine": 55,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "2a715356dd5cf4df00c3b4f2",
+      "kind": "method",
+      "name": "runtime",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 77,
+        "column": 3,
+        "endLine": 83,
+        "endColumn": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "302c0352eaa4cc0f35bf3dda",
+      "kind": "function",
+      "name": "closest",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 60,
+        "column": 1,
+        "endLine": 65,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "33b2f84507c40a54ebb216a0",
+      "kind": "function",
+      "name": "safeReference",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 41,
+        "column": 1,
+        "endLine": 44,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "3721e4da82a412f75b8fb775",
+      "kind": "method",
+      "name": "_node",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 310,
+        "column": 5,
+        "endLine": 317,
+        "endColumn": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "3e5c393b5a96b54971c0db97",
+      "kind": "function",
+      "name": "resolveDiagramLayout",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 58,
+        "column": 8,
+        "endLine": 64,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "432727e958cd78fe05b408c6",
+      "kind": "function",
+      "name": "(redacted)",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 184,
+        "column": 1,
+        "endLine": 227,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "43823c136f3fa8acf8517cd3",
+      "kind": "external",
+      "name": "react-dom",
+      "provenance": "configuration",
+      "confidence": "high"
+    },
+    {
+      "id": "4676964d92e1b91cc5d87a11",
+      "kind": "method",
+      "name": "view_keys",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 28,
+        "column": 5,
+        "endLine": 35,
+        "endColumn": 20
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "46bb5d556592ab34f63a898d",
+      "kind": "external",
+      "name": "@xyflow/react",
+      "provenance": "configuration",
+      "confidence": "high"
+    },
+    {
+      "id": "494792e924f8e81f5280aaa1",
+      "kind": "module",
+      "name": "extension/src/dependencyGraph.ts",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 1
+      },
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "5e84785cd999b095768b79ba",
+      "kind": "method",
+      "name": "_project_relationships",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 275,
+        "column": 5,
+        "endLine": 307,
+        "endColumn": 21
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "6091d278b8d4ae9a1888a636",
+      "kind": "method",
+      "name": "_deployment_view",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 174,
+        "column": 5,
+        "endLine": 207,
+        "endColumn": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "68c5277a1e5c4e890e189a69",
+      "kind": "method",
+      "name": "runtimeLink",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 210,
+        "column": 3,
+        "endLine": 214,
+        "endColumn": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "692f4175531094f81ea2e2fb",
+      "kind": "function",
+      "name": "partition",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/componentClustering.ts",
+        "line": 165,
+        "column": 8,
+        "endLine": 191,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "7069e782fe1b73250881dbc6",
+      "kind": "runtime",
+      "name": "diagram-as-code-frontend",
+      "provenance": "static",
+      "confidence": "high",
+      "runtime": "7069e782fe1b73250881dbc6"
+    },
+    {
+      "id": "777c82ff27fe93a3abdecbe7",
+      "kind": "module",
+      "name": "extension/src/componentClustering.ts",
+      "location": {
+        "path": "extension/src/componentClustering.ts",
+        "line": 1
+      },
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "77ee9c8b586e73359c7a4492",
+      "kind": "method",
+      "name": "source",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 85,
+        "column": 3,
+        "endLine": 126,
+        "endColumn": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "7a5aadce655d5da5cbbfeb12",
+      "kind": "function",
+      "name": "fact",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 50,
+        "column": 1,
+        "endLine": 53,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "7b3c595dc159d28d520bf14e",
+      "kind": "method",
+      "name": "declaration",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 128,
+        "column": 3,
+        "endLine": 131,
+        "endColumn": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "7ba6e547b2be8c43ad2a1ca8",
+      "kind": "function",
+      "name": "contains",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 55,
+        "column": 1,
+        "endLine": 58,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "8b3bbbcf30de42a86f322236",
+      "kind": "method",
+      "name": "_container_endpoint",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 252,
+        "column": 5,
+        "endLine": 272,
+        "endColumn": 20
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "916b3fd4ba7a1ad9bb186d32",
+      "kind": "interface",
+      "name": "BoundaryNodeData",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 33,
+        "column": 8,
+        "endLine": 38,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "91931c835dde6f4193912c84",
+      "kind": "method",
+      "name": "_context_endpoint",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 234,
+        "column": 5,
+        "endLine": 249,
+        "endColumn": 26
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "93518882ac80c0512ec98603",
+      "kind": "method",
+      "name": "select_main_system",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 210,
+        "column": 5,
+        "endLine": 231,
+        "endColumn": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "94d6b023707ba1223b01e954",
+      "kind": "function",
+      "name": "layoutView",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 74,
+        "column": 8,
+        "endLine": 176,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "981422acd81739d3777debb3",
+      "kind": "method",
+      "name": "_component_view",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 117,
+        "column": 5,
+        "endLine": 172,
+        "endColumn": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "9a57ea8c49944e224027db28",
+      "kind": "interface",
+      "name": "C4EdgeData",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 40,
+        "column": 8,
+        "endLine": 45,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "9e1cfc7dd9907f2c4d7f126a",
+      "kind": "external",
+      "name": "react",
+      "provenance": "configuration",
+      "confidence": "high"
+    },
+    {
+      "id": "a28a605c50251e304820c073",
+      "kind": "function",
+      "name": "componentNames",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/componentClustering.ts",
+        "line": 193,
+        "column": 8,
+        "endLine": 218,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "a2a85947a53bba8d64aae512",
+      "kind": "interface",
+      "name": "C4NodeData",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 29,
+        "column": 8,
+        "endLine": 31,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "a4e110bf6022a08e7d831bd3",
+      "kind": "function",
+      "name": "box",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 294,
+        "column": 3,
+        "endLine": 327,
+        "endColumn": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "a561221222784f21b0e67ceb",
+      "kind": "function",
+      "name": "endpoint",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 133,
+        "column": 9,
+        "endLine": 140,
+        "endColumn": 79
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "a593793fcef1f5251d5b6c53",
+      "kind": "function",
+      "name": "edgeLabel",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 70,
+        "column": 8,
+        "endLine": 72,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "ab7a1bc8bad6b44d375047f2",
+      "kind": "runtime",
+      "name": "backend",
+      "provenance": "static",
+      "confidence": "high",
+      "runtime": "ab7a1bc8bad6b44d375047f2"
+    },
+    {
+      "id": "ad90d1c829b21f5aa379124a",
+      "kind": "external",
+      "name": "@dagrejs/dagre",
+      "provenance": "configuration",
+      "confidence": "high"
+    },
+    {
+      "id": "adba947c74077c01f8a8ef47",
+      "kind": "function",
+      "name": "edgeId",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 66,
+        "column": 8,
+        "endLine": 68,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "b3ba8c65eb1ce9d8e84c220e",
+      "kind": "module",
+      "name": "extension/src/componentRecovery.ts",
+      "location": {
+        "path": "extension/src/componentRecovery.ts",
+        "line": 1
+      },
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "b4c38fbc8b42b9d5500ef771",
+      "kind": "module",
+      "name": "frontend/src/services/diagramLayout.ts",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 1
+      },
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "b7ec8df41d61e868942aaf9d",
+      "kind": "method",
+      "name": "external",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 202,
+        "column": 3,
+        "endLine": 208,
+        "endColumn": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "b8550740c091ea32ca7b32c3",
+      "kind": "class",
+      "name": "C4ViewExtractor",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 14,
+        "column": 1,
+        "endLine": 317,
+        "endColumn": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "bdfab655766f14091fa80aaf",
+      "kind": "method",
+      "name": "dependency",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 141,
+        "column": 3,
+        "endLine": 161,
+        "endColumn": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "c1d5c767012dbe1babbc810e",
+      "kind": "method",
+      "name": "edge",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 216,
+        "column": 3,
+        "endLine": 223,
+        "endColumn": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "c455ebc583bdaea946005788",
+      "kind": "runtime",
+      "name": "diagram-as-code-ai-assistant",
+      "provenance": "static",
+      "confidence": "high",
+      "runtime": "c455ebc583bdaea946005788"
+    },
+    {
+      "id": "caf94778c8ad2413c3f55584",
+      "kind": "method",
+      "name": "_context_view",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 55,
+        "column": 5,
+        "endLine": 76,
+        "endColumn": 10
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "d7e84798394756fc59c12e05",
+      "kind": "method",
+      "name": "finish",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/dependencyGraph.ts",
+        "line": 225,
+        "column": 3,
+        "endLine": 236,
+        "endColumn": 4
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "db4d383f0907578ac4172572",
+      "kind": "function",
+      "name": "keyed",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/componentClustering.ts",
+        "line": 74,
+        "column": 1,
+        "endLine": 78,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "ec57a9beb60f4545d1ba539f",
+      "kind": "function",
+      "name": "groupLabel",
+      "runtime": "7069e782fe1b73250881dbc6",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "frontend/src/services/diagramLayout.ts",
+        "line": 274,
+        "column": 8,
+        "endLine": 278,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "ec9080ccdfb1c4f9f609fe98",
+      "kind": "module",
+      "name": "backend/app/services/views.py",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 1
+      },
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "ee6531ab265ae886ad87d95f",
+      "kind": "function",
+      "name": "container_endpoint",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 94,
+        "column": 9,
+        "endLine": 95,
+        "endColumn": 73
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "ef71275ba9f4ebd80fad69b2",
+      "kind": "function",
+      "name": "prepareComponents",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/componentRecovery.ts",
+        "line": 7,
+        "column": 8,
+        "endLine": 14,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "f10a7f02cb915f48a82bf5b6",
+      "kind": "constructor",
+      "name": "__init__",
+      "runtime": "ab7a1bc8bad6b44d375047f2",
+      "language": "Python",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/app/services/views.py",
+        "line": 17,
+        "column": 5,
+        "endLine": 18,
+        "endColumn": 67
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "f6e8681e3ccd79a50cbe78b5",
+      "kind": "function",
+      "name": "communities",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/componentClustering.ts",
+        "line": 85,
+        "column": 1,
+        "endLine": 138,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "ff9a5bbadf53b588b56dbd35",
+      "kind": "function",
+      "name": "stablePartition",
+      "runtime": "c455ebc583bdaea946005788",
+      "language": "TypeScript",
+      "provenance": "ast",
+      "location": {
+        "path": "extension/src/componentClustering.ts",
+        "line": 80,
+        "column": 8,
+        "endLine": 82,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "id": "24ee731260725411a9a18a46",
+      "from": "05cfb010d65a136f62f3cc4d",
+      "to": "ee6531ab265ae886ad87d95f",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 94,
+            "column": 9,
+            "endLine": 95,
+            "endColumn": 73
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "6f2ff5c63330811b3fa937f5",
+      "from": "20c052c051066d9f9478ed09",
+      "to": "a4e110bf6022a08e7d831bd3",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 294,
+            "column": 3,
+            "endLine": 327,
+            "endColumn": 4
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "92644653c238d30409541d97",
+      "from": "2516224c86a4ea580c5ebf1e",
+      "to": "02f53ea3cc1f8c3913b6b378",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 133,
+            "column": 3,
+            "endLine": 139,
+            "endColumn": 4
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "c2077ff027823264e4e0eda0",
+      "from": "2516224c86a4ea580c5ebf1e",
+      "to": "0f0b024988ad8e1c3206855d",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 163,
+            "column": 3,
+            "endLine": 200,
+            "endColumn": 4
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "d5fb52048054b893fd6ec94a",
+      "from": "2516224c86a4ea580c5ebf1e",
+      "to": "2a715356dd5cf4df00c3b4f2",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 77,
+            "column": 3,
+            "endLine": 83,
+            "endColumn": 4
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "05d0b6386745ee4fcd687677",
+      "from": "2516224c86a4ea580c5ebf1e",
+      "to": "68c5277a1e5c4e890e189a69",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 210,
+            "column": 3,
+            "endLine": 214,
+            "endColumn": 4
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "e45b76c10dc9b7472752cab7",
+      "from": "2516224c86a4ea580c5ebf1e",
+      "to": "77ee9c8b586e73359c7a4492",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 85,
+            "column": 3,
+            "endLine": 126,
+            "endColumn": 4
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "987d76ea960fc3f9d67dd9c4",
+      "from": "2516224c86a4ea580c5ebf1e",
+      "to": "7b3c595dc159d28d520bf14e",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 128,
+            "column": 3,
+            "endLine": 131,
+            "endColumn": 4
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "e6f5366d87854d0562aef8d2",
+      "from": "2516224c86a4ea580c5ebf1e",
+      "to": "b7ec8df41d61e868942aaf9d",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 202,
+            "column": 3,
+            "endLine": 208,
+            "endColumn": 4
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "2ade2358a639d644c1a755e8",
+      "from": "2516224c86a4ea580c5ebf1e",
+      "to": "bdfab655766f14091fa80aaf",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 141,
+            "column": 3,
+            "endLine": 161,
+            "endColumn": 4
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "119fdd0a271b24300fc3ed37",
+      "from": "2516224c86a4ea580c5ebf1e",
+      "to": "c1d5c767012dbe1babbc810e",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 216,
+            "column": 3,
+            "endLine": 223,
+            "endColumn": 4
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "53be829361b6a2a0eca221b3",
+      "from": "2516224c86a4ea580c5ebf1e",
+      "to": "d7e84798394756fc59c12e05",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 225,
+            "column": 3,
+            "endLine": 236,
+            "endColumn": 4
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "b0cd8a8aad10ecfe57723c57",
+      "from": "432727e958cd78fe05b408c6",
+      "to": "06a1fec2839c09dd788606eb",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 211,
+            "column": 3,
+            "endLine": 223,
+            "endColumn": 4
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "9308e17d43eb6d5a3fc1616d",
+      "from": "494792e924f8e81f5280aaa1",
+      "to": "004e117028fa1676129ddf2a",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 46,
+            "column": 1,
+            "endLine": 48,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "59220b922de3ac9da75856fa",
+      "from": "494792e924f8e81f5280aaa1",
+      "to": "2516224c86a4ea580c5ebf1e",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 67,
+            "column": 8,
+            "endLine": 237,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "f67e793e2d563101d0e8e243",
+      "from": "494792e924f8e81f5280aaa1",
+      "to": "2516224c86a4ea580c5ebf1e",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 67,
+            "column": 8,
+            "endLine": 237,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "e8781377aa3825580653dd22",
+      "from": "494792e924f8e81f5280aaa1",
+      "to": "302c0352eaa4cc0f35bf3dda",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 60,
+            "column": 1,
+            "endLine": 65,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "b5712a6c6bf9ef86c7c74a65",
+      "from": "494792e924f8e81f5280aaa1",
+      "to": "33b2f84507c40a54ebb216a0",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 41,
+            "column": 1,
+            "endLine": 44,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "6803ccc432c8e41927051aac",
+      "from": "494792e924f8e81f5280aaa1",
+      "to": "7a5aadce655d5da5cbbfeb12",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 50,
+            "column": 1,
+            "endLine": 53,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "27d4a45878413679848861ce",
+      "from": "494792e924f8e81f5280aaa1",
+      "to": "7ba6e547b2be8c43ad2a1ca8",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 55,
+            "column": 1,
+            "endLine": 58,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "e3b240b41b482c5f05ca260c",
+      "from": "68c5277a1e5c4e890e189a69",
+      "to": "c1d5c767012dbe1babbc810e",
+      "kind": "calls",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 212,
+            "column": 48,
+            "endLine": 213,
+            "endColumn": 123
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed call bound to a unique file-local declaration"
+        }
+      ]
+    },
+    {
+      "id": "949b7929f2327cb653f0e81b",
+      "from": "7069e782fe1b73250881dbc6",
+      "to": "ab7a1bc8bad6b44d375047f2",
+      "kind": "communication",
+      "mechanism": "HTTP",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 42
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "HTTP route declaration"
+        },
+        {
+          "location": {
+            "path": "frontend/src/services/apiClient.ts",
+            "line": 127
+          },
+          "provenance": "static",
+          "resolution": "inferred",
+          "reason": "HTTP request path uses a declared local default origin"
+        }
+      ]
+    },
+    {
+      "id": "ecf74a48ce1c9329148b32bb",
+      "from": "7069e782fe1b73250881dbc6",
+      "to": "b4c38fbc8b42b9d5500ef771",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 1
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Source module belongs to this boundary"
+        }
+      ]
+    },
+    {
+      "id": "5caab1fbb232d6c0aa68db87",
+      "from": "7069e782fe1b73250881dbc6",
+      "to": "c455ebc583bdaea946005788",
+      "kind": "communication",
+      "mechanism": "VS Code messaging",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/extension.ts",
+            "line": 315
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "VS Code webview message discriminator"
+        },
+        {
+          "location": {
+            "path": "frontend/src/services/editorHost.ts",
+            "line": 71
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "VS Code webview message declaration"
+        },
+        {
+          "location": {
+            "path": "frontend/src/services/editorHost.ts",
+            "line": 79
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "VS Code webview message declaration"
+        },
+        {
+          "location": {
+            "path": "frontend/src/services/editorHost.ts",
+            "line": 89
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "VS Code webview message declaration"
+        }
+      ]
+    },
+    {
+      "id": "4a438265f1b018afb00ecb35",
+      "from": "777c82ff27fe93a3abdecbe7",
+      "to": "1c8c55a15e0e6f5cc33dbcb3",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentClustering.ts",
+            "line": 140,
+            "column": 1,
+            "endLine": 163,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "2294ebaef46483ffda48004a",
+      "from": "777c82ff27fe93a3abdecbe7",
+      "to": "23b8326b72076ce183df9098",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentClustering.ts",
+            "line": 33,
+            "column": 8,
+            "endLine": 72,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "b9ac59dd23630c4fae4b91d1",
+      "from": "777c82ff27fe93a3abdecbe7",
+      "to": "23b8326b72076ce183df9098",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentClustering.ts",
+            "line": 33,
+            "column": 8,
+            "endLine": 72,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "dce79cbae7b3ed9116cbd505",
+      "from": "777c82ff27fe93a3abdecbe7",
+      "to": "494792e924f8e81f5280aaa1",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentClustering.ts",
+            "line": 2,
+            "column": 1,
+            "endLine": 2,
+            "endColumn": 83
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed type-only import"
+        }
+      ]
+    },
+    {
+      "id": "1088f21cbc21713b2ec16284",
+      "from": "777c82ff27fe93a3abdecbe7",
+      "to": "692f4175531094f81ea2e2fb",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentClustering.ts",
+            "line": 165,
+            "column": 8,
+            "endLine": 191,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "8f30409057a393534bdf0e5c",
+      "from": "777c82ff27fe93a3abdecbe7",
+      "to": "692f4175531094f81ea2e2fb",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentClustering.ts",
+            "line": 165,
+            "column": 8,
+            "endLine": 191,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "7325bffb9aeb11f5bc0f1041",
+      "from": "777c82ff27fe93a3abdecbe7",
+      "to": "a28a605c50251e304820c073",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentClustering.ts",
+            "line": 193,
+            "column": 8,
+            "endLine": 218,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "69f9ae56fc21fa248c740326",
+      "from": "777c82ff27fe93a3abdecbe7",
+      "to": "a28a605c50251e304820c073",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentClustering.ts",
+            "line": 193,
+            "column": 8,
+            "endLine": 218,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "33e49fda7212cec19778086b",
+      "from": "777c82ff27fe93a3abdecbe7",
+      "to": "db4d383f0907578ac4172572",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentClustering.ts",
+            "line": 74,
+            "column": 1,
+            "endLine": 78,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "e4d4e95753c53e6aa32e5304",
+      "from": "777c82ff27fe93a3abdecbe7",
+      "to": "f6e8681e3ccd79a50cbe78b5",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentClustering.ts",
+            "line": 85,
+            "column": 1,
+            "endLine": 138,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "34a7a0c16aedf10de0b8716c",
+      "from": "777c82ff27fe93a3abdecbe7",
+      "to": "ff9a5bbadf53b588b56dbd35",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentClustering.ts",
+            "line": 80,
+            "column": 8,
+            "endLine": 82,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "6256ec0a7d8b5079c23825e3",
+      "from": "777c82ff27fe93a3abdecbe7",
+      "to": "ff9a5bbadf53b588b56dbd35",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentClustering.ts",
+            "line": 80,
+            "column": 8,
+            "endLine": 82,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "dbac079a3a27ec173cbb0796",
+      "from": "77ee9c8b586e73359c7a4492",
+      "to": "c1d5c767012dbe1babbc810e",
+      "kind": "calls",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 107,
+            "column": 7,
+            "endLine": 107,
+            "endColumn": 155
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed call bound to a unique file-local declaration"
+        },
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 109,
+            "column": 20,
+            "endLine": 109,
+            "endColumn": 165
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed call bound to a unique file-local declaration"
+        },
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 123,
+            "column": 7,
+            "endLine": 123,
+            "endColumn": 154
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed call bound to a unique file-local declaration"
+        },
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 124,
+            "column": 33,
+            "endLine": 124,
+            "endColumn": 177
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed call bound to a unique file-local declaration"
+        }
+      ]
+    },
+    {
+      "id": "6ec48d69221ba71770bec936",
+      "from": "981422acd81739d3777debb3",
+      "to": "a561221222784f21b0e67ceb",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 133,
+            "column": 9,
+            "endLine": 140,
+            "endColumn": 79
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "c0637f9d56ed18bc4cc57980",
+      "from": "ab7a1bc8bad6b44d375047f2",
+      "to": "ec9080ccdfb1c4f9f609fe98",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 1
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Source module belongs to this boundary"
+        }
+      ]
+    },
+    {
+      "id": "9439e4d653f2f216e0ba4d14",
+      "from": "b3ba8c65eb1ce9d8e84c220e",
+      "to": "218d3590c1ccba8092f4bd37",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentRecovery.ts",
+            "line": 16,
+            "column": 8,
+            "endLine": 43,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "d5cf1a580e1d8484db51620c",
+      "from": "b3ba8c65eb1ce9d8e84c220e",
+      "to": "218d3590c1ccba8092f4bd37",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentRecovery.ts",
+            "line": 16,
+            "column": 8,
+            "endLine": 43,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "d3c799022dfc67b7eec5b6f7",
+      "from": "b3ba8c65eb1ce9d8e84c220e",
+      "to": "2516224c86a4ea580c5ebf1e",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentRecovery.ts",
+            "line": 4,
+            "column": 1,
+            "endLine": 4,
+            "endColumn": 56
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "d615c90e629f76e82ace3d19",
+      "from": "b3ba8c65eb1ce9d8e84c220e",
+      "to": "777c82ff27fe93a3abdecbe7",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentRecovery.ts",
+            "line": 3,
+            "column": 1,
+            "endLine": 3,
+            "endColumn": 165
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed type-only import"
+        }
+      ]
+    },
+    {
+      "id": "8280a81d45733b545ed57be7",
+      "from": "b3ba8c65eb1ce9d8e84c220e",
+      "to": "a28a605c50251e304820c073",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentRecovery.ts",
+            "line": 3,
+            "column": 1,
+            "endLine": 3,
+            "endColumn": 165
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "1b1bb180b478631dd5ea7649",
+      "from": "b3ba8c65eb1ce9d8e84c220e",
+      "to": "ef71275ba9f4ebd80fad69b2",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentRecovery.ts",
+            "line": 7,
+            "column": 8,
+            "endLine": 14,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "2960f1f93983186d4c81ff53",
+      "from": "b3ba8c65eb1ce9d8e84c220e",
+      "to": "ef71275ba9f4ebd80fad69b2",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentRecovery.ts",
+            "line": 7,
+            "column": 8,
+            "endLine": 14,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "36aa7556175bb79fa46abe20",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "161212b1514adb1a26fad883",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 230,
+            "column": 1,
+            "endLine": 271,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "028bdc35e8945d7bd18585c1",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "20c052c051066d9f9478ed09",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 284,
+            "column": 1,
+            "endLine": 370,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "0d9fa5f4a9d7b3a4f39c5fae",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "28046347b7a4c49d78c6d872",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 52,
+            "column": 8,
+            "endLine": 55,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "57409685221b651deba41951",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "28046347b7a4c49d78c6d872",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 52,
+            "column": 8,
+            "endLine": 55,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "814d6aa4c00722de24ac9079",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "3e5c393b5a96b54971c0db97",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 58,
+            "column": 8,
+            "endLine": 64,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "14638962b4ceae2f4c240a61",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "3e5c393b5a96b54971c0db97",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 58,
+            "column": 8,
+            "endLine": 64,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "6896a9d8c8855ecde0ace47b",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "432727e958cd78fe05b408c6",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 184,
+            "column": 1,
+            "endLine": 227,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "24dfb84f9b3b53e3169b14e6",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "46bb5d556592ab34f63a898d",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 2,
+            "column": 1,
+            "endLine": 2,
+            "endColumn": 66
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        },
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 2,
+            "column": 1,
+            "endLine": 2,
+            "endColumn": 66
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed type-only import"
+        }
+      ]
+    },
+    {
+      "id": "5ae5e65bc2be3b78ac95c978",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "916b3fd4ba7a1ad9bb186d32",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 33,
+            "column": 8,
+            "endLine": 38,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "5930cf26b2e0b9935844b152",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "916b3fd4ba7a1ad9bb186d32",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 33,
+            "column": 8,
+            "endLine": 38,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "cfde79de8500dcfea89d7a09",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "94d6b023707ba1223b01e954",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 74,
+            "column": 8,
+            "endLine": 176,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "6880c9ddfd8e9a6f365c9bf5",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "94d6b023707ba1223b01e954",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 74,
+            "column": 8,
+            "endLine": 176,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "6cbf69f075d31c1907480132",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "9a57ea8c49944e224027db28",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 40,
+            "column": 8,
+            "endLine": 45,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "efc0b7be622959c33958f832",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "9a57ea8c49944e224027db28",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 40,
+            "column": 8,
+            "endLine": 45,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "17a7f415a6a4d88efb8f9e7b",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "a2a85947a53bba8d64aae512",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 29,
+            "column": 8,
+            "endLine": 31,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "8667f092d04a0e9a54f400cd",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "a2a85947a53bba8d64aae512",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 29,
+            "column": 8,
+            "endLine": 31,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "352c0c9c07c8d039d4cc9d31",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "a593793fcef1f5251d5b6c53",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 70,
+            "column": 8,
+            "endLine": 72,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "76aa07cf5475a4114a2f646c",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "a593793fcef1f5251d5b6c53",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 70,
+            "column": 8,
+            "endLine": 72,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "661d47f43bcc3f722779ec85",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "ad90d1c829b21f5aa379124a",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 1,
+            "column": 1,
+            "endLine": 1,
+            "endColumn": 36
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "71f92f5b0d0c2923229d8979",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "adba947c74077c01f8a8ef47",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 66,
+            "column": 8,
+            "endLine": 68,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "d7f21b5e7d39fe1e7408f486",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "adba947c74077c01f8a8ef47",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 66,
+            "column": 8,
+            "endLine": 68,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "f833035a364c37f963f97838",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "ec57a9beb60f4545d1ba539f",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 274,
+            "column": 8,
+            "endLine": 278,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "d626958656c788cbed966c19",
+      "from": "b4c38fbc8b42b9d5500ef771",
+      "to": "ec57a9beb60f4545d1ba539f",
+      "kind": "exports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/services/diagramLayout.ts",
+            "line": 274,
+            "column": 8,
+            "endLine": 278,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed export declaration"
+        }
+      ]
+    },
+    {
+      "id": "e5ca4695fd54bb671f4f601b",
+      "from": "b8550740c091ea32ca7b32c3",
+      "to": "05cfb010d65a136f62f3cc4d",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 78,
+            "column": 5,
+            "endLine": 115,
+            "endColumn": 10
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "edc7d14a3e5a200fc365549c",
+      "from": "b8550740c091ea32ca7b32c3",
+      "to": "1df275736a27d8dd3cb0f7cf",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 20,
+            "column": 5,
+            "endLine": 25,
+            "endColumn": 77
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "27d338533973b5f26d06993d",
+      "from": "b8550740c091ea32ca7b32c3",
+      "to": "213d926f7fd40ee92b72a305",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 37,
+            "column": 5,
+            "endLine": 53,
+            "endColumn": 54
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "d7d99a748aeb496f35477e5f",
+      "from": "b8550740c091ea32ca7b32c3",
+      "to": "3721e4da82a412f75b8fb775",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 310,
+            "column": 5,
+            "endLine": 317,
+            "endColumn": 10
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "2dcdc022b0195aab39d8a28c",
+      "from": "b8550740c091ea32ca7b32c3",
+      "to": "4676964d92e1b91cc5d87a11",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 28,
+            "column": 5,
+            "endLine": 35,
+            "endColumn": 20
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "93b27249767f37c16713c4f1",
+      "from": "b8550740c091ea32ca7b32c3",
+      "to": "5e84785cd999b095768b79ba",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 275,
+            "column": 5,
+            "endLine": 307,
+            "endColumn": 21
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "e7a5606564ea42012ef1ec40",
+      "from": "b8550740c091ea32ca7b32c3",
+      "to": "6091d278b8d4ae9a1888a636",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 174,
+            "column": 5,
+            "endLine": 207,
+            "endColumn": 10
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "c968555d556d000d71034526",
+      "from": "b8550740c091ea32ca7b32c3",
+      "to": "8b3bbbcf30de42a86f322236",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 252,
+            "column": 5,
+            "endLine": 272,
+            "endColumn": 20
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "69bff564fe1090b0f9109dc8",
+      "from": "b8550740c091ea32ca7b32c3",
+      "to": "91931c835dde6f4193912c84",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 234,
+            "column": 5,
+            "endLine": 249,
+            "endColumn": 26
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "4aa833fc7018abf38031b124",
+      "from": "b8550740c091ea32ca7b32c3",
+      "to": "93518882ac80c0512ec98603",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 210,
+            "column": 5,
+            "endLine": 231,
+            "endColumn": 10
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "98d237680d4eb968abf318e3",
+      "from": "b8550740c091ea32ca7b32c3",
+      "to": "981422acd81739d3777debb3",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 117,
+            "column": 5,
+            "endLine": 172,
+            "endColumn": 10
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "4ed74367e841630701ab4497",
+      "from": "b8550740c091ea32ca7b32c3",
+      "to": "caf94778c8ad2413c3f55584",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 55,
+            "column": 5,
+            "endLine": 76,
+            "endColumn": 10
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "2a35bc4c38c1dd5580b15d53",
+      "from": "b8550740c091ea32ca7b32c3",
+      "to": "f10a7f02cb915f48a82bf5b6",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 17,
+            "column": 5,
+            "endLine": 18,
+            "endColumn": 67
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "8af643a2dca2846ad8f66adf",
+      "from": "bdfab655766f14091fa80aaf",
+      "to": "c1d5c767012dbe1babbc810e",
+      "kind": "calls",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 153,
+            "column": 7,
+            "endLine": 153,
+            "endColumn": 51
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed call bound to a unique file-local declaration"
+        }
+      ]
+    },
+    {
+      "id": "b71c975395a79b7940fc9246",
+      "from": "c455ebc583bdaea946005788",
+      "to": "494792e924f8e81f5280aaa1",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/dependencyGraph.ts",
+            "line": 1
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Source module belongs to this boundary"
+        }
+      ]
+    },
+    {
+      "id": "b3f2dd04b3285a1729199928",
+      "from": "c455ebc583bdaea946005788",
+      "to": "777c82ff27fe93a3abdecbe7",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentClustering.ts",
+            "line": 1
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Source module belongs to this boundary"
+        }
+      ]
+    },
+    {
+      "id": "138ca62b2cd8baa903b80079",
+      "from": "c455ebc583bdaea946005788",
+      "to": "ab7a1bc8bad6b44d375047f2",
+      "kind": "communication",
+      "mechanism": "HTTP",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/api/routes.py",
+            "line": 42
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "HTTP route declaration"
+        },
+        {
+          "location": {
+            "path": "extension/src/extension.ts",
+            "line": 48
+          },
+          "provenance": "static",
+          "resolution": "inferred",
+          "reason": "HTTP forwarding of a validated route prefix"
+        }
+      ]
+    },
+    {
+      "id": "8a9f715883e11741073da38c",
+      "from": "c455ebc583bdaea946005788",
+      "to": "b3ba8c65eb1ce9d8e84c220e",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentRecovery.ts",
+            "line": 1
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Source module belongs to this boundary"
+        }
+      ]
+    },
+    {
+      "id": "c31412af0a1e36b7889611f4",
+      "from": "ec9080ccdfb1c4f9f609fe98",
+      "to": "b8550740c091ea32ca7b32c3",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/app/services/views.py",
+            "line": 14,
+            "column": 1,
+            "endLine": 317,
+            "endColumn": 10
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "79959e3ac08c1be27566d916",
+      "from": "f6e8681e3ccd79a50cbe78b5",
+      "to": "0258ef9ae28ec97c9887ba4b",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "extension/src/componentClustering.ts",
+            "line": 91,
+            "column": 5,
+            "endLine": 93,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "2d9926f1bc145f1e4f25ae56",
+      "from": "004e117028fa1676129ddf2a",
+      "kind": "type-reference",
+      "name": "Span",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/dependencyGraph.ts",
+          "line": 46,
+          "column": 47,
+          "endLine": 46,
+          "endColumn": 58
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "22743cd4b2b7246c7d70122a",
+      "from": "004e117028fa1676129ddf2a",
+      "kind": "type-reference",
+      "name": "number",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/dependencyGraph.ts",
+          "line": 46,
+          "column": 33,
+          "endLine": 46,
+          "endColumn": 45
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "6071b8e6b5aba2bf8e0de246",
+      "from": "004e117028fa1676129ddf2a",
+      "kind": "type-reference",
+      "name": "string",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/dependencyGraph.ts",
+          "line": 46,
+          "column": 19,
+          "endLine": 46,
+          "endColumn": 31
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "b9335c7234e39366a0146656",
+      "from": "0258ef9ae28ec97c9887ba4b",
+      "kind": "calls",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/componentClustering.ts",
+          "line": 92,
+          "column": 27,
+          "endLine": 92,
+          "endColumn": 45
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "9c88509ffa50f5bfcc5b67e0",
+      "from": "0258ef9ae28ec97c9887ba4b",
+      "kind": "calls",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/componentClustering.ts",
+          "line": 92,
+          "column": 7,
+          "endLine": 92,
+          "endColumn": 61
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "a648dd5edadbb7df60bd607a",
+      "from": "0258ef9ae28ec97c9887ba4b",
+      "kind": "type-reference",
+      "name": "number",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/componentClustering.ts",
+          "line": 91,
+          "column": 22,
+          "endLine": 91,
+          "endColumn": 31
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "2d8d3b247895dcaf650eba1f",
+      "from": "0258ef9ae28ec97c9887ba4b",
+      "kind": "type-reference",
+      "name": "number",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/componentClustering.ts",
+          "line": 91,
+          "column": 33,
+          "endLine": 91,
+          "endColumn": 42
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "ac84720b023c8691e3129e8b",
+      "from": "0258ef9ae28ec97c9887ba4b",
+      "kind": "type-reference",
+      "name": "number",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/componentClustering.ts",
+          "line": 91,
+          "column": 44,
+          "endLine": 91,
+          "endColumn": 58
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "998e02c72d923b91026b338e",
+      "from": "02f53ea3cc1f8c3913b6b378",
+      "kind": "calls",
+      "name": "candidates.every",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/dependencyGraph.ts",
+          "line": 134,
+          "column": 32,
+          "endLine": 134,
+          "endColumn": 98
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "2ec3b5f353f3d1636aa5f568",
+      "from": "02f53ea3cc1f8c3913b6b378",
+      "kind": "calls",
+      "name": "candidates.map",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/dependencyGraph.ts",
+          "line": 135,
+          "column": 31,
+          "endLine": 135,
+          "endColumn": 102
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "25c4747ad268d5e82d5b7838",
+      "from": "02f53ea3cc1f8c3913b6b378",
+      "kind": "calls",
+      "name": "hash",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/dependencyGraph.ts",
+          "line": 137,
+          "column": 17,
+          "endLine": 137,
+          "endColumn": 90
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "96c75895ebc30121416f2ee3",
+      "from": "02f53ea3cc1f8c3913b6b378",
+      "kind": "calls",
+      "name": "this.membership.get",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/dependencyGraph.ts",
+          "line": 135,
+          "column": 61,
+          "endLine": 135,
+          "endColumn": 101
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "dae9ed81162328587079aa47",
+      "from": "02f53ea3cc1f8c3913b6b378",
+      "kind": "calls",
+      "name": "this.nodes.get",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/dependencyGraph.ts",
+          "line": 138,
+          "column": 12,
+          "endLine": 138,
+          "endColumn": 31
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "74ba5dbf1db73e92d210c255",
+      "from": "02f53ea3cc1f8c3913b6b378",
+      "kind": "calls",
+      "name": "unique",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/dependencyGraph.ts",
+          "line": 135,
+          "column": 24,
+          "endLine": 135,
+          "endColumn": 103
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "5bed59855e56e842ae59f53e",
+      "from": "02f53ea3cc1f8c3913b6b378",
+      "kind": "type-reference",
+      "name": "string",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "extension/src/dependencyGraph.ts",
+          "line": 133,
+          "column": 17,
+          "endLine": 133,
+          "endColumn": 34
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "3d08176247c8232a4a422cbc",
+      "from": "05cfb010d65a136f62f3cc4d",
+      "kind": "calls",
+      "name": "ArchitectureView",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/services/views.py",
+          "line": 112,
+          "column": 16,
+          "endLine": 115,
+          "endColumn": 10
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "b064beb0cf4ca86de91fd94d",
+      "from": "05cfb010d65a136f62f3cc4d",
+      "kind": "calls",
+      "name": "container_endpoint",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/services/views.py",
+          "line": 101,
+          "column": 32,
+          "endLine": 101,
+          "endColumn": 60
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "daac93966d03894a6decdd2a",
+      "from": "05cfb010d65a136f62f3cc4d",
+      "kind": "calls",
+      "name": "container_node_ids.add",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/services/views.py",
+          "line": 103,
+          "column": 21,
+          "endLine": 103,
+          "endColumn": 53
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "22aa99d632ff7e103ca43e07",
+      "from": "05cfb010d65a136f62f3cc4d",
+      "kind": "calls",
+      "name": "container_nodes.append",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/services/views.py",
+          "line": 111,
+          "column": 13,
+          "endLine": 111,
+          "endColumn": 55
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "feb5b140b83c5da1dd1d4c74",
+      "from": "05cfb010d65a136f62f3cc4d",
+      "kind": "calls",
+      "name": "self._node",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/app/services/views.py",
+          "line": 114,
+          "column": 20,
+          "endLine": 114,
+          "endColumn": 39
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    }
+  ],
+  "parserCoverage": {
+    "javascript:parsed": 2,
+    "python:parsed": 28,
+    "tsx:parsed": 18,
+    "typescript:parsed": 28,
+    "unknown:unsupported": 13
+  },
+  "runtimeMembership": {
+    "backend/app/services/views.py": "ab7a1bc8bad6b44d375047f2",
+    "extension/src/componentClustering.ts": "c455ebc583bdaea946005788",
+    "extension/src/componentRecovery.ts": "c455ebc583bdaea946005788",
+    "extension/src/dependencyGraph.ts": "c455ebc583bdaea946005788",
+    "frontend/src/services/diagramLayout.ts": "7069e782fe1b73250881dbc6"
+  }
+}

@@ -1,0 +1,65 @@
+workspace "Diagram-as-Code AI Assistant" "Architecture extracted from static repository evidence." {
+    model {
+        e_system = softwareSystem "Diagram-as-Code AI Assistant" "The Diagram-as-Code AI Assistant turns architecture descriptions and source evidence into editable C4 diagrams and Structurizr DSL. Observed source languages: Python, JavaScript, TypeScript." {
+            e_element_2 = container "diagram-as-code-ai-assistant" "Editor extension. Framework entry point." "VS Code Extension Host" {
+                e_element_5 = component "Dependency Function" "Framework or runtime responsibility declaration." "VS Code Extension Host"
+                e_element_6 = component "Source Scanning" "Framework or runtime responsibility declaration." "VS Code Extension Host"
+            }
+            e_element_3 = container "diagram-as-code-frontend" "Frontend application. Framework entry point." "React" {
+                e_element_7 = component "View Function" "Responsibility grouped by the source layout." "React"
+                e_element_8 = component "User Interface" "Responsibility grouped by the source layout." "React"
+                e_element_9 = component "Diagram Function" "Responsibility grouped by the source layout." "React"
+                e_element_10 = component "Workspace Function" "Framework or runtime responsibility declaration." "React"
+                e_element_11 = component "Application Runtime" "Framework entry point." "React"
+            }
+            e_element_4 = container "backend" "Backend service. FastAPI application declaration." "FastAPI" {
+                e_element_12 = component "API" "Responsibility grouped by the source layout." "FastAPI"
+                e_element_13 = component "Deberta Function" "FastAPI application or router declaration." "FastAPI"
+                e_element_14 = component "Data Models" "Framework or runtime responsibility declaration." "FastAPI"
+                e_element_15 = component "Domain Services" "Responsibility grouped by the source layout." "FastAPI"
+            }
+        }
+        e_element_1 = person "Programmer / Software Developer" "User role in the current product introduction."
+        e_element_1 -> e_system "Uses the application"
+        e_element_5 -> e_element_10 "Depends on application code" "Source dependency"
+        e_element_5 -> e_element_6 "Depends on application code" "Source dependency"
+        e_element_8 -> e_element_9 "Depends on application code" "Source dependency"
+        e_element_9 -> e_element_8 "Depends on application code" "Source dependency"
+        e_element_7 -> e_element_10 "Depends on application code" "Source dependency"
+        e_element_10 -> e_element_8 "Depends on application code" "Source dependency"
+        e_element_10 -> e_element_7 "Depends on application code" "Source dependency"
+        e_element_7 -> e_element_8 "Depends on application code" "Source dependency"
+        e_element_7 -> e_element_9 "Depends on application code" "Source dependency"
+        e_element_10 -> e_element_9 "Depends on application code" "Source dependency"
+        e_element_13 -> e_element_14 "Depends on application code" "Source dependency"
+        e_element_13 -> e_element_15 "Depends on application code" "Source dependency"
+        e_element_15 -> e_element_14 "Depends on application code" "Source dependency"
+        e_element_14 -> e_element_13 "Depends on application code" "Source dependency"
+        e_element_14 -> e_element_15 "Depends on application code" "Source dependency"
+        e_element_5 -> e_element_13 "Forwards HTTP requests" "HTTP"
+        e_element_7 -> e_element_13 "Calls matching HTTP API" "HTTP"
+        e_element_10 -> e_element_5 "Sends webview messages" "VS Code messaging"
+    }
+    views {
+        systemContext e_system "SystemContext" {
+            include *
+            autolayout lr
+        }
+        container e_system "Containers" {
+            include *
+            autolayout lr
+        }
+        component e_element_2 "Components_element_2" {
+            include *
+            autolayout lr
+        }
+        component e_element_3 "Components_element_3" {
+            include *
+            autolayout lr
+        }
+        component e_element_4 "Components_element_4" {
+            include *
+            autolayout lr
+        }
+    }
+}

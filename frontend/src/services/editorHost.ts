@@ -17,6 +17,7 @@ export interface SourceAnalysis {
   extractor: typeof SOURCE_ANALYZER;
   model: ArchitectureModel;
   sources: Record<string, SourceLocation>;
+  componentMembers?: Record<string, SourceLocation[]>;
   relationshipSources?: { relationship: ArchitectureRelationship; source: SourceLocation }[];
   warnings: string[];
 }

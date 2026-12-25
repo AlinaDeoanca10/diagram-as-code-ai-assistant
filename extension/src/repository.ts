@@ -6,7 +6,9 @@ import * as vscode from "vscode";
 
 import { analyzeFiles, isRuntimeSource, sourceKind, sourcePriority, type SourceFile } from "./analyze";
 import type { AstRegistry } from "./ast/registry";
-import { DependencyGraph } from "./dependencyGraph";
+import { prepareComponents, recoverComponents } from "./componentRecovery";
+import { semanticNaming } from "./semanticNaming";
+import type { Grouping } from "./componentClustering";
 import { isJvmSourceTree } from "./technologies";
 import type { SourceLocation } from "../../frontend/src/services/editorHost";
 
@@ -218,7 +220,8 @@ export async function scanRepository(folder: RepositoryRoot, token: vscode.Cance
   return { files, warnings };
 }
 
-export async function analyzeRepository(folder: RepositoryRoot, token: vscode.CancellationToken, signal?: AbortSignal, registry?: AstRegistry) {
+export async function analyzeRepository(folder: RepositoryRoot, token: vscode.CancellationToken, signal?: AbortSignal, registry?: AstRegistry,
+  grouping: Grouping = "technical") {
   const scanned = await scanRepository(folder, token, signal);
   if (!scanned) return undefined;
   const parsed = await registry?.inspectFiles(scanned.files.filter(isRuntimeSource), () => {
@@ -227,10 +230,17 @@ export async function analyzeRepository(folder: RepositoryRoot, token: vscode.Ca
   });
   if (token.isCancellationRequested || signal?.aborted) return undefined;
   requireTrusted();
-  const graph = registry && new DependencyGraph();
-  const result = analyzeFiles(scanned.files, folder.name, rootKey(folder), parsed, graph);
+  const root = rootKey(folder);
+  const result = registry ? analyzeComponents(scanned.files, folder.name, root, parsed, grouping)
+    : { ...analyzeFiles(scanned.files, folder.name, root), graph: undefined };
   result.warnings.push(...scanned.warnings);
-  return { ...result, graph: graph?.finish() };
+  return result;
+}
+
+function analyzeComponents(files: SourceFile[], folder: string, root: string, parsed: Awaited<ReturnType<AstRegistry["inspectFiles"]>>, grouping: Grouping) {
+  const prepared = prepareComponents(files, folder, root, parsed);
+  const { assignments: _assignments, groups: _groups, ...analysis } = recoverComponents(files, folder, root, parsed, grouping, prepared);
+  return { ...semanticNaming(analysis, prepared.graph, prepared.facts, parsed), graph: prepared.graph };
 }
 
 export function approvedSourceRoot(uri: vscode.Uri, roots: RepositoryRoot[]) {
@@ -289,9 +299,9 @@ export async function analyzeSourceFile(uri: vscode.Uri, roots: RepositoryRoot[]
   const files = [{ path, text, firstLine: selection?.firstLine, firstColumn: selection?.firstColumn }];
   const parsed = await registry?.inspectFiles(files.filter(isRuntimeSource));
   requireTrusted();
-  const graph = registry && new DependencyGraph();
-  const result = analyzeFiles(files, folder.name, rootKey(folder), parsed, graph);
-  return { ...result, graph: graph?.finish() };
+  const root = rootKey(folder);
+  return registry ? analyzeComponents(files, folder.name, root, parsed, "technical")
+    : { ...analyzeFiles(files, folder.name, root), graph: undefined };
 }
 
 export async function revealSource(location: SourceLocation, roots: RepositoryRoot[]) {

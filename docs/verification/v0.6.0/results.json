@@ -1,0 +1,4471 @@
+{
+  "baseline": "v0.5.0 Louvain keyword naming",
+  "node": "v24.21.0",
+  "os": "win32",
+  "structural": {},
+  "repositories": [
+    {
+      "id": "diagram-as-code",
+      "revision": "cc1af3eda8a7a9f65dd2d134c5fee7b9048ca1e3",
+      "workingTree": "M README.md\n M extension/README.md\n M extension/benchmarks/ast-benchmark-worker.mjs\n M extension/benchmarks/ast-benchmark.mjs\n M extension/package-lock.json\n M extension/package.json\n M extension/src/analyze.ts\n M extension/src/dependencyGraph.ts\n M extension/src/extension.ts\n M extension/src/repository.ts\n M frontend/src/components/diagram/ElementInspector.tsx\n M frontend/src/hooks/useArchitectureGenerator.ts\n M frontend/src/pages/GeneratorPage.tsx\n M frontend/src/services/editorHost.ts\n M frontend/src/services/workspaceFiles.ts\n?? data/ardoco/\n?? docs/component-discovery.md\n?? docs/semantic-naming.md\n?? docs/verification/v0.5.0/\n?? docs/verification/v0.6.0/\n?? extension/benchmarks/component-metrics.mjs\n?? extension/benchmarks/component-worker.mjs\n?? extension/benchmarks/leiden-components.py\n?? extension/src/componentClustering.ts\n?? extension/src/componentRecovery.ts\n?? extension/src/dependencyAudit.ts\n?? extension/src/semanticNaming.ts\n?? extension/test/componentClustering.test.mjs\n?? extension/test/semanticNaming.test.mjs\n?? finetuning/.local-deps/\n?? finetuning/outputs/\n?? finetuning/results/\n?? \"presentation/Screen Recording 2026-12-13 151138.mp4\"",
+      "modes": {
+        "louvain": {
+          "audit": {
+            "counts": {
+              "standard": 430,
+              "external": 77,
+              "internal": 296,
+              "dynamic": 5247,
+              "ambiguous": 0
+            },
+            "examples": {
+              "dynamic": [
+                {
+                  "path": "extension/src/dependencyGraph.ts",
+                  "line": 46,
+                  "name": "Span",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "extension/src/dependencyGraph.ts",
+                  "line": 46,
+                  "name": "number",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "extension/src/dependencyGraph.ts",
+                  "line": 46,
+                  "name": "string",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "extension/src/evidence.ts",
+                  "line": 32,
+                  "name": "unknown",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "extension/src/componentClustering.ts",
+                  "line": 92,
+                  "kind": "calls"
+                }
+              ],
+              "standard": [
+                {
+                  "path": "extension/src/evidence.ts",
+                  "line": 33,
+                  "name": "Array.isArray",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/GeneratorPage.tsx",
+                  "line": 50,
+                  "name": "Object.keys",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/services/diagramLayout.ts",
+                  "line": 219,
+                  "name": "Math.max",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/services/diagramLayout.ts",
+                  "line": 220,
+                  "name": "Math.max",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/services/diagramLayout.ts",
+                  "line": 218,
+                  "name": "Math.min",
+                  "kind": "calls"
+                }
+              ],
+              "internal": [
+                {
+                  "path": "frontend/src/pages/GeneratorPage.tsx",
+                  "line": 252,
+                  "name": "ApiError",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/GeneratorPage.tsx",
+                  "line": 39,
+                  "name": "VirtualViewProxy",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/GeneratorPage.tsx",
+                  "line": 60,
+                  "name": "diagramPositions",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/GeneratorPage.tsx",
+                  "line": 50,
+                  "name": "orderViewKeys",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/GeneratorPage.tsx",
+                  "line": 42,
+                  "name": "useArchitectureGenerator",
+                  "kind": "calls"
+                }
+              ],
+              "external": [
+                {
+                  "path": "extension/src/extension.ts",
+                  "line": 122,
+                  "name": "vscode.workspace.getWorkspaceFolder",
+                  "kind": "calls"
+                },
+                {
+                  "path": "extension/src/extension.ts",
+                  "line": 105,
+                  "name": "vscode.Uri.file",
+                  "kind": "calls"
+                },
+                {
+                  "path": "extension/src/extension.ts",
+                  "line": 105,
+                  "name": "vscode.Uri.joinPath",
+                  "kind": "calls"
+                },
+                {
+                  "path": "extension/src/extension.ts",
+                  "line": 104,
+                  "name": "vscode.window.showSaveDialog",
+                  "kind": "calls"
+                },
+                {
+                  "path": "extension/src/extension.ts",
+                  "line": 108,
+                  "name": "vscode.workspace.fs.writeFile",
+                  "kind": "calls"
+                }
+              ]
+            },
+            "resolvedInternal": 574,
+            "ambiguousInternal": 0,
+            "knownInternal": 870,
+            "coverage": 0.6597701149425287
+          },
+          "inputSha256": "d193681ae238766369988921d5d0ad837fa53ab110b4bd714bc8bbdfc0107def",
+          "nodes": 659,
+          "scanMs": 195,
+          "sourceFiles": 74,
+          "peakRssKiB": 196268,
+          "chargeableColdMs": 922,
+          "medianMs": 827,
+          "deterministicHash": "93679203da09019cccd1c656edec77a4714372ba0facd0b47b351194529e1653",
+          "metrics": {
+            "ari": 0.5284974093264249,
+            "nmi": 0.7877864213953611,
+            "precision": 0.7651515151515151,
+            "recall": 0.7363636363636362,
+            "f1": 0.7504816071920005,
+            "annotated": 22,
+            "scored": 22,
+            "missing": []
+          },
+          "proposedMetrics": {
+            "ari": 0.6601471224578105,
+            "nmi": 0.8562148058402346,
+            "precision": 0.8636363636363638,
+            "recall": 0.7545454545454544,
+            "f1": 0.8054136874361593,
+            "annotated": 22,
+            "scored": 22,
+            "missing": []
+          },
+          "topology": {
+            "modularity": 0.250470412153905,
+            "cohesion": 0.5402968442043108,
+            "coupling": 0.4597031557956892,
+            "projectedEdges": 180
+          },
+          "components": 10,
+          "relationshipsBeforeProjection": 18,
+          "supportingRecords": 67,
+          "functionalNames": [
+            "Dependency Function",
+            "View Function",
+            "Diagram Function",
+            "Workspace Function",
+            "Deberta Function"
+          ],
+          "annotated": [
+            {
+              "path": "backend/app/services/structurizr.py",
+              "label": "Architecture DSL",
+              "component": "Domain Services"
+            },
+            {
+              "path": "backend/app/services/dsl_parser.py",
+              "label": "Architecture DSL",
+              "component": "Domain Services"
+            },
+            {
+              "path": "backend/app/services/dsl_edit.py",
+              "label": "Architecture DSL",
+              "component": "Domain Services"
+            },
+            {
+              "path": "backend/app/services/views.py",
+              "label": "C4 projection and caching",
+              "component": "Domain Services"
+            },
+            {
+              "path": "backend/app/services/view_proxy.py",
+              "label": "C4 projection and caching",
+              "component": "Domain Services"
+            },
+            {
+              "path": "backend/app/services/architecture_engine.py",
+              "label": "Architecture orchestration",
+              "component": "Domain Services"
+            },
+            {
+              "path": "backend/app/api/routes.py",
+              "label": "Architecture orchestration",
+              "component": "Deberta Function"
+            },
+            {
+              "path": "extension/src/repository.ts",
+              "label": "Source discovery",
+              "component": "Dependency Function"
+            },
+            {
+              "path": "extension/src/analyze.ts",
+              "label": "Source discovery"
+            },
+            {
+              "path": "extension/src/dependencyGraph.ts",
+              "label": "Source discovery",
+              "component": "Dependency Function"
+            },
+            {
+              "path": "extension/src/ast/registry.ts",
+              "label": "Source discovery",
+              "component": "Dependency Function"
+            },
+            {
+              "path": "extension/src/ast/structure.ts",
+              "label": "Source discovery"
+            },
+            {
+              "path": "extension/src/extension.ts",
+              "label": "Extension integration",
+              "component": "Dependency Function"
+            },
+            {
+              "path": "frontend/src/components/diagram/DiagramCanvas.tsx",
+              "label": "Diagram interaction",
+              "component": "Diagram Function"
+            },
+            {
+              "path": "frontend/src/components/diagram/C4Node.tsx",
+              "label": "Diagram interaction",
+              "component": "Diagram Function"
+            },
+            {
+              "path": "frontend/src/components/diagram/DiagramEditForm.tsx",
+              "label": "Diagram interaction",
+              "component": "Diagram Function"
+            },
+            {
+              "path": "frontend/src/components/diagram/ElementInspector.tsx",
+              "label": "Diagram interaction",
+              "component": "Diagram Function"
+            },
+            {
+              "path": "frontend/src/services/diagramLayout.ts",
+              "label": "Diagram interaction",
+              "component": "Diagram Function"
+            },
+            {
+              "path": "frontend/src/hooks/useArchitectureGenerator.ts",
+              "label": "Diagram workspace",
+              "component": "Workspace Function"
+            },
+            {
+              "path": "frontend/src/services/workspaceFiles.ts",
+              "label": "Diagram workspace",
+              "component": "Workspace Function"
+            },
+            {
+              "path": "frontend/src/services/virtualViewProxy.ts",
+              "label": "Diagram workspace",
+              "component": "View Function"
+            },
+            {
+              "path": "frontend/src/pages/GeneratorPage.tsx",
+              "label": "Diagram workspace",
+              "component": "View Function"
+            }
+          ],
+          "annotatedComponentCount": 6,
+          "naming": {
+            "membership": "0c14c9773a8ec06be1727bbfd1e2109ab38ef6cbcf64f372749ea738ffa77986",
+            "graph": "64118576f37ac9c5ad5ce2bb6b6920a009f2fe4addbcf9880017d369e66934eb",
+            "topology": "d46c9e7a69059e5ea89a89112b5b9b336c3b52e2bd827fad4cafdb3a16f776b7",
+            "evidence": "bef3eab24094187a71f6c45e3a6c438412fb06e3f775e74dcc091ae6b6a38883",
+            "components": [
+              {
+                "id": "element_5",
+                "parent_id": "element_2",
+                "name": "Dependency Function",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "extension/src/ast/registry.ts",
+                  "extension/src/componentClustering.ts",
+                  "extension/src/componentRecovery.ts",
+                  "extension/src/dependencyAudit.ts",
+                  "extension/src/dependencyGraph.ts",
+                  "extension/src/extension.ts",
+                  "extension/src/repository.ts",
+                  "extension/src/semanticNaming.ts"
+                ]
+              },
+              {
+                "id": "element_6",
+                "parent_id": "element_3",
+                "name": "View Function",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "frontend/src/components/DemoModeBanner.tsx",
+                  "frontend/src/components/DslPanel.tsx",
+                  "frontend/src/components/EmptyState.tsx",
+                  "frontend/src/components/StatusMessages.tsx",
+                  "frontend/src/hooks/useDiagramView.ts",
+                  "frontend/src/pages/GeneratorPage.tsx",
+                  "frontend/src/services/apiClient.ts",
+                  "frontend/src/services/virtualViewProxy.ts"
+                ]
+              },
+              {
+                "id": "element_7",
+                "parent_id": "element_3",
+                "name": "User Interface",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "frontend/src/components/DescriptionInput.tsx",
+                  "frontend/src/components/HeroDiagram.tsx",
+                  "frontend/src/components/diagram/DiagramLegend.tsx",
+                  "frontend/src/components/editor/EditorIcon.tsx",
+                  "frontend/src/components/editor/EditorShell.tsx"
+                ]
+              },
+              {
+                "id": "element_8",
+                "parent_id": "element_3",
+                "name": "Diagram Function",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "frontend/src/components/ViewSwitcher.tsx",
+                  "frontend/src/components/diagram/C4Node.tsx",
+                  "frontend/src/components/diagram/DiagramCanvas.tsx",
+                  "frontend/src/components/diagram/DiagramEditForm.tsx",
+                  "frontend/src/components/diagram/ElementInspector.tsx",
+                  "frontend/src/services/c4Labels.ts",
+                  "frontend/src/services/diagramLayout.ts",
+                  "frontend/src/types/architecture.ts"
+                ]
+              },
+              {
+                "id": "element_9",
+                "parent_id": "element_3",
+                "name": "Workspace Function",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "frontend/src/components/WorkspaceControls.tsx",
+                  "frontend/src/hooks/useArchitectureGenerator.ts",
+                  "frontend/src/services/dslExport.ts",
+                  "frontend/src/services/editorHost.ts",
+                  "frontend/src/services/sourceProtocol.ts",
+                  "frontend/src/services/workspaceFiles.ts"
+                ]
+              },
+              {
+                "id": "element_10",
+                "parent_id": "element_3",
+                "name": "Application Runtime",
+                "description": "Framework entry point.",
+                "members": [
+                  "frontend/src/main.tsx"
+                ]
+              },
+              {
+                "id": "element_11",
+                "parent_id": "element_4",
+                "name": "API",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "backend/app/api/__init__.py"
+                ]
+              },
+              {
+                "id": "element_12",
+                "parent_id": "element_4",
+                "name": "Deberta Function",
+                "description": "FastAPI application or router declaration.",
+                "members": [
+                  "backend/app/api/routes.py",
+                  "backend/app/core/config.py",
+                  "backend/app/main.py",
+                  "backend/app/services/component_deployment.py",
+                  "backend/app/services/deberta_evidence.py",
+                  "backend/app/services/deberta_parser.py",
+                  "backend/app/services/parser.py",
+                  "backend/app/services/source_semantics.py"
+                ]
+              },
+              {
+                "id": "element_13",
+                "parent_id": "element_4",
+                "name": "Data Models",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "backend/app/models/__init__.py",
+                  "backend/app/models/api.py",
+                  "backend/app/models/architecture.py",
+                  "backend/app/models/diagram_edit.py",
+                  "backend/app/models/views.py",
+                  "backend/app/services/llm_parser.py"
+                ]
+              },
+              {
+                "id": "element_14",
+                "parent_id": "element_4",
+                "name": "Domain Services",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "backend/app/services/__init__.py",
+                  "backend/app/services/architecture_engine.py",
+                  "backend/app/services/dsl_edit.py",
+                  "backend/app/services/dsl_parser.py",
+                  "backend/app/services/structurizr.py",
+                  "backend/app/services/validation.py",
+                  "backend/app/services/view_proxy.py",
+                  "backend/app/services/views.py"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "source_id": "element_1",
+                "destination_id": "system",
+                "description": "Uses the application",
+                "technology": null
+              },
+              {
+                "source_id": "element_5",
+                "destination_id": "element_9",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_7",
+                "destination_id": "element_8",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_8",
+                "destination_id": "element_7",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_9",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_9",
+                "destination_id": "element_7",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_9",
+                "destination_id": "element_6",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_7",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_8",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_9",
+                "destination_id": "element_8",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_12",
+                "destination_id": "element_13",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_12",
+                "destination_id": "element_14",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_14",
+                "destination_id": "element_13",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_13",
+                "destination_id": "element_12",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_13",
+                "destination_id": "element_14",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_5",
+                "destination_id": "element_12",
+                "description": "Forwards HTTP requests",
+                "technology": "HTTP"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_12",
+                "description": "Calls matching HTTP API",
+                "technology": "HTTP"
+              },
+              {
+                "source_id": "element_9",
+                "destination_id": "element_5",
+                "description": "Sends webview messages",
+                "technology": "VS Code messaging"
+              }
+            ],
+            "warmExtractionMs": [
+              827,
+              829,
+              756
+            ],
+            "warmNamingMs": [],
+            "medianNamingMs": 0
+          },
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        },
+        "semantic": {
+          "audit": {
+            "counts": {
+              "standard": 430,
+              "external": 77,
+              "internal": 296,
+              "dynamic": 5247,
+              "ambiguous": 0
+            },
+            "examples": {
+              "dynamic": [
+                {
+                  "path": "extension/src/dependencyGraph.ts",
+                  "line": 46,
+                  "name": "Span",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "extension/src/dependencyGraph.ts",
+                  "line": 46,
+                  "name": "number",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "extension/src/dependencyGraph.ts",
+                  "line": 46,
+                  "name": "string",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "extension/src/evidence.ts",
+                  "line": 32,
+                  "name": "unknown",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "extension/src/componentClustering.ts",
+                  "line": 92,
+                  "kind": "calls"
+                }
+              ],
+              "standard": [
+                {
+                  "path": "extension/src/evidence.ts",
+                  "line": 33,
+                  "name": "Array.isArray",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/GeneratorPage.tsx",
+                  "line": 50,
+                  "name": "Object.keys",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/services/diagramLayout.ts",
+                  "line": 219,
+                  "name": "Math.max",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/services/diagramLayout.ts",
+                  "line": 220,
+                  "name": "Math.max",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/services/diagramLayout.ts",
+                  "line": 218,
+                  "name": "Math.min",
+                  "kind": "calls"
+                }
+              ],
+              "internal": [
+                {
+                  "path": "frontend/src/pages/GeneratorPage.tsx",
+                  "line": 252,
+                  "name": "ApiError",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/GeneratorPage.tsx",
+                  "line": 39,
+                  "name": "VirtualViewProxy",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/GeneratorPage.tsx",
+                  "line": 60,
+                  "name": "diagramPositions",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/GeneratorPage.tsx",
+                  "line": 50,
+                  "name": "orderViewKeys",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/GeneratorPage.tsx",
+                  "line": 42,
+                  "name": "useArchitectureGenerator",
+                  "kind": "calls"
+                }
+              ],
+              "external": [
+                {
+                  "path": "extension/src/extension.ts",
+                  "line": 122,
+                  "name": "vscode.workspace.getWorkspaceFolder",
+                  "kind": "calls"
+                },
+                {
+                  "path": "extension/src/extension.ts",
+                  "line": 105,
+                  "name": "vscode.Uri.file",
+                  "kind": "calls"
+                },
+                {
+                  "path": "extension/src/extension.ts",
+                  "line": 105,
+                  "name": "vscode.Uri.joinPath",
+                  "kind": "calls"
+                },
+                {
+                  "path": "extension/src/extension.ts",
+                  "line": 104,
+                  "name": "vscode.window.showSaveDialog",
+                  "kind": "calls"
+                },
+                {
+                  "path": "extension/src/extension.ts",
+                  "line": 108,
+                  "name": "vscode.workspace.fs.writeFile",
+                  "kind": "calls"
+                }
+              ]
+            },
+            "resolvedInternal": 574,
+            "ambiguousInternal": 0,
+            "knownInternal": 870,
+            "coverage": 0.6597701149425287
+          },
+          "inputSha256": "d193681ae238766369988921d5d0ad837fa53ab110b4bd714bc8bbdfc0107def",
+          "nodes": 659,
+          "scanMs": 232,
+          "sourceFiles": 74,
+          "peakRssKiB": 202632,
+          "chargeableColdMs": 1089,
+          "medianMs": 910,
+          "deterministicHash": "94a2a88278632143dedc389c66472ec06be1df1852dc3c582f194772367cb92c",
+          "metrics": {
+            "ari": 0.5284974093264249,
+            "nmi": 0.7877864213953611,
+            "precision": 0.7651515151515151,
+            "recall": 0.7363636363636362,
+            "f1": 0.7504816071920005,
+            "annotated": 22,
+            "scored": 22,
+            "missing": []
+          },
+          "proposedMetrics": {
+            "ari": 0.6601471224578105,
+            "nmi": 0.8562148058402346,
+            "precision": 0.8636363636363638,
+            "recall": 0.7545454545454544,
+            "f1": 0.8054136874361593,
+            "annotated": 22,
+            "scored": 22,
+            "missing": []
+          },
+          "topology": {
+            "modularity": 0.250470412153905,
+            "cohesion": 0.5402968442043108,
+            "coupling": 0.4597031557956892,
+            "projectedEdges": 180
+          },
+          "components": 10,
+          "relationshipsBeforeProjection": 18,
+          "supportingRecords": 67,
+          "functionalNames": [],
+          "annotated": [
+            {
+              "path": "backend/app/services/structurizr.py",
+              "label": "Architecture DSL",
+              "component": "Domain Services"
+            },
+            {
+              "path": "backend/app/services/dsl_parser.py",
+              "label": "Architecture DSL",
+              "component": "Domain Services"
+            },
+            {
+              "path": "backend/app/services/dsl_edit.py",
+              "label": "Architecture DSL",
+              "component": "Domain Services"
+            },
+            {
+              "path": "backend/app/services/views.py",
+              "label": "C4 projection and caching",
+              "component": "Domain Services"
+            },
+            {
+              "path": "backend/app/services/view_proxy.py",
+              "label": "C4 projection and caching",
+              "component": "Domain Services"
+            },
+            {
+              "path": "backend/app/services/architecture_engine.py",
+              "label": "Architecture orchestration",
+              "component": "Domain Services"
+            },
+            {
+              "path": "backend/app/api/routes.py",
+              "label": "Architecture orchestration",
+              "component": "Deberta Evidence Parsing"
+            },
+            {
+              "path": "extension/src/repository.ts",
+              "label": "Source discovery",
+              "component": "Dependency Graph Analysis"
+            },
+            {
+              "path": "extension/src/analyze.ts",
+              "label": "Source discovery"
+            },
+            {
+              "path": "extension/src/dependencyGraph.ts",
+              "label": "Source discovery",
+              "component": "Dependency Graph Analysis"
+            },
+            {
+              "path": "extension/src/ast/registry.ts",
+              "label": "Source discovery",
+              "component": "Dependency Graph Analysis"
+            },
+            {
+              "path": "extension/src/ast/structure.ts",
+              "label": "Source discovery"
+            },
+            {
+              "path": "extension/src/extension.ts",
+              "label": "Extension integration",
+              "component": "Dependency Graph Analysis"
+            },
+            {
+              "path": "frontend/src/components/diagram/DiagramCanvas.tsx",
+              "label": "Diagram interaction",
+              "component": "Diagram & C4 UI"
+            },
+            {
+              "path": "frontend/src/components/diagram/C4Node.tsx",
+              "label": "Diagram interaction",
+              "component": "Diagram & C4 UI"
+            },
+            {
+              "path": "frontend/src/components/diagram/DiagramEditForm.tsx",
+              "label": "Diagram interaction",
+              "component": "Diagram & C4 UI"
+            },
+            {
+              "path": "frontend/src/components/diagram/ElementInspector.tsx",
+              "label": "Diagram interaction",
+              "component": "Diagram & C4 UI"
+            },
+            {
+              "path": "frontend/src/services/diagramLayout.ts",
+              "label": "Diagram interaction",
+              "component": "Diagram & C4 UI"
+            },
+            {
+              "path": "frontend/src/hooks/useArchitectureGenerator.ts",
+              "label": "Diagram workspace",
+              "component": "Workspace & DSL Editing"
+            },
+            {
+              "path": "frontend/src/services/workspaceFiles.ts",
+              "label": "Diagram workspace",
+              "component": "Workspace & DSL Editing"
+            },
+            {
+              "path": "frontend/src/services/virtualViewProxy.ts",
+              "label": "Diagram workspace",
+              "component": "View & DSL UI"
+            },
+            {
+              "path": "frontend/src/pages/GeneratorPage.tsx",
+              "label": "Diagram workspace",
+              "component": "View & DSL UI"
+            }
+          ],
+          "annotatedComponentCount": 6,
+          "naming": {
+            "membership": "0c14c9773a8ec06be1727bbfd1e2109ab38ef6cbcf64f372749ea738ffa77986",
+            "graph": "64118576f37ac9c5ad5ce2bb6b6920a009f2fe4addbcf9880017d369e66934eb",
+            "topology": "d46c9e7a69059e5ea89a89112b5b9b336c3b52e2bd827fad4cafdb3a16f776b7",
+            "evidence": "bef3eab24094187a71f6c45e3a6c438412fb06e3f775e74dcc091ae6b6a38883",
+            "components": [
+              {
+                "id": "element_5",
+                "parent_id": "element_2",
+                "name": "Dependency Graph Analysis",
+                "description": "This component analyzes source or dependency evidence. Source modules include Dependency and Graph responsibilities.",
+                "members": [
+                  "extension/src/ast/registry.ts",
+                  "extension/src/componentClustering.ts",
+                  "extension/src/componentRecovery.ts",
+                  "extension/src/dependencyAudit.ts",
+                  "extension/src/dependencyGraph.ts",
+                  "extension/src/extension.ts",
+                  "extension/src/repository.ts",
+                  "extension/src/semanticNaming.ts"
+                ]
+              },
+              {
+                "id": "element_6",
+                "parent_id": "element_3",
+                "name": "View & DSL UI",
+                "description": "This component renders user-facing screens and interaction flows and handles integration requests. Source modules include View and DSL responsibilities.",
+                "members": [
+                  "frontend/src/components/DemoModeBanner.tsx",
+                  "frontend/src/components/DslPanel.tsx",
+                  "frontend/src/components/EmptyState.tsx",
+                  "frontend/src/components/StatusMessages.tsx",
+                  "frontend/src/hooks/useDiagramView.ts",
+                  "frontend/src/pages/GeneratorPage.tsx",
+                  "frontend/src/services/apiClient.ts",
+                  "frontend/src/services/virtualViewProxy.ts"
+                ]
+              },
+              {
+                "id": "element_7",
+                "parent_id": "element_3",
+                "name": "User Interface",
+                "description": "This component renders user-facing screens and interaction flows and implements editing and document operations.",
+                "members": [
+                  "frontend/src/components/DescriptionInput.tsx",
+                  "frontend/src/components/HeroDiagram.tsx",
+                  "frontend/src/components/diagram/DiagramLegend.tsx",
+                  "frontend/src/components/editor/EditorIcon.tsx",
+                  "frontend/src/components/editor/EditorShell.tsx"
+                ]
+              },
+              {
+                "id": "element_8",
+                "parent_id": "element_3",
+                "name": "Diagram & C4 UI",
+                "description": "This component renders user-facing screens and interaction flows and projects or renders views. Source modules include Diagram and C4 responsibilities.",
+                "members": [
+                  "frontend/src/components/ViewSwitcher.tsx",
+                  "frontend/src/components/diagram/C4Node.tsx",
+                  "frontend/src/components/diagram/DiagramCanvas.tsx",
+                  "frontend/src/components/diagram/DiagramEditForm.tsx",
+                  "frontend/src/components/diagram/ElementInspector.tsx",
+                  "frontend/src/services/c4Labels.ts",
+                  "frontend/src/services/diagramLayout.ts",
+                  "frontend/src/types/architecture.ts"
+                ]
+              },
+              {
+                "id": "element_9",
+                "parent_id": "element_3",
+                "name": "Workspace & DSL Editing",
+                "description": "This component implements editing and document operations. Source modules include Workspace and DSL responsibilities. Source evidence identifies outgoing VS Code webview messages.",
+                "members": [
+                  "frontend/src/components/WorkspaceControls.tsx",
+                  "frontend/src/hooks/useArchitectureGenerator.ts",
+                  "frontend/src/services/dslExport.ts",
+                  "frontend/src/services/editorHost.ts",
+                  "frontend/src/services/sourceProtocol.ts",
+                  "frontend/src/services/workspaceFiles.ts"
+                ]
+              },
+              {
+                "id": "element_10",
+                "parent_id": "element_3",
+                "name": "Application Runtime",
+                "description": "Framework entry point.",
+                "members": [
+                  "frontend/src/main.tsx"
+                ]
+              },
+              {
+                "id": "element_11",
+                "parent_id": "element_4",
+                "name": "API",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "backend/app/api/__init__.py"
+                ]
+              },
+              {
+                "id": "element_12",
+                "parent_id": "element_4",
+                "name": "Deberta Evidence Parsing",
+                "description": "This component parses or normalizes input. Source modules include Deberta and Evidence responsibilities.",
+                "members": [
+                  "backend/app/api/routes.py",
+                  "backend/app/core/config.py",
+                  "backend/app/main.py",
+                  "backend/app/services/component_deployment.py",
+                  "backend/app/services/deberta_evidence.py",
+                  "backend/app/services/deberta_parser.py",
+                  "backend/app/services/parser.py",
+                  "backend/app/services/source_semantics.py"
+                ]
+              },
+              {
+                "id": "element_13",
+                "parent_id": "element_4",
+                "name": "Data Models",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "backend/app/models/__init__.py",
+                  "backend/app/models/api.py",
+                  "backend/app/models/architecture.py",
+                  "backend/app/models/diagram_edit.py",
+                  "backend/app/models/views.py",
+                  "backend/app/services/llm_parser.py"
+                ]
+              },
+              {
+                "id": "element_14",
+                "parent_id": "element_4",
+                "name": "Domain Services",
+                "description": "This component parses or normalizes input.",
+                "members": [
+                  "backend/app/services/__init__.py",
+                  "backend/app/services/architecture_engine.py",
+                  "backend/app/services/dsl_edit.py",
+                  "backend/app/services/dsl_parser.py",
+                  "backend/app/services/structurizr.py",
+                  "backend/app/services/validation.py",
+                  "backend/app/services/view_proxy.py",
+                  "backend/app/services/views.py"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "source_id": "element_1",
+                "destination_id": "system",
+                "description": "Uses the application",
+                "technology": null
+              },
+              {
+                "source_id": "element_5",
+                "destination_id": "element_9",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_7",
+                "destination_id": "element_8",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_8",
+                "destination_id": "element_7",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_9",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_9",
+                "destination_id": "element_7",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_9",
+                "destination_id": "element_6",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_7",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_8",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_9",
+                "destination_id": "element_8",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_12",
+                "destination_id": "element_13",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_12",
+                "destination_id": "element_14",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_14",
+                "destination_id": "element_13",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_13",
+                "destination_id": "element_12",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_13",
+                "destination_id": "element_14",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_5",
+                "destination_id": "element_12",
+                "description": "Forwards HTTP requests",
+                "technology": "HTTP"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_12",
+                "description": "Calls matching HTTP API",
+                "technology": "HTTP"
+              },
+              {
+                "source_id": "element_9",
+                "destination_id": "element_5",
+                "description": "Sends webview messages",
+                "technology": "VS Code messaging"
+              }
+            ],
+            "warmExtractionMs": [
+              850,
+              940,
+              910
+            ],
+            "warmNamingMs": [
+              2.714900000000398,
+              3.0050999999998567,
+              2.6525000000001455
+            ],
+            "medianNamingMs": 2.714900000000398
+          },
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        }
+      }
+    },
+    {
+      "id": "fitcore",
+      "revision": "17da6a142b9755baa430aa4a9d4ef243831bb2d5",
+      "workingTree": "?? cerinte/",
+      "modes": {
+        "louvain": {
+          "audit": {
+            "counts": {
+              "standard": 959,
+              "external": 635,
+              "internal": 101,
+              "dynamic": 3595,
+              "ambiguous": 0
+            },
+            "examples": {
+              "dynamic": [
+                {
+                  "path": "backend/src/main/java/com/fitcore/controller/ClasaGroupController.java",
+                  "line": 16,
+                  "name": "service.getAllClases",
+                  "kind": "calls"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/controller/ClasaGroupController.java",
+                  "line": 16,
+                  "name": "service.getClasesByTrainer",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/Profile.jsx",
+                  "line": 21,
+                  "name": "clearFeedback",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/Profile.jsx",
+                  "line": 18,
+                  "name": "event.preventDefault",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/Profile.jsx",
+                  "line": 10,
+                  "name": "finishRegistrationNavigation",
+                  "kind": "calls"
+                }
+              ],
+              "standard": [
+                {
+                  "path": "backend/src/main/java/com/fitcore/controller/ClasaGroupController.java",
+                  "line": 15,
+                  "name": "Long",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "frontend/src/pages/Profile.jsx",
+                  "line": 23,
+                  "name": "parseFloat",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/Profile.jsx",
+                  "line": 23,
+                  "name": "parseFloat",
+                  "kind": "calls"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/repository/ColaborareRepository.java",
+                  "line": 23,
+                  "name": "Long",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/repository/ColaborareRepository.java",
+                  "line": 23,
+                  "name": "String",
+                  "kind": "type-reference"
+                }
+              ],
+              "internal": [
+                {
+                  "path": "frontend/src/pages/Profile.jsx",
+                  "line": 9,
+                  "name": "useAuth",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/Profile.jsx",
+                  "line": 16,
+                  "name": "useFeedback",
+                  "kind": "calls"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/controller/AccountExceptionHandler.java",
+                  "line": 3,
+                  "name": "com.fitcore.service.AuthService.DuplicateEmailException",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/security/BusinessRequests.java",
+                  "line": 20,
+                  "name": "InvalidRequestException",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/auth/RouteGuards.jsx",
+                  "line": 13,
+                  "name": "useAuth",
+                  "kind": "calls"
+                }
+              ],
+              "external": [
+                {
+                  "path": "backend/src/main/java/com/fitcore/controller/RezervareController.java",
+                  "line": 6,
+                  "name": "org.springframework.http.ResponseEntity",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/controller/RezervareController.java",
+                  "line": 7,
+                  "name": "org.springframework.web.bind.annotation.*",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/dto/business/OfferResponse.java",
+                  "line": 2,
+                  "name": "com.fasterxml.jackson.annotation.JsonInclude",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+                  "line": 12,
+                  "name": "UserDetailsService",
+                  "kind": "implements"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/stripe/StripeSubscriptionCancellation.java",
+                  "line": 20,
+                  "name": "JdbcTemplate",
+                  "kind": "constructor"
+                }
+              ]
+            },
+            "resolvedInternal": 542,
+            "ambiguousInternal": 0,
+            "knownInternal": 643,
+            "coverage": 0.8429237947122862
+          },
+          "inputSha256": "5271d5b817d74fe1eb2c8d1c96c9b56372793bf52f56e1d86146fa6e6050b698",
+          "nodes": 747,
+          "scanMs": 205,
+          "sourceFiles": 143,
+          "peakRssKiB": 161012,
+          "chargeableColdMs": 703,
+          "medianMs": 508,
+          "deterministicHash": "107e31e69f48919e81b5f783d806273238ec514489703202a681c7f81c6ee623",
+          "metrics": {
+            "ari": 0.48519835263472844,
+            "nmi": 0.7669119729868068,
+            "precision": 0.5480769230769231,
+            "recall": 0.903846153846154,
+            "f1": 0.6823739174732554,
+            "annotated": 26,
+            "scored": 26,
+            "missing": []
+          },
+          "proposedMetrics": {
+            "ari": 0.48519835263472844,
+            "nmi": 0.7669119729868068,
+            "precision": 0.5480769230769231,
+            "recall": 0.903846153846154,
+            "f1": 0.6823739174732554,
+            "annotated": 26,
+            "scored": 26,
+            "missing": []
+          },
+          "topology": {
+            "modularity": 0.3830626363619029,
+            "cohesion": 0.6083295733441748,
+            "coupling": 0.3916704266558252,
+            "projectedEdges": 344
+          },
+          "components": 17,
+          "relationshipsBeforeProjection": 39,
+          "supportingRecords": 157,
+          "functionalNames": [
+            "Feedback Function",
+            "Auth Function",
+            "Admin Function",
+            "Stripe Function",
+            "Clasa Function",
+            "User Function",
+            "Stripe Function (2)",
+            "Plan Function",
+            "Membership Function"
+          ],
+          "annotated": [
+            {
+              "path": "backend/src/main/java/com/fitcore/controller/AbonamentController.java",
+              "label": "Memberships",
+              "component": "Stripe Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/AbonamentService.java",
+              "label": "Memberships",
+              "component": "Stripe Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/TipAbonamentRepository.java",
+              "label": "Memberships",
+              "component": "Stripe Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/AbonamentClientRepository.java",
+              "label": "Memberships",
+              "component": "Membership Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/controller/ClasaGroupController.java",
+              "label": "Class scheduling",
+              "component": "Clasa Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/ClasaGroupService.java",
+              "label": "Class scheduling",
+              "component": "Clasa Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/ClasaGroupRepository.java",
+              "label": "Class scheduling",
+              "component": "Clasa Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/controller/RezervareController.java",
+              "label": "Reservations",
+              "component": "Clasa Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/RezervareService.java",
+              "label": "Reservations",
+              "component": "Clasa Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/RezervareRepository.java",
+              "label": "Reservations",
+              "component": "Clasa Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/controller/PlanAntrenamentController.java",
+              "label": "Training plans",
+              "component": "Plan Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/PlanAntrenamentService.java",
+              "label": "Training plans",
+              "component": "Plan Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/PlanAntrenamentRepository.java",
+              "label": "Training plans",
+              "component": "Plan Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/ExercitiuRepository.java",
+              "label": "Training plans",
+              "component": "Plan Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+              "label": "Coaching",
+              "component": "Plan Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+              "label": "Coaching",
+              "component": "Plan Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/ColaborareRepository.java",
+              "label": "Coaching",
+              "component": "Plan Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/AntrenorService.java",
+              "label": "Coaching",
+              "component": "Plan Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+              "label": "Identity",
+              "component": "User Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+              "label": "Identity",
+              "component": "User Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+              "label": "Identity",
+              "component": "User Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+              "label": "Identity",
+              "component": "User Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+              "label": "Administration",
+              "component": "Clasa Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/AdminService.java",
+              "label": "Administration",
+              "component": "Clasa Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/stripe/StripeCheckoutService.java",
+              "label": "Stripe payments",
+              "component": "Stripe Function"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/stripe/StripeWebhookController.java",
+              "label": "Stripe payments",
+              "component": "Membership Function"
+            }
+          ],
+          "annotatedComponentCount": 5,
+          "naming": {
+            "membership": "f2508633cf26b459f2eb7cfe3067eab1dae61f22b40df6e712974884d620b71b",
+            "graph": "2f76042a4dbf6b168d749cf428afc821c71ca96097705208d90b22bd4a27e3b0",
+            "topology": "f53bd87f7e5320bc706e8e3ae0e6545ef40fc15daafda58652bf39561ed26657",
+            "evidence": "086928b78300e6a23b001604494793a9cd35421a9adee8ab0342c95834f79c7c",
+            "components": [
+              {
+                "id": "element_6",
+                "parent_id": "element_5",
+                "name": "Feedback Function",
+                "description": "HTTP client declares a relative API base.",
+                "members": [
+                  "frontend/api.js",
+                  "frontend/src/components/feedback/Feedback.jsx",
+                  "frontend/src/components/member/MemberFeedback.jsx",
+                  "frontend/src/components/member/MemberUI.jsx",
+                  "frontend/src/hooks/useCheckoutVerification.js",
+                  "frontend/src/hooks/useFeedback.js",
+                  "frontend/src/pages/Bookings.jsx",
+                  "frontend/src/pages/Dashboard.jsx",
+                  "frontend/src/pages/Profile.jsx",
+                  "frontend/src/pages/Schedule.jsx",
+                  "frontend/src/pages/Subscription.jsx",
+                  "frontend/src/pages/Trainers.jsx",
+                  "frontend/src/pages/Workout.jsx",
+                  "frontend/src/utils/checkout.js"
+                ]
+              },
+              {
+                "id": "element_7",
+                "parent_id": "element_5",
+                "name": "Auth Function",
+                "description": "Framework entry point.",
+                "members": [
+                  "frontend/src/App.jsx",
+                  "frontend/src/auth/AuthContext.js",
+                  "frontend/src/auth/AuthProvider.jsx",
+                  "frontend/src/main.jsx"
+                ]
+              },
+              {
+                "id": "element_8",
+                "parent_id": "element_5",
+                "name": "Admin Function",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "frontend/src/app/routing/AppRoutes.jsx",
+                  "frontend/src/components/operations/OperationsUI.jsx",
+                  "frontend/src/hooks/useAsyncResource.js",
+                  "frontend/src/hooks/useCatalogueEvents.js",
+                  "frontend/src/hooks/useResourceEvents.js",
+                  "frontend/src/pages/AdminDashboard.jsx",
+                  "frontend/src/pages/AdminNotifications.jsx",
+                  "frontend/src/pages/AdminReports.jsx",
+                  "frontend/src/pages/AdminSubscriptions.jsx",
+                  "frontend/src/pages/AdminUsers.jsx",
+                  "frontend/src/pages/SignUp.jsx",
+                  "frontend/src/pages/TrainerClasses.jsx",
+                  "frontend/src/pages/TrainerClients.jsx",
+                  "frontend/src/pages/TrainerDashboard.jsx",
+                  "frontend/src/pages/TrainerPlans.jsx",
+                  "frontend/src/utils/membership.js"
+                ]
+              },
+              {
+                "id": "element_9",
+                "parent_id": "element_5",
+                "name": "Authentication",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "frontend/src/auth/RouteGuards.jsx",
+                  "frontend/src/auth/useAuth.js"
+                ]
+              },
+              {
+                "id": "element_10",
+                "parent_id": "element_5",
+                "name": "User Interface",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "frontend/src/components/Sidebar.jsx",
+                  "frontend/src/components/layout/AppShell.jsx",
+                  "frontend/src/components/layout/Brand.jsx",
+                  "frontend/src/components/layout/PublicLayout.jsx",
+                  "frontend/src/pages/Forbidden.jsx",
+                  "frontend/src/pages/Login.jsx",
+                  "frontend/src/pages/NotFound.jsx"
+                ]
+              },
+              {
+                "id": "element_11",
+                "parent_id": "element_4",
+                "name": "Stripe Function",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/controller/AbonamentController.java",
+                  "backend/src/main/java/com/fitcore/controller/SynchronizationController.java",
+                  "backend/src/main/java/com/fitcore/membership/MembershipCatalogueEvents.java",
+                  "backend/src/main/java/com/fitcore/repository/TipAbonamentRepository.java",
+                  "backend/src/main/java/com/fitcore/security/ResourceAccess.java",
+                  "backend/src/main/java/com/fitcore/service/AbonamentService.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripeCheckoutService.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripeOfferProvisioning.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripeSubscriptionCancellation.java"
+                ]
+              },
+              {
+                "id": "element_12",
+                "parent_id": "element_4",
+                "name": "API",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/controller/AccountExceptionHandler.java",
+                  "backend/src/main/java/com/fitcore/controller/BusinessWebConfiguration.java",
+                  "backend/src/main/java/com/fitcore/controller/ReadinessController.java"
+                ]
+              },
+              {
+                "id": "element_13",
+                "parent_id": "element_4",
+                "name": "Clasa Function",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/controller/AdminController.java",
+                  "backend/src/main/java/com/fitcore/controller/ClasaGroupController.java",
+                  "backend/src/main/java/com/fitcore/controller/RezervareController.java",
+                  "backend/src/main/java/com/fitcore/dto/account/AdminUserResponse.java",
+                  "backend/src/main/java/com/fitcore/dto/business/AdminDashboardResponse.java",
+                  "backend/src/main/java/com/fitcore/dto/business/ClassRequest.java",
+                  "backend/src/main/java/com/fitcore/dto/business/ClassResponse.java",
+                  "backend/src/main/java/com/fitcore/dto/business/ReservationRequest.java",
+                  "backend/src/main/java/com/fitcore/dto/business/ReservationResponse.java",
+                  "backend/src/main/java/com/fitcore/model/ClasaGroup.java",
+                  "backend/src/main/java/com/fitcore/model/Rezervare.java",
+                  "backend/src/main/java/com/fitcore/repository/ClasaGroupRepository.java",
+                  "backend/src/main/java/com/fitcore/repository/RezervareRepository.java",
+                  "backend/src/main/java/com/fitcore/security/BusinessRequests.java",
+                  "backend/src/main/java/com/fitcore/service/AdminService.java",
+                  "backend/src/main/java/com/fitcore/service/ClasaGroupService.java",
+                  "backend/src/main/java/com/fitcore/service/RezervareService.java"
+                ]
+              },
+              {
+                "id": "element_14",
+                "parent_id": "element_4",
+                "name": "User Function",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/controller/AuthController.java",
+                  "backend/src/main/java/com/fitcore/dto/account/AccountResponse.java",
+                  "backend/src/main/java/com/fitcore/model/Client.java",
+                  "backend/src/main/java/com/fitcore/model/Staff.java",
+                  "backend/src/main/java/com/fitcore/model/User.java",
+                  "backend/src/main/java/com/fitcore/repository/ClientRepository.java",
+                  "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+                  "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+                  "backend/src/main/java/com/fitcore/security/FitCorePrincipal.java",
+                  "backend/src/main/java/com/fitcore/service/AuthService.java"
+                ]
+              },
+              {
+                "id": "element_15",
+                "parent_id": "element_4",
+                "name": "Stripe Function (2)",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/controller/BusinessExceptionHandler.java",
+                  "backend/src/main/java/com/fitcore/dto/business/EligibilityResponse.java",
+                  "backend/src/main/java/com/fitcore/dto/business/OfferRequest.java",
+                  "backend/src/main/java/com/fitcore/dto/business/OfferResponse.java",
+                  "backend/src/main/java/com/fitcore/membership/MembershipException.java",
+                  "backend/src/main/java/com/fitcore/model/Entitlement.java",
+                  "backend/src/main/java/com/fitcore/model/TipAbonament.java",
+                  "backend/src/main/java/com/fitcore/service/BusinessRuleException.java",
+                  "backend/src/main/java/com/fitcore/service/TargetNotFoundException.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripeOfferClient.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripePaidPeriod.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripeSandboxConfiguration.java"
+                ]
+              },
+              {
+                "id": "element_16",
+                "parent_id": "element_4",
+                "name": "Plan Function",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+                  "backend/src/main/java/com/fitcore/controller/PlanAntrenamentController.java",
+                  "backend/src/main/java/com/fitcore/dto/business/CoachingRequest.java",
+                  "backend/src/main/java/com/fitcore/membership/TrainingPlanObserver.java",
+                  "backend/src/main/java/com/fitcore/model/Antrenor.java",
+                  "backend/src/main/java/com/fitcore/model/Colaborare.java",
+                  "backend/src/main/java/com/fitcore/model/Exercitiu.java",
+                  "backend/src/main/java/com/fitcore/model/PlanAntrenament.java",
+                  "backend/src/main/java/com/fitcore/repository/AntrenorRepository.java",
+                  "backend/src/main/java/com/fitcore/repository/ColaborareRepository.java",
+                  "backend/src/main/java/com/fitcore/repository/ExercitiuRepository.java",
+                  "backend/src/main/java/com/fitcore/repository/PlanAntrenamentRepository.java",
+                  "backend/src/main/java/com/fitcore/service/AntrenorService.java",
+                  "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+                  "backend/src/main/java/com/fitcore/service/PlanAntrenamentService.java"
+                ]
+              },
+              {
+                "id": "element_17",
+                "parent_id": "element_4",
+                "name": "Domain Services",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/dto/business/BusinessRequest.java",
+                  "backend/src/main/java/com/fitcore/dto/business/MembershipActivationRequest.java",
+                  "backend/src/main/java/com/fitcore/dto/business/MembershipReplacementRequest.java",
+                  "backend/src/main/java/com/fitcore/dto/business/MembershipTransitionRequest.java",
+                  "backend/src/main/java/com/fitcore/dto/business/StrictScalars.java"
+                ]
+              },
+              {
+                "id": "element_18",
+                "parent_id": "element_4",
+                "name": "Membership Function",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/dto/business/MembershipResponse.java",
+                  "backend/src/main/java/com/fitcore/membership/MembershipEligibility.java",
+                  "backend/src/main/java/com/fitcore/model/AbonamentClient.java",
+                  "backend/src/main/java/com/fitcore/repository/AbonamentClientRepository.java",
+                  "backend/src/main/java/com/fitcore/security/SecurityConfiguration.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripeMembershipFulfillment.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripeWebhookController.java",
+                  "backend/src/main/java/com/fitcore/web/BillingRoutes.java"
+                ]
+              },
+              {
+                "id": "element_19",
+                "parent_id": "element_4",
+                "name": "Application Runtime",
+                "description": "Framework entry point.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/FitCoreApplication.java"
+                ]
+              },
+              {
+                "id": "element_20",
+                "parent_id": "element_4",
+                "name": "Authentication",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/security/LocalPasswordReset.java",
+                  "backend/src/main/java/com/fitcore/security/PasswordConfiguration.java"
+                ]
+              },
+              {
+                "id": "element_21",
+                "parent_id": "element_4",
+                "name": "Data Access",
+                "description": "Embedded database connection or persistence API.",
+                "members": []
+              },
+              {
+                "id": "element_22",
+                "parent_id": "element_4",
+                "name": "SQLite (embedded)",
+                "description": "Embedded database connection or persistence API.",
+                "members": []
+              }
+            ],
+            "links": [
+              {
+                "source_id": "element_1",
+                "destination_id": "system",
+                "description": "Uses the application",
+                "technology": null
+              },
+              {
+                "source_id": "element_2",
+                "destination_id": "system",
+                "description": "Uses the application",
+                "technology": null
+              },
+              {
+                "source_id": "element_3",
+                "destination_id": "system",
+                "description": "Uses the application",
+                "technology": null
+              },
+              {
+                "source_id": "element_21",
+                "destination_id": "element_22",
+                "description": "Persists to embedded database in process",
+                "technology": "SQLite"
+              },
+              {
+                "source_id": "element_7",
+                "destination_id": "element_8",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_8",
+                "destination_id": "element_9",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_8",
+                "destination_id": "element_10",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_8",
+                "destination_id": "element_6",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_7",
+                "destination_id": "element_6",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_9",
+                "destination_id": "element_6",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_9",
+                "destination_id": "element_7",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_10",
+                "destination_id": "element_6",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_10",
+                "destination_id": "element_9",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_9",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_8",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_15",
+                "destination_id": "element_17",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_12",
+                "destination_id": "element_17",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_16",
+                "destination_id": "element_13",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_16",
+                "destination_id": "element_17",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_13",
+                "destination_id": "element_17",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_18",
+                "destination_id": "element_15",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_16",
+                "destination_id": "element_14",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_11",
+                "destination_id": "element_15",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_11",
+                "destination_id": "element_18",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_11",
+                "destination_id": "element_13",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_13",
+                "destination_id": "element_18",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_13",
+                "destination_id": "element_14",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_13",
+                "destination_id": "element_11",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_16",
+                "destination_id": "element_11",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_14",
+                "destination_id": "element_11",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_16",
+                "destination_id": "element_18",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_18",
+                "destination_id": "element_11",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_18",
+                "destination_id": "element_14",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_11",
+                "description": "Calls matching HTTP API",
+                "technology": "HTTP"
+              },
+              {
+                "source_id": "element_11",
+                "destination_id": "element_8",
+                "description": "Streams server-sent events",
+                "technology": "SSE"
+              },
+              {
+                "source_id": "element_5",
+                "destination_id": "element_4",
+                "description": "Depends on service (Compose depends_on)",
+                "technology": "Startup order"
+              },
+              {
+                "source_id": "element_5",
+                "destination_id": "element_4",
+                "description": "Routes requests",
+                "technology": "HTTP"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_23",
+                "description": "Redirects browser to hosted checkout",
+                "technology": "HTTPS"
+              },
+              {
+                "source_id": "element_15",
+                "destination_id": "element_23",
+                "description": "Calls Stripe API",
+                "technology": "HTTPS"
+              }
+            ],
+            "warmExtractionMs": [
+              514,
+              502,
+              508
+            ],
+            "warmNamingMs": [],
+            "medianNamingMs": 0
+          },
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 4,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        },
+        "semantic": {
+          "audit": {
+            "counts": {
+              "standard": 959,
+              "external": 635,
+              "internal": 101,
+              "dynamic": 3595,
+              "ambiguous": 0
+            },
+            "examples": {
+              "dynamic": [
+                {
+                  "path": "backend/src/main/java/com/fitcore/controller/ClasaGroupController.java",
+                  "line": 16,
+                  "name": "service.getAllClases",
+                  "kind": "calls"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/controller/ClasaGroupController.java",
+                  "line": 16,
+                  "name": "service.getClasesByTrainer",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/Profile.jsx",
+                  "line": 21,
+                  "name": "clearFeedback",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/Profile.jsx",
+                  "line": 18,
+                  "name": "event.preventDefault",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/Profile.jsx",
+                  "line": 10,
+                  "name": "finishRegistrationNavigation",
+                  "kind": "calls"
+                }
+              ],
+              "standard": [
+                {
+                  "path": "backend/src/main/java/com/fitcore/controller/ClasaGroupController.java",
+                  "line": 15,
+                  "name": "Long",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "frontend/src/pages/Profile.jsx",
+                  "line": 23,
+                  "name": "parseFloat",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/Profile.jsx",
+                  "line": 23,
+                  "name": "parseFloat",
+                  "kind": "calls"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/repository/ColaborareRepository.java",
+                  "line": 23,
+                  "name": "Long",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/repository/ColaborareRepository.java",
+                  "line": 23,
+                  "name": "String",
+                  "kind": "type-reference"
+                }
+              ],
+              "internal": [
+                {
+                  "path": "frontend/src/pages/Profile.jsx",
+                  "line": 9,
+                  "name": "useAuth",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/pages/Profile.jsx",
+                  "line": 16,
+                  "name": "useFeedback",
+                  "kind": "calls"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/controller/AccountExceptionHandler.java",
+                  "line": 3,
+                  "name": "com.fitcore.service.AuthService.DuplicateEmailException",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/security/BusinessRequests.java",
+                  "line": 20,
+                  "name": "InvalidRequestException",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/auth/RouteGuards.jsx",
+                  "line": 13,
+                  "name": "useAuth",
+                  "kind": "calls"
+                }
+              ],
+              "external": [
+                {
+                  "path": "backend/src/main/java/com/fitcore/controller/RezervareController.java",
+                  "line": 6,
+                  "name": "org.springframework.http.ResponseEntity",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/controller/RezervareController.java",
+                  "line": 7,
+                  "name": "org.springframework.web.bind.annotation.*",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/dto/business/OfferResponse.java",
+                  "line": 2,
+                  "name": "com.fasterxml.jackson.annotation.JsonInclude",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+                  "line": 12,
+                  "name": "UserDetailsService",
+                  "kind": "implements"
+                },
+                {
+                  "path": "backend/src/main/java/com/fitcore/stripe/StripeSubscriptionCancellation.java",
+                  "line": 20,
+                  "name": "JdbcTemplate",
+                  "kind": "constructor"
+                }
+              ]
+            },
+            "resolvedInternal": 542,
+            "ambiguousInternal": 0,
+            "knownInternal": 643,
+            "coverage": 0.8429237947122862
+          },
+          "inputSha256": "5271d5b817d74fe1eb2c8d1c96c9b56372793bf52f56e1d86146fa6e6050b698",
+          "nodes": 747,
+          "scanMs": 310,
+          "sourceFiles": 143,
+          "peakRssKiB": 159244,
+          "chargeableColdMs": 701,
+          "medianMs": 553,
+          "deterministicHash": "be2885582e88dc91130f4f007f28ce322400c8f9f122c40ed6d2e8a497a78b48",
+          "metrics": {
+            "ari": 0.48519835263472844,
+            "nmi": 0.7669119729868068,
+            "precision": 0.5480769230769231,
+            "recall": 0.903846153846154,
+            "f1": 0.6823739174732554,
+            "annotated": 26,
+            "scored": 26,
+            "missing": []
+          },
+          "proposedMetrics": {
+            "ari": 0.48519835263472844,
+            "nmi": 0.7669119729868068,
+            "precision": 0.5480769230769231,
+            "recall": 0.903846153846154,
+            "f1": 0.6823739174732554,
+            "annotated": 26,
+            "scored": 26,
+            "missing": []
+          },
+          "topology": {
+            "modularity": 0.3830626363619029,
+            "cohesion": 0.6083295733441748,
+            "coupling": 0.3916704266558252,
+            "projectedEdges": 344
+          },
+          "components": 17,
+          "relationshipsBeforeProjection": 39,
+          "supportingRecords": 157,
+          "functionalNames": [
+            "Auth Function"
+          ],
+          "annotated": [
+            {
+              "path": "backend/src/main/java/com/fitcore/controller/AbonamentController.java",
+              "label": "Memberships",
+              "component": "Stripe & Abonament"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/AbonamentService.java",
+              "label": "Memberships",
+              "component": "Stripe & Abonament"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/TipAbonamentRepository.java",
+              "label": "Memberships",
+              "component": "Stripe & Abonament"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/AbonamentClientRepository.java",
+              "label": "Memberships",
+              "component": "Stripe Membership"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/controller/ClasaGroupController.java",
+              "label": "Class scheduling",
+              "component": "Clasa & Administration API"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/ClasaGroupService.java",
+              "label": "Class scheduling",
+              "component": "Clasa & Administration API"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/ClasaGroupRepository.java",
+              "label": "Class scheduling",
+              "component": "Clasa & Administration API"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/controller/RezervareController.java",
+              "label": "Reservations",
+              "component": "Clasa & Administration API"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/RezervareService.java",
+              "label": "Reservations",
+              "component": "Clasa & Administration API"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/RezervareRepository.java",
+              "label": "Reservations",
+              "component": "Clasa & Administration API"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/controller/PlanAntrenamentController.java",
+              "label": "Training plans",
+              "component": "Plan Antrenament Persistence"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/PlanAntrenamentService.java",
+              "label": "Training plans",
+              "component": "Plan Antrenament Persistence"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/PlanAntrenamentRepository.java",
+              "label": "Training plans",
+              "component": "Plan Antrenament Persistence"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/ExercitiuRepository.java",
+              "label": "Training plans",
+              "component": "Plan Antrenament Persistence"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+              "label": "Coaching",
+              "component": "Plan Antrenament Persistence"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+              "label": "Coaching",
+              "component": "Plan Antrenament Persistence"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/ColaborareRepository.java",
+              "label": "Coaching",
+              "component": "Plan Antrenament Persistence"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/AntrenorService.java",
+              "label": "Coaching",
+              "component": "Plan Antrenament Persistence"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+              "label": "Identity",
+              "component": "User & Authentication"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+              "label": "Identity",
+              "component": "User & Authentication"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+              "label": "Identity",
+              "component": "User & Authentication"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+              "label": "Identity",
+              "component": "User & Authentication"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/controller/AdminController.java",
+              "label": "Administration",
+              "component": "Clasa & Administration API"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/service/AdminService.java",
+              "label": "Administration",
+              "component": "Clasa & Administration API"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/stripe/StripeCheckoutService.java",
+              "label": "Stripe payments",
+              "component": "Stripe & Abonament"
+            },
+            {
+              "path": "backend/src/main/java/com/fitcore/stripe/StripeWebhookController.java",
+              "label": "Stripe payments",
+              "component": "Stripe Membership"
+            }
+          ],
+          "annotatedComponentCount": 5,
+          "naming": {
+            "membership": "f2508633cf26b459f2eb7cfe3067eab1dae61f22b40df6e712974884d620b71b",
+            "graph": "2f76042a4dbf6b168d749cf428afc821c71ca96097705208d90b22bd4a27e3b0",
+            "topology": "f53bd87f7e5320bc706e8e3ae0e6545ef40fc15daafda58652bf39561ed26657",
+            "evidence": "086928b78300e6a23b001604494793a9cd35421a9adee8ab0342c95834f79c7c",
+            "components": [
+              {
+                "id": "element_6",
+                "parent_id": "element_5",
+                "name": "Member UI",
+                "description": "This component renders user-facing screens and interaction flows. Source modules include Member responsibilities. A confirmed integration connects this component to Stripe.",
+                "members": [
+                  "frontend/api.js",
+                  "frontend/src/components/feedback/Feedback.jsx",
+                  "frontend/src/components/member/MemberFeedback.jsx",
+                  "frontend/src/components/member/MemberUI.jsx",
+                  "frontend/src/hooks/useCheckoutVerification.js",
+                  "frontend/src/hooks/useFeedback.js",
+                  "frontend/src/pages/Bookings.jsx",
+                  "frontend/src/pages/Dashboard.jsx",
+                  "frontend/src/pages/Profile.jsx",
+                  "frontend/src/pages/Schedule.jsx",
+                  "frontend/src/pages/Subscription.jsx",
+                  "frontend/src/pages/Trainers.jsx",
+                  "frontend/src/pages/Workout.jsx",
+                  "frontend/src/utils/checkout.js"
+                ]
+              },
+              {
+                "id": "element_7",
+                "parent_id": "element_5",
+                "name": "Auth Function",
+                "description": "This component handles authentication or access checks. Source modules include Authentication responsibilities.",
+                "members": [
+                  "frontend/src/App.jsx",
+                  "frontend/src/auth/AuthContext.js",
+                  "frontend/src/auth/AuthProvider.jsx",
+                  "frontend/src/main.jsx"
+                ]
+              },
+              {
+                "id": "element_8",
+                "parent_id": "element_5",
+                "name": "Operations UI",
+                "description": "This component renders user-facing screens and interaction flows. Source modules include Operations responsibilities.",
+                "members": [
+                  "frontend/src/app/routing/AppRoutes.jsx",
+                  "frontend/src/components/operations/OperationsUI.jsx",
+                  "frontend/src/hooks/useAsyncResource.js",
+                  "frontend/src/hooks/useCatalogueEvents.js",
+                  "frontend/src/hooks/useResourceEvents.js",
+                  "frontend/src/pages/AdminDashboard.jsx",
+                  "frontend/src/pages/AdminNotifications.jsx",
+                  "frontend/src/pages/AdminReports.jsx",
+                  "frontend/src/pages/AdminSubscriptions.jsx",
+                  "frontend/src/pages/AdminUsers.jsx",
+                  "frontend/src/pages/SignUp.jsx",
+                  "frontend/src/pages/TrainerClasses.jsx",
+                  "frontend/src/pages/TrainerClients.jsx",
+                  "frontend/src/pages/TrainerDashboard.jsx",
+                  "frontend/src/pages/TrainerPlans.jsx",
+                  "frontend/src/utils/membership.js"
+                ]
+              },
+              {
+                "id": "element_9",
+                "parent_id": "element_5",
+                "name": "Authentication",
+                "description": "This component handles authentication or access checks.",
+                "members": [
+                  "frontend/src/auth/RouteGuards.jsx",
+                  "frontend/src/auth/useAuth.js"
+                ]
+              },
+              {
+                "id": "element_10",
+                "parent_id": "element_5",
+                "name": "User Interface",
+                "description": "This component renders user-facing screens and interaction flows.",
+                "members": [
+                  "frontend/src/components/Sidebar.jsx",
+                  "frontend/src/components/layout/AppShell.jsx",
+                  "frontend/src/components/layout/Brand.jsx",
+                  "frontend/src/components/layout/PublicLayout.jsx",
+                  "frontend/src/pages/Forbidden.jsx",
+                  "frontend/src/pages/Login.jsx",
+                  "frontend/src/pages/NotFound.jsx"
+                ]
+              },
+              {
+                "id": "element_11",
+                "parent_id": "element_4",
+                "name": "Stripe & Abonament",
+                "description": "This component publishes or handles application events and implements API handling. Source modules include Stripe and Abonament responsibilities. Source evidence identifies server-sent event communication.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/controller/AbonamentController.java",
+                  "backend/src/main/java/com/fitcore/controller/SynchronizationController.java",
+                  "backend/src/main/java/com/fitcore/membership/MembershipCatalogueEvents.java",
+                  "backend/src/main/java/com/fitcore/repository/TipAbonamentRepository.java",
+                  "backend/src/main/java/com/fitcore/security/ResourceAccess.java",
+                  "backend/src/main/java/com/fitcore/service/AbonamentService.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripeCheckoutService.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripeOfferProvisioning.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripeSubscriptionCancellation.java"
+                ]
+              },
+              {
+                "id": "element_12",
+                "parent_id": "element_4",
+                "name": "API",
+                "description": "This component implements API handling and configures runtime services.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/controller/AccountExceptionHandler.java",
+                  "backend/src/main/java/com/fitcore/controller/BusinessWebConfiguration.java",
+                  "backend/src/main/java/com/fitcore/controller/ReadinessController.java"
+                ]
+              },
+              {
+                "id": "element_13",
+                "parent_id": "element_4",
+                "name": "Clasa & Administration API",
+                "description": "This component implements API handling. Source modules include Clasa and Administration responsibilities.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/controller/AdminController.java",
+                  "backend/src/main/java/com/fitcore/controller/ClasaGroupController.java",
+                  "backend/src/main/java/com/fitcore/controller/RezervareController.java",
+                  "backend/src/main/java/com/fitcore/dto/account/AdminUserResponse.java",
+                  "backend/src/main/java/com/fitcore/dto/business/AdminDashboardResponse.java",
+                  "backend/src/main/java/com/fitcore/dto/business/ClassRequest.java",
+                  "backend/src/main/java/com/fitcore/dto/business/ClassResponse.java",
+                  "backend/src/main/java/com/fitcore/dto/business/ReservationRequest.java",
+                  "backend/src/main/java/com/fitcore/dto/business/ReservationResponse.java",
+                  "backend/src/main/java/com/fitcore/model/ClasaGroup.java",
+                  "backend/src/main/java/com/fitcore/model/Rezervare.java",
+                  "backend/src/main/java/com/fitcore/repository/ClasaGroupRepository.java",
+                  "backend/src/main/java/com/fitcore/repository/RezervareRepository.java",
+                  "backend/src/main/java/com/fitcore/security/BusinessRequests.java",
+                  "backend/src/main/java/com/fitcore/service/AdminService.java",
+                  "backend/src/main/java/com/fitcore/service/ClasaGroupService.java",
+                  "backend/src/main/java/com/fitcore/service/RezervareService.java"
+                ]
+              },
+              {
+                "id": "element_14",
+                "parent_id": "element_4",
+                "name": "User & Authentication",
+                "description": "This component provides persistence or repository access and handles authentication or access checks. Source modules include User and Authentication responsibilities.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/controller/AuthController.java",
+                  "backend/src/main/java/com/fitcore/dto/account/AccountResponse.java",
+                  "backend/src/main/java/com/fitcore/model/Client.java",
+                  "backend/src/main/java/com/fitcore/model/Staff.java",
+                  "backend/src/main/java/com/fitcore/model/User.java",
+                  "backend/src/main/java/com/fitcore/repository/ClientRepository.java",
+                  "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+                  "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+                  "backend/src/main/java/com/fitcore/security/FitCorePrincipal.java",
+                  "backend/src/main/java/com/fitcore/service/AuthService.java"
+                ]
+              },
+              {
+                "id": "element_15",
+                "parent_id": "element_4",
+                "name": "Stripe Offer",
+                "description": "Source modules include Stripe and Offer responsibilities. A confirmed integration connects this component to Stripe.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/controller/BusinessExceptionHandler.java",
+                  "backend/src/main/java/com/fitcore/dto/business/EligibilityResponse.java",
+                  "backend/src/main/java/com/fitcore/dto/business/OfferRequest.java",
+                  "backend/src/main/java/com/fitcore/dto/business/OfferResponse.java",
+                  "backend/src/main/java/com/fitcore/membership/MembershipException.java",
+                  "backend/src/main/java/com/fitcore/model/Entitlement.java",
+                  "backend/src/main/java/com/fitcore/model/TipAbonament.java",
+                  "backend/src/main/java/com/fitcore/service/BusinessRuleException.java",
+                  "backend/src/main/java/com/fitcore/service/TargetNotFoundException.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripeOfferClient.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripePaidPeriod.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripeSandboxConfiguration.java"
+                ]
+              },
+              {
+                "id": "element_16",
+                "parent_id": "element_4",
+                "name": "Plan Antrenament Persistence",
+                "description": "This component provides persistence or repository access. Source modules include Plan and Antrenament responsibilities.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/controller/ColaborareController.java",
+                  "backend/src/main/java/com/fitcore/controller/PlanAntrenamentController.java",
+                  "backend/src/main/java/com/fitcore/dto/business/CoachingRequest.java",
+                  "backend/src/main/java/com/fitcore/membership/TrainingPlanObserver.java",
+                  "backend/src/main/java/com/fitcore/model/Antrenor.java",
+                  "backend/src/main/java/com/fitcore/model/Colaborare.java",
+                  "backend/src/main/java/com/fitcore/model/Exercitiu.java",
+                  "backend/src/main/java/com/fitcore/model/PlanAntrenament.java",
+                  "backend/src/main/java/com/fitcore/repository/AntrenorRepository.java",
+                  "backend/src/main/java/com/fitcore/repository/ColaborareRepository.java",
+                  "backend/src/main/java/com/fitcore/repository/ExercitiuRepository.java",
+                  "backend/src/main/java/com/fitcore/repository/PlanAntrenamentRepository.java",
+                  "backend/src/main/java/com/fitcore/service/AntrenorService.java",
+                  "backend/src/main/java/com/fitcore/service/ColaborareService.java",
+                  "backend/src/main/java/com/fitcore/service/PlanAntrenamentService.java"
+                ]
+              },
+              {
+                "id": "element_17",
+                "parent_id": "element_4",
+                "name": "Domain Services",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/dto/business/BusinessRequest.java",
+                  "backend/src/main/java/com/fitcore/dto/business/MembershipActivationRequest.java",
+                  "backend/src/main/java/com/fitcore/dto/business/MembershipReplacementRequest.java",
+                  "backend/src/main/java/com/fitcore/dto/business/MembershipTransitionRequest.java",
+                  "backend/src/main/java/com/fitcore/dto/business/StrictScalars.java"
+                ]
+              },
+              {
+                "id": "element_18",
+                "parent_id": "element_4",
+                "name": "Stripe Membership",
+                "description": "Source modules include Stripe and Membership responsibilities.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/dto/business/MembershipResponse.java",
+                  "backend/src/main/java/com/fitcore/membership/MembershipEligibility.java",
+                  "backend/src/main/java/com/fitcore/model/AbonamentClient.java",
+                  "backend/src/main/java/com/fitcore/repository/AbonamentClientRepository.java",
+                  "backend/src/main/java/com/fitcore/security/SecurityConfiguration.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripeMembershipFulfillment.java",
+                  "backend/src/main/java/com/fitcore/stripe/StripeWebhookController.java",
+                  "backend/src/main/java/com/fitcore/web/BillingRoutes.java"
+                ]
+              },
+              {
+                "id": "element_19",
+                "parent_id": "element_4",
+                "name": "Application Runtime",
+                "description": "Framework entry point.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/FitCoreApplication.java"
+                ]
+              },
+              {
+                "id": "element_20",
+                "parent_id": "element_4",
+                "name": "Authentication",
+                "description": "This component configures runtime services.",
+                "members": [
+                  "backend/src/main/java/com/fitcore/security/LocalPasswordReset.java",
+                  "backend/src/main/java/com/fitcore/security/PasswordConfiguration.java"
+                ]
+              },
+              {
+                "id": "element_21",
+                "parent_id": "element_4",
+                "name": "Data Access",
+                "description": "Embedded database connection or persistence API.",
+                "members": []
+              },
+              {
+                "id": "element_22",
+                "parent_id": "element_4",
+                "name": "SQLite (embedded)",
+                "description": "Embedded database connection or persistence API.",
+                "members": []
+              }
+            ],
+            "links": [
+              {
+                "source_id": "element_1",
+                "destination_id": "system",
+                "description": "Uses the application",
+                "technology": null
+              },
+              {
+                "source_id": "element_2",
+                "destination_id": "system",
+                "description": "Uses the application",
+                "technology": null
+              },
+              {
+                "source_id": "element_3",
+                "destination_id": "system",
+                "description": "Uses the application",
+                "technology": null
+              },
+              {
+                "source_id": "element_21",
+                "destination_id": "element_22",
+                "description": "Persists to embedded database in process",
+                "technology": "SQLite"
+              },
+              {
+                "source_id": "element_7",
+                "destination_id": "element_8",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_8",
+                "destination_id": "element_9",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_8",
+                "destination_id": "element_10",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_8",
+                "destination_id": "element_6",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_7",
+                "destination_id": "element_6",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_9",
+                "destination_id": "element_6",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_9",
+                "destination_id": "element_7",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_10",
+                "destination_id": "element_6",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_10",
+                "destination_id": "element_9",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_9",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_8",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_15",
+                "destination_id": "element_17",
+                "description": "Inherits from source types and imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_12",
+                "destination_id": "element_17",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_16",
+                "destination_id": "element_13",
+                "description": "Uses dependency injection and imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_16",
+                "destination_id": "element_17",
+                "description": "Inherits from source types and imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_13",
+                "destination_id": "element_17",
+                "description": "Inherits from source types",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_18",
+                "destination_id": "element_15",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_16",
+                "destination_id": "element_14",
+                "description": "Uses dependency injection, inherits from source types and imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_11",
+                "destination_id": "element_15",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_11",
+                "destination_id": "element_18",
+                "description": "Declares constructor dependencies and imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_11",
+                "destination_id": "element_13",
+                "description": "Declares constructor dependencies and imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_13",
+                "destination_id": "element_18",
+                "description": "Uses dependency injection, declares constructor dependencies and imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_13",
+                "destination_id": "element_14",
+                "description": "Uses dependency injection, declares constructor dependencies and imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_13",
+                "destination_id": "element_11",
+                "description": "Uses dependency injection, declares constructor dependencies and imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_16",
+                "destination_id": "element_11",
+                "description": "Uses dependency injection and imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_14",
+                "destination_id": "element_11",
+                "description": "Uses dependency injection and imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_16",
+                "destination_id": "element_18",
+                "description": "Uses dependency injection",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_18",
+                "destination_id": "element_11",
+                "description": "Declares constructor dependencies and imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_18",
+                "destination_id": "element_14",
+                "description": "Declares constructor dependencies and imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_11",
+                "description": "Calls matching HTTP API",
+                "technology": "HTTP"
+              },
+              {
+                "source_id": "element_11",
+                "destination_id": "element_8",
+                "description": "Streams server-sent events",
+                "technology": "SSE"
+              },
+              {
+                "source_id": "element_5",
+                "destination_id": "element_4",
+                "description": "Depends on service (Compose depends_on)",
+                "technology": "Startup order"
+              },
+              {
+                "source_id": "element_5",
+                "destination_id": "element_4",
+                "description": "Routes requests",
+                "technology": "HTTP"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_23",
+                "description": "Redirects browser to hosted checkout",
+                "technology": "HTTPS"
+              },
+              {
+                "source_id": "element_15",
+                "destination_id": "element_23",
+                "description": "Calls Stripe API",
+                "technology": "HTTPS"
+              }
+            ],
+            "warmExtractionMs": [
+              676,
+              553,
+              451
+            ],
+            "warmNamingMs": [
+              7.352699999999913,
+              6.757500000000164,
+              4.063699999999699
+            ],
+            "medianNamingMs": 6.757500000000164
+          },
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 4,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        }
+      }
+    },
+    {
+      "id": "react-java-mysql",
+      "modes": {
+        "louvain": {
+          "audit": {
+            "counts": {
+              "standard": 25,
+              "external": 29,
+              "internal": 3,
+              "dynamic": 48,
+              "ambiguous": 0
+            },
+            "examples": {
+              "standard": [
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 35,
+                  "name": "int",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 22,
+                  "name": "String",
+                  "kind": "constructor"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.ts",
+                  "line": 146,
+                  "name": "console.error",
+                  "kind": "calls"
+                },
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 43,
+                  "name": "String",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.ts",
+                  "line": 133,
+                  "name": "console.log",
+                  "kind": "calls"
+                }
+              ],
+              "dynamic": [
+                {
+                  "path": "frontend/src/serviceWorker.ts",
+                  "line": 143,
+                  "name": "registration.unregister",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.ts",
+                  "line": 141,
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.ts",
+                  "line": 141,
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.ts",
+                  "line": 119,
+                  "name": "contentType.indexOf",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.ts",
+                  "line": 111,
+                  "name": "fetch",
+                  "kind": "calls"
+                }
+              ],
+              "external": [
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 6,
+                  "name": "jakarta.persistence.Column",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 3,
+                  "name": "jakarta.persistence.Entity",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 7,
+                  "name": "jakarta.persistence.GeneratedValue",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 4,
+                  "name": "jakarta.persistence.Id",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 5,
+                  "name": "jakarta.persistence.Table",
+                  "kind": "imports"
+                }
+              ],
+              "internal": [
+                {
+                  "path": "frontend/src/index.tsx",
+                  "line": 3,
+                  "name": "./index.css",
+                  "kind": "imports"
+                },
+                {
+                  "path": "frontend/src/App.tsx",
+                  "line": 3,
+                  "name": "./App.css",
+                  "kind": "imports"
+                },
+                {
+                  "path": "frontend/src/App.tsx",
+                  "line": 2,
+                  "name": "./logo.svg",
+                  "kind": "imports"
+                }
+              ]
+            },
+            "resolvedInternal": 8,
+            "ambiguousInternal": 0,
+            "knownInternal": 11,
+            "coverage": 0.7272727272727273
+          },
+          "inputSha256": "e12e182fb76418e9e33707bccf7cc91389c8db7ab5e2d3158d1cedc62256bbc9",
+          "nodes": 44,
+          "scanMs": 94,
+          "sourceFiles": 10,
+          "peakRssKiB": 97724,
+          "chargeableColdMs": 202,
+          "medianMs": 31,
+          "deterministicHash": "5a8ff3d176218cceece2add1473f3d992acf5d2f6bedc547313539a4f087f325",
+          "metrics": {
+            "ari": 0.711340206185567,
+            "nmi": 0.884025111448191,
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "annotated": 8,
+            "scored": 8,
+            "missing": []
+          },
+          "proposedMetrics": {
+            "ari": 0.8679245283018868,
+            "nmi": 0.9384430240090257,
+            "precision": 1,
+            "recall": 0.875,
+            "f1": 0.9333333333333333,
+            "annotated": 8,
+            "scored": 8,
+            "missing": []
+          },
+          "topology": {
+            "modularity": -0.14237701436564767,
+            "cohesion": 0.6203279616916068,
+            "coupling": 0.37967203830839324,
+            "projectedEdges": 5
+          },
+          "components": 5,
+          "relationshipsBeforeProjection": 5,
+          "supportingRecords": 5,
+          "functionalNames": [
+            "Greeting Function"
+          ],
+          "annotated": [
+            {
+              "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+              "label": "Greeting API and persistence",
+              "component": "Greeting Function"
+            },
+            {
+              "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+              "label": "Greeting API and persistence",
+              "component": "Greeting Function"
+            },
+            {
+              "path": "backend/src/main/java/com/company/project/repository/GreetingRepository.java",
+              "label": "Greeting API and persistence",
+              "component": "Greeting Function"
+            },
+            {
+              "path": "backend/src/main/java/com/company/project/Application.java",
+              "label": "Application startup",
+              "component": "Application Runtime"
+            },
+            {
+              "path": "backend/src/main/java/com/company/project/configuration/DockerSecretsProcessor.java",
+              "label": "Application startup"
+            },
+            {
+              "path": "frontend/src/App.tsx",
+              "label": "Greeting browser UI"
+            },
+            {
+              "path": "frontend/src/index.tsx",
+              "label": "Greeting browser UI",
+              "component": "Application Runtime"
+            },
+            {
+              "path": "frontend/src/setupProxy.js",
+              "label": "HTTP proxy",
+              "component": "Service Clients"
+            }
+          ],
+          "annotatedComponentCount": 3,
+          "naming": {
+            "membership": "06cc9494a86d2706d91c3efb55a835b5d57b46f8400edec498f96f60c37723ab",
+            "graph": "0ce3a596ce7499dd6a932137f27a6212c0a229c14436abf103880381c4b0b2d5",
+            "topology": "c6aeb37e99b0198b30f8f09a63cc15d03b11108178a44a4cf5f0e10381a35e3b",
+            "evidence": "062b7725e093695ed658db74142bd9bba8f0a4c852d2eb4b614e93183a4bf04d",
+            "components": [
+              {
+                "id": "element_4",
+                "parent_id": "element_3",
+                "name": "Application Runtime",
+                "description": "Framework entry point.",
+                "members": [
+                  "frontend/src/index.tsx"
+                ]
+              },
+              {
+                "id": "element_5",
+                "parent_id": "element_3",
+                "name": "Frontend Services",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "frontend/src/serviceWorker.ts"
+                ]
+              },
+              {
+                "id": "element_6",
+                "parent_id": "element_3",
+                "name": "Service Clients",
+                "description": "HTTP proxy middleware target declaration.",
+                "members": [
+                  "frontend/src/setupProxy.js"
+                ]
+              },
+              {
+                "id": "element_7",
+                "parent_id": "element_1",
+                "name": "Application Runtime",
+                "description": "Framework entry point.",
+                "members": [
+                  "backend/src/main/java/com/company/project/Application.java"
+                ]
+              },
+              {
+                "id": "element_8",
+                "parent_id": "element_1",
+                "name": "Greeting Function",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "backend/src/main/java/com/company/project/controllers/HomeController.java",
+                  "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "backend/src/main/java/com/company/project/repository/GreetingRepository.java"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "source_id": "element_4",
+                "destination_id": "element_5",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_1",
+                "destination_id": "element_2",
+                "description": "Depends on service (Compose depends_on)",
+                "technology": "Startup order"
+              },
+              {
+                "source_id": "element_3",
+                "destination_id": "element_1",
+                "description": "Depends on service (Compose depends_on)",
+                "technology": "Startup order"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_1",
+                "description": "Routes requests",
+                "technology": "HTTP"
+              },
+              {
+                "source_id": "element_1",
+                "destination_id": "element_2",
+                "description": "Connects to database",
+                "technology": null
+              }
+            ],
+            "warmExtractionMs": [
+              42,
+              31,
+              29
+            ],
+            "warmNamingMs": [],
+            "medianNamingMs": 0
+          },
+          "warnings": [
+            "Evidence left unlinked: connection variables without a unique binding (1)."
+          ],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        },
+        "semantic": {
+          "audit": {
+            "counts": {
+              "standard": 25,
+              "external": 29,
+              "internal": 3,
+              "dynamic": 48,
+              "ambiguous": 0
+            },
+            "examples": {
+              "standard": [
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 35,
+                  "name": "int",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 22,
+                  "name": "String",
+                  "kind": "constructor"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.ts",
+                  "line": 146,
+                  "name": "console.error",
+                  "kind": "calls"
+                },
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 43,
+                  "name": "String",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.ts",
+                  "line": 133,
+                  "name": "console.log",
+                  "kind": "calls"
+                }
+              ],
+              "dynamic": [
+                {
+                  "path": "frontend/src/serviceWorker.ts",
+                  "line": 143,
+                  "name": "registration.unregister",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.ts",
+                  "line": 141,
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.ts",
+                  "line": 141,
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.ts",
+                  "line": 119,
+                  "name": "contentType.indexOf",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.ts",
+                  "line": 111,
+                  "name": "fetch",
+                  "kind": "calls"
+                }
+              ],
+              "external": [
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 6,
+                  "name": "jakarta.persistence.Column",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 3,
+                  "name": "jakarta.persistence.Entity",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 7,
+                  "name": "jakarta.persistence.GeneratedValue",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 4,
+                  "name": "jakarta.persistence.Id",
+                  "kind": "imports"
+                },
+                {
+                  "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "line": 5,
+                  "name": "jakarta.persistence.Table",
+                  "kind": "imports"
+                }
+              ],
+              "internal": [
+                {
+                  "path": "frontend/src/index.tsx",
+                  "line": 3,
+                  "name": "./index.css",
+                  "kind": "imports"
+                },
+                {
+                  "path": "frontend/src/App.tsx",
+                  "line": 3,
+                  "name": "./App.css",
+                  "kind": "imports"
+                },
+                {
+                  "path": "frontend/src/App.tsx",
+                  "line": 2,
+                  "name": "./logo.svg",
+                  "kind": "imports"
+                }
+              ]
+            },
+            "resolvedInternal": 8,
+            "ambiguousInternal": 0,
+            "knownInternal": 11,
+            "coverage": 0.7272727272727273
+          },
+          "inputSha256": "e12e182fb76418e9e33707bccf7cc91389c8db7ab5e2d3158d1cedc62256bbc9",
+          "nodes": 44,
+          "scanMs": 83,
+          "sourceFiles": 10,
+          "peakRssKiB": 101344,
+          "chargeableColdMs": 181,
+          "medianMs": 31,
+          "deterministicHash": "6087c1c3df4461677cb5d05d17e70c5a12c19a07a542ac5311410a90bd4a35ce",
+          "metrics": {
+            "ari": 0.711340206185567,
+            "nmi": 0.884025111448191,
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571428571428571,
+            "annotated": 8,
+            "scored": 8,
+            "missing": []
+          },
+          "proposedMetrics": {
+            "ari": 0.8679245283018868,
+            "nmi": 0.9384430240090257,
+            "precision": 1,
+            "recall": 0.875,
+            "f1": 0.9333333333333333,
+            "annotated": 8,
+            "scored": 8,
+            "missing": []
+          },
+          "topology": {
+            "modularity": -0.14237701436564767,
+            "cohesion": 0.6203279616916068,
+            "coupling": 0.37967203830839324,
+            "projectedEdges": 5
+          },
+          "components": 5,
+          "relationshipsBeforeProjection": 5,
+          "supportingRecords": 5,
+          "functionalNames": [],
+          "annotated": [
+            {
+              "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+              "label": "Greeting API and persistence",
+              "component": "Greeting API"
+            },
+            {
+              "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+              "label": "Greeting API and persistence",
+              "component": "Greeting API"
+            },
+            {
+              "path": "backend/src/main/java/com/company/project/repository/GreetingRepository.java",
+              "label": "Greeting API and persistence",
+              "component": "Greeting API"
+            },
+            {
+              "path": "backend/src/main/java/com/company/project/Application.java",
+              "label": "Application startup",
+              "component": "Application Runtime"
+            },
+            {
+              "path": "backend/src/main/java/com/company/project/configuration/DockerSecretsProcessor.java",
+              "label": "Application startup"
+            },
+            {
+              "path": "frontend/src/App.tsx",
+              "label": "Greeting browser UI"
+            },
+            {
+              "path": "frontend/src/index.tsx",
+              "label": "Greeting browser UI",
+              "component": "Application Runtime"
+            },
+            {
+              "path": "frontend/src/setupProxy.js",
+              "label": "HTTP proxy",
+              "component": "Service Clients"
+            }
+          ],
+          "annotatedComponentCount": 3,
+          "naming": {
+            "membership": "06cc9494a86d2706d91c3efb55a835b5d57b46f8400edec498f96f60c37723ab",
+            "graph": "0ce3a596ce7499dd6a932137f27a6212c0a229c14436abf103880381c4b0b2d5",
+            "topology": "c6aeb37e99b0198b30f8f09a63cc15d03b11108178a44a4cf5f0e10381a35e3b",
+            "evidence": "062b7725e093695ed658db74142bd9bba8f0a4c852d2eb4b614e93183a4bf04d",
+            "components": [
+              {
+                "id": "element_4",
+                "parent_id": "element_3",
+                "name": "Application Runtime",
+                "description": "Framework entry point.",
+                "members": [
+                  "frontend/src/index.tsx"
+                ]
+              },
+              {
+                "id": "element_5",
+                "parent_id": "element_3",
+                "name": "Frontend Services",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "frontend/src/serviceWorker.ts"
+                ]
+              },
+              {
+                "id": "element_6",
+                "parent_id": "element_3",
+                "name": "Service Clients",
+                "description": "This component handles integration requests.",
+                "members": [
+                  "frontend/src/setupProxy.js"
+                ]
+              },
+              {
+                "id": "element_7",
+                "parent_id": "element_1",
+                "name": "Application Runtime",
+                "description": "Framework entry point.",
+                "members": [
+                  "backend/src/main/java/com/company/project/Application.java"
+                ]
+              },
+              {
+                "id": "element_8",
+                "parent_id": "element_1",
+                "name": "Greeting API",
+                "description": "This component implements API handling and provides persistence or repository access. Source modules include Greeting responsibilities.",
+                "members": [
+                  "backend/src/main/java/com/company/project/controllers/HomeController.java",
+                  "backend/src/main/java/com/company/project/entity/Greeting.java",
+                  "backend/src/main/java/com/company/project/repository/GreetingRepository.java"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "source_id": "element_4",
+                "destination_id": "element_5",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_1",
+                "destination_id": "element_2",
+                "description": "Depends on service (Compose depends_on)",
+                "technology": "Startup order"
+              },
+              {
+                "source_id": "element_3",
+                "destination_id": "element_1",
+                "description": "Depends on service (Compose depends_on)",
+                "technology": "Startup order"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_1",
+                "description": "Routes requests",
+                "technology": "HTTP"
+              },
+              {
+                "source_id": "element_1",
+                "destination_id": "element_2",
+                "description": "Connects to database",
+                "technology": null
+              }
+            ],
+            "warmExtractionMs": [
+              39,
+              31,
+              30
+            ],
+            "warmNamingMs": [
+              0.9852999999999952,
+              0.31630000000001246,
+              0.3521000000000072
+            ],
+            "medianNamingMs": 0.3521000000000072
+          },
+          "warnings": [
+            "Evidence left unlinked: connection variables without a unique binding (1)."
+          ],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        }
+      }
+    },
+    {
+      "id": "react-rust-postgres",
+      "modes": {
+        "louvain": {
+          "audit": {
+            "counts": {
+              "standard": 10,
+              "external": 1,
+              "internal": 3,
+              "dynamic": 108,
+              "ambiguous": 0
+            },
+            "examples": {
+              "dynamic": [
+                {
+                  "path": "backend/src/user.rs",
+                  "line": 6,
+                  "name": "String",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "backend/src/user.rs",
+                  "line": 5,
+                  "name": "i32",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "backend/src/user.rs",
+                  "line": 12,
+                  "name": "row.get",
+                  "kind": "calls"
+                },
+                {
+                  "path": "backend/src/user.rs",
+                  "line": 13,
+                  "name": "row.get",
+                  "kind": "calls"
+                },
+                {
+                  "path": "backend/src/user.rs",
+                  "line": 10,
+                  "name": "Row",
+                  "kind": "type-reference"
+                }
+              ],
+              "external": [
+                {
+                  "path": "frontend/src/setupProxy.js",
+                  "line": 1,
+                  "name": "http-proxy-middleware",
+                  "kind": "imports"
+                }
+              ],
+              "standard": [
+                {
+                  "path": "frontend/src/serviceWorker.js",
+                  "line": 44,
+                  "name": "console.log",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.js",
+                  "line": 34,
+                  "name": "window.addEventListener",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.js",
+                  "line": 18,
+                  "name": "window.location.hostname.match",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.js",
+                  "line": 97,
+                  "name": "console.error",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.js",
+                  "line": 72,
+                  "name": "console.log",
+                  "kind": "calls"
+                }
+              ],
+              "internal": [
+                {
+                  "path": "frontend/src/App.js",
+                  "line": 3,
+                  "name": "./App.css",
+                  "kind": "imports"
+                },
+                {
+                  "path": "frontend/src/App.js",
+                  "line": 2,
+                  "name": "./logo.svg",
+                  "kind": "imports"
+                },
+                {
+                  "path": "frontend/src/index.js",
+                  "line": 3,
+                  "name": "./index.css",
+                  "kind": "imports"
+                }
+              ]
+            },
+            "resolvedInternal": 8,
+            "ambiguousInternal": 0,
+            "knownInternal": 11,
+            "coverage": 0.7272727272727273
+          },
+          "inputSha256": "38cf102727739628001dc07c843efd056184262ea72903c242c3221c471485a7",
+          "nodes": 30,
+          "scanMs": 49,
+          "sourceFiles": 8,
+          "peakRssKiB": 90776,
+          "chargeableColdMs": 114,
+          "medianMs": 21,
+          "deterministicHash": "450d7ec098301051f58e8b83fa44701a5ef151be68d337f127aec97c1cbc52e4",
+          "metrics": {
+            "ari": 0,
+            "nmi": 0.7216162598446756,
+            "precision": 0.9999999999999999,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "annotated": 6,
+            "scored": 6,
+            "missing": []
+          },
+          "proposedMetrics": {
+            "ari": 0.3283582089552239,
+            "nmi": 0.7864379259835012,
+            "precision": 0.9999999999999999,
+            "recall": 0.6666666666666666,
+            "f1": 0.7999999999999999,
+            "annotated": 6,
+            "scored": 6,
+            "missing": []
+          },
+          "topology": {
+            "modularity": -0.375,
+            "cohesion": 0,
+            "coupling": 1,
+            "projectedEdges": 2
+          },
+          "components": 4,
+          "relationshipsBeforeProjection": 4,
+          "supportingRecords": 4,
+          "functionalNames": [],
+          "annotated": [
+            {
+              "path": "backend/src/main.rs",
+              "label": "User routes and persistence",
+              "component": "API"
+            },
+            {
+              "path": "backend/src/user.rs",
+              "label": "User routes and persistence"
+            },
+            {
+              "path": "backend/src/postgres.rs",
+              "label": "User routes and persistence"
+            },
+            {
+              "path": "frontend/src/index.js",
+              "label": "User browser UI",
+              "component": "Application Runtime"
+            },
+            {
+              "path": "frontend/src/App.js",
+              "label": "User browser UI"
+            },
+            {
+              "path": "frontend/src/setupProxy.js",
+              "label": "HTTP proxy",
+              "component": "Service Clients"
+            }
+          ],
+          "annotatedComponentCount": 3,
+          "naming": {
+            "membership": "1440ec6b1063b3ce614354ef1c5c63ce70407408a86e57f42afca13af4b275cc",
+            "graph": "16346c3472de9382d466564f56bcf21c41899c292b7b636f0fe164ce1878ca40",
+            "topology": "d9bb4f1b9d93f2f9964f57cb07d8b93a3d289f74f8140aeff69d9661f59ac847",
+            "evidence": "a1cc69357087d46776c1535c687f0b67827d444e45ba0036be394742a63ad3a8",
+            "components": [
+              {
+                "id": "element_4",
+                "parent_id": "element_1",
+                "name": "Application Runtime",
+                "description": "Framework entry point.",
+                "members": [
+                  "frontend/src/index.js"
+                ]
+              },
+              {
+                "id": "element_5",
+                "parent_id": "element_1",
+                "name": "Frontend Services",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "frontend/src/serviceWorker.js"
+                ]
+              },
+              {
+                "id": "element_6",
+                "parent_id": "element_1",
+                "name": "Service Clients",
+                "description": "HTTP proxy middleware target declaration.",
+                "members": [
+                  "frontend/src/setupProxy.js"
+                ]
+              },
+              {
+                "id": "element_7",
+                "parent_id": "element_2",
+                "name": "API",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "backend/src/main.rs"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "source_id": "element_4",
+                "destination_id": "element_5",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_2",
+                "destination_id": "element_3",
+                "description": "Depends on service (Compose depends_on)",
+                "technology": "Startup order"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_2",
+                "description": "Routes requests",
+                "technology": "HTTP"
+              },
+              {
+                "source_id": "element_2",
+                "destination_id": "element_3",
+                "description": "Connects to database",
+                "technology": null
+              }
+            ],
+            "warmExtractionMs": [
+              21,
+              21,
+              19
+            ],
+            "warmNamingMs": [],
+            "medianNamingMs": 0
+          },
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        },
+        "semantic": {
+          "audit": {
+            "counts": {
+              "standard": 10,
+              "external": 1,
+              "internal": 3,
+              "dynamic": 108,
+              "ambiguous": 0
+            },
+            "examples": {
+              "dynamic": [
+                {
+                  "path": "backend/src/user.rs",
+                  "line": 6,
+                  "name": "String",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "backend/src/user.rs",
+                  "line": 5,
+                  "name": "i32",
+                  "kind": "type-reference"
+                },
+                {
+                  "path": "backend/src/user.rs",
+                  "line": 12,
+                  "name": "row.get",
+                  "kind": "calls"
+                },
+                {
+                  "path": "backend/src/user.rs",
+                  "line": 13,
+                  "name": "row.get",
+                  "kind": "calls"
+                },
+                {
+                  "path": "backend/src/user.rs",
+                  "line": 10,
+                  "name": "Row",
+                  "kind": "type-reference"
+                }
+              ],
+              "external": [
+                {
+                  "path": "frontend/src/setupProxy.js",
+                  "line": 1,
+                  "name": "http-proxy-middleware",
+                  "kind": "imports"
+                }
+              ],
+              "standard": [
+                {
+                  "path": "frontend/src/serviceWorker.js",
+                  "line": 44,
+                  "name": "console.log",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.js",
+                  "line": 34,
+                  "name": "window.addEventListener",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.js",
+                  "line": 18,
+                  "name": "window.location.hostname.match",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.js",
+                  "line": 97,
+                  "name": "console.error",
+                  "kind": "calls"
+                },
+                {
+                  "path": "frontend/src/serviceWorker.js",
+                  "line": 72,
+                  "name": "console.log",
+                  "kind": "calls"
+                }
+              ],
+              "internal": [
+                {
+                  "path": "frontend/src/App.js",
+                  "line": 3,
+                  "name": "./App.css",
+                  "kind": "imports"
+                },
+                {
+                  "path": "frontend/src/App.js",
+                  "line": 2,
+                  "name": "./logo.svg",
+                  "kind": "imports"
+                },
+                {
+                  "path": "frontend/src/index.js",
+                  "line": 3,
+                  "name": "./index.css",
+                  "kind": "imports"
+                }
+              ]
+            },
+            "resolvedInternal": 8,
+            "ambiguousInternal": 0,
+            "knownInternal": 11,
+            "coverage": 0.7272727272727273
+          },
+          "inputSha256": "38cf102727739628001dc07c843efd056184262ea72903c242c3221c471485a7",
+          "nodes": 30,
+          "scanMs": 62,
+          "sourceFiles": 8,
+          "peakRssKiB": 91716,
+          "chargeableColdMs": 152,
+          "medianMs": 24,
+          "deterministicHash": "f03066507f280f564a8e22e808b53816e91830806366adae0478fe130fa17673",
+          "metrics": {
+            "ari": 0,
+            "nmi": 0.7216162598446756,
+            "precision": 0.9999999999999999,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "annotated": 6,
+            "scored": 6,
+            "missing": []
+          },
+          "proposedMetrics": {
+            "ari": 0.3283582089552239,
+            "nmi": 0.7864379259835012,
+            "precision": 0.9999999999999999,
+            "recall": 0.6666666666666666,
+            "f1": 0.7999999999999999,
+            "annotated": 6,
+            "scored": 6,
+            "missing": []
+          },
+          "topology": {
+            "modularity": -0.375,
+            "cohesion": 0,
+            "coupling": 1,
+            "projectedEdges": 2
+          },
+          "components": 4,
+          "relationshipsBeforeProjection": 4,
+          "supportingRecords": 4,
+          "functionalNames": [],
+          "annotated": [
+            {
+              "path": "backend/src/main.rs",
+              "label": "User routes and persistence",
+              "component": "API"
+            },
+            {
+              "path": "backend/src/user.rs",
+              "label": "User routes and persistence"
+            },
+            {
+              "path": "backend/src/postgres.rs",
+              "label": "User routes and persistence"
+            },
+            {
+              "path": "frontend/src/index.js",
+              "label": "User browser UI",
+              "component": "Application Runtime"
+            },
+            {
+              "path": "frontend/src/App.js",
+              "label": "User browser UI"
+            },
+            {
+              "path": "frontend/src/setupProxy.js",
+              "label": "HTTP proxy",
+              "component": "Service Clients"
+            }
+          ],
+          "annotatedComponentCount": 3,
+          "naming": {
+            "membership": "1440ec6b1063b3ce614354ef1c5c63ce70407408a86e57f42afca13af4b275cc",
+            "graph": "16346c3472de9382d466564f56bcf21c41899c292b7b636f0fe164ce1878ca40",
+            "topology": "d9bb4f1b9d93f2f9964f57cb07d8b93a3d289f74f8140aeff69d9661f59ac847",
+            "evidence": "a1cc69357087d46776c1535c687f0b67827d444e45ba0036be394742a63ad3a8",
+            "components": [
+              {
+                "id": "element_4",
+                "parent_id": "element_1",
+                "name": "Application Runtime",
+                "description": "Framework entry point.",
+                "members": [
+                  "frontend/src/index.js"
+                ]
+              },
+              {
+                "id": "element_5",
+                "parent_id": "element_1",
+                "name": "Frontend Services",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "frontend/src/serviceWorker.js"
+                ]
+              },
+              {
+                "id": "element_6",
+                "parent_id": "element_1",
+                "name": "Service Clients",
+                "description": "This component handles integration requests.",
+                "members": [
+                  "frontend/src/setupProxy.js"
+                ]
+              },
+              {
+                "id": "element_7",
+                "parent_id": "element_2",
+                "name": "API",
+                "description": "Framework or runtime responsibility declaration.",
+                "members": [
+                  "backend/src/main.rs"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "source_id": "element_4",
+                "destination_id": "element_5",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              },
+              {
+                "source_id": "element_2",
+                "destination_id": "element_3",
+                "description": "Depends on service (Compose depends_on)",
+                "technology": "Startup order"
+              },
+              {
+                "source_id": "element_6",
+                "destination_id": "element_2",
+                "description": "Routes requests",
+                "technology": "HTTP"
+              },
+              {
+                "source_id": "element_2",
+                "destination_id": "element_3",
+                "description": "Connects to database",
+                "technology": null
+              }
+            ],
+            "warmExtractionMs": [
+              24,
+              24,
+              22
+            ],
+            "warmNamingMs": [
+              0.38580000000001746,
+              0.2507999999999697,
+              0.3997999999999706
+            ],
+            "medianNamingMs": 0.38580000000001746
+          },
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 3,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "sourceDependencies": []
+        }
+      }
+    },
+    {
+      "id": "aspnet-mssql",
+      "modes": {
+        "louvain": {
+          "audit": {
+            "counts": {
+              "standard": 0,
+              "external": 0,
+              "internal": 0,
+              "dynamic": 50,
+              "ambiguous": 0
+            },
+            "examples": {
+              "dynamic": [
+                {
+                  "path": "app/aspnetapp/Controllers/HomeController.cs",
+                  "line": 34,
+                  "name": "View",
+                  "kind": "calls"
+                },
+                {
+                  "path": "app/aspnetapp/Controllers/HomeController.cs",
+                  "line": 40,
+                  "name": "ErrorViewModel",
+                  "kind": "calls"
+                },
+                {
+                  "path": "app/aspnetapp/Controllers/HomeController.cs",
+                  "line": 40,
+                  "name": "View",
+                  "kind": "calls"
+                },
+                {
+                  "path": "app/aspnetapp/Models/ErrorViewModel.cs",
+                  "line": 1,
+                  "name": "System",
+                  "kind": "imports"
+                },
+                {
+                  "path": "app/aspnetapp/Startup.cs",
+                  "line": 14,
+                  "name": "IConfiguration",
+                  "kind": "constructor"
+                }
+              ]
+            },
+            "resolvedInternal": 2,
+            "ambiguousInternal": 0,
+            "knownInternal": 2,
+            "coverage": 1
+          },
+          "inputSha256": "d33f10e206d5ae170873b330840f229215ebb66d2d8b6d06fd71bcf2c89f3c13",
+          "nodes": 35,
+          "scanMs": 97,
+          "sourceFiles": 5,
+          "peakRssKiB": 220320,
+          "chargeableColdMs": 151,
+          "medianMs": 15,
+          "deterministicHash": "d5e77786b3f8ad77873914012dec97c24f80ce2f1071f436f23d80548eb30aa9",
+          "metrics": {
+            "ari": 0,
+            "nmi": 0.6666666666666667,
+            "precision": 1,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "annotated": 4,
+            "scored": 4,
+            "missing": []
+          },
+          "proposedMetrics": {
+            "ari": 1,
+            "nmi": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "annotated": 4,
+            "scored": 4,
+            "missing": []
+          },
+          "topology": {
+            "modularity": -0.35219027143241066,
+            "cohesion": 0,
+            "coupling": 1,
+            "projectedEdges": 2
+          },
+          "components": 3,
+          "relationshipsBeforeProjection": 1,
+          "supportingRecords": 1,
+          "functionalNames": [],
+          "annotated": [
+            {
+              "path": "app/aspnetapp/Program.cs",
+              "label": "ASP.NET hosting",
+              "component": "Application Runtime"
+            },
+            {
+              "path": "app/aspnetapp/Startup.cs",
+              "label": "ASP.NET hosting"
+            },
+            {
+              "path": "app/aspnetapp/Controllers/HomeController.cs",
+              "label": "Home and errors",
+              "component": "API"
+            },
+            {
+              "path": "app/aspnetapp/Models/ErrorViewModel.cs",
+              "label": "Home and errors",
+              "component": "Data Models"
+            }
+          ],
+          "annotatedComponentCount": 3,
+          "naming": {
+            "membership": "47ea2dcf476fe56110a06734301303b56eca09d3bccf5a44caa65a8d8a8b6d04",
+            "graph": "622398689b491419a0ce6f77fd1256a5a562fbdbdfcea9044cb5f25858f00d64",
+            "topology": "605734f865b50179916d8e0b7c31c3c2758194d64c730dec97f64cea91661a0d",
+            "evidence": "1e90b725abb684432d99cfe3ca3025bfc2b39345f211a18fb2a8e30fc3e2f3dd",
+            "components": [
+              {
+                "id": "element_3",
+                "parent_id": "element_1",
+                "name": "API",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "app/aspnetapp/Controllers/HomeController.cs"
+                ]
+              },
+              {
+                "id": "element_4",
+                "parent_id": "element_1",
+                "name": "Data Models",
+                "description": "Responsibility grouped by the source layout.",
+                "members": [
+                  "app/aspnetapp/Models/ErrorViewModel.cs"
+                ]
+              },
+              {
+                "id": "element_5",
+                "parent_id": "element_1",
+                "name": "Application Runtime",
+                "description": "Framework entry point.",
+                "members": [
+                  "app/aspnetapp/Program.cs"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "source_id": "element_3",
+                "destination_id": "element_4",
+                "description": "Depends on application code",
+                "technology": "Source dependency"
+              }
+            ],
+            "warmExtractionMs": [
+              19,
+              15,
+              15
+            ],
+            "warmNamingMs": [],
+            "medianNamingMs": 0
+          },
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": [],
+            "fn": [],
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "sourceDependencies": []
+        },
+        "semantic": {
+          "audit": {
+            "counts": {
+              "standard": 0,
+              "external": 0,
+              "internal": 0,
+              "dynamic": 50,
+              "ambiguous": 0
+            },
+            "examples": {
+              "dynamic": [
+                {
+                  "path": "app/aspnetapp/Controllers/HomeController.cs",
+                  "line": 34,
+                  "name": "View",
+                  "kind": "calls"
+                },
+                {
+                  "path": "app/aspnetapp/Controllers/HomeController.cs",
+                  "line": 40,
+                  "name": "ErrorViewModel",
+                  "kind": "calls"
+                },
+                {
+                  "path": "app/aspnetapp/Controllers/HomeController.cs",
+                  "line": 40,
+                  "name": "View",
+                  "kind": "calls"
+                },
+                {
+                  "path": "app/aspnetapp/Models/ErrorViewModel.cs",
+                  "line": 1,
+                  "name": "System",
+                  "kind": "imports"
+                },
+                {
+                  "path": "app/aspnetapp/Startup.cs",
+                  "line": 14,
+                  "name": "IConfiguration",
+                  "kind": "constructor"
+                }
+              ]
+            },
+            "resolvedInternal": 2,
+            "ambiguousInternal": 0,
+            "knownInternal": 2,
+            "coverage": 1
+          },
+          "inputSha256": "d33f10e206d5ae170873b330840f229215ebb66d2d8b6d06fd71bcf2c89f3c13",
+          "nodes": 35,
+          "scanMs": 110,
+          "sourceFiles": 5,
+          "peakRssKiB": 226812,
+          "chargeableColdMs": 178,
+          "medianMs": 20,
+          "deterministicHash": "5bd76925cd8d053bd11f43ead40d2243e9ba83c626e2388ef5a9fef94f31742a",
+          "metrics": {
+            "ari": 0,
+            "nmi": 0.6666666666666667,
+            "precision": 1,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "annotated": 4,
+            "scored": 4,
+            "missing": []
+          },
+          "proposedMetrics": {
+            "ari": 1,
+            "nmi": 1,
+            "precision": 1,
+            "recall": 1,
+            "f1": 1,
+            "annotated": 4,
+            "scored": 4,
+            "missing": []
+          },
+          "topology": {
+            "modularity": -0.35219027143241066,
+            "cohesion": 0,
+            "coupling": 1,
+            "projectedEdges": 2
+          },
+          "components": 3,
+          "relationshipsBeforeProjection": 1,
+          "supportingRecords": 1,
+          "functionalNames": [],
+          "annotated": [
+            {
+              "path": "app/aspnetapp/Program.cs",
+              "label": "ASP.NET hosting",
+              "component": "Application Runtime"
+            },
+            {
+              "path": "app/aspnetapp/Startup.cs",
+              "label": "ASP.NET hosting"
+            },
+            {
+              "path": "app/aspnetapp/Controllers/HomeController.cs",
+              "label": "Home and errors",
+              "component": "API"
+            },
+            {
+              "path": "app/aspnetapp/Models/ErrorViewModel.cs",
+              "label": "Home and errors",
+              "component": "Data Models"
+            }
+          ],
+          "annotatedComponentCount": 3,
+          "naming": {
+            "membership": "47ea2dcf476fe56110a06734301303b56eca09d3bccf5a44caa65a8d8a8b6d04",
+            "graph": "622398689b491419a0ce6f77fd1256a5a562fbdbdfcea9044cb5f25858f00d64",
+            "topology": "605734f865b50179916d8e0b7c31c3c2758194d64c730dec97f64cea91661a0d",
+            "evidence": "1e90b725abb684432d99cfe3ca3025bfc2b39345f211a18fb2a8e30fc3e2f3dd",
+            "components": [
+              {
+                "id": "element_3",
+                "parent_id": "element_1",
+                "name": "API",
+                "description": "This component implements API handling.",
+                "members": [
+                  "app/aspnetapp/Controllers/HomeController.cs"
+                ]
+              },
+              {
+                "id": "element_4",
+                "parent_id": "element_1",
+                "name": "Data Models",
+                "description": "This component projects or renders views.",
+                "members": [
+                  "app/aspnetapp/Models/ErrorViewModel.cs"
+                ]
+              },
+              {
+                "id": "element_5",
+                "parent_id": "element_1",
+                "name": "Application Runtime",
+                "description": "Framework entry point.",
+                "members": [
+                  "app/aspnetapp/Program.cs"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "source_id": "element_3",
+                "destination_id": "element_4",
+                "description": "Imports application code",
+                "technology": "Source dependency"
+              }
+            ],
+            "warmExtractionMs": [
+              20,
+              17,
+              20
+            ],
+            "warmNamingMs": [
+              0.44470000000001164,
+              0.28069999999996753,
+              0.3140000000000214
+            ],
+            "medianNamingMs": 0.3140000000000214
+          },
+          "warnings": [],
+          "dslValid": true,
+          "elements": {
+            "tp": 2,
+            "fp": [],
+            "fn": [],
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "relationships": {
+            "tp": 0,
+            "fp": [],
+            "fn": [],
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "sourceDependencies": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "diagram-as-code": {
+    "Architecture DSL": ["backend/app/services/structurizr.py", "backend/app/services/dsl_parser.py", "backend/app/services/dsl_edit.py"],
+    "C4 projection and caching": ["backend/app/services/views.py", "backend/app/services/view_proxy.py"],
+    "Architecture orchestration": ["backend/app/services/architecture_engine.py", "backend/app/api/routes.py"],
+    "Source discovery": ["extension/src/repository.ts", "extension/src/analyze.ts", "extension/src/dependencyGraph.ts", "extension/src/ast/registry.ts", "extension/src/ast/structure.ts"],
+    "Extension integration": ["extension/src/extension.ts"],
+    "Diagram interaction": ["frontend/src/components/diagram/DiagramCanvas.tsx", "frontend/src/components/diagram/C4Node.tsx", "frontend/src/components/diagram/DiagramEditForm.tsx", "frontend/src/components/diagram/ElementInspector.tsx", "frontend/src/services/diagramLayout.ts"],
+    "Diagram workspace": ["frontend/src/hooks/useArchitectureGenerator.ts", "frontend/src/services/workspaceFiles.ts", "frontend/src/services/virtualViewProxy.ts", "frontend/src/pages/GeneratorPage.tsx"]
+  },
+  "fitcore": {
+    "Memberships": ["backend/src/main/java/com/fitcore/controller/AbonamentController.java", "backend/src/main/java/com/fitcore/service/AbonamentService.java", "backend/src/main/java/com/fitcore/repository/TipAbonamentRepository.java", "backend/src/main/java/com/fitcore/repository/AbonamentClientRepository.java"],
+    "Class scheduling": ["backend/src/main/java/com/fitcore/controller/ClasaGroupController.java", "backend/src/main/java/com/fitcore/service/ClasaGroupService.java", "backend/src/main/java/com/fitcore/repository/ClasaGroupRepository.java"],
+    "Reservations": ["backend/src/main/java/com/fitcore/controller/RezervareController.java", "backend/src/main/java/com/fitcore/service/RezervareService.java", "backend/src/main/java/com/fitcore/repository/RezervareRepository.java"],
+    "Training plans": ["backend/src/main/java/com/fitcore/controller/PlanAntrenamentController.java", "backend/src/main/java/com/fitcore/service/PlanAntrenamentService.java", "backend/src/main/java/com/fitcore/repository/PlanAntrenamentRepository.java", "backend/src/main/java/com/fitcore/repository/ExercitiuRepository.java"],
+    "Coaching": ["backend/src/main/java/com/fitcore/controller/ColaborareController.java", "backend/src/main/java/com/fitcore/service/ColaborareService.java", "backend/src/main/java/com/fitcore/repository/ColaborareRepository.java", "backend/src/main/java/com/fitcore/service/AntrenorService.java"],
+    "Identity": ["backend/src/main/java/com/fitcore/controller/AuthController.java", "backend/src/main/java/com/fitcore/service/AuthService.java", "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java", "backend/src/main/java/com/fitcore/repository/UserRepository.java"],
+    "Administration": ["backend/src/main/java/com/fitcore/controller/AdminController.java", "backend/src/main/java/com/fitcore/service/AdminService.java"],
+    "Stripe payments": ["backend/src/main/java/com/fitcore/stripe/StripeCheckoutService.java", "backend/src/main/java/com/fitcore/stripe/StripeWebhookController.java"]
+  },
+  "react-java-mysql": {
+    "Greeting API and persistence": ["backend/src/main/java/com/company/project/controllers/HomeController.java", "backend/src/main/java/com/company/project/entity/Greeting.java", "backend/src/main/java/com/company/project/repository/GreetingRepository.java"],
+    "Application startup": ["backend/src/main/java/com/company/project/Application.java", "backend/src/main/java/com/company/project/configuration/DockerSecretsProcessor.java"],
+    "Greeting browser UI": ["frontend/src/App.tsx", "frontend/src/index.tsx"],
+    "HTTP proxy": ["frontend/src/setupProxy.js"]
+  },
+  "react-rust-postgres": {
+    "User routes and persistence": ["backend/src/main.rs", "backend/src/user.rs", "backend/src/postgres.rs"],
+    "User browser UI": ["frontend/src/index.js", "frontend/src/App.js"],
+    "HTTP proxy": ["frontend/src/setupProxy.js"]
+  },
+  "aspnet-mssql": {
+    "ASP.NET hosting": ["app/aspnetapp/Program.cs", "app/aspnetapp/Startup.cs"],
+    "Home and errors": ["app/aspnetapp/Controllers/HomeController.cs", "app/aspnetapp/Models/ErrorViewModel.cs"]
+  }
+}

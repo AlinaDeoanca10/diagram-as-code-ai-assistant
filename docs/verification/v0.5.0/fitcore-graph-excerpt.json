@@ -1,0 +1,1614 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "id": "04d2c843454dff02d9a63f94",
+      "kind": "class",
+      "name": "DatabaseUserDetailsService",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+        "line": 11,
+        "column": 1,
+        "endLine": 21,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "065d152d35ccab8eecdfc94e",
+      "kind": "method",
+      "name": "signup",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+        "line": 41,
+        "column": 5,
+        "endLine": 46,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "18d4b0d2d975a572770b9938",
+      "kind": "method",
+      "name": "findByEmailIgnoreCase",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+        "line": 9,
+        "column": 5,
+        "endLine": 9,
+        "endColumn": 56
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "28cf69c129810e99cdf69550",
+      "kind": "runtime",
+      "name": "backend",
+      "provenance": "configuration",
+      "confidence": "high",
+      "runtime": "28cf69c129810e99cdf69550"
+    },
+    {
+      "id": "2c76dbf40ff558472312ec0e",
+      "kind": "method",
+      "name": "me",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+        "line": 47,
+        "column": 5,
+        "endLine": 50,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "315b92107a64f8ef84fb80fa",
+      "kind": "module",
+      "name": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+        "line": 1
+      },
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "337812c5e32010f7b9e523b8",
+      "kind": "class",
+      "name": "AuthService",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+        "line": 13,
+        "column": 1,
+        "endLine": 51,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "37fa969ab1b875c7721c2c8c",
+      "kind": "module",
+      "name": "backend/src/main/java/com/fitcore/service/AuthService.java",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+        "line": 1
+      },
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "40ab25c2458fecaaf764c39a",
+      "kind": "constructor",
+      "name": "AuthService",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+        "line": 20,
+        "column": 5,
+        "endLine": 22,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "4387db385551ffabdaf23e62",
+      "kind": "runtime",
+      "name": "frontend",
+      "provenance": "configuration",
+      "confidence": "high",
+      "runtime": "4387db385551ffabdaf23e62"
+    },
+    {
+      "id": "455b6b0df5e85c8b9aff21e5",
+      "kind": "method",
+      "name": "register",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+        "line": 23,
+        "column": 5,
+        "endLine": 34,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "45d11e65e9510ac9ca530abf",
+      "kind": "method",
+      "name": "countByRol",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+        "line": 12,
+        "column": 5,
+        "endLine": 12,
+        "endColumn": 33
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "47f244f7839ced827c202bcd",
+      "kind": "method",
+      "name": "findByRol",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+        "line": 11,
+        "column": 5,
+        "endLine": 11,
+        "endColumn": 38
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "4f077c825928b65ce36495ad",
+      "kind": "class",
+      "name": "AuthController",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+        "line": 20,
+        "column": 1,
+        "endLine": 65,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "6598d0aac95e14064d8ae7b1",
+      "kind": "module",
+      "name": "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+        "line": 1
+      },
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "65fc213729d74c650f0d4af7",
+      "kind": "method",
+      "name": "csrf",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+        "line": 32,
+        "column": 5,
+        "endLine": 35,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "80445f7cc8978356ee6a7b11",
+      "kind": "class",
+      "name": "DuplicateEmailException",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+        "line": 50,
+        "column": 5,
+        "endLine": 50,
+        "endColumn": 82
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "828ef55bdf8e9aaf68a82727",
+      "kind": "method",
+      "name": "current",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+        "line": 35,
+        "column": 5,
+        "endLine": 39,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "9167c277a94d814905dfb467",
+      "kind": "external",
+      "name": "Stripe",
+      "provenance": "static",
+      "confidence": "high"
+    },
+    {
+      "id": "9c85a3f1f3183a3fde94e0d9",
+      "kind": "method",
+      "name": "authenticate",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+        "line": 56,
+        "column": 5,
+        "endLine": 64,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "c0c9b9ce1c0273b66053c8f9",
+      "kind": "method",
+      "name": "updateProfile",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+        "line": 40,
+        "column": 5,
+        "endLine": 49,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "cfb73cd933491ca5ed9b4b9e",
+      "kind": "method",
+      "name": "loadUserByUsername",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+        "line": 16,
+        "column": 5,
+        "endLine": 20,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "d352869a23c65a3f0d7e2fd0",
+      "kind": "method",
+      "name": "profile",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+        "line": 51,
+        "column": 5,
+        "endLine": 55,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "db7090d05bc6aeaec8d5e20c",
+      "kind": "interface",
+      "name": "UserRepository",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+        "line": 8,
+        "column": 1,
+        "endLine": 13,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "e5dc7dd55c36c37d155d1806",
+      "kind": "constructor",
+      "name": "DatabaseUserDetailsService",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+        "line": 14,
+        "column": 5,
+        "endLine": 14,
+        "endColumn": 84
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "e6657975d6dc7e582945bc76",
+      "kind": "method",
+      "name": "login",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+        "line": 36,
+        "column": 5,
+        "endLine": 40,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "ee0738d4cf6a6828dae2f8e0",
+      "kind": "constructor",
+      "name": "AuthController",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+        "line": 28,
+        "column": 5,
+        "endLine": 31,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "f2f1b76d83cbca10fac40108",
+      "kind": "module",
+      "name": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+      "location": {
+        "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+        "line": 1
+      },
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "id": "50f16e932ee970a31c89d244",
+      "from": "04d2c843454dff02d9a63f94",
+      "to": "cfb73cd933491ca5ed9b4b9e",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+            "line": 16,
+            "column": 5,
+            "endLine": 20,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "0bb18c2269accfff74440942",
+      "from": "04d2c843454dff02d9a63f94",
+      "to": "db7090d05bc6aeaec8d5e20c",
+      "kind": "type-reference",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+            "line": 13,
+            "column": 5,
+            "endLine": 13,
+            "endColumn": 40
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed type reference linked to a unique local declaration"
+        }
+      ]
+    },
+    {
+      "id": "5156c5971a9dad2c87022116",
+      "from": "04d2c843454dff02d9a63f94",
+      "to": "e5dc7dd55c36c37d155d1806",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+            "line": 14,
+            "column": 5,
+            "endLine": 14,
+            "endColumn": 84
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "f96bded41b22ec922e8a7de5",
+      "from": "28cf69c129810e99cdf69550",
+      "to": "4387db385551ffabdaf23e62",
+      "kind": "communication",
+      "mechanism": "SSE",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AbonamentController.java",
+            "line": 29
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "Spring HTTP route declaration"
+        },
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/SynchronizationController.java",
+            "line": 23
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "Spring HTTP route declaration"
+        },
+        {
+          "location": {
+            "path": "frontend/src/hooks/useResourceEvents.js",
+            "line": 13
+          },
+          "provenance": "static",
+          "resolution": "inferred",
+          "reason": "EventSource subscription matches a declared SSE endpoint"
+        }
+      ]
+    },
+    {
+      "id": "7715adf4ad4d01c7ec0f9a8a",
+      "from": "28cf69c129810e99cdf69550",
+      "to": "9167c277a94d814905dfb467",
+      "kind": "communication",
+      "mechanism": "HTTPS",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/stripe/StripeOfferClient.java",
+            "line": 51
+          },
+          "provenance": "static",
+          "resolution": "inferred",
+          "reason": "Stripe SDK operation through a typed client; default provider endpoint"
+        },
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/stripe/StripePaidPeriod.java",
+            "line": 22
+          },
+          "provenance": "static",
+          "resolution": "inferred",
+          "reason": "Stripe SDK operation through a typed client; default provider endpoint"
+        }
+      ]
+    },
+    {
+      "id": "932240c3aee260dd897da404",
+      "from": "315b92107a64f8ef84fb80fa",
+      "to": "37fa969ab1b875c7721c2c8c",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+            "line": 5,
+            "column": 1,
+            "endLine": 5,
+            "endColumn": 40
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "d32ac0f41185624cf3fa2458",
+      "from": "315b92107a64f8ef84fb80fa",
+      "to": "4f077c825928b65ce36495ad",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+            "line": 20,
+            "column": 1,
+            "endLine": 65,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "786d31e55649b15d9fdb7bcc",
+      "from": "337812c5e32010f7b9e523b8",
+      "to": "40ab25c2458fecaaf764c39a",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+            "line": 20,
+            "column": 5,
+            "endLine": 22,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "6f6e04f9d4fda4b04ab9b25c",
+      "from": "337812c5e32010f7b9e523b8",
+      "to": "455b6b0df5e85c8b9aff21e5",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+            "line": 23,
+            "column": 5,
+            "endLine": 34,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "ded2895045cbae6e3c367665",
+      "from": "337812c5e32010f7b9e523b8",
+      "to": "80445f7cc8978356ee6a7b11",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+            "line": 50,
+            "column": 5,
+            "endLine": 50,
+            "endColumn": 82
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "525816674e9df85978e627ef",
+      "from": "337812c5e32010f7b9e523b8",
+      "to": "828ef55bdf8e9aaf68a82727",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+            "line": 35,
+            "column": 5,
+            "endLine": 39,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "96cf4f14958b5bfad6562948",
+      "from": "337812c5e32010f7b9e523b8",
+      "to": "c0c9b9ce1c0273b66053c8f9",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+            "line": 40,
+            "column": 5,
+            "endLine": 49,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "752a94170ecb19c8748d27c1",
+      "from": "337812c5e32010f7b9e523b8",
+      "to": "db7090d05bc6aeaec8d5e20c",
+      "kind": "type-reference",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+            "line": 17,
+            "column": 5,
+            "endLine": 17,
+            "endColumn": 40
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed type reference linked to a unique local declaration"
+        }
+      ]
+    },
+    {
+      "id": "7753fde2a8a19917b4aa1741",
+      "from": "37fa969ab1b875c7721c2c8c",
+      "to": "337812c5e32010f7b9e523b8",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+            "line": 13,
+            "column": 1,
+            "endLine": 51,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "f6dcda32f07cecd6c6e6866e",
+      "from": "37fa969ab1b875c7721c2c8c",
+      "to": "6598d0aac95e14064d8ae7b1",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+            "line": 8,
+            "column": 1,
+            "endLine": 8,
+            "endColumn": 46
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "d5d6efa6fa93b79c3ba827a8",
+      "from": "40ab25c2458fecaaf764c39a",
+      "to": "db7090d05bc6aeaec8d5e20c",
+      "kind": "constructor",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/service/AuthService.java",
+            "line": 20,
+            "column": 24,
+            "endLine": 20,
+            "endColumn": 44
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed type reference linked to a unique local declaration"
+        }
+      ]
+    },
+    {
+      "id": "bac6f904988d727146a16658",
+      "from": "4387db385551ffabdaf23e62",
+      "to": "28cf69c129810e99cdf69550",
+      "kind": "communication",
+      "mechanism": "HTTP",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AbonamentController.java",
+            "line": 27
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "Spring HTTP route declaration"
+        },
+        {
+          "location": {
+            "path": "compose.yaml",
+            "line": 48
+          },
+          "provenance": "configuration",
+          "resolution": "detected",
+          "reason": "Declared connection setting"
+        },
+        {
+          "location": {
+            "path": "frontend/api.js",
+            "line": 4
+          },
+          "provenance": "static",
+          "resolution": "inferred",
+          "reason": "HTTP client declares a relative API base"
+        }
+      ]
+    },
+    {
+      "id": "c7214a1a470c9ed258915373",
+      "from": "4387db385551ffabdaf23e62",
+      "to": "28cf69c129810e99cdf69550",
+      "kind": "startup",
+      "mechanism": "Startup order",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "compose.yaml",
+            "line": 43
+          },
+          "provenance": "configuration",
+          "resolution": "detected",
+          "reason": "Service declared by Docker Compose"
+        }
+      ]
+    },
+    {
+      "id": "3e66a7e54b7eafba03f64180",
+      "from": "4387db385551ffabdaf23e62",
+      "to": "9167c277a94d814905dfb467",
+      "kind": "communication",
+      "mechanism": "HTTPS",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/utils/checkout.js",
+            "line": 3
+          },
+          "provenance": "static",
+          "resolution": "inferred",
+          "reason": "Browser navigation restricted to the Stripe Checkout host"
+        }
+      ]
+    },
+    {
+      "id": "57b3ef42278c5b365a91f27a",
+      "from": "4f077c825928b65ce36495ad",
+      "to": "065d152d35ccab8eecdfc94e",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+            "line": 41,
+            "column": 5,
+            "endLine": 46,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "8f97cef7f2c54b7d5ec9aa55",
+      "from": "4f077c825928b65ce36495ad",
+      "to": "2c76dbf40ff558472312ec0e",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+            "line": 47,
+            "column": 5,
+            "endLine": 50,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "4cd5505b3d653a065f21f9ce",
+      "from": "4f077c825928b65ce36495ad",
+      "to": "337812c5e32010f7b9e523b8",
+      "kind": "type-reference",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+            "line": 24,
+            "column": 5,
+            "endLine": 24,
+            "endColumn": 40
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed type reference linked to a unique local declaration"
+        }
+      ]
+    },
+    {
+      "id": "325953a2f8effa244824d9eb",
+      "from": "4f077c825928b65ce36495ad",
+      "to": "65fc213729d74c650f0d4af7",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+            "line": 32,
+            "column": 5,
+            "endLine": 35,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "15c39caba91e8416d611d5e9",
+      "from": "4f077c825928b65ce36495ad",
+      "to": "9c85a3f1f3183a3fde94e0d9",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+            "line": 56,
+            "column": 5,
+            "endLine": 64,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "db85b8ea62cff8ec40ea4c71",
+      "from": "4f077c825928b65ce36495ad",
+      "to": "d352869a23c65a3f0d7e2fd0",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+            "line": 51,
+            "column": 5,
+            "endLine": 55,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "5006449b72b2fed87c9b72db",
+      "from": "4f077c825928b65ce36495ad",
+      "to": "e6657975d6dc7e582945bc76",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+            "line": 36,
+            "column": 5,
+            "endLine": 40,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "411798cbce15f647a699495a",
+      "from": "4f077c825928b65ce36495ad",
+      "to": "ee0738d4cf6a6828dae2f8e0",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+            "line": 28,
+            "column": 5,
+            "endLine": 31,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "18f1cedc29aaa727325f1b49",
+      "from": "6598d0aac95e14064d8ae7b1",
+      "to": "db7090d05bc6aeaec8d5e20c",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+            "line": 8,
+            "column": 1,
+            "endLine": 13,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "73e8201b9e41af717dc243f5",
+      "from": "db7090d05bc6aeaec8d5e20c",
+      "to": "18d4b0d2d975a572770b9938",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+            "line": 9,
+            "column": 5,
+            "endLine": 9,
+            "endColumn": 56
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "168db9ece991106ab491580c",
+      "from": "db7090d05bc6aeaec8d5e20c",
+      "to": "45d11e65e9510ac9ca530abf",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+            "line": 12,
+            "column": 5,
+            "endLine": 12,
+            "endColumn": 33
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "d586ac0b02c19729ec18ee34",
+      "from": "db7090d05bc6aeaec8d5e20c",
+      "to": "47f244f7839ced827c202bcd",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+            "line": 11,
+            "column": 5,
+            "endLine": 11,
+            "endColumn": 38
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "23aedece7d5eb50e3985ea27",
+      "from": "e5dc7dd55c36c37d155d1806",
+      "to": "db7090d05bc6aeaec8d5e20c",
+      "kind": "constructor",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+            "line": 14,
+            "column": 39,
+            "endLine": 14,
+            "endColumn": 59
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed type reference linked to a unique local declaration"
+        }
+      ]
+    },
+    {
+      "id": "7952479e3abbd3822da85a74",
+      "from": "ee0738d4cf6a6828dae2f8e0",
+      "to": "337812c5e32010f7b9e523b8",
+      "kind": "constructor",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+            "line": 28,
+            "column": 27,
+            "endLine": 28,
+            "endColumn": 47
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed type reference linked to a unique local declaration"
+        }
+      ]
+    },
+    {
+      "id": "5f72b7c795fa408d1de09d1a",
+      "from": "f2f1b76d83cbca10fac40108",
+      "to": "04d2c843454dff02d9a63f94",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+            "line": 11,
+            "column": 1,
+            "endLine": 21,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "e307cc3cee03cda9789ccdac",
+      "from": "f2f1b76d83cbca10fac40108",
+      "to": "6598d0aac95e14064d8ae7b1",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+            "line": 3,
+            "column": 1,
+            "endLine": 3,
+            "endColumn": 46
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "80c44db15f7762b76b681f56",
+      "from": "04d2c843454dff02d9a63f94",
+      "kind": "implements",
+      "name": "UserDetailsService",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java",
+          "line": 12,
+          "column": 52,
+          "endLine": 12,
+          "endColumn": 70
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "e15623636be010c7c3b6b6c4",
+      "from": "065d152d35ccab8eecdfc94e",
+      "kind": "calls",
+      "name": "ResponseEntity.status",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 45,
+          "column": 16,
+          "endLine": 45,
+          "endColumn": 42
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "98888dd95484839cf9a6a0b9",
+      "from": "065d152d35ccab8eecdfc94e",
+      "kind": "calls",
+      "name": "accounts.register",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 44,
+          "column": 9,
+          "endLine": 44,
+          "endColumn": 32
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "d54de9ead50942fef01f2067",
+      "from": "065d152d35ccab8eecdfc94e",
+      "kind": "calls",
+      "name": "authenticate",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 45,
+          "column": 48,
+          "endLine": 45,
+          "endColumn": 116
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "a3b2529e8e073e1140037fbd",
+      "from": "065d152d35ccab8eecdfc94e",
+      "kind": "calls",
+      "name": "body.getEmail",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 45,
+          "column": 61,
+          "endLine": 45,
+          "endColumn": 76
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "141c3230f47781bd6eefd9ea",
+      "from": "065d152d35ccab8eecdfc94e",
+      "kind": "calls",
+      "name": "body.getPassword",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 45,
+          "column": 78,
+          "endLine": 45,
+          "endColumn": 96
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "5832e9e32d4df70c67691c03",
+      "from": "065d152d35ccab8eecdfc94e",
+      "kind": "calls",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 45,
+          "column": 16,
+          "endLine": 45,
+          "endColumn": 117
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "c3c8f9522f88e853922bbd79",
+      "from": "065d152d35ccab8eecdfc94e",
+      "kind": "type-reference",
+      "name": "HttpServletRequest",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 43,
+          "column": 13,
+          "endLine": 43,
+          "endColumn": 39
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "4b5abe6e2abe41d0aa10ebc7",
+      "from": "065d152d35ccab8eecdfc94e",
+      "kind": "type-reference",
+      "name": "HttpServletResponse",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 43,
+          "column": 41,
+          "endLine": 43,
+          "endColumn": 69
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "fe99661de338921f369d37ee",
+      "from": "065d152d35ccab8eecdfc94e",
+      "kind": "type-reference",
+      "name": "RegistrationRequest",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 42,
+          "column": 51,
+          "endLine": 42,
+          "endColumn": 95
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "f5060bced9eb75cda38b8179",
+      "from": "18d4b0d2d975a572770b9938",
+      "kind": "type-reference",
+      "name": "String",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/repository/UserRepository.java",
+          "line": 9,
+          "column": 42,
+          "endLine": 9,
+          "endColumn": 54
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "1696313023ad9e86ce43dbad",
+      "from": "2c76dbf40ff558472312ec0e",
+      "kind": "calls",
+      "name": "accounts.current",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 49,
+          "column": 16,
+          "endLine": 49,
+          "endColumn": 51
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "c53ad89dd606e14c7086bbe2",
+      "from": "2c76dbf40ff558472312ec0e",
+      "kind": "calls",
+      "name": "principal.getId",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 49,
+          "column": 33,
+          "endLine": 49,
+          "endColumn": 50
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "ef8ff5153aea7ad07dfbebea",
+      "from": "315b92107a64f8ef84fb80fa",
+      "kind": "imports",
+      "name": "jakarta.servlet.http.HttpServletRequest",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 6,
+          "column": 1,
+          "endLine": 6,
+          "endColumn": 48
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "6d2d07c96527acb48d651ede",
+      "from": "315b92107a64f8ef84fb80fa",
+      "kind": "imports",
+      "name": "jakarta.servlet.http.HttpServletResponse",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 7,
+          "column": 1,
+          "endLine": 7,
+          "endColumn": 49
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "0945c0f5bd1a4e6507f1f287",
+      "from": "315b92107a64f8ef84fb80fa",
+      "kind": "imports",
+      "name": "jakarta.validation.Valid",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 8,
+          "column": 1,
+          "endLine": 8,
+          "endColumn": 33
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "a4539f97051b879b29429daf",
+      "from": "315b92107a64f8ef84fb80fa",
+      "kind": "imports",
+      "name": "java.util.Map",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 9,
+          "column": 1,
+          "endLine": 9,
+          "endColumn": 22
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "e76ffdf2d734a11e4a123cba",
+      "from": "315b92107a64f8ef84fb80fa",
+      "kind": "imports",
+      "name": "org.springframework.http.ResponseEntity",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 17,
+          "column": 1,
+          "endLine": 17,
+          "endColumn": 48
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "1c42e955fb03d86fa036d3d9",
+      "from": "315b92107a64f8ef84fb80fa",
+      "kind": "imports",
+      "name": "org.springframework.security.authentication.AuthenticationManager",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 10,
+          "column": 1,
+          "endLine": 10,
+          "endColumn": 74
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "2cb1c77f161a49b43066b7b8",
+      "from": "315b92107a64f8ef84fb80fa",
+      "kind": "imports",
+      "name": "org.springframework.security.core.annotation.AuthenticationPrincipal",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/fitcore/controller/AuthController.java",
+          "line": 12,
+          "column": 1,
+          "endLine": 12,
+          "endColumn": 77
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    }
+  ],
+  "parserCoverage": {
+    "java:parsed": 99,
+    "javascript:parsed": 46
+  },
+  "runtimeMembership": {
+    "backend/src/main/java/com/fitcore/controller/AuthController.java": "28cf69c129810e99cdf69550",
+    "backend/src/main/java/com/fitcore/repository/UserRepository.java": "28cf69c129810e99cdf69550",
+    "backend/src/main/java/com/fitcore/security/DatabaseUserDetailsService.java": "28cf69c129810e99cdf69550",
+    "backend/src/main/java/com/fitcore/service/AuthService.java": "28cf69c129810e99cdf69550"
+  }
+}

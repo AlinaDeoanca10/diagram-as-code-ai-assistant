@@ -1,0 +1,1146 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "id": "0a166ca12857672da6515f14",
+      "kind": "method",
+      "name": "setId",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+        "line": 35,
+        "column": 5,
+        "endLine": 37,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "0dc0857ae1c6865783488908",
+      "kind": "constructor",
+      "name": "Greeting",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+        "line": 22,
+        "column": 5,
+        "endLine": 24,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "0fc1c0081f6f8503c0fb9c9f",
+      "kind": "module",
+      "name": "backend/src/main/java/com/company/project/entity/Greeting.java",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+        "line": 1
+      },
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "1565702b74d7e877824c03cf",
+      "kind": "method",
+      "name": "setName",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+        "line": 43,
+        "column": 5,
+        "endLine": 45,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "28cf69c129810e99cdf69550",
+      "kind": "runtime",
+      "name": "backend",
+      "provenance": "configuration",
+      "confidence": "high",
+      "runtime": "28cf69c129810e99cdf69550"
+    },
+    {
+      "id": "28f4fdccbe93a346ad101210",
+      "kind": "runtime",
+      "name": "db",
+      "provenance": "configuration",
+      "confidence": "high",
+      "runtime": "28f4fdccbe93a346ad101210"
+    },
+    {
+      "id": "317eb083ca32abf50f8292db",
+      "kind": "method",
+      "name": "getName",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+        "line": 39,
+        "column": 5,
+        "endLine": 41,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "43823c136f3fa8acf8517cd3",
+      "kind": "external",
+      "name": "react-dom",
+      "provenance": "configuration",
+      "confidence": "high"
+    },
+    {
+      "id": "4387db385551ffabdaf23e62",
+      "kind": "runtime",
+      "name": "frontend",
+      "provenance": "configuration",
+      "confidence": "high",
+      "runtime": "4387db385551ffabdaf23e62"
+    },
+    {
+      "id": "594f0d799204dc07c1dda97f",
+      "kind": "method",
+      "name": "showHome",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+        "line": 16,
+        "column": 5,
+        "endLine": 19,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "7120ebac2494419fe987540a",
+      "kind": "class",
+      "name": "Greeting",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+        "line": 9,
+        "column": 1,
+        "endLine": 61,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "8afed293f9f1b426902eb127",
+      "kind": "module",
+      "name": "backend/src/main/java/com/company/project/repository/GreetingRepository.java",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/repository/GreetingRepository.java",
+        "line": 1
+      },
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "9e1cfc7dd9907f2c4d7f126a",
+      "kind": "external",
+      "name": "react",
+      "provenance": "configuration",
+      "confidence": "high"
+    },
+    {
+      "id": "b66820bd8a453d12a312c33c",
+      "kind": "class",
+      "name": "HomeController",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+        "line": 10,
+        "column": 1,
+        "endLine": 21,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "b816cea5f785600fb0cc89cf",
+      "kind": "interface",
+      "name": "GreetingRepository",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/repository/GreetingRepository.java",
+        "line": 7,
+        "column": 1,
+        "endLine": 9,
+        "endColumn": 2
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "c0ffb2a161df82381bcea87d",
+      "kind": "constructor",
+      "name": "Greeting",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+        "line": 19,
+        "column": 5,
+        "endLine": 20,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "ca0de207c7c234a66982c3ab",
+      "kind": "constructor",
+      "name": "Greeting",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+        "line": 26,
+        "column": 5,
+        "endLine": 29,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "cd9f329b43966b4c9bd8ecf4",
+      "kind": "method",
+      "name": "equals",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+        "line": 47,
+        "column": 5,
+        "endLine": 55,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "d24cbfd6c2686f27aae140c0",
+      "kind": "module",
+      "name": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+        "line": 1
+      },
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "confidence": "high"
+    },
+    {
+      "id": "dc20ac6a4ffa2540966952c3",
+      "kind": "method",
+      "name": "hashCode",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+        "line": 57,
+        "column": 5,
+        "endLine": 60,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "e383cf2c4910e7193f100b80",
+      "kind": "method",
+      "name": "getId",
+      "runtime": "28cf69c129810e99cdf69550",
+      "language": "Java",
+      "provenance": "ast",
+      "location": {
+        "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+        "line": 31,
+        "column": 5,
+        "endLine": 33,
+        "endColumn": 6
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "f92bd12ce7e322b123ec3dc8",
+      "kind": "external",
+      "name": "@testing-library/jest-dom",
+      "provenance": "configuration",
+      "confidence": "high"
+    }
+  ],
+  "edges": [
+    {
+      "id": "36d0072bb631aa189cac367b",
+      "from": "0fc1c0081f6f8503c0fb9c9f",
+      "to": "7120ebac2494419fe987540a",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+            "line": 9,
+            "column": 1,
+            "endLine": 61,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "4a1f0e16a56e663323f78dc6",
+      "from": "28cf69c129810e99cdf69550",
+      "to": "28f4fdccbe93a346ad101210",
+      "kind": "communication",
+      "mechanism": "Connects to database",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "compose.yaml",
+            "line": 8
+          },
+          "provenance": "configuration",
+          "resolution": "detected",
+          "reason": "Declared connection setting"
+        }
+      ]
+    },
+    {
+      "id": "a2dbf4258c8105aab32952aa",
+      "from": "28cf69c129810e99cdf69550",
+      "to": "28f4fdccbe93a346ad101210",
+      "kind": "startup",
+      "mechanism": "Startup order",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "compose.yaml",
+            "line": 2
+          },
+          "provenance": "configuration",
+          "resolution": "detected",
+          "reason": "Service declared by Docker Compose"
+        }
+      ]
+    },
+    {
+      "id": "bac6f904988d727146a16658",
+      "from": "4387db385551ffabdaf23e62",
+      "to": "28cf69c129810e99cdf69550",
+      "kind": "communication",
+      "mechanism": "HTTP",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "frontend/src/setupProxy.js",
+            "line": 6
+          },
+          "provenance": "static",
+          "resolution": "detected",
+          "reason": "HTTP proxy middleware target declaration"
+        }
+      ]
+    },
+    {
+      "id": "c7214a1a470c9ed258915373",
+      "from": "4387db385551ffabdaf23e62",
+      "to": "28cf69c129810e99cdf69550",
+      "kind": "startup",
+      "mechanism": "Startup order",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "compose.yaml",
+            "line": 37
+          },
+          "provenance": "configuration",
+          "resolution": "detected",
+          "reason": "Service declared by Docker Compose"
+        }
+      ]
+    },
+    {
+      "id": "52504ce6fb42e66ffffc47cc",
+      "from": "7120ebac2494419fe987540a",
+      "to": "0a166ca12857672da6515f14",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+            "line": 35,
+            "column": 5,
+            "endLine": 37,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "0db516bdec9bf663d16539e2",
+      "from": "7120ebac2494419fe987540a",
+      "to": "0dc0857ae1c6865783488908",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+            "line": 22,
+            "column": 5,
+            "endLine": 24,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "531c34db5bc2a0a494a2b0fa",
+      "from": "7120ebac2494419fe987540a",
+      "to": "1565702b74d7e877824c03cf",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+            "line": 43,
+            "column": 5,
+            "endLine": 45,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "563aee51c039e17d1d754b12",
+      "from": "7120ebac2494419fe987540a",
+      "to": "317eb083ca32abf50f8292db",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+            "line": 39,
+            "column": 5,
+            "endLine": 41,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "222ca6749ae5d2f24c5b97ed",
+      "from": "7120ebac2494419fe987540a",
+      "to": "c0ffb2a161df82381bcea87d",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+            "line": 19,
+            "column": 5,
+            "endLine": 20,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "5e2e790f9e7f097a75cd7a5e",
+      "from": "7120ebac2494419fe987540a",
+      "to": "ca0de207c7c234a66982c3ab",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+            "line": 26,
+            "column": 5,
+            "endLine": 29,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "d39d99cab0c55769f5417a37",
+      "from": "7120ebac2494419fe987540a",
+      "to": "cd9f329b43966b4c9bd8ecf4",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+            "line": 47,
+            "column": 5,
+            "endLine": 55,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "0adf909f4c96fdd4f9ba6717",
+      "from": "7120ebac2494419fe987540a",
+      "to": "dc20ac6a4ffa2540966952c3",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+            "line": 57,
+            "column": 5,
+            "endLine": 60,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "923a51286fd8f73f2fb0cbe4",
+      "from": "7120ebac2494419fe987540a",
+      "to": "e383cf2c4910e7193f100b80",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+            "line": 31,
+            "column": 5,
+            "endLine": 33,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "a98d08f211123f436d97cae2",
+      "from": "8afed293f9f1b426902eb127",
+      "to": "0fc1c0081f6f8503c0fb9c9f",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/repository/GreetingRepository.java",
+            "line": 3,
+            "column": 1,
+            "endLine": 3,
+            "endColumn": 44
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "a648fbda28fa9dc3522d61e3",
+      "from": "8afed293f9f1b426902eb127",
+      "to": "b816cea5f785600fb0cc89cf",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/repository/GreetingRepository.java",
+            "line": 7,
+            "column": 1,
+            "endLine": 9,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "4767b26d06e182010042dae6",
+      "from": "b66820bd8a453d12a312c33c",
+      "to": "594f0d799204dc07c1dda97f",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+            "line": 16,
+            "column": 5,
+            "endLine": 19,
+            "endColumn": 6
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    },
+    {
+      "id": "787ffce94cbcba66c1f69e4c",
+      "from": "b66820bd8a453d12a312c33c",
+      "to": "b816cea5f785600fb0cc89cf",
+      "kind": "injects",
+      "resolution": "resolved",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+            "line": 13,
+            "column": 5,
+            "endLine": 14,
+            "endColumn": 43
+          },
+          "provenance": "ast",
+          "resolution": "inferred",
+          "reason": "Parsed type reference linked to a unique local declaration"
+        }
+      ]
+    },
+    {
+      "id": "e404d3e53e7a95de562307c9",
+      "from": "d24cbfd6c2686f27aae140c0",
+      "to": "0fc1c0081f6f8503c0fb9c9f",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+            "line": 3,
+            "column": 1,
+            "endLine": 3,
+            "endColumn": 44
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "73bdd3ddb842a04edb44431a",
+      "from": "d24cbfd6c2686f27aae140c0",
+      "to": "8afed293f9f1b426902eb127",
+      "kind": "imports",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+            "line": 4,
+            "column": 1,
+            "endLine": 4,
+            "endColumn": 58
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed source import"
+        }
+      ]
+    },
+    {
+      "id": "8f46b7d2f226a6cf3234942e",
+      "from": "d24cbfd6c2686f27aae140c0",
+      "to": "b66820bd8a453d12a312c33c",
+      "kind": "contains",
+      "resolution": "resolved",
+      "confidence": "high",
+      "evidence": [
+        {
+          "location": {
+            "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+            "line": 10,
+            "column": 1,
+            "endLine": 21,
+            "endColumn": 2
+          },
+          "provenance": "ast",
+          "resolution": "detected",
+          "reason": "Parsed declaration boundary"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "63f3a550c301543ed5326980",
+      "from": "0a166ca12857672da6515f14",
+      "kind": "type-reference",
+      "name": "int",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+          "line": 35,
+          "column": 23,
+          "endLine": 35,
+          "endColumn": 29
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "3c0d12cc712c0467a3a560e2",
+      "from": "0dc0857ae1c6865783488908",
+      "kind": "constructor",
+      "name": "String",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+          "line": 22,
+          "column": 21,
+          "endLine": 22,
+          "endColumn": 32
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "1ed2e78d06d2540c96e021f3",
+      "from": "0fc1c0081f6f8503c0fb9c9f",
+      "kind": "imports",
+      "name": "jakarta.persistence.Column",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+          "line": 6,
+          "column": 1,
+          "endLine": 6,
+          "endColumn": 35
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "0629a85b39bb82cf05abba90",
+      "from": "0fc1c0081f6f8503c0fb9c9f",
+      "kind": "imports",
+      "name": "jakarta.persistence.Entity",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+          "line": 3,
+          "column": 1,
+          "endLine": 3,
+          "endColumn": 35
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "d18c5340724b672eaf40c652",
+      "from": "0fc1c0081f6f8503c0fb9c9f",
+      "kind": "imports",
+      "name": "jakarta.persistence.GeneratedValue",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+          "line": 7,
+          "column": 1,
+          "endLine": 7,
+          "endColumn": 43
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "6e172ca0e8ed4f4c9a39e92f",
+      "from": "0fc1c0081f6f8503c0fb9c9f",
+      "kind": "imports",
+      "name": "jakarta.persistence.Id",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+          "line": 4,
+          "column": 1,
+          "endLine": 4,
+          "endColumn": 31
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "c5ef142448d53f962434e3f2",
+      "from": "0fc1c0081f6f8503c0fb9c9f",
+      "kind": "imports",
+      "name": "jakarta.persistence.Table",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+          "line": 5,
+          "column": 1,
+          "endLine": 5,
+          "endColumn": 34
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "a2422eba9f5efcf723ef9d17",
+      "from": "1565702b74d7e877824c03cf",
+      "kind": "type-reference",
+      "name": "String",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+          "line": 43,
+          "column": 25,
+          "endLine": 43,
+          "endColumn": 36
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "3e236391a5da86daff7f7e61",
+      "from": "594f0d799204dc07c1dda97f",
+      "kind": "calls",
+      "name": "Greeting",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+          "line": 18,
+          "column": 46,
+          "endLine": 18,
+          "endColumn": 74
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "d7c0c8c1c2a9394cb72ebdc7",
+      "from": "594f0d799204dc07c1dda97f",
+      "kind": "calls",
+      "name": "repository.findById",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+          "line": 18,
+          "column": 16,
+          "endLine": 18,
+          "endColumn": 38
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "e936bb51115fe8c7bc7ef321",
+      "from": "594f0d799204dc07c1dda97f",
+      "kind": "calls",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+          "line": 18,
+          "column": 16,
+          "endLine": 18,
+          "endColumn": 75
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    },
+    {
+      "id": "c16a186672e6427ca12ac1ac",
+      "from": "594f0d799204dc07c1dda97f",
+      "kind": "type-reference",
+      "name": "Model",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+          "line": 17,
+          "column": 43,
+          "endLine": 17,
+          "endColumn": 54
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "ad89883096a3a97de35c28dd",
+      "from": "594f0d799204dc07c1dda97f",
+      "kind": "type-reference",
+      "name": "String",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/controllers/HomeController.java",
+          "line": 17,
+          "column": 30,
+          "endLine": 17,
+          "endColumn": 41
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "5508059a74f4916084df7698",
+      "from": "7120ebac2494419fe987540a",
+      "kind": "type-reference",
+      "name": "String",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+          "line": 16,
+          "column": 5,
+          "endLine": 17,
+          "endColumn": 25
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "8db4aa365c104b4256d3f8c8",
+      "from": "7120ebac2494419fe987540a",
+      "kind": "type-reference",
+      "name": "int",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+          "line": 13,
+          "column": 5,
+          "endLine": 15,
+          "endColumn": 20
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "30e134e533e4428c5cbf6f59",
+      "from": "8afed293f9f1b426902eb127",
+      "kind": "imports",
+      "name": "org.springframework.data.repository.CrudRepository",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/repository/GreetingRepository.java",
+          "line": 4,
+          "column": 1,
+          "endLine": 4,
+          "endColumn": 59
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "ad0db23c56733152da2fd73b",
+      "from": "8afed293f9f1b426902eb127",
+      "kind": "imports",
+      "name": "org.springframework.stereotype.Repository",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/repository/GreetingRepository.java",
+          "line": 5,
+          "column": 1,
+          "endLine": 5,
+          "endColumn": 50
+        },
+        "provenance": "ast",
+        "resolution": "detected",
+        "reason": "Parsed source import"
+      }
+    },
+    {
+      "id": "a0d3d7278bba3e0b1d62c55a",
+      "from": "ca0de207c7c234a66982c3ab",
+      "kind": "constructor",
+      "name": "String",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+          "line": 26,
+          "column": 29,
+          "endLine": 26,
+          "endColumn": 40
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "13b86e6c5bb7008eb4fca969",
+      "from": "ca0de207c7c234a66982c3ab",
+      "kind": "constructor",
+      "name": "int",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+          "line": 26,
+          "column": 21,
+          "endLine": 26,
+          "endColumn": 27
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed type reference"
+      }
+    },
+    {
+      "id": "aaaacfce48e9583da6213d6f",
+      "from": "cd9f329b43966b4c9bd8ecf4",
+      "kind": "calls",
+      "name": "getClass",
+      "resolution": "unresolved",
+      "evidence": {
+        "location": {
+          "path": "backend/src/main/java/com/company/project/entity/Greeting.java",
+          "line": 50,
+          "column": 26,
+          "endLine": 50,
+          "endColumn": 36
+        },
+        "provenance": "ast",
+        "resolution": "inferred",
+        "reason": "Parsed call expression"
+      }
+    }
+  ],
+  "parserCoverage": {
+    "java:parsed": 5,
+    "javascript:parsed": 1,
+    "tsx:parsed": 2,
+    "typescript:parsed": 2,
+    "unknown:unsupported": 1
+  },
+  "runtimeMembership": {
+    "backend/src/main/java/com/company/project/controllers/HomeController.java": "28cf69c129810e99cdf69550",
+    "backend/src/main/java/com/company/project/entity/Greeting.java": "28cf69c129810e99cdf69550",
+    "backend/src/main/java/com/company/project/repository/GreetingRepository.java": "28cf69c129810e99cdf69550"
+  }
+}

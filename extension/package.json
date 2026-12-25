@@ -3,7 +3,7 @@
   "displayName": "Diagram-as-Code Assistant",
   "description": "Extract and edit evidence-backed C4 diagrams from repositories with the shared FastAPI architecture engine.",
   "publisher": "mirpr",
-  "version": "0.4.0",
+  "version": "0.6.0",
   "type": "module",
   "private": true,
   "engines": { "vscode": "^1.105.0" },
@@ -34,6 +34,13 @@
     "configuration": {
       "title": "Diagram-as-Code Assistant",
       "properties": {
+        "diagramAsCode.componentGrouping": {
+          "type": "string",
+          "scope": "machine",
+          "enum": ["technical", "louvain"],
+          "default": "technical",
+          "description": "Choose technical grouping or experimental functional discovery for repository analysis."
+        },
         "diagramAsCode.backendUrl": {
           "type": "string",
           "scope": "machine",

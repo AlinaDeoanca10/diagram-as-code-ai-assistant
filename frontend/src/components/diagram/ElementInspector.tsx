@@ -11,6 +11,7 @@ interface ElementInspectorProps {
   model: ArchitectureModel;
   editable: boolean;
   source?: SourceLocation;
+  members?: SourceLocation[];
   relationshipSource?: (relationship: ArchitectureRelationship) => SourceLocation[];
   onOpenSource?: (location: SourceLocation) => void;
   sourceError?: string;
@@ -20,7 +21,7 @@ interface ElementInspectorProps {
 }
 
 /** Inspect the selected item and edit the model declarations behind it. */
-export function ElementInspector({ selection, model, editable, onEdit, onRemove, source, relationshipSource, onOpenSource, sourceError, showLegend = true }: ElementInspectorProps) {
+export function ElementInspector({ selection, model, editable, onEdit, onRemove, source, members, relationshipSource, onOpenSource, sourceError, showLegend = true }: ElementInspectorProps) {
   const nameById = new Map(model.elements.map((element) => [element.id, element.name]));
   const relationships = selection?.kind === "edge" ? (selection.relationship.relationships ??
     model.relationships.filter((edge) => edge.source_id === selection.relationship.source_id &&
@@ -150,6 +151,17 @@ export function ElementInspector({ selection, model, editable, onEdit, onRemove,
       )}
 
       {showEvidence(source)}
+      {!!members?.length && onOpenSource && (
+        <details>
+          <summary>Source membership ({members.length})</summary>
+          <ul className="inspector__relationships">
+            {members.map((location) => <li key={location.path}>
+              <button type="button" className="button button--secondary" title={location.path}
+                onClick={() => onOpenSource(location)}>{location.path}</button>
+            </li>)}
+          </ul>
+        </details>
+      )}
       {onOpenSource && sourceError && <p className="field-error" role="alert">{sourceError}</p>}
 
       {showLegend && <DiagramLegend />}

@@ -8,6 +8,7 @@ import { analyzeFiles, isRuntimeSource } from "../src/analyze.ts";
 import { scanRepository } from "../src/repository.ts";
 import { inspectCode } from "../src/technologies.ts";
 import { DependencyGraph } from "../src/dependencyGraph.ts";
+import { componentExperiment } from "./component-worker.mjs";
 import { structuralCases, structuralKeys } from "../test/ast-fixtures.mjs";
 
 function structuralObservations(file, mode, parsed) {
@@ -34,9 +35,11 @@ async function measure([assets, root, name, mode, goldText]) {
 
   const scanStart = performance.now();
   const { files: scanned, warnings: scanWarnings } = await scanRepository({ uri: Uri.file(root), name }, { isCancellationRequested: false });
-  const { scope, spot, auditGraph } = JSON.parse(goldText);
+  const options = JSON.parse(goldText);
+  const { scope, spot, auditGraph } = options;
   const files = scope ? scanned.filter(({ path }) => scope.some((entry) => entry.endsWith("/") ? path.startsWith(entry) : path === entry)) : scanned;
   const scanMs = Math.round(performance.now() - scanStart);
+  if (options.components) return componentExperiment(files, name, mode, options, registry, scanMs, scanWarnings);
   const sources = files.filter(isRuntimeSource);
   const timing = [];
   let result, coverage, spotCheck, graph, lastParsed, repeatedDigest;

@@ -4,7 +4,7 @@ Open the shared React architecture editor inside desktop VS Code. Generate C4 di
 
 ## Install and connect
 
-1. Use VS Code 1.105 or later. In Extensions, choose **Install from VSIX…** and select `diagram-as-code-ai-assistant-0.4.0.vsix`. After upgrading, run **Developer: Reload Window** to start the installed extension host and webview.
+1. Use VS Code 1.105 or later. In Extensions, choose **Install from VSIX…** and select `diagram-as-code-ai-assistant-0.6.0.vsix`. After upgrading, run **Developer: Reload Window** to start the installed extension host and webview.
 2. Start the project's FastAPI backend. From the repository root on Windows, run `.\backend\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --port 8000`. Set up the Python environment and dependencies first. The backend is a separate process and can also serve the standalone web app.
 3. If the service uses a different address, set `diagramAsCode.backendUrl` in VS Code User Settings. The default is `http://127.0.0.1:8000`. Loopback HTTP and remote HTTPS are supported. Set up the existing DeBERTa runtime and checkpoints for description generation and hybrid source interpretation. Set `diagramAsCode.sourceSemantics` to `static` to use only the static extractor.
 
@@ -25,6 +25,10 @@ Open the shared React architecture editor inside desktop VS Code. Generate C4 di
 Repository and selection analysis parse Java, Python, JavaScript, TypeScript, C#, C++, Go, Rust and Kotlin locally through bundled Tree-sitter WASM. Parsed syntax enriches the existing static extractor. Unsupported languages and snippets that fail to parse keep the static path. Detected calls contribute dependency links only when the extractor can resolve their targets. [Parser design and v0.3.0 comparison](../docs/ast-analysis.md)
 
 After source analysis, run **Diagram-as-Code: Inspect Source Dependency Graph** or **Export Source Dependency Graph** from the Command Palette. Select an aggregated structural relationship in a C4 view to open each supporting import, constructor or injection location. Workspace JSON preserves those links. [Graph schema and capabilities](../docs/dependency-graph.md)
+
+Set `diagramAsCode.componentGrouping` in User Settings to `louvain` and regenerate to try functional grouping. The default `technical` keeps responsibility-based components. Both modes show a **Source membership** section in the Component inspector, and workspace JSON preserves those links. Selected-source analysis uses technical grouping. [Component discovery and comparison](../docs/component-discovery.md)
+
+Generated descriptions use the component's source members and supported integration evidence. Functional groups receive a more descriptive name when their source supports one. The inspector remains the place to review mixed responsibilities. [Semantic naming and evidence](../docs/semantic-naming.md)
 
 The scanner first looks for application entry points, build boundaries, and declared runtime services. It groups implementation files by responsibility, such as API, data access, messaging, user interface, or a feature boundary. Files in the same responsibility group share a component. An app with a startup declaration can appear as a container even when no deployment files are present. For Context, a corroborated product title and current introduction in the root README or architecture document can supply the system name, purpose, and recognized user roles.
 

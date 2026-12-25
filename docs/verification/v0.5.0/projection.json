@@ -1,0 +1,11 @@
+{
+  "weights": {"imports":1,"exports":0.6,"calls":2,"inherits":0.8,"implements":0.8,"constructor":3,"injects":3,"type-reference":0.35},
+  "inferredFactor": 0.75,
+  "sharedFactor": 0.22,
+  "degreeExponent": 0.25,
+  "resolution": 1,
+  "averageLinkThreshold": 0.3,
+  "maxCommunityFraction": 0.55,
+  "maxCommunitySize": 24,
+  "maxRuntimeUnits": 420
+}

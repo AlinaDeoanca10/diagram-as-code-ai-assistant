@@ -196,10 +196,12 @@ export function activate(context: vscode.ExtensionContext) {
 
   async function readInput(input: SourceInput, signal?: AbortSignal): Promise<SelectedAnalysis | null> {
     const target = await describeInput(input);
+    const grouping = vscode.workspace.getConfiguration("diagramAsCode").inspect<string>("componentGrouping")?.globalValue === "louvain"
+      ? "louvain" : "technical";
     const analysis = input.kind === "repository"
       ? await vscode.window.withProgress({
         location: vscode.ProgressLocation.Notification, title: "Analyzing repository architecture", cancellable: true,
-      }, (_progress, token) => analyzeRepository(activeRepository(input.folder), token, signal, registry))
+      }, (_progress, token) => analyzeRepository(activeRepository(input.folder), token, signal, registry, grouping))
       : input.kind === "selection"
         ? await analyzeSourceFile(input.selection.uri, allowableRoots(), input.selection, registry)
         : await analyzeSourceFile(input.uri, allowableRoots(), undefined, registry);

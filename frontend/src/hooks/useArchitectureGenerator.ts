@@ -24,6 +24,7 @@ interface Workspace {
   layouts: WorkspaceLayouts;
   sources?: Record<string, SourceLocation>;
   supportingSources?: Record<string, SourceLocation[]>;
+  componentMembers?: Record<string, SourceLocation[]>;
 }
 
 interface History {
@@ -41,7 +42,8 @@ function restoreWorkspace(): Workspace | null {
     const saved = (editorHost ? editorHost.getSession() : JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? "null")) as Partial<Workspace> | null;
     if (saved && isGenerateResponse(saved.result) && typeof saved.draft === "string" && typeof saved.manuallyApplied === "boolean") {
       return { result: saved.result, draft: saved.draft, manuallyApplied: saved.manuallyApplied,
-        layouts: readLayouts(saved.layouts ?? {}), sources: readSources(saved.sources), supportingSources: readSupportingSources(saved.supportingSources) };
+        layouts: readLayouts(saved.layouts ?? {}), sources: readSources(saved.sources), supportingSources: readSupportingSources(saved.supportingSources),
+        componentMembers: readSupportingSources(saved.componentMembers) };
     }
   } catch {
     // The editor can still run when browser storage is unavailable or unreadable.
@@ -143,7 +145,8 @@ export function useArchitectureGenerator() {
       const result = await applyArchitectureDsl(file.dsl, { signal, lazyViews: true });
       return { result: { ...result, mode: file.sources ? "source" : undefined, source_semantics: file.sourceSemantics, sourceExtractor: file.sourceExtractor,
         warnings: file.sourceSemantics?.warning ? [file.sourceSemantics.warning] : [] },
-        draft: file.draft, manuallyApplied: true, layouts: file.layouts, sources: file.sources, supportingSources: file.supportingSources };
+        draft: file.draft, manuallyApplied: true, layouts: file.layouts, sources: file.sources, supportingSources: file.supportingSources,
+        componentMembers: file.componentMembers };
     });
   }
 
@@ -162,9 +165,10 @@ export function useArchitectureGenerator() {
         (supporting[key] ??= []).push(source);
       }
       const warning = result.source_semantics?.warning;
+      const componentMembers = Object.fromEntries(Object.entries(analysis.componentMembers ?? {}).map(([id, members]) => [dslId(result, id), members]));
       return { result: { ...result, mode: "source", sourceExtractor: analysis.extractor,
         warnings: warning ? [...analysis.warnings, warning] : analysis.warnings }, draft: result.dsl,
-        manuallyApplied: true, layouts: {}, sources, supportingSources: supporting };
+        manuallyApplied: true, layouts: {}, sources, supportingSources: supporting, componentMembers };
     });
   }
 
@@ -213,8 +217,10 @@ export function useArchitectureGenerator() {
     layouts: workspace?.layouts ?? {},
     sources: workspace?.sources,
     supportingSources: workspace?.supportingSources,
+    componentMembers: workspace?.componentMembers,
     workspaceFile: workspace && { version: 1 as const, dsl: workspace.result.dsl,
       draft: workspace.draft, layouts: workspace.layouts, sources: workspace.sources, supportingSources: workspace.supportingSources,
+      componentMembers: workspace.componentMembers,
       sourceSemantics: workspace.result.source_semantics, sourceExtractor: workspace.result.sourceExtractor },
     manuallyApplied: workspace?.manuallyApplied ?? false,
     draftChanged, needsIdSync, hasManualChanges, storageFailed,

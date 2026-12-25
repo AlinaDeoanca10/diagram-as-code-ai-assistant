@@ -12,6 +12,7 @@ export interface WorkspaceFile {
   layouts: WorkspaceLayouts;
   sources?: Record<string, SourceLocation>;
   supportingSources?: Record<string, SourceLocation[]>;
+  componentMembers?: Record<string, SourceLocation[]>;
   sourceSemantics?: SourceSemantics;
   sourceExtractor?: typeof SOURCE_ANALYZER;
 }
@@ -59,6 +60,7 @@ export function readWorkspaceFile(text: string, name = "workspace.json"): Worksp
     layouts: readLayouts(value.layouts ?? {}),
     sources: readSources(value.sources),
     supportingSources: readSupportingSources(value.supportingSources),
+    componentMembers: readSupportingSources(value.componentMembers),
     sourceSemantics: readSourceSemantics(value.sourceSemantics),
     sourceExtractor: value.sourceExtractor === SOURCE_ANALYZER ? SOURCE_ANALYZER : undefined,
   };

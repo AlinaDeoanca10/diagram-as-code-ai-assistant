@@ -262,7 +262,10 @@ export function isRuntimeSource({ path, text }: SourceFile) {
 }
 
 export function analyzeFiles(input: SourceFile[], folderName: string, root: string, parsed?: ReadonlyMap<string, ParseResult>,
-  graph?: DependencyGraph, aggregate = !!graph): SourceAnalysis {
+  graph?: DependencyGraph, aggregate = !!graph, discovery?: {
+    names?: ReadonlyMap<string, string>; technical?: Map<string, string>; members?: Map<string, string>; legacyResolution?: boolean;
+    facts?: Map<string, CodeFacts>;
+  }): SourceAnalysis {
   const files = input.filter(({ path }) => sourceKind(path)).sort((a, b) => a.path.localeCompare(b.path));
   const inspected = files.filter(isRuntimeSource).map((file) => {
     const baseline = inspectCode(file);
@@ -277,6 +280,7 @@ export function analyzeFiles(input: SourceFile[], folderName: string, root: stri
     return { ...baseline, imports: [...imports.values()], namespace: baseline.namespace ??
       ast.evidence.declarations.find(({ kind }) => kind === "namespace")?.name };
   });
+  for (const item of inspected) discovery?.facts?.set(item.file.path, item);
   const code = inspected.filter((file) => file.language || file.imports.length || file.entry || file.connections.length);
   const infrastructure = inspectInfrastructure(files);
   const { services, placements, warnings } = infrastructure;
@@ -418,6 +422,7 @@ export function analyzeFiles(input: SourceFile[], folderName: string, root: stri
   const componentIds = new Map<string, string>();
   const fileEndpoints = new Map<CodeFacts, string>();
   function component(app: Application, name: string, fact: Evidence, tech?: string) {
+    if (!name.endsWith(" (embedded)")) name = discovery?.names?.get(fact.file.path) ?? name;
     if (name === "Domain Services" && app.role === "Frontend application") name = "Frontend Services";
     const parent = appIds.get(app)!;
     const key = `${parent}:${name}`;
@@ -436,7 +441,13 @@ export function analyzeFiles(input: SourceFile[], folderName: string, root: stri
       : integration ? { name: "Integrations", fact: integration.fact }
       : item.responsibility ?? (item.entry ? { name: "Application Runtime", fact: item.entry }
       : item.connections.length ? { name: "Service Clients", fact: item.connections[0].fact } : undefined);
-    if (responsibility) fileEndpoints.set(item, component(app, responsibility.name, responsibility.fact, item.framework));
+    if (responsibility || discovery?.names?.has(item.file.path)) {
+      const observed = responsibility?.fact ?? item.entry ?? evidence(item.file, "Source file in functional community", 0, "inferred");
+      const id = component(app, responsibility?.name ?? "Application Code", observed, item.framework);
+      fileEndpoints.set(item, id);
+      discovery?.technical?.set(item.file.path, id);
+      discovery?.members?.set(item.file.path, id);
+    }
   }
 
   for (const app of apps) {
@@ -494,15 +505,18 @@ export function analyzeFiles(input: SourceFile[], folderName: string, root: stri
       const binding = ast?.status === "parsed" ? ast.evidence.imports.find((entry) =>
         architectureImport(entry, ast.grammar) === imported.name && entry.span.startLine === imported.fact.line) : undefined;
       const candidateFiles = [...(match ?? [])];
+      const improved = discovery && !discovery.legacyResolution;
+      const wildcard = improved && /^(?:Java|Kotlin)$/.test(item.language ?? "") && imported.name.endsWith(".*")
+        ? graph?.packageTarget(imported.name.slice(0, -2), candidateFiles) : undefined;
       const target = unique(candidateFiles.map((file) => fileEndpoints.get(file)).filter((id): id is string => !!id));
       const resolution = graph?.dependency(item, binding?.reexport ? "exports" : "imports", imported.fact, {
         target: candidateFiles.length === 1 ? candidateFiles[0] : undefined, name: imported.name,
-        candidates: candidateFiles, symbol: binding?.symbol, span: binding?.span, ast: !!binding,
-        node: match || !aggregate ? undefined : declaredPackage(app, imported.name),
+        candidates: wildcard ? undefined : candidateFiles, symbol: binding?.symbol, span: binding?.span, ast: !!binding,
+        node: wildcard ?? (match || !aggregate ? undefined : declaredPackage(app, imported.name)),
       });
-      if (from && target && candidateFiles.every((file) => fileEndpoints.get(file) === target) && (!aggregate || resolution)) {
+      if (!wildcard && from && target && candidateFiles.every((file) => fileEndpoints.get(file) === target) && (!aggregate || resolution)) {
         link(from, target, "Imports application code", imported.fact, "Source import", binding?.reexport ? "exports" : "imports", binding?.span);
-      } else if (candidateFiles.length > 1) noteUnresolved("ambiguous local imports");
+      } else if (!wildcard && candidateFiles.length > 1) noteUnresolved("ambiguous local imports");
     }
     if (ast?.status !== "parsed") continue;
     if (aggregate && graph) for (const binding of ast.evidence.imports.filter(({ typeOnly }) => typeOnly)) {
@@ -519,7 +533,8 @@ export function analyzeFiles(input: SourceFile[], folderName: string, root: stri
     if (["java", "kotlin", "c-sharp"].includes(ast.grammar)) {
       for (const use of ast.evidence.types) {
         if (use.kind === "reference" && !aggregate) continue;
-        const bindings = ast.evidence.imports.filter(({ local, module }) => local === use.target && module.endsWith(`.${use.target}`));
+        const bindings = ast.evidence.imports.filter(({ local, module }) => local === use.target &&
+          (discovery && !discovery.legacyResolution ? module.includes(".") && !module.endsWith(".*") : module.endsWith(`.${use.target}`)));
         if (bindings.length > 1) { noteUnresolved("ambiguous parsed type dependencies"); continue; }
         const qualified = bindings[0]?.module ?? (use.target.includes(".") ? use.target : item.namespace && `${item.namespace}.${use.target}`);
         const targets = qualified ? [...(index.get(qualified) ?? [])].flatMap((candidate) => {

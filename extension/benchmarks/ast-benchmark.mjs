@@ -6,12 +6,18 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
 const [inputsPath, outputPath, backend = "http://127.0.0.1:8000", comparison = "ast"] = process.argv.slice(2);
-if (!inputsPath || !outputPath) throw Error("Usage: node benchmarks/ast-benchmark.mjs roots.json output-directory [backend]");
+if (!inputsPath || !outputPath) throw Error("Usage: node benchmarks/ast-benchmark.mjs roots.json output-directory [backend] [ast|unified|components|naming]");
 const baseUrl = new URL(backend);
 if (!["localhost", "127.0.0.1", "[::1]"].includes(baseUrl.hostname)) throw Error("Use a loopback benchmark backend.");
 const inputs = JSON.parse(await readFile(inputsPath, "utf8"));
 const reference = JSON.parse(await readFile(new URL("../../docs/verification/v0.3.0/architecture-reference.json", import.meta.url), "utf8"));
 const unified = comparison === "unified";
+const naming = comparison === "naming";
+const components = comparison === "components" || naming;
+const readSpecification = (name) => readFile(new URL(`../../docs/verification/v0.5.0/${name}.json`, import.meta.url), "utf8").then(JSON.parse);
+const annotations = components ? await readSpecification("reference-components") : {};
+const config = components ? await readSpecification("projection") : undefined;
+const leidenScript = fileURLToPath(new URL("./leiden-components.py", import.meta.url));
 const sourceReference = unified
   ? JSON.parse(await readFile(new URL("../../docs/verification/v0.4.0/source-reference.json", import.meta.url), "utf8")) : {};
 const temporary = await mkdtemp(join(tmpdir(), "architecture-ast-benchmark-"));
@@ -95,8 +101,9 @@ function semanticGraph(model) {
     JSON.stringify([nodes.get(source_id), nodes.get(destination_id), description, technology])).sort();
 }
 
-const output = { baseline: "v0.2.2 static path", node: process.version, os: process.platform, structural: {}, repositories: [] };
-for (const mode of ["static", "ast"]) {
+const output = { baseline: naming ? "v0.5.0 Louvain keyword naming" : "v0.2.2 static path",
+  node: process.version, os: process.platform, structural: {}, repositories: [] };
+for (const mode of naming ? [] : ["static", "ast"]) {
   const { structural } = run("", "", mode);
   output.structural[mode] = score(structural.actual, structural.expected);
 }
@@ -108,8 +115,11 @@ for (const [id, root] of Object.entries(inputs)) {
     catch { return undefined; }
   };
   const results = { id, revision: git(["rev-parse", "HEAD"]), workingTree: git(["status", "--short", "--untracked-files=normal"]), modes: {} };
-  for (const mode of unified ? ["static", "ast", "unified"] : ["static", "ast"]) {
-    const { model, graph, ...metrics } = run(resolve(root), gold.folderName ?? id, mode, { ...gold, auditGraph: unified });
+  const modes = naming ? ["louvain", "semantic"] : components ? ["technical", "package", "louvain", "leiden", "agglomerative"]
+    : unified ? ["static", "ast", "unified"] : ["static", "ast"];
+  for (const mode of modes) {
+    const { model, graph, ...metrics } = run(resolve(root), gold.folderName ?? id, mode,
+      { ...gold, auditGraph: unified, components, naming, config, annotations: annotations[id], leidenScript });
     const snapshot = await post("model?views=lazy&semantics=static", model);
     const parsed = await post("dsl?views=lazy", { dsl: snapshot.dsl });
     const dslValid = JSON.stringify(semanticGraph(snapshot.model)) === JSON.stringify(semanticGraph(parsed.model)) &&
@@ -127,12 +137,21 @@ for (const [id, root] of Object.entries(inputs)) {
       results.modes[mode].sourceScore = score(judged.filter(({ key }) => observed.has(key)).map(({ key }) => key),
         judged.filter(({ expected }) => expected).map(({ key }) => key));
     }
-    if (graph && mode === "unified") await writeFile(join(dir, `${id}-graph.json`), JSON.stringify(graph, null, 2) + "\n");
+    if (graph && (mode === "unified" || components)) await writeFile(join(dir, `${id}-graph.json`), JSON.stringify(graph, null, 2) + "\n");
     await writeFile(join(dir, `${id}-${mode}.dsl`), snapshot.dsl);
   }
-  if (Object.values(results.modes).some(({ inputSha256 }) => inputSha256 !== results.modes.static.inputSha256)) throw Error(`Input files changed while benchmarking ${id}`);
+  if (Object.values(results.modes).some(({ inputSha256 }) => inputSha256 !== results.modes[modes[0]].inputSha256)) throw Error(`Input files changed while benchmarking ${id}`);
+  if (naming) {
+    const baseline = results.modes.louvain;
+    const candidate = results.modes.semantic;
+    for (const field of ["membership", "graph", "topology", "evidence"]) {
+      if (baseline.naming[field] !== candidate.naming[field]) throw Error(`${id}: semantic naming changed ${field}`);
+    }
+    if (JSON.stringify(baseline.metrics) !== JSON.stringify(candidate.metrics)) throw Error(`${id}: semantic naming changed component scores`);
+  }
   output.repositories.push(results);
-  console.log(id, ...Object.values(results.modes).map(({ medianMs, peakRssKiB, coverage }) =>
-    `${medianMs} ms, ${peakRssKiB} KiB peak, ${JSON.stringify(coverage)}`));
+  console.log(id, ...Object.values(results.modes).map(({ medianMs, peakRssKiB, coverage, naming: measuredNaming }) =>
+    `${medianMs} ms, ${peakRssKiB} KiB peak${measuredNaming ? `, ${measuredNaming.medianNamingMs.toFixed(2)} ms naming`
+      : coverage ? `, ${JSON.stringify(coverage)}` : ""}`));
   await writeFile(join(dir, "results.json"), JSON.stringify(output, null, 2) + "\n");
 }

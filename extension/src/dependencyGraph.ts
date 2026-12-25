@@ -130,6 +130,14 @@ export class DependencyGraph {
       declaration.name === symbol && (!declaration.scopeKind || declaration.scopeKind === "namespace")).map(({ node }) => node) ?? [];
   }
 
+  packageTarget(namespace: string, candidates: CodeFacts[]) {
+    if (!candidates.length || !candidates.every((candidate) => candidate.namespace === namespace)) return undefined;
+    const membership = unique(candidates.map((candidate) => this.membership.get(candidate.file.path)));
+    if (membership.length !== 1 || !membership[0]) return undefined;
+    const key = hash(["package", membership[0], candidates[0].language ?? "", namespace]);
+    return this.nodes.get(key);
+  }
+
   dependency(item: CodeFacts, kind: DependencyKind, evidence: Evidence, options: {
     target?: CodeFacts; symbol?: string; span?: Span; name?: string; candidates?: CodeFacts[]; ast?: boolean;
     node?: GraphNode; ambiguous?: boolean;

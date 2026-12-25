@@ -378,6 +378,7 @@ export function GeneratorPage() {
                 const legacy = workspace.sources?.[key];
                 return workspace.supportingSources?.[key] ?? (legacy ? [legacy] : []);
               } : undefined}
+              members={selection?.kind === "node" ? workspace.componentMembers?.[dslId(result, selection.element.id)] : undefined}
               onOpenSource={host ? openSource : undefined}
               sourceError={sourceError}
               onEdit={openForm} onRemove={(edit, message) => setConfirmation({
