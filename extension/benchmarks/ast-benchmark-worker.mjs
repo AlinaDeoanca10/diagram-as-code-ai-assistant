@@ -33,26 +33,46 @@ async function measure([assets, root, name, mode, goldText]) {
     return { structural: { expected, actual } };
   }
 
-  const scanStart = performance.now();
-  const { files: scanned, warnings: scanWarnings } = await scanRepository({ uri: Uri.file(root), name }, { isCancellationRequested: false });
   const options = JSON.parse(goldText);
   const { scope, spot, auditGraph } = options;
-  const files = scope ? scanned.filter(({ path }) => scope.some((entry) => entry.endsWith("/") ? path.startsWith(entry) : path === entry)) : scanned;
-  const scanMs = Math.round(performance.now() - scanStart);
-  if (options.components) return componentExperiment(files, name, mode, options, registry, scanMs, scanWarnings);
+  const scan = async () => {
+    const start = performance.now();
+    const { files, warnings } = await scanRepository({ uri: Uri.file(root), name }, { isCancellationRequested: false });
+    const scoped = scope ? files.filter(({ path }) => scope.some((entry) => entry.endsWith("/") ? path.startsWith(entry) : path === entry)) : files;
+    return { files: scoped, warnings, elapsed: performance.now() - start };
+  };
+  const { files, warnings: scanWarnings, elapsed } = await scan();
+  const scanMs = Math.round(elapsed);
+  const digestFiles = (files) => createHash("sha256").update(JSON.stringify(files.map(({ path, text }) => [path, text]))).digest("hex");
+  const inputSha256 = digestFiles(files);
+  const repeatScan = options.finalEvaluation ? async (run) => {
+    if (run === 0) return elapsed;
+    const repeated = await scan();
+    if (digestFiles(repeated.files) !== inputSha256) throw Error(`${name}: scanned input changed during repetition`);
+    return repeated.elapsed;
+  } : undefined;
+  const inventory = { scannedFiles: files.length, sourceBytes: files.reduce((total, file) => total + Buffer.byteLength(file.text), 0) };
+  if (options.components) {
+    const result = await componentExperiment(files, name, mode, options, registry, scanMs, scanWarnings, repeatScan);
+    return options.finalEvaluation ? { ...result, ...inventory } : result;
+  }
   const sources = files.filter(isRuntimeSource);
   const timing = [];
+  const endToEnd = [];
   let result, coverage, spotCheck, graph, lastParsed, repeatedDigest;
   const unparsed = {};
   for (let run = 0; run < 4; run++) {
     global.gc?.();
+    const scanDuration = await repeatScan?.(run);
     const start = performance.now();
     const parsed = mode === "static" ? undefined : await registry.inspectFiles(sources);
     lastParsed = parsed;
     const builder = mode === "unified" ? new DependencyGraph() : undefined;
-    result = analyzeFiles(files, name, "benchmark", parsed, builder);
+    result = analyzeFiles(files, name, "benchmark", parsed, builder, !options.finalEvaluation || mode === "unified");
     graph = builder?.finish();
-    timing.push(Math.round(performance.now() - start));
+    const extracted = performance.now() - start;
+    timing.push(Math.round(extracted));
+    if (scanDuration !== undefined) endToEnd.push(Math.round(scanDuration + extracted));
     if (graph) {
       const digest = createHash("sha256").update(JSON.stringify(graph)).digest("hex");
       if (repeatedDigest && repeatedDigest !== digest) throw Error("Graph changed across repeated runs");
@@ -78,7 +98,6 @@ async function measure([assets, root, name, mode, goldText]) {
       spotCheck = { path, found: expected.filter((key) => observed.includes(key)), missed: expected.filter((key) => !observed.includes(key)) };
     }
   }
-  const inputSha256 = createHash("sha256").update(JSON.stringify(files.map(({ path, text }) => [path, text]))).digest("hex");
   const peakRssKiB = process.resourceUsage().maxRSS;
   if (auditGraph && !graph) {
     const builder = new DependencyGraph();
@@ -103,6 +122,8 @@ async function measure([assets, root, name, mode, goldText]) {
     structuralEdges: result.model.relationships.filter(({ technology }) => technology?.startsWith("Source ")).length,
     structuralSupportingEvidence: result.relationshipSources.filter(({ relationship }) => relationship.technology?.startsWith("Source ")).length,
     warnings: [...scanWarnings, ...result.warnings],
+    ...(options.finalEvaluation ? { ...inventory, warmExtractionMs: timing.slice(1), warmEndToEndMs: endToEnd.slice(1),
+      referenceEvidence: result.relationshipSources, elementSources: result.sources } : {}),
   };
 }
 

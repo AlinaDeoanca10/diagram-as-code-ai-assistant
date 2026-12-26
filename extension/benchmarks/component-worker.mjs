@@ -9,12 +9,13 @@ import { semanticNaming } from "../src/semanticNaming.ts";
 
 const digest = value => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 
-export async function componentExperiment(files, name, mode, options, registry, scanMs, scanWarnings) {
+export async function componentExperiment(files, name, mode, options, registry, scanMs, scanWarnings, repeatScan) {
   const strategy = mode === "leiden" || options.naming ? "louvain" : mode;
-  const hashes = [], times = [], namingTimes = [];
+  const hashes = [], times = [], namingTimes = [], endToEnd = [];
   let result, prepared, leiden;
   for (let run = 0; run < 4; run++) {
     global.gc?.();
+    const scanDuration = await repeatScan?.(run);
     const start = performance.now();
     const parsed = await registry.inspectFiles(files.filter(isRuntimeSource));
     prepared = prepareComponents(files, name, "benchmark", parsed, options.config, mode === "technical");
@@ -25,12 +26,14 @@ export async function componentExperiment(files, name, mode, options, registry, 
       }));
     }
     result = recoverComponents(files, name, "benchmark", parsed, strategy, prepared, options.config, leiden?.seeds[17].groups);
-    if (mode === "semantic") {
+    if (mode === "semantic" || options.finalEvaluation) {
       const startNaming = performance.now();
       result = { ...result, ...semanticNaming(result, result.graph, prepared.facts, parsed) };
       namingTimes.push(performance.now() - startNaming);
     }
-    times.push(Math.round(performance.now() - start));
+    const extracted = performance.now() - start;
+    times.push(Math.round(extracted));
+    if (scanDuration !== undefined) endToEnd.push(Math.round(scanDuration + extracted));
     hashes.push(digest([result.groups, [...result.assignments], result.model]));
   }
   if (new Set(hashes).size !== 1) throw Error(`${name} ${mode} did not reproduce its partition and architecture`);
@@ -58,7 +61,10 @@ export async function componentExperiment(files, name, mode, options, registry, 
     medianNamingMs: namingTimes.length ? namingTimes.slice(1).sort((a, b) => a - b)[1] : 0,
   } : undefined;
   return {
-    model: result.model, graph: mode === "louvain" ? result.graph : undefined, audit: auditDependencies(result.graph),
+    model: result.model, graph: mode === "louvain" || options.finalEvaluation ? result.graph : undefined, audit: auditDependencies(result.graph),
+    ...(options.finalEvaluation ? { referenceEvidence: result.relationshipSources,
+      elementSources: result.sources, componentDetails: result.componentMembers, warmExtractionMs: times.slice(1),
+      warmEndToEndMs: endToEnd.slice(1) } : {}),
     inputSha256: digest(files.map(({ path, text }) => [path, text])), nodes: result.graph.nodes.length,
     scanMs, sourceFiles: prepared.projection.units.length, peakRssKiB: process.resourceUsage().maxRSS,
     leiden: leiden && { igraph: leiden.igraph, childPeakKiB: leiden.peakKiB,

@@ -1,0 +1,10 @@
+{
+  "protocol": 1,
+  "candidateRevision": "0e6338b",
+  "repositories": {
+    "conduit-go": { "name": "golang-gin-realworld-example-app", "url": "https://github.com/realworld-apps/golang-gin-realworld-example-app", "revision": "de2be2ab883217c609a22b3872f200d9fad9cfb9", "trackedFiles": 41, "style": "Go/Gin layered API monolith with GORM and embedded SQLite", "selection": "Small non-JVM service with local persistence and Go package imports." },
+    "eshop": { "name": "eShopOnWeb", "url": "https://github.com/dotnet-architecture/eShopOnWeb", "revision": "4da8212117e87d808d4bbc7da6286fd2147ce606", "trackedFiles": 459, "style": "ASP.NET Core layered commerce app with a companion public API, Razor, Blazor WASM, EF Core and Azure SQL Edge", "selection": "Layered shared code, two server entry points, and a checked-in Compose profile." },
+    "fastapi-template": { "name": "full-stack-fastapi-template", "url": "https://github.com/fastapi/full-stack-fastapi-template", "revision": "7578e890e346fad139e34ce8900fd6b72ef7ccb1", "trackedFiles": 253, "style": "Python/FastAPI and React/TypeScript full-stack template with PostgreSQL and Traefik", "selection": "A production-oriented template whose browser assets and API share a deployed service." },
+    "voting": { "name": "example-voting-app", "url": "https://github.com/dockersamples/example-voting-app", "revision": "63e9150ca17af4ed05880d4245e486481f73fcb4", "trackedFiles": 51, "style": "Python/Flask, Node/Express and .NET distributed app with Redis, PostgreSQL, Compose, Swarm and Kubernetes", "selection": "A small multi-language pipeline with explicit broker/persistence clients and deployment variants." }
+  }
+}

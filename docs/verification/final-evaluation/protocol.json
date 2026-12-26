@@ -1,0 +1,17 @@
+{
+  "modes": {
+    "static": "A. Retained static evidence route",
+    "ast": "B. Retained static plus Tree-sitter route",
+    "unified": "C. Tree-sitter, unified graph and relationship aggregation",
+    "technical": "D. Unified graph, technical grouping and semantic naming",
+    "louvain": "E. Unified graph, Louvain grouping and semantic naming"
+  },
+  "warmRepetitions": 3,
+  "warmUpRepetitions": 1,
+  "projection": "../v0.5.0/projection.json",
+  "backendSemantics": "static",
+  "inputScope": "Whole eligible checkout through the existing scanner. Runtime scoring targets the selected source or deployment profile in the frozen reference.",
+  "review": "One source-only annotator, no independent reviewer. Freeze the corpus, protocol and reference before viewing generated output. Report alternate-profile claims separately.",
+  "timing": "One worker per mode and repository. End-to-end extraction includes scanning and model recovery. DSL/API validation, hashing, diagnostics, DeBERTa, and rendering are excluded. Peak RSS covers the worker, including grammar initialization.",
+  "scoring": "Case- and punctuation-insensitive exact frozen aliases. Runtime pairs collapse components to deployed container parents. Exclude actor links, startup and structural dependencies. Score unique directed client-initiated runtime pairs. Scores are profile-specific. Grouping statistics use the frozen annotated subset and existing singleton fallback."
+}

@@ -1,22 +1,35 @@
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { cpus, release, tmpdir, totalmem } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
+import { scoreArchitecture, scoreSource, traceability } from "./final-metrics.mjs";
 
 const [inputsPath, outputPath, backend = "http://127.0.0.1:8000", comparison = "ast"] = process.argv.slice(2);
-if (!inputsPath || !outputPath) throw Error("Usage: node benchmarks/ast-benchmark.mjs roots.json output-directory [backend] [ast|unified|components|naming]");
+if (!inputsPath || !outputPath) throw Error("Usage: node benchmarks/ast-benchmark.mjs roots.json output-directory [backend] [ast|unified|components|naming|final]");
 const baseUrl = new URL(backend);
 if (!["localhost", "127.0.0.1", "[::1]"].includes(baseUrl.hostname)) throw Error("Use a loopback benchmark backend.");
 const inputs = JSON.parse(await readFile(inputsPath, "utf8"));
-const reference = JSON.parse(await readFile(new URL("../../docs/verification/v0.3.0/architecture-reference.json", import.meta.url), "utf8"));
+const finalEvaluation = comparison === "final";
+const frozen = async (name) => {
+  const contents = await readFile(new URL(`../../docs/verification/final-evaluation/${name}.json`, import.meta.url));
+  return { data: JSON.parse(contents), sha256: createHash("sha256").update(contents).digest("hex") };
+};
+const corpus = finalEvaluation ? await frozen("corpus") : undefined;
+const protocol = finalEvaluation ? await frozen("protocol") : undefined;
+const frozenReference = finalEvaluation ? await frozen("reference") : undefined;
+const reference = frozenReference?.data ?? JSON.parse(await readFile(new URL("../../docs/verification/v0.3.0/architecture-reference.json", import.meta.url), "utf8"));
+if (corpus && JSON.stringify(Object.keys(corpus.data.repositories).sort()) !== JSON.stringify(Object.keys(inputs).sort())) {
+  throw Error("Supply exactly the frozen corpus roots.");
+}
 const unified = comparison === "unified";
 const naming = comparison === "naming";
 const components = comparison === "components" || naming;
 const readSpecification = (name) => readFile(new URL(`../../docs/verification/v0.5.0/${name}.json`, import.meta.url), "utf8").then(JSON.parse);
 const annotations = components ? await readSpecification("reference-components") : {};
-const config = components ? await readSpecification("projection") : undefined;
+const config = components || finalEvaluation ? await readSpecification("projection") : undefined;
 const leidenScript = fileURLToPath(new URL("./leiden-components.py", import.meta.url));
 const sourceReference = unified
   ? JSON.parse(await readFile(new URL("../../docs/verification/v0.4.0/source-reference.json", import.meta.url), "utf8")) : {};
@@ -101,9 +114,14 @@ function semanticGraph(model) {
     JSON.stringify([nodes.get(source_id), nodes.get(destination_id), description, technology])).sort();
 }
 
-const output = { baseline: naming ? "v0.5.0 Louvain keyword naming" : "v0.2.2 static path",
+const output = { baseline: finalEvaluation ? "v0.6.0 retained paths" : naming ? "v0.5.0 Louvain keyword naming" : "v0.2.2 static path",
   node: process.version, os: process.platform, structural: {}, repositories: [] };
-for (const mode of naming ? [] : ["static", "ast"]) {
+if (finalEvaluation) Object.assign(output, {
+  corpusSha256: corpus.sha256, referenceSha256: frozenReference.sha256, protocolSha256: protocol.sha256,
+  configuration: config, environment: { release: release(), architecture: process.arch, cpu: cpus()[0]?.model,
+    logicalCpus: cpus().length, ramBytes: totalmem(), python: execFileSync("py", ["-3.14", "--version"], { encoding: "utf8" }).trim() },
+});
+for (const mode of naming || finalEvaluation ? [] : ["static", "ast"]) {
   const { structural } = run("", "", mode);
   output.structural[mode] = score(structural.actual, structural.expected);
 }
@@ -115,11 +133,40 @@ for (const [id, root] of Object.entries(inputs)) {
     catch { return undefined; }
   };
   const results = { id, revision: git(["rev-parse", "HEAD"]), workingTree: git(["status", "--short", "--untracked-files=normal"]), modes: {} };
-  const modes = naming ? ["louvain", "semantic"] : components ? ["technical", "package", "louvain", "leiden", "agglomerative"]
+  const entry = corpus?.data.repositories[id];
+  if (entry && (entry.revision !== results.revision || results.workingTree !== "")) throw Error(`${id}: expected pinned clean checkout`);
+  const modes = finalEvaluation ? Object.keys(protocol.data.modes) : naming ? ["louvain", "semantic"] : components ? ["technical", "package", "louvain", "leiden", "agglomerative"]
     : unified ? ["static", "ast", "unified"] : ["static", "ast"];
   for (const mode of modes) {
-    const { model, graph, ...metrics } = run(resolve(root), gold.folderName ?? id, mode,
-      { ...gold, auditGraph: unified, components, naming, config, annotations: annotations[id], leidenScript });
+    const componentMode = mode === "technical" || mode === "louvain";
+    const { model, graph, referenceEvidence, elementSources, componentDetails, ...metrics } = run(resolve(root), entry?.name ?? gold.folderName ?? id, mode,
+      { ...gold, auditGraph: unified || finalEvaluation, components: components || finalEvaluation && componentMode,
+        naming, config, annotations: finalEvaluation ? gold.components : annotations[id], leidenScript, finalEvaluation });
+    if (finalEvaluation) {
+      let validity = { dslValid: false };
+      try {
+        const snapshot = await post("model?views=lazy&semantics=static", model);
+        await writeFile(join(dir, `${id}-${mode}.dsl`), snapshot.dsl);
+        const parsed = await post("dsl?views=lazy", { dsl: snapshot.dsl });
+        const signature = (workspace) => {
+          const names = new Map([...workspace.elements, ...workspace.deployment_nodes].map(({ id, name }) => [id, name]));
+          return JSON.stringify([semanticGraph(workspace), workspace.elements.map(({ type, name, technology, parent_id }) =>
+            JSON.stringify([type, name, technology, names.get(parent_id)])).sort(),
+          workspace.deployment_nodes.map(({ name, technology, parent_id, container_ids }) =>
+            JSON.stringify([name, technology, names.get(parent_id), container_ids.map((id) => names.get(id)).sort()])).sort(),
+          workspace.deployment_environment]);
+        };
+        validity = { dslValid: signature(snapshot.model) === signature(parsed.model),
+          views: Object.keys(snapshot.view_catalog ?? {}) };
+      } catch (error) {
+        validity = { dslValid: false, error: error.message };
+      }
+      results.modes[mode] = { ...metrics, ...validity, ...scoreArchitecture(model, gold, score),
+        source: scoreSource(graph, gold.dependencies, score), traceability: traceability(model, elementSources, referenceEvidence),
+        model, componentDetails, referenceEvidence: referenceEvidence.map(({ relationship, source }) =>
+          [relationship.source_id, relationship.destination_id, relationship.technology, source.path, source.line, source.kind]) };
+      continue;
+    }
     const snapshot = await post("model?views=lazy&semantics=static", model);
     const parsed = await post("dsl?views=lazy", { dsl: snapshot.dsl });
     const dslValid = JSON.stringify(semanticGraph(snapshot.model)) === JSON.stringify(semanticGraph(parsed.model)) &&

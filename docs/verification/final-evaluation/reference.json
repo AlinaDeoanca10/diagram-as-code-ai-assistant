@@ -1,0 +1,116 @@
+{
+  "conduit-go": {
+    "profile": "Go server as started by hello.go. No deployment configuration.",
+    "runtime": { "api": ["golang-gin-realworld-example-app", "conduit", "api"] },
+    "communication": [],
+    "actors": { "user": ["user", "registered user"], "visitor": ["visitor", "anonymous user"] },
+    "embeddedDatabases": { "sqlite": ["sqlite"] },
+    "databaseRuntimes": [],
+    "optionalExternal": {},
+    "placements": null,
+    "volumes": {},
+    "evidence": {
+      "api": ["hello.go", "go.mod", "readme.md"],
+      "actor roles": ["hello.go", "users/routers.go", "articles/routers.go"],
+      "embedded SQLite": ["common/database.go", "hello.go"]
+    },
+    "uncertain": ["A separate browser client is not part of this checkout. SQLite is a file in the application process. Deployment is unspecified."],
+    "dependencies": [
+      ["hello.go", "imports", "articles/", true],
+      ["hello.go", "imports", "users/", true],
+      ["hello.go", "imports", "common/", true],
+      ["articles/routers.go", "imports", "users/", true],
+      ["users/routers.go", "imports", "articles/", false]
+    ],
+    "components": {
+      "article publishing": ["articles/routers.go", "articles/models.go", "articles/serializers.go", "articles/validators.go"],
+      "account and profile": ["users/routers.go", "users/models.go", "users/serializers.go", "users/validators.go", "users/middlewares.go"],
+      "bootstrap": ["hello.go"],
+      "database access": ["common/database.go"]
+    }
+  },
+  "eshop": {
+    "profile": "Root Compose and Docker override. SQL Edge hosts catalog and identity databases. Admin WASM ships with Web.",
+    "runtime": { "web": ["eshopwebmvc", "web"], "public-api": ["eshoppublicapi", "publicapi", "public api"], "sqlserver": ["sqlserver", "sql server", "azure sql edge"] },
+    "communication": [["web", "sqlserver"], ["public-api", "sqlserver"], ["web", "public-api"]],
+    "actors": { "shopper": ["shopper", "customer"], "administrator": ["administrator", "admin"] },
+    "embeddedDatabases": {},
+    "databaseRuntimes": ["sqlserver"],
+    "optionalExternal": {},
+    "placements": ["web", "public-api", "sqlserver"],
+    "volumes": {},
+    "evidence": {
+      "runtime and placement": ["README.md", "docker-compose.yml", "docker-compose.override.yml", "src/Web/Dockerfile", "src/PublicApi/Dockerfile"],
+      "web to SQL": ["src/Web/Program.cs", "src/Web/appsettings.Docker.json"],
+      "API to SQL": ["src/PublicApi/Program.cs", "src/Infrastructure/Dependencies.cs", "src/PublicApi/appsettings.Docker.json"],
+      "web to API (browser-side admin)": ["src/Web/Pages/Admin/Index.cshtml", "src/BlazorAdmin/Services/HttpService.cs", "src/BlazorAdmin/wwwroot/appsettings.Docker.json"],
+      "actor roles": ["src/Web/Pages/Admin/Index.cshtml", "src/Web/Pages/Basket/Index.cshtml"]
+    },
+    "uncertain": ["Developer launch modes may use in-memory storage instead. The admin call is initiated in the browser by assets served by Web, so it is attributed to the Web deployable. Azure reference deployment assets do not prove a running cloud service."],
+    "dependencies": [
+      ["src/Web/Program.cs", "calls", "src/Infrastructure/Dependencies.cs", true],
+      ["src/PublicApi/Program.cs", "calls", "src/Infrastructure/Dependencies.cs", true],
+      ["src/Infrastructure/Data/EfRepository.cs", "constructor", "src/Infrastructure/Data/CatalogContext.cs", true],
+      ["src/BlazorAdmin/Services/HttpService.cs", "imports", "src/Infrastructure/Data/CatalogContext.cs", false]
+    ],
+    "components": {
+      "basket": ["src/ApplicationCore/Entities/BasketAggregate/Basket.cs", "src/ApplicationCore/Services/BasketService.cs", "src/ApplicationCore/Interfaces/IBasketService.cs"],
+      "orders": ["src/ApplicationCore/Entities/OrderAggregate/Order.cs", "src/ApplicationCore/Services/OrderService.cs", "src/ApplicationCore/Interfaces/IOrderService.cs"],
+      "catalog web presentation": ["src/Web/Interfaces/ICatalogViewModelService.cs", "src/Web/Services/CatalogViewModelService.cs", "src/Web/Services/CachedCatalogViewModelService.cs"],
+      "catalog persistence": ["src/Infrastructure/Data/EfRepository.cs", "src/Infrastructure/Data/CatalogContext.cs"],
+      "catalog API pagination": ["src/PublicApi/CatalogItemEndpoints/CatalogItemListPagedEndpoint.cs", "src/PublicApi/CatalogItemEndpoints/CatalogItemListPagedEndpoint.ListPagedCatalogItemRequest.cs", "src/PublicApi/CatalogItemEndpoints/CatalogItemListPagedEndpoint.ListPagedCatalogItemResponse.cs"]
+    }
+  },
+  "fastapi-template": {
+    "profile": "Base Compose and deploy overlay. Vite development server and test helpers are outside scored deployable runtime.",
+    "runtime": { "backend": ["backend", "fastapi"], "proxy": ["proxy", "traefik"], "db": ["db", "postgres", "postgresql"], "adminer": ["adminer"] },
+    "communication": [["proxy", "backend"], ["proxy", "adminer"], ["backend", "db"], ["adminer", "db"]],
+    "actors": { "user": ["user", "registered user"], "administrator": ["administrator", "admin", "superuser"] },
+    "embeddedDatabases": {},
+    "databaseRuntimes": ["db"],
+    "optionalExternal": { "sentry": ["sentry"], "smtp": ["smtp", "smtp server"] },
+    "placements": ["proxy", "backend", "db", "adminer"],
+    "volumes": { "app-db-data": ["app-db-data"], "traefik-certificates": ["traefik-certificates"] },
+    "evidence": {
+      "runtime and placement": ["README.md", "compose.yml", "compose.deploy.yml", "backend/Dockerfile", "backend/app/main.py"],
+      "proxy routing": ["compose.yml", "compose.deploy.yml"],
+      "postgres clients": ["backend/app/core/db.py", "compose.yml", "backend/app/core/config.py"],
+      "actor roles": ["backend/app/api/deps.py", "backend/app/api/routes/users.py", "frontend/src/routes/_layout/admin.tsx"],
+      "conditional integrations": ["backend/app/main.py", "backend/app/utils.py", "backend/app/core/config.py"]
+    },
+    "uncertain": ["Adminer is an interactive database client deployed alongside PostgreSQL. Its exact login target is user-selectable; the db link expresses the documented local use. Sentry and SMTP are conditional, with no configured vendor or active remote destination assumed. The React assets are served by FastAPI in the deploy profile."],
+    "dependencies": [
+      ["backend/app/api/routes/items.py", "imports", "backend/app/api/deps.py", true],
+      ["backend/app/api/routes/login.py", "imports", "backend/app/core/security.py", true],
+      ["frontend/src/routes/login.tsx", "imports", "frontend/src/hooks/useAuth.ts", true],
+      ["frontend/src/routes/login.tsx", "imports", "backend/app/core/security.py", false]
+    ],
+    "components": {
+      "identity API": ["backend/app/api/routes/login.py", "backend/app/api/routes/users.py", "backend/app/core/security.py"],
+      "items API": ["backend/app/api/routes/items.py"],
+      "database initialization": ["backend/app/core/db.py", "backend/app/alembic/env.py"],
+      "frontend identity": ["frontend/src/routes/login.tsx", "frontend/src/routes/signup.tsx", "frontend/src/routes/recover-password.tsx", "frontend/src/routes/reset-password.tsx", "frontend/src/hooks/useAuth.ts"],
+      "frontend items": ["frontend/src/routes/_layout/items.tsx", "frontend/src/components/Items/AddItem.tsx"]
+    }
+  },
+  "voting": {
+    "profile": "Default root Compose. Swarm and Kubernetes are alternate declarations. Seeding is opt-in.",
+    "runtime": { "vote": ["vote"], "result": ["result", "results"], "worker": ["worker"], "redis": ["redis"], "db": ["db", "postgres", "postgresql"] },
+    "communication": [["vote", "redis"], ["worker", "redis"], ["worker", "db"], ["result", "db"]],
+    "actors": { "voter": ["voter"], "viewer": ["viewer", "results viewer"] },
+    "embeddedDatabases": {},
+    "databaseRuntimes": ["db"],
+    "optionalExternal": {},
+    "placements": ["vote", "result", "worker", "redis", "db"],
+    "volumes": { "db-data": ["db-data"] },
+    "evidence": {
+      "runtime and placement": ["README.md", "docker-compose.yml", "docker-stack.yml"],
+      "voting UI and Redis producer": ["vote/app.py", "README.md"],
+      "worker client initiates Redis pop and PostgreSQL write": ["worker/Program.cs"],
+      "results UI and PostgreSQL reads": ["result/server.js", "result/views/app.js"]
+    },
+    "uncertain": ["Voter and viewer are interface roles and may be the same person. The Redis consumer initiates Redis polling. Data flows back to the worker, while the scored pair follows client initiation. Seed and tests are outside the default profile."],
+    "dependencies": [],
+    "components": {}
+  }
+}
