@@ -13,6 +13,7 @@ import type {
 
 type WorkspaceResult = ArchitectureSnapshot & {
   mode?: GenerateResponse["mode"] | "source";
+  metadata?: GenerateResponse["metadata"];
   warnings: string[];
   sourceExtractor?: typeof SOURCE_ANALYZER;
 };
@@ -227,6 +228,9 @@ export function useArchitectureGenerator() {
     canUndo: history.past.length > 0 && !draftChanged,
     canRedo: history.future.length > 0 && !draftChanged,
     request, errors, generate, applyDraft, editDiagram, importWorkspace, applyAnalysis, editDraft, moveNodes, undo, redo, reset,
+    cancelGeneration: () => {
+      if (request === "generate" || request === "analysis") controllerRef.current?.abort();
+    },
     dismissError,
   };
 }

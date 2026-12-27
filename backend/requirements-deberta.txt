@@ -1,6 +1,6 @@
 # Install into the same environment used to launch the FastAPI backend.
 -r requirements.txt
-torch>=2.2,<3
-transformers>=4.40,<6
-sentencepiece>=0.2
+torch==2.11.0
+transformers==4.57.6
+sentencepiece==0.2.1
 safetensors>=0.4

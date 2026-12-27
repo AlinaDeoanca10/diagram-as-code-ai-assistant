@@ -1,6 +1,6 @@
 # Functional component discovery
 
-Source analysis still constructs the unified graph and the technical C4 model. Repository analysis can also project the graph into per-runtime, weighted module networks and discover candidate functional components. The project keeps the full source graph available for inspection and export. Clustering operates on a separate projection, using the local trusted extension host. Source text stays local and DeBERTa receives the same architecture-model format.
+Technical grouping makes layers such as API handling and persistence easy to recognize. We added optional functional grouping to investigate whether strongly connected files form useful components across those layers. The extension projects the unified graph into a weighted module network for each runtime and keeps the full source graph available for inspection and export. Clustering runs in the trusted extension host. Source text stays local, and DeBERTa receives the same architecture-model format.
 
 ## Projection and recovery
 

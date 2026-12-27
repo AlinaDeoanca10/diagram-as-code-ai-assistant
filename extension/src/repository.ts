@@ -257,12 +257,11 @@ function sourceFolder(uri: vscode.Uri, roots: RepositoryRoot[]) {
   return { folder, path: relative(localRoot(folder), uri.fsPath).split(sep).join("/") };
 }
 
-export async function describeSourceFile(uri: vscode.Uri, wholeFile: boolean, roots: RepositoryRoot[]) {
+export async function describeSourceFile(uri: vscode.Uri, roots: RepositoryRoot[]) {
   requireTrusted();
   const { folder, path } = sourceFolder(uri, roots);
-  const { size } = await checkPath(folder, path);
+  await checkPath(folder, path);
   requireTrusted();
-  if (wholeFile && size > MAX_FILE_BYTES) throw new Error("Choose a source file smaller than 192 KiB.");
   return `${folder.name}/${path}`;
 }
 
@@ -284,19 +283,13 @@ export async function captureSelection(editor: vscode.TextEditor, roots: Reposit
 
 export type CapturedSelection = Awaited<ReturnType<typeof captureSelection>>;
 
-export async function analyzeSourceFile(uri: vscode.Uri, roots: RepositoryRoot[], selection?: CapturedSelection, registry?: AstRegistry) {
+export async function analyzeSelection(selection: CapturedSelection, roots: RepositoryRoot[], registry?: AstRegistry) {
   requireTrusted();
-  const { folder, path } = sourceFolder(uri, roots);
-  const { target, size } = await checkPath(folder, path);
-  if (!selection && size > MAX_FILE_BYTES) throw new Error("Choose a source file smaller than 192 KiB.");
-  const data = selection ? undefined : await readFile(target);
-  if (data && data.byteLength > MAX_FILE_BYTES) throw new Error("Choose a source file smaller than 192 KiB.");
-  let text: string;
-  try { text = selection?.text ?? decoder.decode(data); }
-  catch { throw new Error("The source file must contain UTF-8 text."); }
+  const { folder, path } = sourceFolder(selection.uri, roots);
+  await checkPath(folder, path);
   requireTrusted();
-  if (!text.trim() || text.includes("\0")) throw new Error("The source file must contain nonempty text.");
-  const files = [{ path, text, firstLine: selection?.firstLine, firstColumn: selection?.firstColumn }];
+  const { text, firstLine, firstColumn } = selection;
+  const files = [{ path, text, firstLine, firstColumn }];
   const parsed = await registry?.inspectFiles(files.filter(isRuntimeSource));
   requireTrusted();
   const root = rootKey(folder);

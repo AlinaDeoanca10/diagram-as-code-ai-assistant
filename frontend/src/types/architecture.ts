@@ -149,13 +149,14 @@ export interface ArchitectureSnapshot {
 export interface GenerateResponse extends ArchitectureSnapshot {
   /** Active parser mode returned by the backend. */
   mode: "rules_demo" | "llm" | "deberta";
+  metadata?: { provider?: string };
   warnings: string[];
 }
 
 /** Backend `ParseRequest.description` has max_length=20000. */
 export const MAX_DESCRIPTION_LENGTH = 20000;
 export type DiagramEdit =
-  | ({ kind: "save_element" } & Omit<ArchitectureElement, "id"> & { id: string | null })
+  | ({ kind: "save_element" } & Omit<ArchitectureElement, "id"> & { id: string | null; confirm_technology_removal?: boolean })
   | ({ kind: "save_deployment" } & Omit<DeploymentNode, "id"> & { id: string | null })
   | { kind: "remove_element" | "remove_deployment"; id: string }
   | { kind: "save_relationship"; relationship: ArchitectureRelationship; previous?: ArchitectureRelationship }

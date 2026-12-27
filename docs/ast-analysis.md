@@ -1,6 +1,6 @@
 # Multi-language structural analysis
 
-The VS Code extension reads eligible files from a trusted repository, or validates the path and range of a captured selection. The same source entry points run the local AST pass before projecting the existing C4 architecture model. The standalone React client continues to use the shared FastAPI model, DSL validator, and view endpoints.
+We added syntax trees to recover declarations and references that are difficult to identify with lexical rules alone. The VS Code extension runs this pass on eligible files in a trusted repository or on a validated source selection. AST evidence enriches the existing C4 projection. The standalone editor uses the same FastAPI model, DSL validator, and view endpoints.
 
 ## Parsing and evidence
 

@@ -2,7 +2,7 @@
 
 ## Pipeline audit
 
-Previously, generation, DSL apply, and visual editing each returned the architecture model, the DSL, and every projected C4 view. The React canvas mounted only the active tab. Switching tabs remounted it and ran Dagre again, and workspace save or export computed layouts for every view in the snapshot.
+We introduced the Virtual Proxy because the editor opened one diagram but paid to project every view. In the eager pipeline, generation, DSL apply, and visual editing returned the model, DSL, and all views. Switching tabs remounted the canvas and ran Dagre again. Saving or exporting also computed layouts for every view.
 
 The React app now requests `?views=lazy` for generation, DSL apply, and visual edits. Those responses carry the validated model, exact DSL, identifier mapping, revision, and a view catalogue with titles, scopes, and versions. Their `views` object is empty. The active tab requests one view. Unvisited tabs have no projected nodes, edges, or deployment groups in the response and run no Dagre layout. The existing eager contract remains the default for other callers.
 
@@ -10,7 +10,7 @@ The React app now requests `?views=lazy` for generation, DSL apply, and visual e
 
 | Participant | Implementation |
 |---|---|
-| Client | React `GeneratorPage` and `useDiagramView`. A future VS Code extension can use the same HTTP contract or reuse the framework-independent TypeScript proxy. |
+| Client | React `GeneratorPage` and `useDiagramView` in the browser and the VS Code webview. Both use the same TypeScript proxy and HTTP contract through their respective transports. |
 | Subject | Retrieve one `ArchitectureView` by workspace revision and view key. Keys are `context`, `container`, `component:<container-id>`, and `deployment`. |
 | Virtual proxy | The client `VirtualViewProxy` checks resolved and in-flight views by version. The backend `ViewProxy` holds validated view sources and delegates the projection on cache misses. |
 | Real subject | `C4ViewExtractor.project` materializes the requested Context, Container, Component, or Deployment view from the shared model. |

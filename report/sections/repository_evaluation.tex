@@ -1,0 +1,163 @@
+\section{Evaluarea comparativă după Lab. 5}
+\label{sec:eval-final}
+Faptele sintactice, perechile de comunicație, partițiile de module și costul afișării au unități distincte. Datele provin din rezultatele conservate P02--P08. Niciun algoritm nu a fost ajustat folosind holdout-ul.
+
+\subsection{Experimente de dezvoltare și ablații}
+\label{sec:eval-dev}
+\paragraph{Recuperare statică și hibridă.} Pe șapte proiecte publice cu referințe de runtime delimitate, modul static și cel hibrid au obținut aceeași precizie, același recall și același F1 micro pentru elemente (96,2\%, 100\%, 98,0\%) și F1 de 100\% pentru 22 de perechi de comunicație. Hibridul a revizuit 14 descrieri. Pe apelurile locale, medianele API au fost de 4--10 ms pentru static și 278--7\,665 ms pentru hibrid. Un prim apel hibrid a durat 99,8 s. Diferența privește procesarea API, cu costuri dependente de proiect și inițializare (P02).
+
+\paragraph{AST și graf unificat.} Comparația v0.3.0 folosește nouă exemple mici de gramatică și nouă verificări parțiale pe repository-uri. Din 81 de fapte etichetate, referința statică recuperează 9, iar AST recuperează 81. Pe adnotările parțiale, recall-ul trece de la 7/26 la 26/26. S-au parsat 311 din 357 de fișiere eligibile. Scorurile de runtime rămân identice. Costul este vizibil pe snapshot-ul proiectului asistentului: 254 vs. 414 ms pentru extracția la cald și 85,8 vs. 126,3 MiB RSS de vârf. Cronometrul exclude scanarea pe disc, backend-ul și inferența. RSS include inițializarea (P03).
+
+În v0.4.0, cele trei configurații folosesc aceleași fișiere: static, static+AST și AST+graf unificat. Referința focalizată are 16 triple pozitive și negative. Rezultatele din Tabelul~\ref{tab:dev-graph} descriu aceste verificări. În FitCore, AST produce 43 de relații de model, față de 33 după agregare, dintre care 23 structurale cu 217 dovezi. Timpul median de extracție la cald este 56/318/526 ms, iar RSS maxim 75,5/112,4/160,6 MiB. Numărul de muchii și volumul dovezilor pot evolua în direcții diferite. Timpul suplimentar nu implică o îmbunătățire a scorului de comunicație (P04).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Comparația v0.4.0 pe seturile de dezvoltare (P04). Tripletele sunt precizie, recall și F1 în procente.}
+\label{tab:dev-graph}
+\begin{tabular}{@{}lccc@{}}
+\toprule Măsură & Static & Static + AST & Graf unificat \\
+\midrule
+Dependențe sursă & 100/60/75 & 100/100/100 & 100/100/100 \\
+Elemente runtime & 96,9/100/98,4 & 96,9/100/98,4 & 96,9/100/98,4 \\
+Perechi de comunicație & 100/100/100 & 100/100/100 & 100/100/100 \\
+Conversii DSL valide & 9/9 & 9/9 & 9/9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Grupare funcțională.} ARI compară perechile de fișiere puse în aceeași clasă și ajustează acordul pentru coincidența întâmplătoare \citep{hubert1985}. Pentru B-cubed, precizia unui fișier este intersecția grupului prezis și a celui de referință împărțită la dimensiunea grupului prezis. Recall-ul folosește ca numitor grupul de referință. F1 este media armonică a preciziei și recall-ului mediate pe fișiere \citep{amigo2009}. NMI măsoară informația partajată normalizată. Referința de dezvoltare v0.5.0 cuprinde 66 de fișiere adnotate. Tabelul~\ref{tab:dev-cluster} detaliază rezultatul FitCore. Pentru Diagram-as-Code, Louvain a obținut B-cubed F1 de 0,750 față de 0,638 pentru gruparea tehnică. Timpul Leiden în protocol include pornirea separată a procesului Python și seed-urile repetate. Rezultatul susține folosirea opțională a Louvain datorită costului moderat și integrării locale, cu partiția tehnică drept opțiune predictibilă (P05).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Comparația partițiilor FitCore în dezvoltare, v0.5.0 (P05). Timpul este mediana extracției la cald.}
+\label{tab:dev-cluster}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule & Tehnic & Pachete & Louvain & Leiden & Aglomerativ \\
+\midrule
+ARI & $-0{,}028$ & 0,019 & 0,485 & 0,485 & 0,420 \\
+NMI & 0,294 & 0,401 & 0,767 & 0,786 & 0,811 \\
+B-cubed F1 & 0,350 & 0,415 & 0,682 & 0,703 & 0,672 \\
+Timp (ms) & 277 & 383 & 387 & 1\,480 & 363 \\
+RSS (MiB) & 146,0 & 147,0 & 150,1 & 148,8 & 180,8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Denumire semantică.} Experimentul v0.6.0 compară etichetele de cuvinte-cheie și denumirea deterministă pentru aceeași intrare, același graf și aceeași configurare Louvain. În cinci snapshot-uri, numele generice scad de la 15 la 1 și 45 de etichete de relații devin mai specifice. Apartenența tuturor celor 66 de fișiere de referință, topologia și dovezile se păstrează. Pasul de denumire durează 0,31--6,76 ms, iar 10/10 DSL-uri sunt validate. Verificarea pentru Diagram-as-Code atribuie dispariția grupului \emph{Source Scanning} schimbării fișierelor scanate între snapshot-uri: pe intrare identică ambele strategii au 10 componente și 18 relații DSL, dintre care 17 fără relația actorului. Revizuirea denumirilor este ordinală, descriptivă și folosește exemple de dezvoltare. Indicatorii descriu lizibilitatea și păstrarea structurii (P06).
+
+\FloatBarrier
+\subsection{Evaluare independentă pe repository-uri nevăzute}
+\label{sec:holdout-final}
+Referințele au fost înghețate înaintea inspecției rezultatelor de un singur adnotator. Versiunile sunt Conduit Go (\nolinkurl{de2be2ab8832}), eShopOnWeb (\nolinkurl{4da8212117e8}), Full Stack FastAPI Template (\nolinkurl{7578e890e346}) și Example Voting App (\nolinkurl{63e9150ca17a}). P07 fixează commiturile întregi și referințele. Cele cinci trasee v0.6.0 sunt A: static, B: cu AST, C: cu graf unificat și agregare, D: grupare tehnică și denumire semantică, E: Louvain în locul grupării tehnice din D. Inferența este dezactivată. Acestea sunt configurații ale extractorului înghețat.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Holdout v0.6.0, rezultate identice pentru A--E (P07). Tripletele indică TP/FP/FN.}
+\label{tab:holdout-runtime}
+\begin{tabular}{@{}lcccc@{}}
+\toprule Proiect & Elemente & F1 (\%) & Comunicație & F1 (\%) \\
+\midrule
+Conduit Go & 1/0/0 & 100 & 0/0/0 & --- \\
+eShopOnWeb & 3/0/0 & 100 & 2/0/1 & 80,0 \\
+Full Stack FastAPI Template & 4/1/0 & 88,9 & 0/0/4 & 0,0 \\
+Example Voting App & 5/6/0 & 62,5 & 1/0/3 & 40,0 \\
+\midrule
+Total micro & 13/7/0 & 78,8 & 3/0/8 & 42,9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+În Tabelul~\ref{tab:holdout-runtime}, elementele sunt nume distincte de runtime. Comunicația se evaluează pe perechi orientate și exclude relațiile de cod și ordinea de pornire. Precizia și recall-ul micro sunt 65,0\% și 100\% pentru elemente, respectiv 100\% și 27,3\% pentru comunicație. Au fost recuperate două legături SQL în eShop și Vote $\to$ Redis. Au rămas omise apelul componentei web de administrare la API în eShop, rutele proxy și legăturile cu baza de date în FastAPI și legături ale serviciilor de lucru și rezultate în Voting. Cele șapte elemente suplimentare sunt frontend-ul separat din FastAPI, deși profilul îl include împreună cu aplicația, cinci duplicate Kubernetes față de servicii Compose și un job opțional de inițializare. Cele 12 plasări Compose așteptate apar, plus cinci plasări Kubernetes din Voting. SQLite încorporat în Conduit rămâne omis, iar volumul certificatului din suprapunerea FastAPI nu apare. Validitatea modelului rămâne distinctă de această fidelitate.
+
+În eșantionul de dependențe sursă, toate configurațiile recuperează două importuri Python dintre 10 referințe pozitive și nu marchează niciuna dintre cele trei negative. Precizia/recall-ul/F1 sunt 100/20/33,3\%. Sunt ratate referințe de pachet Go, legături C\# între proiecte și un alias TypeScript. Graful unificat găsește și alte apariții: pentru Conduit, eShop, FastAPI și Voting, numerele rezolvate A/B/C sunt 0/0/25, 36/42/55, 75/152/323 și 0/0/0. Aceste apariții au un alt numitor decât eșantionul etichetat.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Holdout v0.6.0: gruparea tehnică D față de Louvain E pe fișierele punctate (P07).}
+\label{tab:holdout-part}
+\begin{tabularx}{\linewidth}{@{}Xccl@{}}
+\toprule Proiect & Fișiere & ARI, D $\to$ E & B-cubed P/R/F1, D $\to$ E \\
+\midrule
+Conduit Go & 11/11 & $-0{,}069 \to -0{,}069$ & 0,818/0,364/0,503, identic \\
+eShopOnWeb & 6/14 & $0{,}545 \to 0{,}706$ & 1/0,667/0,800 $\to$ 1/0,778/0,875 \\
+Full Stack FastAPI & 11/13 & $0{,}184 \to 0{,}184$ & 0,758/0,576/0,654, identic \\
+Example Voting App & --- & --- & Fără punctaj de apartenență \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+În Tabelul~\ref{tab:holdout-part}, NMI rămâne 0,550 pentru Conduit și 0,717 pentru FastAPI, iar la eShop crește de la 0,716 la 0,813. Opt fișiere comune adnotate în eShop nu au apartenență de runtime în proiecția evaluată. Două fișiere din rutele FastAPI sunt în afara intrării eligibile. Voting are prea puține fișiere eligibile pentru referința funcțională. Revizuirea calitativă a numelor a regăsit atât etichete susținute (\emph{Catalog Item API}), cât și etichete prea largi (\emph{Workspace State}). Proba calitativă nu estimează frecvența acestor cazuri.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Holdout v0.6.0: mediane de scanare și extracție și RSS de vârf, în ordinea A--E (P07).}
+\label{tab:holdout-cost}
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
+\toprule Proiect & Timp (ms) & RSS (MiB) \\
+\midrule
+Conduit Go & 40 / 92 / 90 / 97 / 113 & 59,6 / 82,6 / 86,6 / 83,8 / 86,0 \\
+eShopOnWeb & 583 / 899 / 624 / 771 / 1\,029 & 79,7 / 205,4 / 210,5 / 206,8 / 205,4 \\
+Full Stack FastAPI & 260 / 435 / 453 / 635 / 485 & 73,0 / 98,5 / 122,5 / 118,5 / 120,1 \\
+Example Voting App & 69 / 123 / 152 / 126 / 146 & 69,0 / 197,1 / 221,4 / 214,5 / 192,1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Tabelul~\ref{tab:holdout-cost} folosește o încălzire și trei repetări la cald în procese separate, pe Windows x64, Core i7-1355U, aproximativ 31,7 GiB RAM, Node.js 24.21.0 și CPython 3.14.0. Cronometrul exclude inferența, randarea, validarea DSL și diagnosticele suplimentare pentru A/B. AST a parsat 338/403 fișiere în B și C. Toate cele 20 de modele au trecut conversia model--DSL--model, cu identități după nume și domeniu, relații orientate și semnături de plasare păstrate.
+
+\FloatBarrier
+\subsection{Costul proiecției eager și lazy}
+\label{sec:proxy-masurare}
+P08 a măsurat cereri HTTP locale pe modele DSL identice în perechi, cu o încălzire și 20 de perechi per caz. Traseul deschide Context, Container, prima vedere Component și Deployment, apoi revine la Context. Tabelul~\ref{tab:proxy-final} și Figura~\ref{fig:proxy-cost} compară datele salvate.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Virtual Proxy: medianele inițiale și de revenire și costul pe traseul de vizitare (P08).}
+\label{tab:proxy-final}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule & \multicolumn{2}{c}{Mic: $2\times3$} & \multicolumn{2}{c}{Mare: $24\times5$} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Măsură & Eager & Lazy & Eager & Lazy \\
+\midrule
+Octeți răspuns inițial & 10\,800 & 6\,860 & 142\,548 & 71\,408 \\
+Context inițial (ms) & 18,63 & 28,12 & 74,76 & 45,25 \\
+Proiecții inițiale / traseu & 5/5 & 1/4 & 27/27 & 1/4 \\
+Revenire Context (ms) & 2,80 & 0,023 & 2,49 & 0,020 \\
+Cereri HTTP pe traseu & 1 & 5 & 1 & 5 \\
+Calcule Dagre pe traseu / revenire & 5/1 & 4/0 & 5/1 & 4/0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.105cm,y=0.62cm,font=\small]
+\foreach \x in {0,20,40,60,80} {
+  \draw[gray!35] (\x,0)--(\x,4.35);
+  \node[below] at (\x,0) {\x};
+}
+\node[below] at (40,-.48) {Timp până la geometria Context (ms)};
+\node[left] at (0,3.55) {Mic};
+\node[left] at (0,1.35) {Mare};
+\fill[neural!85] (0,3.62) rectangle (18.63,4.2);
+\fill[teal!85] (0,2.95) rectangle (28.12,3.53);
+\fill[neural!85] (0,1.42) rectangle (74.76,2);
+\fill[teal!85] (0,.75) rectangle (45.25,1.33);
+\node[right] at (18.63,3.91) {18,63};
+\node[right] at (28.12,3.24) {28,12};
+\node[right] at (74.76,1.71) {74,76};
+\node[right] at (45.25,1.04) {45,25};
+\fill[neural!85] (14,4.65) rectangle (18,5.08);
+\node[right] at (18,4.86) {Eager};
+\fill[teal!85] (42,4.65) rectangle (46,5.08);
+\node[right] at (46,4.86) {Lazy};
+\end{tikzpicture}
+\caption{Latența mediană până la disponibilitatea geometriei Context, din valorile P08. Barele au aceeași scală.}
+\label{fig:proxy-cost}
+\end{figure}
+
+Pentru modelul mare, reducerea este de 49,9\% pentru octeții inițiali și 39,5\% pentru latența inițială Context. La modelul mic, cererea HTTP suplimentară depășește economia de lucru inițial. La revenire, ambele moduri evită o cerere și o proiecție, iar traseul lazy evită și calculul Dagre. Modelul mic transmite pe întregul traseu 11\,083 octeți în lazy și 10\,800 în eager. Vizitarea majorității vederilor poate diminua economia inițială. S-au măsurat corpuri necomprimate, fără antete și până la geometria disponibilă. Inferența și afișarea efectivă în browser sunt în afara măsurătorii.
+
+\FloatBarrier
+\subsection{Amenințări la validitate}
+Rezultatele sintetice depind de dimensiunea datelor și de familiile de șabloane partajate. Testul urmărit istoric în timpul lucrului la App V3 reduce forța comparației V3--V4. ArDoCo măsoară trasabilitate, cu un catalog și un singur proiect de test în protocolul istoric. Studiile de dezvoltare au referințe focalizate, uneori selectate după observarea dificultăților. Holdout-ul reduce această expunere, dar are numai patru proiecte, un singur adnotator și referințe de apartenență parțiale. Configurațiile și frontierele alternative influențează punctajul de runtime. Rezoluția statică incompletă și politicile de eligibilitate pot ascunde relații valide. Rezultatele nu justifică un scor global între sarcini. Timpul și memoria depind de hardware, inițializare, versiunea executabilului și etapele incluse în cronometrare.

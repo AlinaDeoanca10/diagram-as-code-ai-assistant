@@ -1,6 +1,6 @@
 # Semantic component naming
 
-The VS Code extension derives component labels and descriptions after architecture recovery has assigned source files to components. Technical grouping remains the default. Louvain remains an opt-in repository setting. Selected-source analysis uses technical grouping. Both paths use the same description pass.
+We added deterministic naming because a cluster of related files can be hard to interpret from a generic label alone. The extension derives names and descriptions after source files have been assigned to components, using the same description pass for technical grouping and optional Louvain. Technical grouping is the default and is used for selected-source analysis.
 
 ## Evidence and naming
 

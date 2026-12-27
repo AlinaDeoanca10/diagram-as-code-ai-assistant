@@ -1,49 +1,40 @@
 # Diagram-as-Code AI Assistant — Backend
 
-The backend offers two architecture parsers that produce the existing
-`ArchitectureModel`: the Lab 2 deterministic rules baseline and an optional
-Lab 3 pretrained LLM parser running locally through Ollama. Both use the same
-architecture validator, C4 view extractor, and Structurizr DSL generator.
-No model is trained or fine-tuned by this application.
+We use one FastAPI engine so the browser and VS Code editor share the same validation, Structurizr DSL, and view projection. For descriptions, the backend runs our local DeBERTa checkpoints. For repositories, it validates the model recovered in the extension and can optionally enrich descriptions with DeBERTa. [Shared architecture](../docs/architecture.md)
 
 ## Requirements and startup
 
-- Python 3.12+
-- Ollama is required only when selecting `parser=llm`.
-- Default LLM: `qwen2.5:3b`
-
-From the repository root, install Ollama for Windows from
-[ollama.com/download](https://ollama.com/download), then open the Ollama
-application (or run `ollama serve` if its service is not already running).
-Download the default model:
+Use Windows x64 and CPython 3.12 for the verified CPU setup (tested with 3.12.4). From the repository root, create the environment and install the CPU wheel first. The pinned Transformers and SentencePiece packages are installed together with the existing FastAPI and Uvicorn requirements.
 
 ```powershell
-ollama pull qwen2.5:3b
+py -3.12 -m venv backend/.venv
+.\backend\.venv\Scripts\python.exe -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+.\backend\.venv\Scripts\python.exe -m pip install -r backend/requirements-deberta.txt
+.\backend\.venv\Scripts\python.exe -m pip check
+.\backend\start-backend.ps1
 ```
 
-Start the backend:
+For a static-only setup install `backend/requirements.txt`, run `.\backend\start-backend.ps1 -Static`, and select static analysis in VS Code. For descriptions, supply the existing fine-tuned checkpoints as described in the [root setup guide](../README.md#fastapi-backend). Use the [health endpoint](http://127.0.0.1:8000/api/health) for connectivity and a description request for model readiness. Checkpoint loading happens on the first inference request.
 
-```powershell
-cd backend
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
-```
+The Windows launchers wait for startup and write timestamped stdout and stderr logs under the ignored `backend/.local/deberta` folder. An occupied port is left alone. To use a different backend port, pass `-Port` to the backend and `-BackendUrl` to the frontend. The backend launcher permits port 5173 and the chosen frontend port (5174 by default). For manual Uvicorn startup, set `DIAGRAM_WEB_ORIGINS` to the exact browser origins. For port 5174, use `http://localhost:5174,http://127.0.0.1:5174`. Default manual startup permits port 5173. Replace an old `VITE_API_BASE_URL=/backend` setting with a full FastAPI URL, for example `http://127.0.0.1:8000`, and restart Vite.
 
-Interactive API documentation: http://127.0.0.1:8000/docs
+On macOS or Linux, use the appropriate CPU wheel for the platform and run `backend/.venv/bin/python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000` from the repository root. [PyTorch CPU wheel instructions](https://pytorch.org/get-started/previous-versions/)
 
 ## API
 
 - `GET /api/health` → `{ "status": "ok" }`
 - `POST /api/architecture/parse` continues to use the rules parser.
 - `POST /api/architecture/generate?parser=rules` uses the rules parser.
+- `POST /api/architecture/generate?parser=deberta` uses the existing local fine-tuned checkpoints.
 - `POST /api/architecture/generate?parser=llm` runs Ollama inference.
 - `POST /api/architecture/generate/download?parser=llm` returns an
   `architecture.dsl` attachment; `parser=rules` is also supported.
 - `POST /api/architecture/dsl` validates an edited DSL workspace and returns its model and C4 views.
 - `POST /api/architecture/model?views=lazy&semantics=hybrid` validates a source-derived model and uses the existing DeBERTa checkpoints to interpret bounded evidence summaries. The response includes `source_semantics` with the applied method, match counts, and any fallback warning. The default `semantics=static` skips inference. Both modes preserve the submitted graph.
 
-The generation request body is unchanged:
+Ollama and the rules parser are historical experiment paths. The current editor does not require either service or an additional model. See the [archived Lab 2 and Lab 3 setup](../docs/history/lab-2-3-readme.md).
+
+Send the description in the generation request body.
 
 ```json
 {

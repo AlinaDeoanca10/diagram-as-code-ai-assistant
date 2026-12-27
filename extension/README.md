@@ -1,24 +1,29 @@
 # Diagram-as-Code Assistant for VS Code
 
-Open the shared React architecture editor inside desktop VS Code. Generate C4 diagrams from a description, selected source text, or a trusted repository, then edit the diagrams and Structurizr DSL in the same workspace.
+We built the extension for the point at which a diagram leads you back to a source file. Start with **From Description** to sketch a proposed system or **From Repository** to recover a model from an existing codebase. The same React editor handles changes to the diagram or Structurizr DSL, while VS Code can open the declarations behind recovered facts.
 
 ## Install and connect
 
-1. Use VS Code 1.105 or later. In Extensions, choose **Install from VSIX…** and select `diagram-as-code-ai-assistant-0.6.0.vsix`. After upgrading, run **Developer: Reload Window** to start the installed extension host and webview.
-2. Start the project's FastAPI backend. From the repository root on Windows, run `.\backend\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --port 8000`. Set up the Python environment and dependencies first. The backend is a separate process and can also serve the standalone web app.
+1. Use VS Code 1.105 or later. In Extensions, choose **Install from VSIX…** and select `diagram-as-code-ai-assistant-0.6.2.vsix`. After upgrading, run **Developer: Reload Window**.
+2. Set up the Python 3.12 backend with the project's pinned model dependencies. On Windows, run `.\backend\start-backend.ps1` from the repository root. Use `-Static` for a checkpoint-free startup and select static source analysis. The [health endpoint](http://127.0.0.1:8000/api/health) confirms FastAPI availability. The first inference request loads the checkpoints.
 3. If the service uses a different address, set `diagramAsCode.backendUrl` in VS Code User Settings. The default is `http://127.0.0.1:8000`. Loopback HTTP and remote HTTPS are supported. Set up the existing DeBERTa runtime and checkpoints for description generation and hybrid source interpretation. Set `diagramAsCode.sourceSemantics` to `static` to use only the static extractor.
 
 ## Use the editor
 
 - Run **Diagram-as-Code: Open Architecture Editor**. **Description** opens by default. Choose **From Description**, enter a description or load the example, and select **Generate Diagrams**.
-- Highlight code in a supported workspace file, then open **From Selection**. The most recent valid selection is available after you switch focus. Confirm the file and line range, then select **Generate Diagrams**. Use **Capture Selection** after highlighting different code, or **Choose Source File** to analyze an entire file. The **Analyze Selected Source** Command Palette action is still available.
 - Open **From Repository** to preview the repository name and absolute path. **Use Current Workspace** selects the folder of the current or most recently focused source file, or the only local workspace folder. Use **Choose Folder** to open the native folder picker, including in a window with no workspace open. Approve an external folder for the current trusted window before analysis. Cancelling leaves the previous target available. You can also run **Analyze Repository** from the Command Palette.
-- Both source modes extract facts locally and submit the model to FastAPI. The default hybrid mode uses the frozen DeBERTa checkpoints to interpret evidence-derived sentences. The result shows **Source evidence + DeBERTa** when interpretation ran, or **Static source analysis** when static mode or fallback was used.
+- The repository preview shows the active settings. Technical grouping is the default and organizes files by responsibilities. Louvain is experimental and groups connected files inside a runtime. The resulting badge shows whether DeBERTa enrichment ran. Missing checkpoints leave repository analysis available through static evidence.
 - **Saved source analysis** marks a workspace created before the current extractor started recording its version. Generate from the repository or selection again to update it. Opening the saved file preserves its original DSL and layouts.
 - Choose **System Context**, **Container**, **Component**, or **Deployment** from the navigation or C4 guide. Views load on demand and are cached. Use the diagram toolbar and inspector to edit the model, or edit the DSL and select **Apply DSL**. Invalid edits keep the last valid diagram visible. Undo and redo cover applied edits and node moves.
+- Use **Edit element** to change its type or parent. **External Software System** places a dependency outside the selected system. Changes that would invalidate children, deployment placements, or scoped views are rejected. The editor asks before removing a technology field that the new type cannot store. Finish or cancel the edit before switching views.
 - Select a linked element or deployment node and choose **Open source** to jump to its declaration. Links use relative paths and remain available in saved workspaces for the same trusted folder. After a reload, choose and approve an external folder again to restore access to its links. Changing a DSL identifier can break its source link.
 - Use **Save Workspace** and **Open Saved Workspace** for VS Code workspace storage. Use **Export Workspace** for a portable JSON file containing the DSL, draft, positions, and links. **Open Architecture** accepts both workspace JSON and `.dsl` files. **Settings** opens the backend configuration.
 - In a narrow editor group, open the **Navigation** or **C4 guide** toggle to expand its sidebar. The guide contains view shortcuts and the diagram color legend.
+- Watch the generation status and use **Cancel generation** to keep the current workspace. The first DeBERTa request may take longer. If FastAPI is unreachable, check its health endpoint and the **Backend URL** setting. For model errors, verify both checkpoint directories, the Python dependencies, and the backend logs.
+
+### Advanced selection command
+
+Highlight source code in a trusted, eligible file and run **Diagram-as-Code: Analyze Selected Source (Advanced)** from the Command Palette. It uses technical grouping and can miss dependencies outside the highlighted region. Use **From Repository** for application context. Previously saved source workspaces still open through **Open Architecture** or **Open Saved Workspace**.
 
 ## Repository extraction
 
@@ -94,10 +99,12 @@ See the [static and hybrid evaluation](../docs/repository-extraction-evaluation.
 ## Manual checks
 
 1. In a trusted window, switch between **Use Current Workspace** and **Choose Folder**. Cancel the picker and check that the preview remains. Repeat in an empty window, choose a local repository, approve it, and confirm the name and absolute path. Generate and use **Open source** on a linked element. The folder should remain outside the open workspace.
-2. Highlight a FastAPI import and declaration in that file, then focus the **Architecture Editor** and use **From Selection**. Check the previewed line range and generate. Repeat with **Choose Source File** to analyze the full file.
+2. Highlight a FastAPI import and declaration, then run **Analyze Selected Source (Advanced)** from the Command Palette. Check the limited-scope notice and inspect the source link.
 3. Edit a diagram, drag a node, and save the workspace. Reopen it and check the position and source link. Introduce a broken DSL reference and confirm the last valid diagram stays visible.
 4. Open an untrusted folder in a separate window. Verify that the source-analysis commands are unavailable in Restricted Mode and that **Open Architecture Editor** still opens.
 
 ## Build and package
 
 Use Node.js 22.18 or later. Install the frontend dependencies from `frontend` with `npm ci`. From `extension`, run `npm ci`, `npm test`, and `npm exec --yes --package @vscode/vsce@4.1.1 -- vsce package --no-dependencies --skip-license`. The package step compiles the extension and bundles the existing React UI. It writes the VSIX in `extension`.
+
+The package includes bundled dependency and grammar notices in `dist/THIRD_PARTY_NOTICES.txt`. The project has no first-party license file. Confirm distribution rights with the project owners before public redistribution.

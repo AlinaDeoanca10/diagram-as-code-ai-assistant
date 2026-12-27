@@ -1,0 +1,89 @@
+\section{Arhitectura și editarea în versiunea v0.6.2}
+\label{sec:arh-final}
+Am păstrat un singur motor de arhitectură pentru ca o corecție să fie validată la fel în browser și în VS Code. Clienții reutilizează editorul React și serviciul FastAPI. Figura~\ref{fig:final-arch} arată granițele software (a) și convergența celor două fluxuri în modelul unificat (b). Procesele rulează uzual local. Extensia acceptă și o adresă HTTPS configurată de utilizator. Modelul C4 include Deployment ca vedere complementară celor de context, containere și componente \citep{c4model}. Plasările descriu sistemul analizat separat de topologia de operare a asistentului.
+
+\begin{figure}[htbp]
+\centering
+\textbf{(a) Procese și comunicație}\par\smallskip
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}, box/.style={draw=navy,rounded corners,align=center,text width=3.55cm,minimum height=0.95cm,fill=neural!6}, link/.style={-{Stealth[length=2mm]},thick,draw=navy}]
+\node[box] (web) at (0,0) {Browser\strut\\Editor React};
+\node[box] (panel) at (6,0) {VS Code\strut\\Editor React în webview};
+\node[box] (host) at (6,-2) {Gazda extensiei TypeScript\\Analiză locală și acces la fișiere};
+\node[box] (api) at (0,-2) {FastAPI\\Validare, DSL și proiecție};
+\node[box] (weights) at (0,-4) {Checkpointuri locale\\DeBERTa NER și relații};
+\node[box] (src) at (6,-4) {Repository autorizat\\Cod și configurație};
+\draw[link] (web) -- node[left,font=\scriptsize]{HTTP/JSON} (api);
+\draw[link] (panel) -- node[right,font=\scriptsize]{mesaje webview} (host);
+\draw[link] (host) -- node[above,font=\scriptsize]{HTTP/JSON} (api);
+\draw[link] (api) -- node[left,font=\scriptsize]{inferență locală} (weights);
+\draw[link] (host) -- node[right,font=\scriptsize]{citire locală} (src);
+\end{tikzpicture}
+\par\medskip
+\textbf{(b) De la intrare la modelul editabil}\par\smallskip
+\begin{tikzpicture}[every node/.style={font=\small}, flowbox/.style={draw=navy,rounded corners,align=center,text width=5.45cm,minimum height=.56cm}, shared/.style={flowbox,fill=neural!8,text width=8cm}, link/.style={-{Stealth[length=2mm]},thick,draw=navy}]
+\node[flowbox,fill=neural!6] (text) at (-3.35,0) {Descriere în limbaj natural};
+\node[flowbox,fill=teal!6] (repo) at (3.35,0) {Repository autorizat};
+\node[flowbox] (ner) at (-3.35,-1.03) {DeBERTa: entități și relații orientate};
+\node[flowbox] (ast) at (3.35,-.84) {Analiză statică și AST};
+\node[flowbox] (rules) at (-3.35,-2.14) {Îmbogățire deterministă};
+\node[flowbox] (graph) at (3.35,-1.68) {Graf unificat de dependențe};
+\node[flowbox] (groups) at (3.35,-2.56) {Grupare și denumire semantică};
+\node[shared] (model) at (0,-3.74) {Model arhitectural unificat și validare};
+\node[shared] (views) at (0,-4.58) {Structurizr DSL și vederi arhitecturale};
+\node[shared] (edit) at (0,-5.42) {Editare interactivă în browser și în VS Code};
+\draw[link] (text) -- (ner);
+\draw[link] (ner) -- (rules);
+\draw[link] (repo) -- (ast);
+\draw[link] (ast) -- (graph);
+\draw[link] (graph) -- (groups);
+\draw[link] (rules.south) -- ([xshift=-3.35cm]model.north);
+\draw[link] (groups.south) -- ([xshift=3.35cm]model.north);
+\draw[link] (model) -- (views);
+\draw[link] (views) -- (edit);
+\end{tikzpicture}
+\caption{Limitele proceselor și canalele de comunicare ale asistentului v0.6.2 (a). Cele două fluxuri de extracție și rezultatul lor comun (b). După analiza repository-ului, un pas DeBERTa opțional poate îmbogăți descrierile.}
+\label{fig:final-arch}
+\end{figure}
+
+\subsection{Interfețe, inferență și model comun}
+În browser sunt disponibile generarea din descrieri, importul și editarea. Extensia adaugă analiza unui folder și comanda avansată \emph{Analyze Selected Source (Advanced)}. Webview-ul trimite mesaje gazdei TypeScript, care intermediază cererile HTTP și operațiile de fișiere. Analiza codului rămâne în gazdă. FastAPI primește modelul proiectat, cu nume și descrieri derivate din dovezi. Fișierele sursă, graful complet și hărțile separate de poziții nu fac parte din cererea de încărcare a modelului. Citirea fișierelor și navigarea la sursă sunt supuse restricțiilor din secțiunea~\ref{sec:final-security}.
+
+Generarea din text încarcă la cerere două checkpointuri Small Data. Primul clasifică tokenii pentru a reconstrui mențiuni BIO. Al doilea clasifică perechi ordonate de entități folosind pragul ales pe validare. Regulile V4 corectează fragmentele și folosesc indicii textuale de direcție. Regulile V5 recuperează componente și plasări descrise explicit. Inferența folosește fișiere locale și păstrează modelele în memorie în procesul FastAPI. Alegerea păstrează integrarea existentă, permite execuție pe CPU și combină predicția cu reguli inspectabile. Comparația ArDoCo din secțiunea~\ref{sec:experimente} privește alte checkpointuri și o altă sarcină. Qwen și CodeT5 rămân contribuții de cercetare.
+
+Modelul tipizat conține persoane, sisteme interne și externe, containere și componente, relații orientate și noduri de implementare. Un container are ca părinte un sistem intern, iar o componentă are ca părinte un container. Plasările asociază containere cu noduri de implementare. Validarea verifică referințele, tipurile părinților și ciclurile. Motorul serializează modelul în Structurizr DSL, parsează DSL-ul acceptat și proiectează vederile. Dovezile din repository, apartenența la componente și geometria sunt reprezentate separat de modelul structural \citep{structurizr}.
+
+\subsection{Editare, validare și persistență}
+Editorul păstrează modelul și DSL-ul acceptate separat de schița curentă. \emph{Apply DSL} parsează și validează textul înainte de a înlocui instantaneul. Editarea vizuală trimite operația și DSL-ul acceptat către același motor. Operațiile vizează elemente, relații și noduri de implementare. Schimbarea tipului sau părintelui poate păstra identificatorul și referințele. O conversie este respinsă dacă ar invalida copiii, plasările sau vederile. Dacă noul tip nu poate reprezenta câmpul de tehnologie, interfața cere confirmarea eliminării lui.
+
+În cazul unei erori, schița rămâne editabilă, iar diagramele continuă să reprezinte ultimul model valid. Pozițiile manuale sunt stocate pe vedere și nu schimbă DSL-ul. Undo și redo refac stări acceptate și poziții. Salvarea explicită folosește stocarea browserului sau a spațiului de lucru VS Code. Exportul JSON cuprinde DSL, schiță, poziții și dovezile disponibile. Importul validează DSL-ul acceptat înaintea restaurării schiței. O modificare a identificatorului sau a cheii unei relații poate detașa dovezile asociate. Fluxul permite, de exemplu, corectarea tipului Stripe și păstrarea relației de plată în demonstrația din secțiunea~\ref{sec:demo-final}.
+
+\subsection{Virtual Proxy și materializarea la cerere}
+Virtual Proxy amână construirea unei vederi până când este solicitată \citep{gamma1994}. Încărcarea arhitecturii returnează modelul, DSL-ul și catalogul, cu chei și versiuni de vedere, fără geometrie sau payload-uri proiectate. Revizia identifică modelul și planul de vederi. Versiunea unei vederi depinde de intrările proiecției. Figura~\ref{fig:proxy-final} urmărește solicitarea și revalidarea după editare.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}, header/.style={draw=navy,rounded corners,fill=neural!6,minimum width=3.2cm}, msg/.style={-{Stealth[length=2mm]},draw=navy}, captionpos/.style={midway,above,font=\scriptsize}]
+\node[header] (a) at (0,0) {Editor React};
+\node[header] (b) at (4.65,0) {Proxy client};
+\node[header] (c) at (9.3,0) {Proxy și proiector FastAPI};
+\foreach \p in {0,4.65,9.3} \draw[densely dashed,gray] (\p,-.35) -- (\p,-4.55);
+\draw[msg] (0,-.8) -- node[captionpos]{Prima deschidere} (4.65,-.8);
+\draw[msg] (4.65,-1.25) -- node[captionpos]{GET după revizie și cheie} (9.3,-1.25);
+\draw[msg] (9.3,-1.7) -- node[captionpos]{Proiecție și versiune} (4.65,-1.7);
+\draw[msg] (4.65,-2.15) -- node[captionpos]{Geometrie calculată la prima afișare} (0,-2.15);
+\draw[msg] (0,-2.65) -- node[captionpos]{Revenire la aceeași versiune} (4.65,-2.65);
+\draw[msg] (4.65,-3.1) -- node[captionpos]{Reutilizarea payload-ului și geometriei} (0,-3.1);
+\draw[msg] (0,-3.6) -- node[captionpos]{Editare validă și catalog actualizat} (9.3,-3.6);
+\draw[msg] (4.65,-4.15) -- node[captionpos]{Cerere dacă noua versiune lipsește} (9.3,-4.15);
+\end{tikzpicture}
+\caption{Fluxul Virtual Proxy pentru prima vizită, revenire și actualizare după editare.}
+\label{fig:proxy-final}
+\end{figure}
+
+\texttt{VirtualViewProxy} din client verifică memoria cache și promisiunile în curs. \texttt{ViewProxy} din FastAPI păstrează sursele validate și delegă proiecția către \texttt{C4ViewExtractor} când versiunea lipsește. Cache-urile au limite de 64 de vederi în client și 32 de revizii plus 128 de proiecții în fiecare proces server. Cererile concurente pentru aceeași versiune partajează rezultatul. După o editare se pot reutiliza versiunile neschimbate. Schimbările structurale pot invalida conservator mai multe vederi. Clientul verifică revizia, cheia și versiunea, iar selecția curentă nu este înlocuită de răspunsuri întârziate. Geometria Dagre se reutilizează pentru aceeași vedere și aceleași poziții manuale. React Flow afișează în continuare vederea activă. Costurile și limitele măsurate sunt în secțiunea~\ref{sec:proxy-masurare}.
+
+\subsection{Limite de acces și recuperare după erori}
+\label{sec:final-security}
+Analiza și navigarea necesită Workspace Trust. Pentru un folder extern, gazda cere acordul pentru fereastra curentă. La navigare verifică rădăcina autorizată, calea relativă și eligibilitatea fișierului. Filtrele de fișiere reduc expunerea, fără a garanta detectarea tuturor secretelor. Backendul uzual este local. Configurarea unui backend HTTPS la distanță transmite către acea adresă datele cererii, inclusiv descrierea sau faptele proiectate. Politicile CORS și ale webview-ului limitează canalele de acces, iar autentificarea unui serviciu public ține de configurația de operare.
+
+Fără checkpointuri, generarea din descrieri raportează indisponibilitatea modelului. Analiza statică și editarea rămân disponibile. Nesiguranța predicției și eroarea de inițializare sunt situații distincte. Un rezultat DeBERTa foarte sărac poate declanșa parserul determinist în condițiile documentate. Anularea împiedică acceptarea rezultatului, chiar dacă procesarea a început deja pe server. DSL-ul acceptat este un subset Structurizr. Proiecția Deployment reflectă plasări declarate sau recuperate din dovezi, fără confirmarea unei instalări efective. Descrierea tehnică și rezultatele verificărilor sunt identificate în anexa~\ref{sec:postlab-sources}.

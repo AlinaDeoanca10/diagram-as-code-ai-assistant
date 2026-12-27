@@ -1,6 +1,6 @@
 # Hotel Booking System DSL walkthrough
 
-This hypothetical system demonstrates diagram generation and manual DSL editing. It is separate from the Diagram-as-Code AI Assistant's runtime architecture and from repository extraction evidence.
+We use the hypothetical Hotel Booking System to show how a generated diagram becomes a model you can revise. The example is a walkthrough for generation and manual DSL editing. Its evidence comes from the example description and the supplied DSL.
 
 ## Generate from a description
 

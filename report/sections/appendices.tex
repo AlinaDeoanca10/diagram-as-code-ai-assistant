@@ -28,3 +28,19 @@ Rămân indisponibile raportul original separat Lab. 1, toate istoriile brute De
 \label{sec:sources}
 Sursele curente sunt interpretate la HEAD \nolinkurl{e02b119919de20fc92f90a6b51bade72d09877a7}; sursele istorice au linkuri către bloburi Git fixate. \texttt{git show revizie:cale} permite citirea offline. Identificatorii E din tabele corespund registrului de audit. Pentru surse locale neversionate, raportul Lab. 4 și arhiva lui din revizia Qwen oferă contrapartea istorică. Căile complete și hash-urile fișierelor sunt păstrate în manifest, fără a modifica originalele.
 \input{lab5/generated/sources}
+
+\section{Registrul de proveniență și reproducibilitate după Lab. 5}
+\label{sec:postlab-sources}
+Registrul E01--E30 rămâne autoritativ pentru experimentele de laborator. P01--P09 documentează etapa ulterioară și separă rezultatele evaluate de verificările funcționale.
+\begin{description}[leftmargin=1.1cm,style=nextline]
+\item[P01] Implementarea finală descrisă în \path{docs/architecture.md}; contractele sunt în \path{backend/app/api/routes.py}, iar analiza locală în \path{extension/src/repository.ts}. Ghidul tehnic citează implementările de validare, model, graf și editor.
+\item[P02] \path{docs/repository-extraction-evaluation.md}: corpus, revizii publice, grafuri de referință, comparație static/hibrid și limitele cronometrajului. \path{docs/verification/v0.2.2/README.md} păstrează verificarea instalată și DSL-urile.
+\item[P03] \path{docs/verification/v0.3.0/README.md} și \path{results.json} din același director: acoperire AST, verificări parțiale pe repository-uri și costuri.
+\item[P04] \path{docs/verification/v0.4.0/README.md}, referințele și \path{results.json} din același director: graful, agregarea și triplele etichetate.
+\item[P05] \path{docs/verification/v0.5.0/README.md}, \path{reference-components.json}, \path{projection.json} și \path{results.json}: grupare, configurații și apartenență.
+\item[P06] \path{docs/verification/v0.6.0/README.md} și \path{results.json}: denumirea semantică, verificarea pe partiție identică și auditul diferenței dintre snapshot-uri.
+\item[P07] \path{docs/final-evaluation.md} și \path{docs/verification/final-evaluation/}: \path{corpus.json}, \path{reference.json}, \path{protocol.json} și \path{results.json}, plus DSL. Revizia extractorului înghețat este \nolinkurl{0e6338b698684c9fc8311fee3014d98654913094}. Holdout-ul nou se referă la recuperarea din repository-uri, distinctă de evaluarea independentă NLP care lipsea în Lab. 5.
+\item[P08] \path{docs/virtual-proxy.md}: protocolul loopback și medianele eager/lazy. Scriptul de referință este \path{frontend/scripts/benchmark-views.mjs}. Tabelul și figura din raport folosesc valorile salvate.
+\item[P09] \path{docs/release-readiness.md}, exemplul \path{docs/examples/hotel-booking.md} și inventarul \path{docs/screenshots/README.md}: validare funcțională, demonstrație și capturi păstrate separat de benchmarkuri.
+\end{description}
+Pentru compilarea cumulativă se folosesc fișierele \LaTeX, figurile Lab. 5 și capturile web din \path{docs/screenshots/web/}, cu căile relative păstrate. Comanda \texttt{tectonic --only-cached main.tex} din \path{report/} compilează documentul dacă resursele TeX sunt deja disponibile. Protocoalele din P02--P08 rămân punctele de plecare pentru reproducerea experimentelor. Pentru verificarea acestui raport se citesc rezultatele păstrate, fără a reexecuta experimentele.

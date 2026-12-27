@@ -1,5 +1,6 @@
 \section{Integrarea în aplicație și validarea utilizării}
 \label{sec:app}
+Această secțiune urmărește aplicația App V5, așa cum a fost evaluată la încheierea Lab. 5. Păstrăm rezultatul original Hotel Booking, inclusiv clasificarea Stripe, pentru a putea compara limitele prototipului cu mecanismele de corecție din v0.6.2.
 \subsection{Arhitectura efectivă React/FastAPI}
 Interfața React/TypeScript gestionează descrierea, exemplele, stările loading/error/warning și afișarea rezultatelor. Clientul trimite explicit \texttt{POST} \path{/api/architecture/generate?parser=deberta}. FastAPI permite și \texttt{rules} sau \texttt{llm}; valoarea implicită la nivel de API rămâne \texttt{rules}, deși frontend-ul alege DeBERTa. Endpointul vechi \texttt{/parse} este determinist. Aceste comportamente sunt definite în \path{frontend/src/services/apiClient.ts} și \path{backend/app/api/routes.py}, la revizia App V5 din registrul surselor.
 
@@ -72,3 +73,5 @@ Pe lângă Stripe, verificările manuale comunicate semnalează dificultăți cu
 
 \looseness=-1
 Sunt implementate intrarea textuală, vizualizarea, avertismentele, inspecția și exportul DSL. Extragerea din repository, analiza IaC, extensia VS Code, Virtual Proxy și integrarea GitHub sunt dezvoltări planificate. Reutilizarea în memorie a modelelor încărcate este implementată; un cache persistent al rezultatelor, cu invalidare și sincronizare GitHub, nu este demonstrat. Nu există salvare persistentă a pozițiilor trase manual, editare colaborativă sau export Mermaid/C4-PlantUML. Aceste distincții previn transformarea obiectivelor inițiale în afirmații de funcționalitate finalizată.
+
+Eroarea de clasificare Stripe a făcut concretă nevoia de a corecta același model din diagramă și din DSL. După Lab. 5 am adăugat aceste operații, salvarea pozițiilor, recuperarea din repository și configurații IaC, extensia VS Code și Virtual Proxy. Secțiunile~\ref{sec:arh-final} și~\ref{sec:repo-recovery} descriu funcțiile disponibile în v0.6.2.

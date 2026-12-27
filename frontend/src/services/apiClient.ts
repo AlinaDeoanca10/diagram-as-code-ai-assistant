@@ -13,7 +13,7 @@ const DEFAULT_API_BASE_URL = "http://localhost:8000";
 
 export const API_BASE_URL: string = (
   editorHost ? DEFAULT_API_BASE_URL : import.meta.env?.VITE_API_BASE_URL ?? DEFAULT_API_BASE_URL
-).replace(/\/+$/, "");
+).trim().replace(/\/+$/, "");
 
 export type ApiErrorKind = "validation" | "network" | "server" | "invalid_response";
 
@@ -121,26 +121,37 @@ async function requestArchitecture(
 ) {
   const baseUrl = options.baseUrl ?? API_BASE_URL;
   const fetchImpl = options.fetchImpl ?? editorHost?.fetch ?? fetch;
+  const timeout = editorHost ? undefined : AbortSignal.timeout(180_000);
+  const signal = timeout && options.signal ? AbortSignal.any([options.signal, timeout]) : timeout ?? options.signal;
+  if (!editorHost) {
+    try {
+      const url = new URL(baseUrl);
+      if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.search || url.hash) throw new Error();
+    } catch {
+      throw new ApiError("validation", "Set VITE_API_BASE_URL to the full HTTP or HTTPS backend address, then restart the web app.");
+    }
+  }
 
   let response: Response;
   try {
     response = await fetchImpl(`${baseUrl}/api/architecture/${path}`, payload === undefined ? {
-      signal: options.signal,
+      signal,
       cache: "no-store",
     } : {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
-      signal: options.signal,
+      signal,
     });
   } catch (error) {
+    if (timeout?.aborted) throw new ApiError("network", "The backend did not respond within three minutes. Check the server logs and try again.");
     if (error instanceof DOMException && error.name === "AbortError") {
       throw error;
     }
     throw new ApiError(
       "network",
       editorHost && error instanceof Error ? error.message
-        : `Could not reach the backend at ${baseUrl}. Make sure it is running (uvicorn app.main:app --reload --port 8000).`,
+        : `Unable to connect to the backend at ${baseUrl}. Check that the backend service is running and that the configured address is correct.`,
     );
   }
 
@@ -157,9 +168,15 @@ async function requestArchitecture(
   }
   if (!response.ok) {
     const detail = (body as { detail?: { code?: string } } | undefined)?.detail;
+    if (detail?.code === "deberta_unavailable" || detail?.code === "deberta_error") {
+      throw new ApiError("server", detail.code === "deberta_unavailable"
+        ? "The AI model could not be initialized. Check the backend configuration, including its local model files, or consult the setup guide."
+        : "The AI model could not finish this request. Check the backend logs and try again.", [], response.status, detail.code);
+    }
     throw new ApiError(
       "server",
-      `The backend returned an error (HTTP ${response.status}).`,
+      response.status === 404 ? "The architecture endpoint was not found. Check that the backend address points to the Diagram-as-Code FastAPI service."
+        : `The backend returned an error (HTTP ${response.status}).`,
       extractErrorDetails(body),
       response.status,
       detail?.code,

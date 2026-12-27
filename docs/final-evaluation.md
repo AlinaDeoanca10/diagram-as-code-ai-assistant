@@ -1,6 +1,6 @@
 # Final comparative evaluation of repository architecture recovery
 
-The frozen v0.6.0 extractor found **13 of 13 reference runtime elements** and **3 of 11 directed communication pairs** across four previously unseen public repositories. All five configurations produced those same scores. Tree-sitter and the unified graph exposed more structural evidence, while component grouping and semantic naming changed how readers see that evidence. None of those stages improved runtime communication recall on this holdout.
+We used four previously unseen public repositories to find out which improvements carried beyond the development examples. The frozen v0.6.0 extractor found **13 of 13 reference runtime elements** and **3 of 11 directed communication pairs** in all five configurations. Tree-sitter and the unified graph exposed more structural evidence, while component grouping and semantic naming changed how readers see it. Runtime communication recall stayed the same across the five configurations.
 
 [Frozen corpus, annotations, raw results, and generated DSL](verification/final-evaluation/README.md)
 

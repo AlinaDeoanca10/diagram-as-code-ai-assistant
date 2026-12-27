@@ -14,6 +14,7 @@ from app.models.diagram_edit import (
 )
 from app.services.dsl_parser import Statement, StructurizrDslParser
 from app.services.structurizr import StructurizrDSLGenerator
+from app.services.validation import ArchitectureModelValidator
 
 
 class DslEditor:
@@ -61,9 +62,10 @@ class DslEditor:
             raise ValueError("Element technologies can be set on containers and components.")
         if edit.id is not None:
             current = self.parser.elements[edit.id]
-            if (current.type, current.parent_id) != (edit.type, edit.parent_id):
-                raise ValueError("Change element type and ownership in the DSL editor.")
-            self._replace_header(elements[edit.id], header)
+            if (current.type, current.parent_id) == (edit.type, edit.parent_id):
+                self._replace_header(elements[edit.id], header)
+                return
+            self._change_structural_element(current, element, header, edit.confirm_technology_removal)
             return
 
         parent = elements[edit.parent_id] if edit.parent_id else self.parser.model_block
@@ -72,18 +74,93 @@ class DslEditor:
             declaration = [f"{header} {{", '    tags "External"', "}"]
         if parent is self.parser.model_block:
             # Keep new top-level declarations before any relationships or placements.
-            statement = next((child for child in parent.body or [] if child.tokens[1:2] != ["="]), None)
-            index = (statement.line if statement else parent.end_line) - 1
-            self._insert(index, self._child_indent(parent), declaration)
+            self._insert(self._top_level_index(), self._child_indent(parent), declaration)
         else:
             self._append(parent, declaration)
 
-        if edit.type == ElementType.COMPONENT and f"component:{edit.parent_id}" not in self.workspace.view_keys:
-            self._add_views([f"component {edit.parent_id}"])
-        if edit.type == ElementType.SOFTWARE_SYSTEM and not any(
+        self._add_element_views(element)
+
+    def _add_element_views(self, element: ArchitectureElement) -> None:
+        if element.type == ElementType.COMPONENT and f"component:{element.parent_id}" not in self.workspace.view_keys:
+            self._add_views([f"component {element.parent_id}"])
+        if element.type == ElementType.SOFTWARE_SYSTEM and not any(
             entry.type == ElementType.SOFTWARE_SYSTEM for entry in self.workspace.model.elements
         ):
-            self._add_views([f"systemContext {identifier}", f"container {identifier}"])
+            self._add_views([f"systemContext {element.id}", f"container {element.id}"])
+
+    def _top_level_index(self) -> int:
+        parent = self.parser.model_block
+        statement = next((child for child in parent.body or [] if child.tokens[1:2] != ["="]), None)
+        return (statement.line if statement else parent.end_line) - 1
+
+    def _change_structural_element(
+        self, current: ArchitectureElement, element: ArchitectureElement, header: str, confirmed: bool
+    ) -> None:
+        model = self.workspace.model
+        identifier = current.id
+        if current.technology and element.type not in (ElementType.CONTAINER, ElementType.COMPONENT) and not confirmed:
+            raise ValueError("Confirm removal of the technology field before changing this element type.")
+        if current.type != element.type:
+            if any(child.parent_id == identifier for child in model.elements):
+                raise ValueError("Move this element's children to a compatible parent before changing its type.")
+            if any(view.tokens[1] == identifier for view in self.parser.view_statements.values()):
+                raise ValueError("This element is the scope of a view. Update that view in the DSL before changing its type.")
+        placements = [statement for _, statement in self._placements() if statement.tokens[1] == identifier]
+        if placements and (element.type != ElementType.CONTAINER or
+                           self.workspace.deployment_system_id not in (None, element.parent_id)):
+            raise ValueError("Remove this container's deployment placement first. This change would invalidate it.")
+        ArchitectureModelValidator().validate_or_raise(model.model_copy(update={
+            "elements": [element if item.id == identifier else item for item in model.elements],
+        }))
+
+        statement = self.parser.element_statements[identifier]
+        declaration = self._structural_declaration(statement, header, current.type, element.type)
+        self._remove(statement)
+        if current.parent_id == element.parent_id:
+            self._insert(statement.line - 1, self._indent(statement), declaration)
+        else:
+            parent = self.parser.element_statements[element.parent_id] if element.parent_id else None
+            index = self._top_level_index() if parent is None else parent.end_line - int(parent.body is not None)
+            if any(placement.line - 1 < index for placement in placements):
+                raise ValueError("The new parent is declared after the deployment placement. Move its DSL declaration earlier.")
+            if parent is None:
+                self._insert(index, self._child_indent(self.parser.model_block), declaration)
+            else:
+                self._append(parent, declaration)
+
+            moved = {key for key, child in self.parser.element_statements.items()
+                     if statement.line <= child.line <= statement.end_line}
+            for (source, destination, _), relation in self.parser.relationship_statements.items():
+                if (source in moved or destination in moved) and relation.line - 1 < index:
+                    self._remove(relation)
+                    self._append(self.parser.model_block, [self.lines[relation.line - 1].strip()])
+        self._add_element_views(element)
+
+    def _structural_declaration(
+        self, statement: Statement, header: str, before: ElementType, after: ElementType
+    ) -> list[str]:
+        if statement.body is None:
+            return [header, '    tags "External"', "}"] if after == ElementType.EXTERNAL_SYSTEM else [header]
+
+        indent = self._indent(statement)
+        body = [line.rstrip("\r").removeprefix(indent) for line in self.lines[statement.line:statement.end_line - 1]]
+        if before == ElementType.EXTERNAL_SYSTEM and after != before:
+            for child in reversed(statement.body):
+                if child.keyword != "tags":
+                    continue
+                tags = [tag.strip() for value in self.parser._values(child, 1)
+                        for tag in value.split(",") if tag.strip()]
+                kept = [tag for tag in tags if tag.casefold() != "external"]
+                if kept != tags:
+                    position = child.line - statement.line - 1
+                    relative = self._indent(child).removeprefix(indent)
+                    body[position:position + 1] = [f"{relative}tags {StructurizrDSLGenerator.quote(', '.join(kept))}"] if kept else []
+        if after == ElementType.EXTERNAL_SYSTEM and before != after:
+            # Existing tags can already include External when the old declaration was not a system.
+            if not any(child.keyword == "tags" and any(tag.strip().casefold() == "external"
+                       for value in self.parser._values(child, 1) for tag in value.split(",")) for child in statement.body):
+                body.insert(0, '    tags "External"')
+        return [f"{header} {{", *body, "}"]
 
     def _save_relationship(self, edit: SaveRelationship) -> None:
         relationship = edit.relationship

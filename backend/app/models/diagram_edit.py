@@ -19,6 +19,7 @@ class SaveElement(EditFields):
     kind: Literal["save_element"]
     type: ElementType
     parent_id: str | None = None
+    confirm_technology_removal: bool = False
 
 
 class SaveDeployment(EditFields):

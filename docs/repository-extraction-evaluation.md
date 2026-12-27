@@ -1,6 +1,6 @@
 # Repository extraction evaluation
 
-The static-only and hybrid modes produced the same architectural graph on seven public reference projects. Across these cases, element precision was **96.2%**, recall **100%**, and F1 **98.0%**. Directed relationship precision, recall and F1 were **100%** on the scored reference pairs. The hybrid pass enriched descriptions without changing architecture facts.
+We compared static-only and hybrid recovery on seven public reference projects to see what the DeBERTa pass added. Both modes produced the same architectural graph. Across these cases, element precision was **96.2%**, recall **100%**, and F1 **98.0%**. Directed relationship precision, recall and F1 were **100%** on the scored reference pairs. The hybrid pass enriched descriptions while preserving the recovered facts.
 
 ## What was measured
 

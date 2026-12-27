@@ -1,6 +1,62 @@
-# Scientific report: Laboratories 1–5
+# Raport științific cumulativ · v0.6.2
 
-The final Romanian report remains the existing modular project: `main.tex` → `main.pdf`. It covers Mara Dorhoi (Qwen), Alina Deoanca (DeBERTa), and Sorana Bacila (CodeT5). App V5 remains frozen.
+Our [Romanian report](main.pdf) follows the work from Laboratories 1–5 through v0.6.2. We kept the original research and added the final architecture, repository recovery, comparative evaluation, and application demonstration in sections 9–12. Appendix E lists the post-Lab 5 implementation, protocols, and saved results.
+
+## Compile the cumulative report
+
+Keep the repository paths intact. In addition to the original Lab 5 assets, the report reads the eight current web screenshots from `docs/screenshots/web/`. From the repository root, use a separate output directory to keep the archived Lab 5 auxiliaries and renders intact:
+
+```powershell
+New-Item .temp/report-v062 -ItemType Directory -Force | Out-Null
+$reportOutput = (Resolve-Path .temp/report-v062).Path
+Push-Location report
+tectonic --only-cached --keep-logs --keep-intermediates --outdir $reportOutput main.tex
+Pop-Location
+```
+
+Tectonic needs a populated TeX cache for `--only-cached`. A successful compile produces the PDF and resolved lists in the chosen output directory. TikZ renders the new diagrams and latency chart directly from the source. The historical ZIP, graphical abstract and figures remain part of the preserved laboratory submission. The older build and package workflow below documents that submission. For a cumulative source handoff, include the new sections and the web screenshots at their existing relative paths.
+
+## Preservation mapping
+
+Baseline: Lab 5 PDF and TeX at commit `ca205f1f7af91f2c34408587235eef1e132a4a22`. The table maps subdivisions one-to-one within each range unless otherwise indicated. Pages are counted from the PDFs. Figures, tables, references and appendix sections are counted from the compiled lists and bibliography.
+
+| Original location | Cumulative location | Status and changes |
+|---|---|---|
+| Title, authors, abstract and keywords | Title page | Revised. All three authors and the academic context remain. §1.2 attributes the individual model research. The rebalanced abstract preserves the findings and adds the current scope and independent holdout result. |
+| §1 and §§1.1–1.3 · Introduction and questions | Same numbers | Preserved and extended with §1.4. The post-Lab 5 questions and engineering credit are additive. §1.2 separates model research, application foundations, and later development and evaluation. |
+| §2 and §§2.1–2.2 · Problem and graphical abstract | Same numbers | Preserved, including the original graphical abstract. |
+| §3 and §§3.1–3.5 · Literature review | Same numbers | Preserved. New primary references are cited where the later methods are introduced. |
+| §4 and §§4.1–4.6 · Methods and configurations | Same numbers | Preserved, including training and hyperparameters. |
+| §5 and §§5.1–5.4 · Datasets | Same numbers | Preserved. Repository profiles and holdout are documented separately in §11. |
+| §6 and §§6.1–6.4 · Methodology | Same numbers | Preserved. Repository and performance protocols are documented in §11. |
+| §7 and §§7.1–7.11 · Results and optimizations | Same numbers | Preserved, including intermediate and unsuccessful results. |
+| §8 and §§8.1–8.6, including §§8.5.1–8.5.4 · App V5 and Hotel demonstration | Same numbers | Preserved. §§9 and 12 distinguish the current architecture and demonstration from the older captures. |
+| §9 · Conclusions | §13.1 | Editorially revised as answers to RQ1–RQ4. Historical findings, limitations, and goals remain. §13.2 follows those goals through v0.6.2 and answers RQ5–RQ7. |
+| §10 · References | §14 | Renumbered and extended by seven references. All earlier entries are retained, including the entry explicitly flagged as unverified. |
+| Appendix A and A.1–A.2 · Additional results, predictions and checkpoint selection | Same appendix and subdivisions | Preserved. |
+| Appendices B and C · Reproducibility and MIRPR coverage | Same appendices | Preserved. The cumulative process is documented separately in Appendix E. |
+| Appendix D and E01–E30 · Evidence register | Same appendix and entries | Preserved. Appendix E adds P01–P09 with post-Lab 5 evidence and version boundaries. |
+
+| Previous cumulative location | Polished location | Status and changes |
+|---|---|---|
+| §§9–10 · Architecture and recovery | Same numbers | Extended Figure 13 with a second panel for the two pipelines. The original process diagram and figure label remain. |
+| §11 · Comparative evaluation | Same number | Preserved byte for byte. |
+| §12 · Final demonstration | Same number | Repositioned all eight web screenshots. Figures 18–19 use stacked captures at 90% of the text width. §12.2 walks through the documented public repository while [VS Code capture approvals](../docs/README.md#publication-review) remain pending. |
+| §13.1 · Cumulative conclusions | §13.2 | Renumbered and refined into explicit answers and remaining research directions. |
+
+| Compiled inventory | Lab 5 | Previous cumulative | Polished |
+|---|---:|---:|---:|
+| Pages | 40 | 52 | 54 |
+| Figures | 12 | 19 | 19 |
+| Tables | 32 | 38 | 38 |
+| Bibliography entries | 32 | 39 | 39 |
+| Appendix sections | 4 | 5 | 5 |
+
+The original graphical abstract, historical figures and captions, table contents, evaluation sections, bibliography, and appendices remain intact. The polished build retained every numbered heading from the previous cumulative edition. All figure numbers and labels, all 38 table entries, and all 39 bibliography keys matched. Tectonic and BibTeX compiled the report, and the changed pages were inspected with Poppler. The final log has no unresolved citations or references, missing glyphs, or overfull boxes. Two underfull paragraph warnings remain in historical LaTeX content. The polished PDF SHA-256 is `9bdcfafcc8e970159a30df24c35043dcc04d04ec08fed4be5566bcfe868f331f`.
+
+## Historical report workflow · Laboratories 1–5
+
+The historical workflow produced the Lab 5 edition from the same modular LaTeX project. It records the work of Mara Dorhoi (Qwen), Alina Deoanca (DeBERTa), and Sorana Bacila (CodeT5). App V5 remains the frozen application snapshot for that edition.
 
 The previous report sources and generated Lab 3 assets are preserved byte-for-byte in `lab5/history/report-before-lab5-e02b119.zip`, recovered from application commit `e02b119919de20fc92f90a6b51bade72d09877a7`. Historical member reports remain in their original Git revisions. The Lab 4 stash is not applied or changed.
 
@@ -15,7 +71,7 @@ The previous report sources and generated Lab 3 assets are preserved byte-for-by
 - `lab5/input-manifest.json`, `screenshot-manifest.json`, `evidence-originals.zip`: original source hashes, screenshot identity and exact copies of read evidence, without model weights.
 - `lab5/verification.json`: final compilation/rendering/inspection checks.
 
-The LAB.01 audit predates the supplied screenshots. The report incorporates this newer evidence while preserving the original audit documents. Test counts (38 backend, 23 frontend, successful build) and actual local inference are attributed to the team's prior verification communicated in the LAB.02 request, not newly executed tests.
+The LAB.01 audit predates the Hotel Booking screenshots added to the report. The original audit remains available. The LAB.02 record cites the team's earlier verification for the 38 backend tests, 23 frontend tests, successful build, and local inference.
 
 ## Rebuild tables and charts, without experiments
 
@@ -66,4 +122,4 @@ The pre-correction report and sources are preserved in `lab5/history/report-befo
 
 Architecture extraction, known-catalog ArDoCo traceability, and deterministic Component/Deployment enrichment remain separate experiments. The selected ArDoCo classifier differs from the C4 checkpoints integrated in the app. Missing histories/train metrics, incomplete independent annotation review, template-family overlap, prior test exposure, seed limitations and heterogeneous timing definitions are disclosed. Stripe remains incorrectly internalized in the real screenshots. Raw JSON/DSL and timings of that exact Hotel run are unavailable.
 
-No presentation or teaser is produced by this task. No application changes, retraining, expensive experiment reruns, commits or pushes are required for document compilation.
+The presentation and report are separate deliverables. Compile the report using the saved figures, tables, and screenshots. The historical workflow does not require rerunning experiments.

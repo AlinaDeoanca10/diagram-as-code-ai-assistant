@@ -30,7 +30,7 @@ export function ElementInspector({ selection, model, editable, onEdit, onRemove,
   function showEvidence(location?: SourceLocation) {
     if (!location || !onOpenSource) return null;
     return (
-      <>
+      <div className="inspector__evidence">
         {location.status && <p className="field-hint">
           <strong>{location.status === "detected" ? "Detected" : location.status === "documented" ? "Documentation-derived" : "Inferred"}
             {location.confidence && ` · ${location.confidence} confidence`}</strong>
@@ -38,14 +38,14 @@ export function ElementInspector({ selection, model, editable, onEdit, onRemove,
           {location.provenance && <> · {location.provenance.toUpperCase()}</>}
           {location.reason && <> · {location.reason}</>}
         </p>}
-        <button type="button" className="button button--secondary" title={`${location.path}:${location.line}`}
+        <button type="button" className="button button--secondary inspector__source-link" title={`${location.path}:${location.line}`}
           onClick={() => onOpenSource(location)}>Open source</button>
-      </>
+      </div>
     );
   }
 
   return (
-    <aside className="inspector" aria-label="Selection details">
+    <aside className="inspector" aria-label="Selection details" tabIndex={0}>
       {selection === null && (
         <>
           <h3 className="inspector__title">Inspect</h3>
@@ -63,20 +63,24 @@ export function ElementInspector({ selection, model, editable, onEdit, onRemove,
           </span>
           <h3 className="inspector__title">{selection.element.name}</h3>
           <dl className="inspector__list">
-            <dt>ID</dt>
-            <dd>
-              <code>{selection.element.id}</code>
-            </dd>
-            <dt>Technology</dt>
-            <dd>{selection.element.technology ?? <em>not specified</em>}</dd>
+            <div className="inspector__field">
+              <dt>ID</dt>
+              <dd><code>{selection.element.id}</code></dd>
+            </div>
+            <div className="inspector__field">
+              <dt>Technology</dt>
+              <dd>{selection.element.technology ?? <em>not specified</em>}</dd>
+            </div>
             {selection.parentName && (
-              <>
+              <div className="inspector__field">
                 <dt>Part of</dt>
                 <dd>{selection.parentName}</dd>
-              </>
+              </div>
             )}
-            <dt>Description</dt>
-            <dd>{selection.element.description || <em>none</em>}</dd>
+            <div className="inspector__field inspector__field--wide">
+              <dt>Description</dt>
+              <dd>{selection.element.description || <em>none</em>}</dd>
+            </div>
           </dl>
           <div className="button-row button-row--compact">
             <button type="button" className="button button--secondary" disabled={!editable} onClick={() => onEdit({
@@ -93,12 +97,19 @@ export function ElementInspector({ selection, model, editable, onEdit, onRemove,
 
       {selection?.kind === "deployment" && (
         <>
+          <span className="type-pill type-pill--deployment">Deployment Node</span>
           <h3 className="inspector__title">{selection.node.name}</h3>
           <dl className="inspector__list">
-            <dt>Description</dt><dd>{selection.node.description || <em>none</em>}</dd>
-            <dt>Technology</dt><dd>{selection.node.technology ?? <em>not specified</em>}</dd>
-            <dt>Containers</dt>
-            <dd>{selection.node.container_ids.map((id) => nameById.get(id) ?? id).join(", ") || <em>none</em>}</dd>
+            <div className="inspector__field">
+              <dt>Technology</dt><dd>{selection.node.technology ?? <em>not specified</em>}</dd>
+            </div>
+            <div className="inspector__field inspector__field--wide">
+              <dt>Containers</dt>
+              <dd>{selection.node.container_ids.map((id) => nameById.get(id) ?? id).join(", ") || <em>none</em>}</dd>
+            </div>
+            <div className="inspector__field inspector__field--wide">
+              <dt>Description</dt><dd>{selection.node.description || <em>none</em>}</dd>
+            </div>
           </dl>
           <div className="button-row button-row--compact">
             <button type="button" className="button button--secondary" disabled={!editable} onClick={() => onEdit({
@@ -114,14 +125,16 @@ export function ElementInspector({ selection, model, editable, onEdit, onRemove,
       {selection?.kind === "edge" && (
         <>
           <span className="type-pill type-pill--relationship">Relationship</span>
-          <h3 className="inspector__title">{selection.relationship.description}</h3>
+          <h3 className="inspector__title">{selection.sourceName} → {selection.destinationName}</h3>
           <dl className="inspector__list">
-            <dt>From</dt>
-            <dd>{selection.sourceName}</dd>
-            <dt>To</dt>
-            <dd>{selection.destinationName}</dd>
-            <dt>Technology / protocol</dt>
-            <dd>{selection.relationship.technology ?? <em>not specified</em>}</dd>
+            <div className="inspector__field">
+              <dt>Technology / protocol</dt>
+              <dd>{selection.relationship.technology ?? <em>not specified</em>}</dd>
+            </div>
+            <div className="inspector__field inspector__field--wide">
+              <dt>Description</dt>
+              <dd>{selection.relationship.description}</dd>
+            </div>
           </dl>
           {relationships.length > 0 && (
             <ul className="inspector__relationships" aria-label="Model relationships">
@@ -150,15 +163,25 @@ export function ElementInspector({ selection, model, editable, onEdit, onRemove,
         </>
       )}
 
-      {showEvidence(source)}
+      {source && onOpenSource && <section className="inspector__section" aria-label="Source evidence">
+        <h4>Source evidence</h4>
+        {showEvidence(source)}
+      </section>}
       {!!members?.length && onOpenSource && (
-        <details>
+        <details className="inspector__section">
           <summary>Source membership ({members.length})</summary>
-          <ul className="inspector__relationships">
-            {members.map((location) => <li key={location.path}>
-              <button type="button" className="button button--secondary" title={location.path}
-                onClick={() => onOpenSource(location)}>{location.path}</button>
-            </li>)}
+          <ul className="inspector__members">
+            {members.map((location) => {
+              const parts = location.path.split(/[\\/]/);
+              const name = parts.pop() ?? location.path;
+              return <li key={location.path}>
+                <button type="button" className="inspector__member" title={location.path}
+                  aria-label={`Open source ${location.path}`} onClick={() => onOpenSource(location)}>
+                  <strong>{name}</strong>
+                  {parts.length > 0 && <span>{parts.join("/")}</span>}
+                </button>
+              </li>;
+            })}
           </ul>
         </details>
       )}

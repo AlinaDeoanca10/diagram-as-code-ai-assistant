@@ -12,7 +12,11 @@ Diagram-as-Code păstrează arhitectura într-un artefact textual versionabil. S
 \subsection{Evoluția pe laboratoare și contribuțiile echipei}
 Etapa inițială a stabilit problema, obiectivele C4 și reprezentarea unificată. Laboratorul 2 a realizat fundamentul FastAPI/React, parserul pe reguli, validarea și exportul. Laboratorul 3 a introdus corpusul adnotat și comparația determinist/zero-shot/one-shot. Experimentele ulterioare \emph{Small Data} și \emph{Real Data}, îmbunătățirile algoritmilor și App V4/V5 sunt documentate sub etichetele lor originale. Rapoartele membrilor folosesc uneori numerotări diferite; identificăm și sarcina și artefactul, fără a rescrie retrospectiv istoria.
 
-Mara Dorhoi a investigat Qwen, QLoRA și variantele de supraeșantionare/rang. Alina Deoanca a investigat entitățile, relațiile, trasabilitatea și integrarea hibridă DeBERTa. Sorana Bacila a investigat CodeT5+, optimizările, evaluarea pe seed-uri și ensemble-urile. Comparația finală este cea din 9 decembrie 2026 (\ev{E27}). Nu s-a identificat un raport separat original pentru Lab. 1; obiectivele sunt recuperate din documentația și codul ulterior, fără a inventa rezultate pentru acea etapă.
+\paragraph{Cercetarea modelelor.} Iulia-Mara Dorhoi (Mara Dorhoi în rapoartele de laborator) a investigat Qwen, QLoRA și variantele de supraeșantionare și rang. Alina Deoanca a investigat entitățile, relațiile, trasabilitatea și integrarea hibridă DeBERTa. Sorana Bacila a investigat CodeT5+ pe date sintetice și ArDoCo, inclusiv optimizările, evaluarea pe seed-uri și ensemble-urile. Comparația de la încheierea acestei etape datează din 9 decembrie 2026 (\ev{E27}). Obiectivele Lab. 1 provin din documentația și codul ulterior. Pentru această etapă nu avem un raport original separat sau rezultate suplimentare.
+
+\paragraph{Date, evaluare și aplicația inițială.} Alina a contribuit cu corpusul adnotat și protocolul de evaluare Lab. 3, precum și cu fundația FastAPI și parserul bazat pe reguli. Iulia-Mara a contribuit la validarea arhitecturii, proiecția C4, generarea DSL și instrumentul de extragere LLM din Lab. 3. Sorana a dezvoltat interfața React și integrarea inițială și a contribuit la evaluarea și raportarea Lab. 3 și la analiza pentru selecția modelelor. Alina a integrat fluxul hibrid DeBERTa V4 și a documentat comparațiile lui. Sorana a implementat și evaluat îmbogățirea Component/Deployment și vederile corespunzătoare din App V5.
+
+\paragraph{Dezvoltarea ulterioară și evaluarea finală.} Iulia-Mara a consolidat raportul și prezentarea Lab. 5. Contribuțiile sale ulterioare includ motorul comun cu validare și DSL editabil, editarea vizuală și persistența spațiului de lucru, Virtual Proxy, integrarea VS Code, analiza multilingvă a repository-urilor, AST și graful unificat de dependențe, agregarea relațiilor, gruparea Louvain și denumirea semantică. A consolidat și evaluarea comparativă finală și documentația asociată. Aceste contribuții de implementare și evaluare completează cele trei direcții de cercetare din raportul comun.
 
 \subsection{Întrebări de cercetare}
 \begin{enumerate}[label=RQ\arabic*.]
@@ -22,3 +26,14 @@ Mara Dorhoi a investigat Qwen, QLoRA și variantele de supraeșantionare/rang. A
 \item Ce parte a aplicației este învățată și ce parte este deterministă? Ce validează demonstrația reală?
 \end{enumerate}
 Contribuțiile sunt un prototip cu model arhitectural comun, experimente complementare pentru familii Transformer și o analiză care separă fidelitatea semantică de validitatea structurală. Raportăm inclusiv configurațiile nereușite. Dovezile sunt urmărite prin E01--E30, revizii Git și fișiere originale. Redactarea nu antrenează modele și nu repetă experimentele costisitoare.
+
+\subsection{Extinderea obiectivelor după Lab. 5}
+Ingineria directă (\emph{forward engineering}) pornește de la descrierea intenției și propune un model. Ingineria inversă (\emph{reverse engineering}) pornește de la cod și configurație și recuperează fapte susținute de dovezi. Ambele trasee produc același tip de model pentru editare vizuală și textuală. Extinderea de după laborator adaugă recuperarea locală prin VS Code, trasabilitatea către sursă, salvarea spațiului de lucru și proiecția la cerere. Noile întrebări sintetizează etapa ulterioară și se păstrează separat de RQ1--RQ4:
+\begin{enumerate}[label=RQ\arabic*.,start=5]
+\item Ce dovezi suplimentare oferă AST și graful unificat și cât din comunicația orientată se recuperează pe repository-uri neutilizate la dezvoltare?
+\item Cum influențează gruparea funcțională și denumirea deterministă apartenența componentelor, interpretarea și costul extracției?
+\item Ce costuri reduc proiecția la cerere și reutilizarea geometriei, pentru un model arhitectural identic?
+\end{enumerate}
+Întrebările sunt analizate în secțiunea~\ref{sec:eval-final}, pe baza rezultatelor salvate. Evaluarea pe repository-uri constituie o a treia sarcină, distinctă de extragerea sintetică C4 și de trasabilitatea ArDoCo către un catalog cunoscut.
+
+Am extins aplicația deoarece documentarea pornește și de la sisteme deja implementate. În ambele fluxuri, un rezultat valid structural poate omite o relație sau poate plasa un element în granița greșită. De aceea am tratat extracția ca punct de plecare pentru verificare și editare și am păstrat același motor de validare în browser și în VS Code.

@@ -22,11 +22,13 @@ export interface SourceAnalysis {
   warnings: string[];
 }
 
-export type SourceMode = "selection" | "repository";
+export interface RepositorySettings {
+  grouping: "technical" | "louvain";
+  semantics: "static" | "hybrid";
+}
 
 export type SourceTarget =
   | { kind: "selection"; path: string; firstLine: number; lastLine: number }
-  | { kind: "file"; path: string }
   | { kind: "repository"; name: string; path: string };
 
 export interface SelectedAnalysis {

@@ -71,6 +71,13 @@ export function edgeLabel(edge: ViewEdge): string {
   return edge.technology ? `${edge.description} [${edge.technology}]` : edge.description;
 }
 
+function shorten(value: string, limit: number) {
+  if (value.length <= limit) return value;
+  const head = value.slice(0, limit - 1);
+  const boundary = head.lastIndexOf(" ");
+  return `${boundary > limit / 2 ? head.slice(0, boundary) : head}…`;
+}
+
 export function layoutView(
   view: ArchitectureView,
   model?: ArchitectureModel,
@@ -112,6 +119,7 @@ export function layoutView(
       type: "c4",
       position: { x: position.x - NODE_WIDTH / 2, y: position.y - NODE_HEIGHT / 2 },
       data: { element },
+      ariaLabel: `${element.name}, ${element.type.replace(/_/g, " ")}`,
       width: NODE_WIDTH,
       height: NODE_HEIGHT,
       zIndex: 1,
@@ -162,7 +170,9 @@ export function layoutView(
     source: relationship.source_id,
     target: relationship.destination_id,
     type: bends.has(relationship) ? "channel" : "default",
-    label: edgeLabel(relationship),
+    label: edgeLabel({ ...relationship, description: shorten(relationship.description, 45),
+      technology: relationship.technology ? shorten(relationship.technology, 24) : null }),
+    ariaLabel: `${nameById.get(relationship.source_id)} to ${nameById.get(relationship.destination_id)}. ${edgeLabel(relationship)}`,
     markerEnd: { type: MarkerType.ArrowClosed, width: 18, height: 18 },
     data: {
       relationship,

@@ -21,6 +21,7 @@ interface DiagramEditFormProps {
 
 export function DiagramEditForm({ initial, model, deploymentScope, busy, onSave, onCancel }: DiagramEditFormProps) {
   const [edit, setEdit] = useState(initial);
+  const [confirmTechnology, setConfirmTechnology] = useState(false);
   const elements = model.elements;
   const deploymentNodes = model.deployment_nodes ?? [];
   const names = new Map(elements.map((element) => [element.id, element.name]));
@@ -32,25 +33,50 @@ export function DiagramEditForm({ initial, model, deploymentScope, busy, onSave,
   const title = edit.kind === "save_element" ? (edit.id ? "Edit element" : "Add element")
     : edit.kind === "save_deployment" ? (edit.id ? "Edit deployment node" : "Add deployment node")
       : (edit.previous ? "Edit relationship" : "Add relationship");
+  const parentOptions = (type: ElementType, id: string | null) => elements.filter((element) => {
+    if (element.type !== PARENT_TYPES[type]) return false;
+    let ancestor: string | null = element.id;
+    while (ancestor) {
+      if (ancestor === id) return false;
+      ancestor = elements.find((candidate) => candidate.id === ancestor)?.parent_id ?? null;
+    }
+    return true;
+  });
+  const elementEdit = edit.kind === "save_element" && initial.kind === "save_element" ? edit : undefined;
+  const previous = elementEdit?.id ? elements.find((element) => element.id === elementEdit.id) : undefined;
+  const typeChanged = !!previous && previous.type !== elementEdit?.type;
+  const parentChanged = !!previous && previous.parent_id !== elementEdit?.parent_id;
+  const removesTechnology = typeChanged && !!previous?.technology && !!elementEdit && !PARENT_TYPES[elementEdit.type];
+  const hasChildren = typeChanged && elements.some((element) => element.parent_id === elementEdit?.id);
+  const hasPlacement = (typeChanged || parentChanged) && deploymentNodes.some((node) =>
+    !!elementEdit?.id && node.container_ids.includes(elementEdit.id)) &&
+    (elementEdit?.type !== "container" || !!deploymentScope && elementEdit.parent_id !== deploymentScope);
+  const issue = hasChildren ? "Move the child elements first. The new type cannot contain them."
+    : hasPlacement ? "Remove the deployment placement first. It would be invalid after this edit." : undefined;
 
   return (
     <form className="diagram-edit" aria-label={title} onSubmit={(event) => {
       event.preventDefault();
-      onSave(edit);
+      if (issue || (removesTechnology && !confirmTechnology)) return;
+      onSave(edit.kind === "save_element" && !PARENT_TYPES[edit.type]
+        ? { ...edit, technology: null, confirm_technology_removal: removesTechnology && confirmTechnology }
+        : edit);
     }}>
       <h3 className="inspector__title">{title}</h3>
       <fieldset className="diagram-edit__fields" disabled={busy}>
-        {edit.kind === "save_element" && edit.id === null && (
+        {edit.kind === "save_element" && (
           <>
             <label>
-              Type
+              Element type
               <select value={edit.type} onChange={(event) => {
                 const type = event.target.value as ElementType;
-                const parent = elements.find((element) => element.type === PARENT_TYPES[type]);
-                setEdit({ ...edit, type, parent_id: parent?.id ?? null, technology: null });
+                const parents = parentOptions(type, edit.id);
+                const parent = parents.find((element) => element.id === edit.parent_id) ?? (parents.length === 1 ? parents[0] : undefined);
+                setConfirmTechnology(false);
+                setEdit({ ...edit, type, parent_id: parent?.id ?? null });
               }}>
                 {Object.entries(ELEMENT_TYPE_LABELS).map(([type, label]) => (
-                  <option value={type} key={type}>{label}</option>
+                    <option value={type} key={type}>{type === "external_system" ? "External Software System" : label}</option>
                 ))}
               </select>
             </label>
@@ -59,12 +85,21 @@ export function DiagramEditForm({ initial, model, deploymentScope, busy, onSave,
                 Parent
                 <select required value={edit.parent_id ?? ""} onChange={(event) => setEdit({ ...edit, parent_id: event.target.value || null })}>
                   <option value="">Select a parent</option>
-                  {elements.filter((element) => element.type === PARENT_TYPES[edit.type]).map((element) => (
-                    <option value={element.id} key={element.id}>{element.name}</option>
+                  {parentOptions(edit.type, edit.id).map((element) => (
+                    <option value={element.id} key={element.id}>{element.name}{element.parent_id ? ` · ${names.get(element.parent_id)}` : ""}</option>
                   ))}
                 </select>
               </label>
             )}
+            {!PARENT_TYPES[edit.type] && <p className="field-hint">Parent · None (top level){edit.type === "external_system" && " · outside the system boundary"}</p>}
+            {(typeChanged || parentChanged) && !issue && <p className="field-hint">
+              This moves the declaration and updates affected views. Existing relationships and source links are kept.
+            </p>}
+            {issue && <p className="field-error" role="alert">{issue}</p>}
+            {removesTechnology && <label>
+              <span><input type="checkbox" checked={confirmTechnology} onChange={(event) => setConfirmTechnology(event.target.checked)} />
+                Remove technology “{previous.technology}”. The selected type has no technology field.</span>
+            </label>}
           </>
         )}
         {edit.kind === "save_deployment" && edit.id === null && (
@@ -144,7 +179,7 @@ export function DiagramEditForm({ initial, model, deploymentScope, busy, onSave,
           </fieldset>
         )}
         <div className="button-row button-row--compact">
-          <button type="submit" className="button button--primary">Apply edit</button>
+          <button type="submit" className="button button--primary" disabled={!!issue || (removesTechnology && !confirmTechnology)}>Apply edit</button>
           <button type="button" className="button button--ghost" onClick={onCancel}>Cancel</button>
         </div>
       </fieldset>

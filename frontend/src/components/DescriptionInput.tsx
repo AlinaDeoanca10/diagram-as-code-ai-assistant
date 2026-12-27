@@ -1,13 +1,11 @@
-import type { ReactNode } from "react";
-import type { SourceTarget } from "../services/editorHost";
+import type { RepositorySettings, SourceTarget } from "../services/editorHost";
 import { MAX_DESCRIPTION_LENGTH } from "../types/architecture";
 import { EditorIcon, type IconName } from "./editor/EditorIcon";
 
-export type DescriptionSource = "description" | "selection" | "repository";
+export type DescriptionSource = "description" | "repository";
 
 const SOURCES: { id: DescriptionSource; icon: IconName; label: string }[] = [
   { id: "description", icon: "code", label: "From Description" },
-  { id: "selection", icon: "folder", label: "From Selection" },
   { id: "repository", icon: "deployment", label: "From Repository" },
 ];
 
@@ -21,15 +19,15 @@ interface DescriptionInputProps {
   busy: boolean;
   hasResult: boolean;
   validationMessage: string | null;
+  activity?: string;
+  onCancel: () => void;
   editor?: {
     source: DescriptionSource;
     onSourceChange: (source: DescriptionSource) => void;
-    badge: ReactNode;
     target?: SourceTarget;
-    onCapture: () => void;
+    settings?: RepositorySettings;
     onPick: () => void;
     onUseWorkspace: () => void;
-    activity?: string;
   };
 }
 
@@ -43,6 +41,8 @@ export function DescriptionInput({
   busy,
   hasResult,
   validationMessage,
+  activity,
+  onCancel,
   editor,
 }: DescriptionInputProps) {
   const tooLong = value.length > MAX_DESCRIPTION_LENGTH;
@@ -60,12 +60,11 @@ export function DescriptionInput({
     >
       {editor ? (
         <div className="editor-input__header">
-          <h2 className="editor-sr-only" id="description-label">Architecture description</h2>
-          {editor.badge}
+          <h2 className="editor-input__label" id="description-label">{isDescription ? "Architecture description" : "Repository analysis"}</h2>
           <div className="editor-input__extras">{isDescription && loadExample}{clear}</div>
         </div>
       ) : <div className="card__header">
-        <h2 id="description-label">Architecture description</h2>
+        <h2 id="description-label">From Description</h2>
         <span className={`char-count${tooLong ? " char-count--over" : ""}`}>
           {value.length.toLocaleString()} / {MAX_DESCRIPTION_LENGTH.toLocaleString()}
         </span>
@@ -88,25 +87,22 @@ export function DescriptionInput({
         }}
       /> : (
         <div className="editor-input__instructions editor-source-target">
-          {editor.target ? (
+          {editor.target?.kind === "repository" ? (
             <div className="editor-source-target__details">
-              <strong>{editor.target.kind === "selection" ? "Selected code" : editor.target.kind === "file" ? "Source file" : editor.target.name}</strong>
+              <strong>{editor.target.name}</strong>
               <code>{editor.target.path}</code>
-              {editor.target.kind === "selection" && <span>{editor.target.firstLine === editor.target.lastLine
-                ? `Line ${editor.target.firstLine}` : `Lines ${editor.target.firstLine}–${editor.target.lastLine}`}</span>}
             </div>
-          ) : <p>{editor.source === "selection" ? "Highlight code in a workspace file, then capture the selection, or choose a source file."
-            : "Choose a local repository or use the current workspace folder."}</p>}
+          ) : <p>Choose a local repository or use the current workspace folder.</p>}
           <div className="editor-source-target__actions">
-            {editor.source === "selection" && <button type="button" className="button button--secondary" disabled={busy}
-              onClick={editor.onCapture}>Capture Selection</button>}
-            {editor.source === "repository" && <button type="button" className="button button--secondary" disabled={busy}
-              onClick={editor.onUseWorkspace}>Use Current Workspace</button>}
-            <button type="button" className="button button--secondary" disabled={busy} onClick={editor.onPick}>
-              {editor.source === "selection" ? "Choose Source File" : "Choose Folder"}
-            </button>
+            <button type="button" className="button button--secondary" disabled={busy}
+              onClick={editor.onUseWorkspace}>Use Current Workspace</button>
+            <button type="button" className="button button--secondary" disabled={busy} onClick={editor.onPick}>Choose Folder</button>
           </div>
-          {editor.activity && <p className="field-hint" role="status">{editor.activity}</p>}
+          {editor.settings && <p className="field-hint">
+            {editor.settings.grouping === "technical" ? "Technical grouping (default)" : "Louvain grouping (experimental)"}
+            {" · "}{editor.settings.semantics === "static" ? "Source analysis only" : "AI assistance when available"}.
+          </p>}
+          <p className="field-hint">Results may omit runtimes or links. Review the evidence and correct the diagram or DSL.</p>
         </div>
       )}
       {validationMessage ? (
@@ -114,10 +110,11 @@ export function DescriptionInput({
           {validationMessage}
         </p>
       ) : isDescription && (
-        <p id="description-hint" className={editor ? "editor-sr-only" : "field-hint"}>
-          Tip: name the system, its users and technologies explicitly. Press Ctrl+Enter to generate.
+        <p id="description-hint" className="field-hint">
+          Name the system, its users and technologies. Description generation requires the local AI model on the backend.
         </p>
       )}
+      {activity && <p className="field-hint" role="status">{activity}</p>}
       <div className={editor ? "editor-input__actions" : "button-row"}>
         {editor ? (
           <div className="editor-input__sources" role="group" aria-label="Architecture source">
@@ -138,6 +135,7 @@ export function DescriptionInput({
             <>{editor && <EditorIcon name="play" />}Generate Diagrams</>
           )}
         </button>
+        {loading && <button type="button" className="button button--ghost" onClick={onCancel}>Cancel generation</button>}
       </div>
     </form>
   );

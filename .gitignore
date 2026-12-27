@@ -61,6 +61,7 @@ web_modules/
 
 # Output of 'npm pack'
 *.tgz
+extension/*.vsix
 
 # Yarn Integrity file
 .yarn-integrity
@@ -161,3 +162,25 @@ htmlcov/
 
 # Local LLM evaluation output
 backend/evaluation-results/
+
+# Local runtime and research artifacts. Curated evidence lives under results/ and report/lab5/.
+/backend/.local/
+/data/ardoco/local/
+/finetuning/.local-deps/
+/finetuning/outputs/
+/finetuning/results/
+*.safetensors
+*.ckpt
+pytorch_model*.bin
+adapter_model*.bin
+
+# Local report builds and desktop recording
+/report/small_data/
+/report/*.aux
+/report/*.bbl
+/report/*.blg
+/report/*.lof
+/report/*.lot
+/report/*.out
+/report/*.toc
+/presentation/Screen Recording *.mp4

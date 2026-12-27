@@ -1,0 +1,58 @@
+\clearpage
+\section{Demonstrarea aplicației finale}
+\label{sec:demo-final}
+\subsection{Inginerie directă: Hotel Booking System}
+Folosim același sistem ipotetic pentru a urmări trecerea de la o descriere la un model care poate fi revizuit. Capturile v0.6.2 ilustrează utilizarea, separat de măsurătorile experimentale. În Figura~\ref{fig:demo-final-start}, descrierea numește actorii, aplicațiile și relațiile. După generare, System Context permite verificarea relației dintre utilizator, sistem și furnizorul extern.
+
+În captura istorică App V5, Stripe era clasificat intern. În vederea Context v0.6.2 apare extern. Capturile noi nu documentează succesiunea completă de operații care a produs starea salvată. Exercițiul DSL din P09 pornește deliberat cu Stripe intern. Corecția manuală îl mută la nivelul sistemelor și îi aplică eticheta \texttt{External}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.47\linewidth]{../docs/screenshots/web/01-web-description.png}\hfill
+\includegraphics[width=.47\linewidth]{../docs/screenshots/web/02-web-context.png}
+\caption{Hotel Booking System în versiunea web v0.6.2. Descrierea de intrare (stânga) și vederea System Context cu furnizorul extern de plăți (dreapta).}
+\label{fig:demo-final-start}
+\end{figure}
+
+În Figura~\ref{fig:demo-final-views}, vederea Component prezintă responsabilitățile interne ale Booking API și relațiile către vecini. Vederea Deployment prezintă plasările declarate pentru aplicații și baza de date.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.47\linewidth]{../docs/screenshots/web/04-web-component.png}\hfill
+\includegraphics[width=.47\linewidth]{../docs/screenshots/web/05-web-deployment.png}
+\caption{Componentele Booking API (stânga) și plasarea containerelor în vederea Deployment (dreapta), pentru sistemul ipotetic Hotel Booking.}
+\label{fig:demo-final-views}
+\end{figure}
+
+\clearpage
+Vederea Container din Figura~\ref{fig:demo-final-edit} permite verificarea graniței sistemului, a aplicațiilor și a dependențelor externe. Formularul vizual arată câmpurile de tip și părinte pentru Booking API. Reclasificarea Stripe este operația manuală separată descrisă în exercițiul DSL.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.90\linewidth]{../docs/screenshots/web/03-web-container.png}\par\medskip
+\includegraphics[width=.90\linewidth]{../docs/screenshots/web/06-web-visual-editing.png}
+\caption{Vederea Container (sus) și editarea Booking API, cu alegerea tipului și a părintelui (jos).}
+\label{fig:demo-final-edit}
+\end{figure}
+
+\clearpage
+În Figura~\ref{fig:demo-final-dsl}, \emph{Apply DSL} verifică textul înainte de actualizarea diagramelor. Declarația incompletă produce un diagnostic. Schița poate fi corectată, iar editorul continuă să afișeze ultima arhitectură validă.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.90\linewidth]{../docs/screenshots/web/07-web-dsl-editor.png}\par\medskip
+\includegraphics[width=.90\linewidth]{../docs/screenshots/web/08-web-validation.png}
+\caption{Editarea Structurizr DSL (sus) și respingerea unei schițe cu o declarație incompletă (jos).}
+\label{fig:demo-final-dsl}
+\end{figure}
+
+\FloatBarrier
+\subsection{Inginerie inversă și inspectarea dovezilor}
+Pentru ingineria inversă folosim exemplul public React/Spring/MariaDB din Docker Awesome Compose, documentat în P02 și în verificarea instalată P09. Fluxul pornește de la arhitectura recuperată și continuă cu verificarea sursei și corectarea modelului:
+\begin{enumerate}
+\item Într-o fereastră VS Code de încredere, deschidem \emph{Diagram-as-Code: Open Architecture Editor} și alegem \emph{From Repository}. Selectăm spațiul curent sau un director local. Pentru un director extern acceptăm accesul în fereastra curentă înainte de generare.
+\item În System Context verificăm granița sistemului, iar în Container urmărim aplicațiile și relațiile dintre ele. Pentru exemplul verificat, modelul păstrează ruta frontend--backend și accesul backend-ului către MariaDB. Component permite explorarea responsabilităților interne, iar Deployment arată plasările susținute de Compose.
+\item În Inspector consultăm fișierele atribuite componentei și navigăm la sursa aprobată. Graful sursă complet se poate inspecta și exporta ca document JSON în VS Code. Folosim editarea vizuală sau DSL-ul pentru a corecta un fapt după verificare, apoi salvăm spațiul de lucru.
+\end{enumerate}
+
+Capturile VS Code 09--11 rămân în inventar pentru verificarea căilor locale și a codului vizibil. Capturile 12--15 prezintă arhitectura și dovezile FitCore. Pentru ilustrarea publică a fluxului sunt necesare capturi ale editorului și selecției repository-ului, ale vederilor Context, Container, Component și Deployment și ale Inspectorului cu o dovadă de sursă pentru un exemplu autorizat. Deciziile de publicare și capturile de înlocuire sunt în \path{docs/README.md}, la \emph{Publication review}. În verificarea de stil v0.6.2, navigarea de la componente la fișiere a funcționat, iar selectarea unei relații nu a deschis Inspectorul în proba consemnată (P09).

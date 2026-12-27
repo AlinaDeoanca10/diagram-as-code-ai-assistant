@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import { DemoModeBanner } from "../components/DemoModeBanner";
 import { DescriptionInput, type DescriptionSource } from "../components/DescriptionInput";
 import { DiagramCanvas, type DiagramSelection } from "../components/diagram/DiagramCanvas";
 import { DiagramEditForm, type EditForm } from "../components/diagram/DiagramEditForm";
@@ -9,7 +8,7 @@ import { DslPanel } from "../components/DslPanel";
 import { EditorShell, type EditorSection } from "../components/editor/EditorShell";
 import { EmptyState } from "../components/EmptyState";
 import { HeroDiagram } from "../components/HeroDiagram";
-import { ErrorAlert, WarningList } from "../components/StatusMessages";
+import { ErrorAlert, GenerationFeedback } from "../components/StatusMessages";
 import { ViewSwitcher } from "../components/ViewSwitcher";
 import { WorkspaceControls } from "../components/WorkspaceControls";
 import { HOTEL_BOOKING_EXAMPLE } from "../data/examples";
@@ -17,8 +16,8 @@ import { useArchitectureGenerator } from "../hooks/useArchitectureGenerator";
 import { useDiagramView } from "../hooks/useDiagramView";
 import { ApiError, validateDescription } from "../services/apiClient";
 import { orderViewKeys, VIEW_LABELS, viewInfo as describeView } from "../services/c4Labels";
-import { editorHost, type SelectedAnalysis, type SourceLocation, type SourceMode, type SourceTarget } from "../services/editorHost";
-import { ANALYZE_SOURCE_ACTION, SOURCE_ANALYZER } from "../services/sourceProtocol";
+import { editorHost, type RepositorySettings, type SelectedAnalysis, type SourceLocation, type SourceTarget } from "../services/editorHost";
+import { ANALYZE_SOURCE_ACTION } from "../services/sourceProtocol";
 import { diagramPositions, dslId, dslViewKey, relationshipSourceKey, type WorkspaceFile } from "../services/workspaceFiles";
 import { VirtualViewProxy } from "../services/virtualViewProxy";
 
@@ -27,8 +26,11 @@ export function GeneratorPage() {
   const [section, setSection] = useState<EditorSection>("description");
   const [descriptionSource, setDescriptionSource] = useState<DescriptionSource>("description");
   const [sourceActivity, setSourceActivity] = useState<"prepare" | "scan">();
-  const [sourceTargets, setSourceTargets] = useState<Partial<Record<SourceMode, SourceTarget>>>({});
-  const [completedSource, setCompletedSource] = useState<SourceTarget>();
+  const [repositoryTarget, setRepositoryTarget] = useState<SourceTarget>();
+  const [repositorySettings, setRepositorySettings] = useState<RepositorySettings>();
+  const sourceController = useRef<AbortController>();
+  const [sourceOrigin, setSourceOrigin] = useState<"selection" | "repository">();
+  const [generationNote, setGenerationNote] = useState<string>();
   const [editorError, setEditorError] = useState<{ heading: string; message: string }>();
   const [description, setDescription] = useState("");
   const [validationMessage, setValidationMessage] = useState<string | null>(null);
@@ -65,12 +67,25 @@ export function GeneratorPage() {
   useEffect(() => { setSelection(null); setSourceError(undefined); }, [result, activeView, section]);
   useEffect(() => editorHost?.subscribeAnalysis(setIncoming), []);
   useEffect(() => {
+    if (!host || descriptionSource !== "repository") return;
+    const controller = new AbortController();
+    const refresh = () => void host.request<RepositorySettings>("repository-settings", undefined, controller.signal)
+      .then(setRepositorySettings).catch(() => undefined);
+    refresh();
+    window.addEventListener("focus", refresh);
+    return () => { controller.abort(); window.removeEventListener("focus", refresh); };
+  }, [host, descriptionSource]);
+  useEffect(() => {
     if (!incoming || locked) return;
     setIncoming(null);
-    const mode = incoming.target.kind === "repository" ? "repository" : "selection";
-    setDescriptionSource(mode);
-    setSourceTargets((targets) => ({ ...targets, [mode]: incoming.target }));
-    replaceWorkspace("Replace the current workspace with this source analysis?", "Open analysis", () => {
+    if (incoming.target.kind === "repository") {
+      setDescriptionSource("repository");
+      setRepositoryTarget(incoming.target);
+    }
+    const message = incoming.target.kind === "selection"
+      ? "Open this architecture based on highlighted code? Connections outside the selection may be missing."
+      : "Replace the current workspace with this repository analysis?";
+    replaceWorkspace(message, "Open analysis", () => {
       void applySourceAnalysis(incoming);
     });
   }, [incoming, locked, hasManualChanges]);
@@ -84,14 +99,14 @@ export function GeneratorPage() {
     if (opened && host) setSection("context");
   }
 
-  async function prepareSource(mode: SourceMode, choice?: "capture" | "pick" | "workspace") {
+  async function prepareRepository(choice?: "pick" | "workspace") {
     if (!host) return;
     setSourceActivity("prepare");
     setEditorError(undefined);
     workspace.dismissError("analysis");
     try {
-      const target = await host.request<SourceTarget | null>("prepare-source", { mode, choice });
-      if (target) setSourceTargets((targets) => ({ ...targets, [mode]: target }));
+      const target = await host.request<SourceTarget | null>("prepare-source", { mode: "repository", choice });
+      if (target) setRepositoryTarget(target);
     } catch (error) {
       setEditorError({
         heading: "Source could not be selected",
@@ -101,40 +116,50 @@ export function GeneratorPage() {
   }
 
   async function applySourceAnalysis(result: SelectedAnalysis) {
-    setCompletedSource(undefined);
+    setGenerationNote(undefined);
     setEditorError(undefined);
     if (await workspace.applyAnalysis(result.analysis)) {
-      setCompletedSource(result.target);
+      setSourceOrigin(result.target.kind);
       showContext(true);
     }
   }
 
-  async function generateFromSource(mode: SourceMode) {
+  async function generateFromRepository() {
     if (!host) return;
+    const controller = new AbortController();
+    sourceController.current = controller;
     setSourceActivity("scan");
-    setCompletedSource(undefined);
+    setGenerationNote(undefined);
     workspace.dismissError("generate");
     workspace.dismissError("analysis");
     try {
-      const result = await host.request<SelectedAnalysis | null>(ANALYZE_SOURCE_ACTION, mode);
+      const result = await host.request<SelectedAnalysis | null>(ANALYZE_SOURCE_ACTION, "repository", controller.signal);
       if (result) await applySourceAnalysis(result);
+      else setGenerationNote("Repository analysis cancelled.");
     } catch (error) {
+      if (controller.signal.aborted) return;
       setEditorError({
         heading: "Source analysis failed",
         message: error instanceof Error && error.message === "Unsupported editor action."
           ? "The VS Code extension host is using an earlier extractor. Run Developer: Reload Window and try again."
           : error instanceof Error ? error.message : "Could not read the selected source.",
       });
-    } finally { setSourceActivity(undefined); }
+    } finally { sourceController.current = undefined; setSourceActivity(undefined); }
+  }
+
+  function cancelGeneration() {
+    sourceController.current?.abort();
+    workspace.cancelGeneration();
+    setGenerationNote("Generation cancelled.");
   }
 
   function handleGenerate() {
     if (locked) return;
     setEditorError(undefined);
-    if (host && descriptionSource !== "description") {
-      if (!sourceTargets[descriptionSource]) return;
+    if (host && descriptionSource === "repository") {
+      if (!repositoryTarget) return;
       replaceWorkspace("Generate diagrams from this source and replace the current edits and positions?", "Generate and replace", () => {
-        void generateFromSource(descriptionSource);
+        void generateFromRepository();
       });
       return;
     }
@@ -142,15 +167,18 @@ export function GeneratorPage() {
     setValidationMessage(message);
     if (message) return;
     replaceWorkspace("Generate a new architecture and replace your edits and diagram positions?", "Generate and replace", () => {
-      setCompletedSource(undefined);
-      void generate(description).then(showContext);
+      setGenerationNote(undefined);
+      void generate(description).then((opened) => {
+        if (opened) setSourceOrigin(undefined);
+        showContext(opened);
+      });
     });
   }
 
   function openWorkspace(read: () => WorkspaceFile | Promise<WorkspaceFile>) {
     replaceWorkspace("Open another workspace and replace the current edits and diagram positions?", "Open and replace", () => {
       void workspace.importWorkspace(read).then((opened) => {
-        if (opened) setCompletedSource(undefined);
+        if (opened) { setSourceOrigin(undefined); setGenerationNote(undefined); }
         showContext(opened);
       });
     });
@@ -187,19 +215,26 @@ export function GeneratorPage() {
           if (validationMessage) setValidationMessage(null);
         }}
         onLoadExample={() => {
-          setDescription(HOTEL_BOOKING_EXAMPLE);
-          setValidationMessage(null);
+          const load = () => { setDescription(HOTEL_BOOKING_EXAMPLE); setValidationMessage(null); };
+          if (description.trim() && description !== HOTEL_BOOKING_EXAMPLE) {
+            setConfirmation({ message: "Replace the text in the description with the Hotel Booking example?", label: "Load example", run: load });
+          } else load();
         }}
         onClear={() => {
           replaceWorkspace("Clear this architecture and discard its edits and diagram positions?", "Clear workspace", () => {
             setDescription("");
             setValidationMessage(null);
-            setCompletedSource(undefined);
+            setSourceOrigin(undefined);
+            setGenerationNote(undefined);
             reset();
           });
         }}
         onGenerate={handleGenerate}
         loading={loading}
+        onCancel={cancelGeneration}
+        activity={request === "generate" ? "Generating diagrams. The first request may take a little longer."
+          : request === "analysis" ? "Building C4 diagrams…"
+            : sourceActivity === "prepare" ? "Preparing repository…" : sourceActivity === "scan" ? "Reading eligible repository files and recovering architecture…" : undefined}
         busy={locked}
         hasResult={result !== null}
         validationMessage={validationMessage}
@@ -211,18 +246,12 @@ export function GeneratorPage() {
             setEditorError(undefined);
             workspace.dismissError("generate");
             workspace.dismissError("analysis");
-            if (source !== "description") void prepareSource(source);
+            if (source === "repository") void prepareRepository();
           },
-          badge: <DemoModeBanner compact mode={descriptionSource !== "description" ? "source_pending"
-            : result?.mode === "source" ? undefined : result?.mode} />,
-          target: descriptionSource === "description" ? undefined : sourceTargets[descriptionSource],
-          onCapture: () => void prepareSource("selection", "capture"),
-          onUseWorkspace: () => void prepareSource("repository", "workspace"),
-          onPick: () => {
-            if (descriptionSource !== "description") void prepareSource(descriptionSource, "pick");
-          },
-          activity: request === "analysis" ? "Building C4 diagrams…" : sourceActivity === "prepare" ? "Preparing source…"
-            : sourceActivity === "scan" ? descriptionSource === "repository" ? "Scanning repository…" : "Reading source…" : undefined,
+          target: repositoryTarget,
+          settings: repositorySettings,
+          onUseWorkspace: () => void prepareRepository("workspace"),
+          onPick: () => void prepareRepository("pick"),
         } : undefined}
       />
   );
@@ -251,10 +280,15 @@ export function GeneratorPage() {
       {workspace.errors.import && <ErrorAlert error={workspace.errors.import} heading="Workspace could not be opened" onDismiss={() => workspace.dismissError("import")} />}
       {editorError && <ErrorAlert error={new ApiError("server", editorError.message)}
         heading={editorError.heading} onDismiss={() => setEditorError(undefined)} />}
-      {completedSource && result?.mode === "source" && section !== "description" && (
-        <p className="editor-source-success" role="status">Source analysis complete for <code>{completedSource.path}</code>.</p>
-      )}
-      {result && <WarningList warnings={result.warnings} source={result.mode === "source" ? "source analysis" : undefined} />}
+      {generationNote && <p className="field-hint" role="status">{generationNote}</p>}
+      {result && (!host || section !== "description") && <GenerationFeedback
+        origin={result.mode === "source" ? sourceOrigin : result.mode ? "description" : undefined}
+        warnings={result.warnings}
+        hasSystem={result.model.elements.some((element) => element.type === "software_system")}
+        hasDeployment={!!catalogue.deployment || !!result.model.deployment_nodes?.length}
+        ruleFallback={result.mode === "deberta" && result.metadata?.provider === "rules"}
+        sourceSemantics={result.source_semantics}
+      />}
     </>
   );
 
@@ -273,14 +307,13 @@ export function GeneratorPage() {
             )}
             {viewInfo && result && <p className="card__subtitle">{viewInfo.subtitle}</p>}
           </div>
-          {host && result?.mode === "source" && <DemoModeBanner compact mode={result.sourceExtractor !== SOURCE_ANALYZER ? "source_saved"
-            : result.source_semantics?.method === "hybrid" ? "source_hybrid" : "source"} />}
           {result && showSwitcher && (
             <ViewSwitcher
               viewKeys={sectionKeys}
               catalogue={catalogue}
               lookupView={lookupView}
               active={activeView}
+              locked={form !== null}
               onChange={(key) => {
                 setPreferredView(dslViewKey(result, key));
                 setSelection(null);
@@ -291,6 +324,7 @@ export function GeneratorPage() {
 
         {result && (
           <div className="diagram-toolbar">
+            {form && <p className="field-hint" role="status">Apply or cancel the edit before switching views.</p>}
             <div className="button-row button-row--compact">
               <button type="button" className="button button--secondary" disabled={!editable} onClick={addElement}>Add element</button>
               <button type="button" className="button button--secondary" disabled={!editable || result.model.elements.length < 2}
@@ -313,9 +347,10 @@ export function GeneratorPage() {
           aria-labelledby={host && !showSwitcher ? "diagram-title" : `tab-${activeView.replace(/[^A-Za-z0-9_-]/g, "-")}`}>
           <div className="diagram-canvas">
             {loading && (
-              <div className="loading-overlay">
+              <div className="loading-overlay" role="status">
                 <span className="spinner spinner--large" aria-hidden="true" />
                 <span>Generating architecture model…</span>
+                <button type="button" className="button button--secondary" onClick={cancelGeneration}>Cancel generation</button>
               </div>
             )}
             {!loading && active.loading && (
@@ -332,7 +367,7 @@ export function GeneratorPage() {
             )}
             {!result && !loading && (
               <EmptyState title="No diagram yet">
-                {host ? <>Generate a workspace from <strong>Description</strong> or use <strong>Open Architecture</strong>.</>
+                {host ? <>Generate from a description or repository, or use <strong>Open Architecture</strong>.</>
                   : <>Enter a description (or click <strong>Load Example</strong>) and press <strong>Generate Diagrams</strong>.</>}
               </EmptyState>
             )}
@@ -364,7 +399,7 @@ export function GeneratorPage() {
             )}
           </div>
           {result && (form ? (
-            <aside className="inspector" aria-label="Diagram editing">
+            <aside className="inspector" aria-label="Diagram editing" tabIndex={0}>
               <DiagramEditForm initial={form} model={result.model} deploymentScope={catalogue.deployment?.scope_id}
                 busy={busy} onSave={async (edit) => {
                   if (await workspace.editDiagram(edit)) setForm(null);
@@ -439,11 +474,11 @@ export function GeneratorPage() {
             Component and Deployment diagrams, plus the matching Structurizr DSL, all derived from
             one shared model.
           </p>
-          <DemoModeBanner mode={result?.mode} />
         </div>
         <HeroDiagram />
       </header>
       {descriptionInput}
+      <p className="field-hint"><strong>From Repository</strong> is available in the desktop VS Code extension, where it can read approved local folders.</p>
       {workspaceActions}
       {notices}
       {diagrams}

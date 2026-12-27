@@ -3,11 +3,11 @@ import { realpath, stat } from "node:fs/promises";
 import { basename, join } from "node:path";
 import * as vscode from "vscode";
 
-import type { SelectedAnalysis, SourceLocation, SourceMode, SourceTarget } from "../../frontend/src/services/editorHost";
+import type { RepositorySettings, SelectedAnalysis, SourceLocation, SourceTarget } from "../../frontend/src/services/editorHost";
 import { ANALYZE_SOURCE_ACTION } from "../../frontend/src/services/sourceProtocol";
 import { AstRegistry } from "./ast/registry";
 import type { SourceDependencyGraph } from "./dependencyGraph";
-import { analyzeRepository, analyzeSourceFile, approvedSourceRoot, captureSelection, describeSourceFile, requireTrusted, revealSource,
+import { analyzeRepository, analyzeSelection, approvedSourceRoot, captureSelection, describeSourceFile, requireTrusted, revealSource,
   type CapturedSelection, type RepositoryRoot } from "./repository";
 
 const VIEW_TYPE = "diagramAsCode.editor";
@@ -15,14 +15,22 @@ const SAVED_KEY = "diagramAsCode.savedWorkspace.v1";
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 type SourceInput =
   | { kind: "selection"; selection: CapturedSelection }
-  | { kind: "file"; uri: vscode.Uri }
   | { kind: "repository"; folder: RepositoryRoot };
+type RepositoryInput = Extract<SourceInput, { kind: "repository" }>;
+
+function repositorySettings(): RepositorySettings {
+  const config = vscode.workspace.getConfiguration("diagramAsCode");
+  return {
+    grouping: config.inspect<string>("componentGrouping")?.globalValue === "louvain" ? "louvain" : "technical",
+    semantics: config.inspect<string>("sourceSemantics")?.globalValue === "static" ? "static" : "hybrid",
+  };
+}
 
 function backendUrl() {
   const config = vscode.workspace.getConfiguration("diagramAsCode");
   const raw = config.inspect<string>("backendUrl");
   try {
-    const url = new URL(raw?.globalValue ?? raw?.defaultValue ?? "http://127.0.0.1:8000");
+    const url = new URL((raw?.globalValue ?? raw?.defaultValue ?? "http://127.0.0.1:8000").trim());
     const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
     if (url.username || url.password || url.search || url.hash ||
       (url.protocol !== "https:" && !(local && url.protocol === "http:"))) throw new Error();
@@ -54,20 +62,21 @@ async function fetchBackend(value: unknown, signal: AbortSignal) {
   if (route.hash || !view && !command || method === "GET" && !view) throw new Error("Unsupported architecture route.");
   if (route.pathname === "/api/architecture/model") {
     requireTrusted();
-    const configured = vscode.workspace.getConfiguration("diagramAsCode").inspect<string>("sourceSemantics");
-    route.searchParams.set("semantics", configured?.globalValue === "static" ? "static" : "hybrid");
+    route.searchParams.set("semantics", repositorySettings().semantics);
   }
   const payload = method === "POST" ? textValue(body) : undefined;
   const backend = backendUrl();
+  const timeout = AbortSignal.timeout(180_000);
   try {
     const response = await fetch(`${backend}${route.pathname}${route.search}`, {
       method: String(method), body: payload,
       headers: payload === undefined ? undefined : { "Content-Type": "application/json" },
-      redirect: "error", signal: AbortSignal.any([signal, AbortSignal.timeout(180_000)]),
+      redirect: "error", signal: AbortSignal.any([signal, timeout]),
     });
     return { status: response.status, body: await response.text() };
   } catch {
-    throw new Error(`Could not reach ${backend}. Start the FastAPI backend or check diagramAsCode.backendUrl. Requests time out after three minutes.`);
+    if (timeout.aborted) throw new Error("The backend did not respond within three minutes. Check the server logs and try again. The first DeBERTa request may take longer while checkpoints load.");
+    throw new Error(`Could not reach ${backend}. Start FastAPI, check its /api/health endpoint, and verify diagramAsCode.backendUrl.`);
   }
 }
 
@@ -133,7 +142,7 @@ export function activate(context: vscode.ExtensionContext) {
     return (vscode.workspace.workspaceFolders ?? []).filter((folder) => folder.uri.scheme === "file");
   }
 
-  function currentRepository(): Extract<SourceInput, { kind: "repository" }> | undefined {
+  function currentRepository(): RepositoryInput | undefined {
     const folders = repositoryFolders();
     const folder = folders.find((candidate) => candidate.uri.toString() === lastWorkspaceFolder?.uri.toString())
       ?? (folders.length === 1 ? folders[0] : undefined);
@@ -145,7 +154,7 @@ export function activate(context: vscode.ExtensionContext) {
       external || vscode.workspace.getWorkspaceFolder(root.uri)).map(({ root }) => root)];
   }
 
-  async function pickRepository(defaultUri?: vscode.Uri): Promise<SourceInput | undefined> {
+  async function pickRepository(defaultUri?: vscode.Uri): Promise<RepositoryInput | undefined> {
     requireTrusted();
     const [selected] = await vscode.window.showOpenDialog({
       canSelectFiles: false, canSelectFolders: true, canSelectMany: false,
@@ -189,27 +198,23 @@ export function activate(context: vscode.ExtensionContext) {
       const folder = activeRepository(input.folder);
       return { kind: "repository", name: folder.name, path: folder.uri.fsPath };
     }
-    if (input.kind === "file") return { kind: "file", path: await describeSourceFile(input.uri, true, allowableRoots()) };
     const { uri, firstLine, lastLine } = input.selection;
-    return { kind: "selection", path: await describeSourceFile(uri, false, allowableRoots()), firstLine, lastLine };
+    return { kind: "selection", path: await describeSourceFile(uri, allowableRoots()), firstLine, lastLine };
   }
 
   async function readInput(input: SourceInput, signal?: AbortSignal): Promise<SelectedAnalysis | null> {
     const target = await describeInput(input);
-    const grouping = vscode.workspace.getConfiguration("diagramAsCode").inspect<string>("componentGrouping")?.globalValue === "louvain"
-      ? "louvain" : "technical";
+    const { grouping } = repositorySettings();
     const analysis = input.kind === "repository"
       ? await vscode.window.withProgress({
         location: vscode.ProgressLocation.Notification, title: "Analyzing repository architecture", cancellable: true,
       }, (_progress, token) => analyzeRepository(activeRepository(input.folder), token, signal, registry, grouping))
-      : input.kind === "selection"
-        ? await analyzeSourceFile(input.selection.uri, allowableRoots(), input.selection, registry)
-        : await analyzeSourceFile(input.uri, allowableRoots(), undefined, registry);
+      : await analyzeSelection(input.selection, allowableRoots(), registry);
     requireTrusted();
     if (!analysis || signal?.aborted) return null;
     const { graph, ...result } = analysis;
     const root = input.kind === "repository" ? activeRepository(input.folder) :
-      approvedSourceRoot(input.kind === "file" ? input.uri : input.selection.uri, allowableRoots());
+      approvedSourceRoot(input.selection.uri, allowableRoots());
     if (graph && root) latestGraph = { graph, root };
     return { analysis: result, target };
   }
@@ -244,12 +249,11 @@ export function activate(context: vscode.ExtensionContext) {
     const requests = new Map<number, AbortController>();
     let ready = false;
     let repositoryPicked = false;
-    const inputs: Partial<Record<SourceMode, SourceInput>> = {};
+    let repository: RepositoryInput | undefined;
     let pending: SelectedAnalysis | undefined;
 
     function present(result: SelectedAnalysis, input: SourceInput) {
-      inputs[input.kind === "repository" ? "repository" : "selection"] = input;
-      if (input.kind === "repository") repositoryPicked = true;
+      if (input.kind === "repository") { repository = input; repositoryPicked = true; }
       if (!ready) { pending = result; return; }
       void panel.webview.postMessage({ type: "architecture-analysis", result });
     }
@@ -257,28 +261,18 @@ export function activate(context: vscode.ExtensionContext) {
     async function prepareInput(value: unknown) {
       requireTrusted();
       const { mode, choice } = valueRecord(value);
-      if (mode !== "selection" && mode !== "repository") throw new Error("Choose a supported source analysis method.");
-      let input = inputs[mode];
-      if (mode === "repository" && choice === "pick") {
-        input = await pickRepository(input?.kind === "repository" ? input.folder.uri : undefined);
-      } else if (mode === "repository" && (choice === "workspace" || !repositoryPicked)) {
+      if (mode !== "repository") throw new Error("Use Analyze Selected Source from the VS Code Command Palette for highlighted code.");
+      let input = repository;
+      if (choice === "pick") {
+        input = await pickRepository(repository?.folder.uri);
+      } else if (choice === "workspace" || !repositoryPicked) {
         input = currentRepository();
         if (!input && choice === "workspace") throw new Error("Focus a local workspace file to identify its folder, or use Choose Folder.");
-      } else if (mode === "selection" && choice === "pick") {
-        const [uri] = await vscode.window.showOpenDialog({
-          canSelectMany: false, defaultUri: lastWorkspaceFolder?.uri ?? repositoryFolders()[0]?.uri,
-          openLabel: "Use Source File",
-        }) ?? [];
-        input = uri ? { kind: "file", uri } : undefined;
-      } else if (mode === "selection" && (!input || choice === "capture")) {
-        const selection = await lastSelection;
-        if (!selection && choice === "capture") throw new Error("Highlight text in a supported workspace file, then choose Capture Selection again.");
-        input = selection ? { kind: "selection", selection } : undefined;
       }
       if (!input) return null;
       const target = await describeInput(input);
-      inputs[mode] = input;
-      if (mode === "repository" && choice) repositoryPicked = choice === "pick";
+      repository = input;
+      if (choice) repositoryPicked = choice === "pick";
       return target;
     }
 
@@ -297,13 +291,13 @@ export function activate(context: vscode.ExtensionContext) {
         case "copy": return vscode.env.clipboard.writeText(textValue(value));
         case "open-source": return revealSource(valueRecord(value) as unknown as SourceLocation, allowableRoots());
         case "prepare-source": return prepareInput(value);
+        case "repository-settings": return repositorySettings();
         case "analyze-source":
           throw new Error("The Architecture Editor is using an earlier webview. Run Developer: Reload Window and try again.");
         case ANALYZE_SOURCE_ACTION: {
           requireTrusted();
-          const input = value === "selection" || value === "repository" ? inputs[value] : undefined;
-          if (!input) throw new Error("Choose the source to analyze before generating diagrams.");
-          return readInput(input, signal);
+          if (value !== "repository" || !repository) throw new Error("Choose a repository before generating diagrams.");
+          return readInput(repository, signal);
         }
         case "open-settings": return vscode.commands.executeCommand("workbench.action.openSettings", "@ext:mirpr.diagram-as-code-ai-assistant");
         default: throw new Error("Unsupported editor action.");
@@ -350,7 +344,7 @@ export function activate(context: vscode.ExtensionContext) {
     return editor;
   }
 
-  async function showAnalysis(mode: SourceMode) {
+  async function showAnalysis(mode: SourceInput["kind"]) {
     try {
       requireTrusted();
       let input: SourceInput | undefined;
@@ -361,7 +355,9 @@ export function activate(context: vscode.ExtensionContext) {
         input = { kind: "selection", selection };
       } else input = currentRepository() ?? await pickRepository();
       if (!input) return;
-      const result = await readInput(input);
+      const result = input.kind === "selection" ? await vscode.window.withProgress({
+        location: vscode.ProgressLocation.Notification, title: "Analyzing highlighted code only. Repository context may be incomplete.",
+      }, () => readInput(input)) : await readInput(input);
       if (result) openEditor().present(result, input);
     } catch (error) {
       void vscode.window.showErrorMessage(error instanceof Error ? error.message : "Source analysis failed.");

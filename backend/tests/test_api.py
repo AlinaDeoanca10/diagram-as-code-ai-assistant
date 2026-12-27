@@ -194,6 +194,85 @@ workspace "Hotel" {
     assert "component:api" not in removed["views"] and removed["model"]["relationships"] == []
 
 
+def test_visual_classification_and_parent_changes_preserve_authored_evidence():
+    source = '''workspace "Hotel" {
+    model {
+        hotel = softwareSystem "Hotel" {
+            api = container "Booking API" {
+                client = component "Payment Client"
+            }
+            stripe = container "Stripe" "Processes payments." "Payments SDK" {
+                tags "Payments"
+                // Keep this note
+            }
+        }
+        client -> stripe "Requests payment" "HTTPS"
+        other = softwareSystem "Support" {
+            portal = container "Portal"
+        }
+        deploymentEnvironment "Development" {
+            deploymentNode "VM" {
+                containerInstance api
+            }
+        }
+    }
+    views {
+        systemContext hotel "Overview" {
+            include *
+            autoLayout tb
+        }
+        container hotel {
+            include *
+        }
+        component api {
+            include *
+        }
+        deployment hotel "Development" {
+            include *
+        }
+    }
+}
+'''
+    def save(dsl, identifier, kind, name, parent=None, **extra):
+        return client.post("/api/architecture/dsl/edit", json={"dsl": dsl, "edit": {
+            "kind": "save_element", "id": identifier, "type": kind, "name": name, "parent_id": parent, **extra,
+        }})
+
+    original = client.post("/api/architecture/dsl", json={"dsl": source}).json()
+    unconfirmed = save(source, "stripe", "external_system", "Stripe")
+    assert unconfirmed.status_code == 422 and "Confirm removal" in str(unconfirmed.json())
+    converted = save(source, "stripe", "external_system", "Stripe", description="Processes payments.",
+                     confirm_technology_removal=True)
+    assert converted.status_code == 200, converted.json()
+    corrected = converted.json()
+    stripe = next(e for e in corrected["model"]["elements"] if e["id"] == "stripe")
+    assert stripe["type"] == "external_system" and stripe["parent_id"] is None
+    assert '        stripe = softwareSystem "Stripe"' in corrected["dsl"]
+    assert 'tags "External"' in corrected["dsl"] and 'tags "Payments"' in corrected["dsl"]
+    assert "// Keep this note" in corrected["dsl"] and "autoLayout tb" in corrected["dsl"]
+    assert corrected["model"]["relationships"] == original["model"]["relationships"]
+    assert corrected["model"]["deployment_nodes"] == original["model"]["deployment_nodes"]
+    for view in ("context", "container", "component:api"):
+        assert any(edge["destination_id"] == "stripe" and edge["technology"] == "HTTPS"
+                   for edge in corrected["views"][view]["edges"])
+
+    moved = save(corrected["dsl"], "client", "component", "Payment Client", "portal")
+    assert moved.status_code == 200, moved.json()
+    assert "component:portal" in moved.json()["views"]
+    assert moved.json()["model"]["relationships"] == original["model"]["relationships"]
+    assert moved.json()["dsl"].index('client = component') < moved.json()["dsl"].index('client -> stripe')
+    restored = save(corrected["dsl"], "stripe", "container", "Stripe", "hotel")
+    assert restored.status_code == 200, restored.json()
+    assert 'tags "Payments"' in restored.json()["dsl"] and 'tags "External"' not in restored.json()["dsl"]
+    for change in (
+        save(source, "client", "component", "Payment Client", "hotel"),
+        save(source, "client", "component", "Payment Client", "client"),
+        save(source, "hotel", "component", "Hotel", "api"),
+        save(source, "api", "container", "Booking API", "other"),
+    ):
+        assert change.status_code == 422, change.json()
+
+
 def test_parallel_relationship_channels_survive_projection_and_dsl_round_trip():
     model = {
         "project_name": "Example",

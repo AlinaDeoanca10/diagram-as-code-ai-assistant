@@ -7,9 +7,10 @@ import {
   type NodeChange,
   type NodeTypes,
   type EdgeProps,
+  type OnSelectionChangeFunc,
   useNodesState,
 } from "@xyflow/react";
-import { useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import "@xyflow/react/dist/style.css";
 
 import { resolveDiagramLayout, type C4EdgeData, type C4FlowEdge, type C4FlowNode } from "../../services/diagramLayout";
@@ -64,6 +65,19 @@ export function DiagramCanvas({ view, model, positions, editable, onSelect, onMo
     });
   }, [layout.nodes, editable, setNodes]);
 
+  const inspectSelection = useCallback<OnSelectionChangeFunc<C4FlowNode, C4FlowEdge>>(({ nodes, edges }) => {
+    if (nodes.length + edges.length !== 1) { onSelect(null); return; }
+    if (edges[0]?.data) { onSelect({ kind: "edge", ...edges[0].data }); return; }
+    const node = nodes[0];
+    if (!node) { onSelect(null); return; }
+    const id = node.type === "boundary" ? node.id.slice("boundary:".length) : node.id;
+    const deployment = model.deployment_nodes?.find((item) => item.id === id);
+    if (deployment) { onSelect({ kind: "deployment", node: deployment }); return; }
+    const element = elementsById.get(id);
+    onSelect(element ? { kind: "node", element,
+      parentName: element.parent_id ? elementsById.get(element.parent_id)?.name : undefined } : null);
+  }, [elementsById, model.deployment_nodes, onSelect]);
+
   function moveNodes(changes: NodeChange<C4FlowNode>[]) {
     applyNodeChanges(changes);
     if (!editable) return;
@@ -116,26 +130,7 @@ export function DiagramCanvas({ view, model, positions, editable, onSelect, onMo
         labelBgBorderRadius: 4,
         labelStyle: { fontSize: 12, fontWeight: 500 },
       }}
-      onNodeClick={(_, node) => {
-        const id = node.type === "boundary" ? node.id.slice("boundary:".length) : node.id;
-        const deploymentNode = model.deployment_nodes?.find((item) => item.id === id);
-        if (deploymentNode) {
-          onSelect({ kind: "deployment", node: deploymentNode });
-          return;
-        }
-        const element = elementsById.get(id);
-        if (!element) return;
-        const parentId = element.parent_id;
-        onSelect({
-          kind: "node",
-          element,
-          parentName: parentId ? elementsById.get(parentId)?.name : undefined,
-        });
-      }}
-      onEdgeClick={(_, edge) => {
-        if (edge.data) onSelect({ kind: "edge", ...(edge.data as C4EdgeData) });
-      }}
-      onPaneClick={() => onSelect(null)}
+      onSelectionChange={inspectSelection}
     >
       <Background variant={BackgroundVariant.Dots} gap={18} size={1} />
       <Controls showInteractive={false} />

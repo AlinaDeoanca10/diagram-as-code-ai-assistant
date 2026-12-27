@@ -1,6 +1,6 @@
 # Source dependency graph
 
-The VS Code extension builds a local source dependency graph during repository and selection analysis. It uses the Tree-sitter and static evidence described in the [AST guide](ast-analysis.md), the existing runtime-boundary detector, and confirmed relationships from the architecture extractor. The shared FastAPI API still receives the projected architecture model. The full graph, file paths and relationship evidence stay in the extension and webview.
+We keep a source dependency graph because a diagram edge can summarize several imports, type references, or injection points. The extension builds that graph during repository or selection analysis, combining static and Tree-sitter evidence with runtime boundaries and confirmed relationships. FastAPI receives the projected model. The full graph stays in the extension host, and the webview receives the evidence used by the Inspector. [AST evidence](ast-analysis.md)
 
 ## Schema and construction
 
